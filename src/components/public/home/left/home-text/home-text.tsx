@@ -15,7 +15,7 @@ export default function HomeText() {
       </div>
 
       <div className="space-y-4">
-        <h1 className="font-bold font-heading text-2xl text-text-foreground leading-8 tracking-[-1px] sm:text-3xl md:text-[40px] md:leading-10 dark:text-white">
+        <h1 className="font-bold font-heading text-2xl text-text-foreground leading-8 tracking-[-1px] sm:text-3xl md:text-[40px] md:leading-12 dark:text-white">
           Aprenda idiomas no ritmo que o seu cérebro{' '}
           <span className="relative inline-block text-[#6E44FF] italic drop-shadow-[0_0_16px_rgba(184,146,255,0.35)] dark:bg-linear-to-r dark:from-[#B892FF] dark:to-[#FFC2E2] dark:bg-clip-text dark:text-transparent">
             realmente memoriza
