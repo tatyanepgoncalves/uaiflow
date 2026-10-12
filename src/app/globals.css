@@ -29,6 +29,7 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-header: var(--background-header);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
@@ -49,6 +50,8 @@
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
+  --color-tab-active: var(--tab-active);
+  --color-gradient-brand: var(--gradient-brand);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
@@ -68,6 +71,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-nav-link-active: var(--nav-link-active);
   /* Feedback semântico (gamificação) */
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
@@ -103,9 +107,11 @@
 :root {
   /* Superfícies e texto */
   --background: #faf9fd;
+  --background-header: #fff;
   --foreground: #1c192a;
   --text-foreground: #1c192a;
   --text-tertiary: #6b6684;
+  --tab-active: #fff;
 
   --card: #ffffff;
   --card-foreground: #1c192a;
@@ -178,6 +184,7 @@
 .dark {
   /* Superfícies e texto — violeta profundo */
   --background: #16121f;
+  --background-header: #090713;
   --foreground: #f4eeff;
   --text-foreground: #f3edfe;
   --text-tertiary: #a59cb8;
@@ -187,6 +194,7 @@
   --popover-foreground: #f4eeff;
   --text-badge: #b892ff;
   --description: #cbc3e3;
+  --tab-active: #221c3e;
   /* Primária mais clara para contraste em fundo escuro */
   --primary: #9d7bff;
   --primary-hover: #b79cff;
@@ -233,6 +241,8 @@
   --sidebar-accent-foreground: #f4eeff;
   --sidebar-border: #2e2942;
   --sidebar-ring: #9d7bff;
+
+  --nav-link-active: #7a52ff;
 }
 
 @layer base {

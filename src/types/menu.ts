@@ -1,10 +1,9 @@
 export const menuLink = [
   {
-    href: '/central-de-aprendizado',
-    icon: '⚡',
-    name: 'Central de Aprendizado',
+    href: '/dashboard',
+    name: 'Dashboard',
   },
-  { href: '/contextos-e-missoes', icon: '🎯', name: 'Contextos e Missões' },
-  { href: '/central-de-chunks', icon: '📦', name: 'Central de Chunks' },
-  { href: '/cofre-de-chunks', icon: '📚', name: 'Cofre de Chunks' },
+  { href: '/pratica-ativa', name: 'Prática Ativa' },
+  { href: '/meu-acervo', name: 'Meu Acervo' },
+  { href: '/estatisticas', name: 'Estatísticas SRS' },
 ]

@@ -6,7 +6,7 @@ interface PrivateLayoutProps {
 
 export default function PrivateLayout({ children }: PrivateLayoutProps) {
   return (
-    <section>
+    <section className="space-y-3">
       <HeaderPrivate />
       <section>{children}</section>
     </section>
