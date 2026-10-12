@@ -16,7 +16,7 @@ export default function Metods() {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
       {/* ACTIVE RECALL */}
-      <Card className="border-0 p-6 dark:border dark:border-border/12">
+      <Card className="border-0 p-4 dark:border dark:border-border/12">
         <div className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-muted dark:border dark:border-text-badge/12 dark:text-text-badge">
           <Image
             alt="Active Recall"
@@ -33,7 +33,7 @@ export default function Metods() {
         </div>
 
         <div className="space-y-1.75">
-          <h3 className="font-semibold text-text-foreground text-xl">
+          <h3 className="font-semibold text-lg text-text-foreground">
             Active Recall
           </h3>
           <p className="text-md text-text-tertiary leading-5">
@@ -63,7 +63,7 @@ export default function Metods() {
       </Card>
 
       {/* ALGORITMO */}
-      <Card className="border-0 p-6 dark:border dark:border-border/12">
+      <Card className="border-0 p-4 dark:border dark:border-border/12">
         <div className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-chart-3/30 dark:border dark:border-vibrant-rose/25 dark:bg-vibrant-rose/15">
           <Image
             alt="Algoritmo"
@@ -80,7 +80,7 @@ export default function Metods() {
         </div>
 
         <div className="space-y-1.75">
-          <h3 className="font-semibold text-text-foreground text-xl">
+          <h3 className="font-semibold text-lg text-text-foreground">
             Algoritmo SM-2
           </h3>
           <p className="text-md text-text-tertiary leading-5">
@@ -110,7 +110,7 @@ export default function Metods() {
       </Card>
 
       {/* Mielinização */}
-      <Card className="border-0 p-6 dark:border dark:border-border/12">
+      <Card className="border-0 p-4 dark:border dark:border-border/12">
         <div className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-muted dark:border dark:border-warning/25 dark:bg-warning/15">
           <Image
             alt="Algoritmo"
@@ -120,7 +120,7 @@ export default function Metods() {
         </div>
 
         <div className="space-y-1.75">
-          <h3 className="font-semibold text-text-foreground text-xl">
+          <h3 className="font-semibold text-lg text-text-foreground">
             Mielinização
           </h3>
           <p className="text-md text-text-tertiary leading-5">
