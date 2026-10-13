@@ -102,6 +102,8 @@
   --radius-2xl: 2rem;
   --radius-3xl: 2.5rem;
   --radius-4xl: 3rem;
+
+  --shadow-avatar: var(--shadow-avatar);
 }
 
 :root {
@@ -182,6 +184,7 @@
 }
 
 .dark {
+  --shadow-avatar: inset 0px 2px 4px rgba(0, 0, 0, 0.05);
   /* Superfícies e texto — violeta profundo */
   --background: #16121f;
   --background-header: #090713;
@@ -190,7 +193,7 @@
   --text-tertiary: #a59cb8;
   --card: #18132e;
   --card-foreground: #f4eeff;
-  --popover: #1d1830;
+  --popover: #17112e;
   --popover-foreground: #f4eeff;
   --text-badge: #b892ff;
   --description: #cbc3e3;
