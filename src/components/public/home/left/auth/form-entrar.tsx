@@ -98,7 +98,7 @@ export default function FormEntrar() {
           </span>
         </button>
 
-        <p className="text-[11px] text-text-tertiary tracking-[0.44px]">
+        <p className="text-center text-[11px] text-text-tertiary tracking-[0.44px]">
           Retome sua sequência para manter o estímulo sináptico ativo
         </p>
       </form>
