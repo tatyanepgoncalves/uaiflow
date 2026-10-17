@@ -5,7 +5,6 @@ import { Monitor, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
-import { Button } from '../ui/button'
 
 export function ThemeToggle() {
   const { setTheme, theme } = useTheme()
@@ -21,40 +20,49 @@ export function ThemeToggle() {
   }
 
   // Mapeia o nome dinâmico para o texto do lado direito
-  const currentThemeLabel = 
-    theme === 'light' ? 'Claro' : 
-    theme === 'dark' ? 'Escuro' : 'Sistema'
+  let currentThemeLabel = 'Sistema'
+
+  if (theme === 'light') {
+    currentThemeLabel = 'Claro'
+  } else if (theme === 'dark') {
+    currentThemeLabel = 'Escuro'
+  }
 
   return (
-    <div className="w-full max-w-61.5 space-y-2">
+    <div className="w-full space-y-2">
       <div className="flex items-center justify-between">
         <span className="text-xs text-zinc-500 uppercase">Aparência</span>
-        <span className="text-[#B892FF] text-xs font-medium capitalize">
+        <span className="font-medium text-[#B892FF] text-xs capitalize">
           {currentThemeLabel}
         </span>
       </div>
-      <div className="flex items-center gap-1 rounded-xl border bg-[#F1EBFF] p-1 dark:border-white/5 dark:bg-[#0e091f]/80">
-
-        <Button
-          className={cn(theme === 'light' && 'border-[#7A52FF]/30 bg-white text-[#7A52FF] shadow-md')}
-          variant='theme'
+      <div className="flex h-10 items-center justify-between rounded-md border">
+        <button
+          className={cn(
+            'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
+            theme === 'light'
+              ? 'bg-primary font-medium text-white'
+              : 'text-zinc-400'
+          )}
           onClick={() => setTheme('light')}
           title="Modo Claro"
           type="button"
         >
           <Sun className="h-4 w-4 shrink-0" />
           <p className="text-[11px] leading-3.5 tracking-[0.44px]">Claro</p>
-        </Button>
+        </button>
 
-        <Button
+        <button
           className={cn(
+            'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
             theme === 'dark'
-              && 'border border-[#7A52FF]/40 bg-[#7A52FF]/25 text-[#B892FF]'
+              ? 'bg-primary font-medium text-white'
+              : 'text-zinc-400'
           )}
           onClick={() => setTheme('dark')}
           title="Modo Escuro"
           type="button"
-          variant='theme'
+          variant="theme"
         >
           <Moon className="h-4 w-4 shrink-0" />
           <p
@@ -65,20 +73,22 @@ export function ThemeToggle() {
           >
             Escuro
           </p>
-        </Button>
+        </button>
 
-        <Button
+        <button
           className={cn(
-            theme === 'system' && 'border border-[#7A52FF]/30 bg-white text-[#7A52FF] shadow-md hover:bg-white dark:border-[#7A52FF]/40 dark:bg-[#7A52FF]/25 dark:text-[#B892FF]'
+            'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
+            theme === 'system'
+              ? 'bg-primary font-medium text-white'
+              : 'text-zinc-400'
           )}
           onClick={() => setTheme('system')}
           title="Seguir o Sistema"
           type="button"
-          variant="theme"
         >
           <Monitor className="h-4 w-4 shrink-0" />
           <p className="text-[11px] leading-3.5 tracking-[0.44px]">Sistema</p>
-        </Button>
+        </button>
       </div>
     </div>
   )

@@ -1,14 +1,27 @@
+import { getUser } from '@/services/auth-service'
 import Logo from './logo'
 import Menu from './menu'
+import MenuMobile from './menu-mobile'
+import SelectLanguage from './select-language/select-language'
+import UserAvatar from './user-avatar'
 
-export default function HeaderPrivate() {
+export default async function HeaderPrivate() {
+  const user = await getUser()
+
   return (
     <header className="flex w-full items-center justify-center bg-background-header p-4 sm:px-6 md:px-8">
-      <div className="w-full max-2xl:max-w-7xl">
+      <div className="flex w-full items-center justify-between max-2xl:max-w-7xl">
         <div className="flex items-center gap-6">
           <Logo />
           <Menu />
         </div>
+
+        <div className="hidden items-center gap-4 md:flex">
+          <SelectLanguage userId={user?.id ?? ''} />
+          <UserAvatar />
+        </div>
+
+        <MenuMobile />
       </div>
     </header>
   )

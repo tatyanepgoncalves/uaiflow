@@ -17,47 +17,48 @@ export default function ListLanguage({
   setOpen,
 }: ListLanguageProps) {
   return (
-    <div className="max-h-48 w-full space-y-3 overflow-y-auto">
+    <div className="no-scrollbar max-h-48 w-full space-y-1.5 overflow-y-auto">
       {filteredContexts.length > 0 ? (
         filteredContexts.map((context) => {
           const isSelected = context.id === currentContext.id
 
           return (
-            <div
+            <button
               className={cn(
-                'flex w-full cursor-pointer items-center justify-between rounded-[8px] p-2',
+                'flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-all duration-200',
                 isSelected
-                  ? 'border dark:border-[#7A52FF]/35 dark:bg-[#7A52FF]/20'
-                  : 'hover:dark:border-[#7A52FF]/45 hover:dark:bg-[#7A52FF]/30'
+                  ? 'border border-[#7A52FF]/40 bg-[#7A52FF]/15 dark:border-[#7A52FF]/35 dark:bg-[#7A52FF]/20'
+                  : 'border border-transparent hover:bg-zinc-100 dark:hover:bg-white/5'
               )}
               key={context.id}
               onClick={() => {
                 setSelectedContextId(context.id)
                 setOpen(false)
               }}
+              title={`Contexto do idioma ${context.language.name}`}
+              type="button"
             >
               <div className="flex items-center gap-3">
-                <h3 className="font-bold text-lg text-zinc-200">
-                  {context.language.flag}
-                </h3>
+                <span className="text-xl">{context.language.flag}</span>
 
-                <div>
+                <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-xs tracking-[0.24px]">
-                      {context.language.name} {context.language.accent.flag}
+                    <h3 className="font-bold text-xs text-zinc-900 tracking-[0.24px] dark:text-zinc-50">
+                      {context.language.name} {context.language.accent?.flag}
                     </h3>
 
                     <div
                       className={cn(
-                        'px-1.5 py-1 font-bold text-[11px] tracking-[0.44px] dark:bg-[#241A45] dark:text-[#A59CB8]',
-                        isSelected && 'dark:text-[#D4BBFF]'
+                        'rounded bg-zinc-200 px-1.5 py-0.5 font-bold text-[10px] text-zinc-700 tracking-[0.44px] dark:bg-[#241A45] dark:text-[#A59CB8]',
+                        isSelected &&
+                          'bg-[#7A52FF] text-white dark:bg-[#7A52FF] dark:text-[#D4BBFF]'
                       )}
                     >
                       {context.goalLevel}
                     </div>
                   </div>
 
-                  <p className="font-semibold text-[11px] tracking-[0.44px] dark:text-[#CABEFF]">
+                  <p className="font-semibold text-[11px] text-zinc-500 tracking-[0.44px] dark:text-[#CABEFF]">
                     {context.language.totalChunks > 0 ? (
                       <span>
                         {context.language.totalChunks}{' '}
@@ -73,15 +74,15 @@ export default function ListLanguage({
               </div>
 
               {isSelected && (
-                <div className="">
-                  <CheckCircle className="h-4 w-4 shrink-0 dark:text-[#B892FF]" />
+                <div>
+                  <CheckCircle className="h-4 w-4 shrink-0 text-[#7A52FF] dark:text-[#B892FF]" />
                 </div>
               )}
-            </div>
+            </button>
           )
         })
       ) : (
-        <p className="py-3 text-center text-xs text-zinc-500">
+        <p className="py-4 text-center text-xs text-zinc-500">
           Nenhum idioma encontrado.
         </p>
       )}
