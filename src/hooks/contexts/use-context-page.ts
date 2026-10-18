@@ -1,25 +1,25 @@
 import { useState } from 'react'
-import { steps } from '@/types/contexto'
+import { TABS } from '@/types/contexto'
 
 export default function useContextPage() {
   const [activeTab, setActiveTab] = useState('idiomas')
 
   const handleNext = () => {
-    const currentIndex = steps.findIndex((step) => step.value === activeTab)
-    if (currentIndex < steps.length - 1) {
-      setActiveTab(steps[currentIndex + 1].value)
+    const currentIndex = TABS.findIndex((step) => step.value === activeTab)
+    if (currentIndex < TABS.length - 1) {
+      setActiveTab(TABS[currentIndex + 1].value)
     }
   }
 
   const handlePrev = () => {
-    const currentIndex = steps.findIndex((step) => step.value === activeTab)
+    const currentIndex = TABS.findIndex((step) => step.value === activeTab)
     if (currentIndex > 0) {
-      setActiveTab(steps[currentIndex - 1].value)
+      setActiveTab(TABS[currentIndex - 1].value)
     }
   }
 
   const currentStepIndex =
-    steps.findIndex((step) => step.value === activeTab) + 1
+    TABS.findIndex((step) => step.value === activeTab) + 1
 
   return {
     activeTab,
