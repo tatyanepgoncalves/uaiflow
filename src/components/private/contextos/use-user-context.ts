@@ -5,11 +5,12 @@ import { toast } from '@/components/ui/toast'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
+// Sub-hooks de cada aba
 import useDifficulties from './dificuldades/use-difficulties'
 import useHobbiesInteresses from './hobbies-interesses/use-hobbies-interests'
-// Sub-hooks de cada aba
-import useLanguages from './idioma/use-languages'
 import useLanguageAccent from './idioma-sotaque/use-language-accent'
+import useLanguages from './languages/use-languages'
+import useChunks from './metas-aprendizagem/use-chunks'
 import useGoals from './metas-aprendizagem/use-goals'
 import useNivelCefr from './nivel-cefr/use-nivel-cefr'
 import useTemaConteudos from './temas-conteudos/use-tema-conteudos'
@@ -32,6 +33,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   const difficultiesFlow = useDifficulties()
   const goalsFlow = useGoals()
   const levelCefrFlow = useNivelCefr()
+  const chunksFlow = useChunks()
 
   // Mutação final para submeter o contexto consolidado
   const submitContextMutation = useMutation({
@@ -76,7 +78,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
 
     const payload: CreateUserContextBodyData = {
       currentLevel, // 'A1' | 'A2' | 'B1' | 'C1' | 'C2'
-      dailyGoalChunks: goalsFlow.dailyGoalChunks, // número de chunks diários
+      dailyGoalChunks: chunksFlow.dailyGoalChunks, // número de chunks diários
       difficultyNotes: difficultiesFlow.allDifficulties, // array com os obstáculos
       interests: combinedInterests, // array de strings ou nulo
       isActive: !isIncubationMode,
@@ -91,7 +93,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     hobbiesFlow.favoriteHobbies,
     accentFlow.selectedAccent,
     currentLevel,
-    goalsFlow.dailyGoalChunks,
+    chunksFlow.dailyGoalChunks,
     difficultiesFlow.allDifficulties,
     languageFlow.selectedLanguage?.id,
     initialLanguageSlug,
@@ -115,7 +117,6 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
         'temas-conteudos',
         'hobbies-interesses',
         'nivel-cefr',
-        'metas-aprendizagem',
       ]
       const currentIndex = tabs.indexOf(activeTab)
       if (currentIndex < tabs.length - 1) {
@@ -146,8 +147,9 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     accentFlow,
     activationMode,
     activeTab,
+    chunksFlow,
     currentLevel,
-    dailyGoalChunks: goalsFlow.dailyGoalChunks,
+    dailyGoalChunks: chunksFlow.dailyGoalChunks,
     difficultiesFlow,
     goalsFlow,
     handleBackTab,
@@ -156,16 +158,15 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     hobbiesFlow,
     isFirstTab,
     isLastTab,
-    isNextDisabled: !handleNextTab,
+    isNextDisabled: false,
     isSubmitting: submitContextMutation.isPending,
-
     // Repassa os estados dos sub-hooks para as abas
     languageFlow,
     levelCefrFlow,
     setActivationMode,
     setActiveTab,
     setCurrentLevel,
-    setDailyGoalChunks: goalsFlow.setDailyGoalChunks,
+    setDailyGoalChunks: chunksFlow.setDailyGoalChunks,
     topicsFlow,
   }
 }

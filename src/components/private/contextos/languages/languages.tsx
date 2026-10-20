@@ -1,13 +1,14 @@
 'use client'
 
-import { ChevronRight, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import type React from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import type { LanguageItem } from '@/services/languages-service'
-import { TopicButton } from '../topic-button'
+import ButtonTabs from '../button-tabs'
+import TopicButton from '../topic-button'
 
 interface LanguagesProps {
   addCustomLanguage: () => void
@@ -17,7 +18,8 @@ interface LanguagesProps {
   handleCustomCodeChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   handleCustomNameChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   handleKeyDownLanguage: (e: React.KeyboardEvent<HTMLInputElement>) => void
-  handleNextTab: () => void
+  handleNextTab?: () => void
+  isLastTab: boolean
   isNextDisabled: boolean
   languages: LanguageItem[]
   selectedLanguageCode: string
@@ -28,12 +30,13 @@ export default function Languages({
   addCustomLanguage,
   customLanguageCode,
   customLanguageName,
-  handleBackTab,
   handleCustomCodeChange,
   handleCustomNameChange,
   handleKeyDownLanguage,
+  handleBackTab,
   handleNextTab,
   isNextDisabled,
+  isLastTab,
   languages,
   selectedLanguageCode,
   toggleLanguage,
@@ -49,7 +52,7 @@ export default function Languages({
         </div>
         <div>
           <h3 className="font-bold font-heading text-base text-zinc-900 sm:text-lg dark:text-zinc-100">
-            Idioma & Variante de Sotaque
+            Idioma
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             Escolha um idioma existente ou cadastre um novo abaixo.
@@ -124,32 +127,15 @@ export default function Languages({
         </div>
       </div>
 
-      <Separator className="my-2 bg-zinc-200 dark:bg-zinc-800" />
+      <Separator className="my-2" />
 
       {/* Rodapé de Navegação */}
-      <div className="flex items-center justify-between pt-2">
-        {handleBackTab ? (
-          <Button
-            className="h-10 border-input bg-card px-7 py-4 font-bold text-foreground text-sm hover:bg-accent hover:text-accent-foreground"
-            onClick={handleBackTab}
-            type="button"
-          >
-            Voltar
-          </Button>
-        ) : (
-          <div />
-        )}
-
-        <Button
-          className="h-10 rounded-xl bg-[#551EE7] px-6 font-bold text-white text-xs shadow-[#551EE7]/20 shadow-lg transition-all hover:bg-[#4412c9] sm:text-sm dark:text-white"
-          disabled={isNextDisabled}
-          onClick={handleNextTab}
-          type="button"
-        >
-          <span>Avançar</span>
-          <ChevronRight className="ml-1 h-4 w-4" />
-        </Button>
-      </div>
+      <ButtonTabs
+        handleBackTab={handleBackTab}
+        handleNextTab={handleNextTab}
+        isLastTab={isLastTab}
+        isNextDisabled={isNextDisabled}
+      />
     </div>
   )
 }

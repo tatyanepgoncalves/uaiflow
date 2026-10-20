@@ -11,11 +11,11 @@ import {
 import { Separator } from '@/components/ui/separator'
 import useContexts from '@/hooks/contexts/use-contexts'
 import useListContexts from '@/hooks/contexts/use-list-contexts'
-import useModalContext from '@/hooks/contexts/use-modal-context'
 import { cn } from '@/lib/utils'
 import InputSearch from './input-search'
 import ListLanguage from './list-language'
 import LoadingUserContexts from './loading-user-contexts'
+import useModalContext from '@/hooks/contexts/use-modal-context'
 
 interface SelectLanguageProps {
   userId: string
@@ -24,6 +24,8 @@ interface SelectLanguageProps {
 export default function SelectLanguage({ userId }: SelectLanguageProps) {
   const { userContexts, isLoadingUserContexts } = useContexts(userId)
   const { listContexts } = useListContexts({ contexts: userContexts })
+
+
 
   const {
     open,
@@ -62,13 +64,13 @@ export default function SelectLanguage({ userId }: SelectLanguageProps) {
         }
       >
         <span className="font-medium text-xs text-zinc-700 dark:text-zinc-400">
-          {currentContext?.language?.code || 'PT'}
+          {currentContext?.language?.code || ''}
         </span>
         <span className="font-semibold text-xs text-zinc-900 tracking-[0.24px] dark:text-white">
-          {currentContext?.language?.name || 'Idioma'}
+          {currentContext?.language?.name || ''}
         </span>
         <div className="flex items-center justify-center rounded-sm border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-1.5 py-0.5 font-bold text-[#7A52FF] text-[11px] tracking-[0.44px] dark:text-[#CBB1FB]">
-          {currentContext?.goalLevel || 'A1'}
+          {currentContext?.goalLevel || ''}
         </div>
         <ChevronDown
           className={cn(
@@ -109,7 +111,7 @@ export default function SelectLanguage({ userId }: SelectLanguageProps) {
           <ListLanguage
             currentContext={currentContext}
             filteredContexts={filteredContexts}
-            selectedContextId={selectedContextId}
+            selectedContextId={selectedContextId ?? ''}
             setOpen={setOpen}
             setSelectedContextId={setSelectedContextId}
           />

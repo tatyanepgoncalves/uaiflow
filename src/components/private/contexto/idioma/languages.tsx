@@ -1,7 +1,10 @@
 'use client'
 
-import { BookOpen, ChevronRight, CircleCheck } from 'lucide-react'
+import { ChevronRight, Plus } from 'lucide-react'
+import type React from 'react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import type { LanguageItem } from '@/services/languages-service'
 import { TopicButton } from '../topic-button'
@@ -10,7 +13,7 @@ interface LanguagesProps {
   addCustomLanguage: () => void
   customLanguageCode: string
   customLanguageName: string
-  handleBackTab: () => void
+  handleBackTab?: () => void
   handleCustomCodeChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   handleCustomNameChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   handleKeyDownLanguage: (e: React.KeyboardEvent<HTMLInputElement>) => void
@@ -25,6 +28,7 @@ export default function Languages({
   addCustomLanguage,
   customLanguageCode,
   customLanguageName,
+  handleBackTab,
   handleCustomCodeChange,
   handleCustomNameChange,
   handleKeyDownLanguage,
@@ -35,70 +39,109 @@ export default function Languages({
   toggleLanguage,
 }: LanguagesProps) {
   return (
-    <div className="space-y-4">
-      <div className="space-y-1.25">
-        <div className="flex items-center gap-3">
-          <BookOpen className="h-6 w-6 text-emerald-400" />
-          <h2 className="font-bold text-lg text-white">
-            Qual idioma você quer aprender?
-          </h2>
+    <div className="flex flex-col lg:space-y-2 min-[1600px]:space-y-6">
+      {/* Cabeçalho da Etapa */}
+      <div className="flex items-center gap-3">
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ECE5FD] dark:bg-[#551EE7]/20">
+          <span className="font-bold text-[#551EE7] text-xs dark:text-[#a388ff]">
+            1
+          </span>
         </div>
-        <p className="text-xs text-zinc-400">
-          Selecione o idioma para calibrar o seu contexto e os exercícios.
-        </p>
+        <div>
+          <h3 className="font-bold font-heading text-base text-zinc-900 sm:text-lg dark:text-zinc-100">
+            Idioma & Variante de Sotaque
+          </h3>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            Escolha um idioma existente ou cadastre um novo abaixo.
+          </p>
+        </div>
       </div>
 
       {/* Lista de Idiomas Dinâmicos */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2.5">
         {languages.map((lang) => (
           <TopicButton
-            background="bg-emerald-500/20"
-            border="border-emerald-500"
-            color="text-emerald-400"
-            Icon={CircleCheck}
+            code={lang.code}
             isSelected={selectedLanguageCode === lang.code}
             key={lang.code || lang.id}
             // biome-ignore lint/performance/noJsxPropsBind: it's necessary
             onToggle={() => toggleLanguage(lang.code)}
-            text="text-emerald-300"
+            slug={lang.slug}
             topic={lang.name}
           />
         ))}
       </div>
 
-      {/* Inputs de Criação de Idioma (Nome + Código) */}
-      <div className="flex flex-col gap-2 pt-3 sm:flex-row">
-        <input
-          className="flex-2 rounded-xl border border-slate-700/80 bg-slate-950 px-4 py-2.5 text-white text-xs placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 sm:text-sm"
-          onChange={handleCustomNameChange}
-          onKeyDown={handleKeyDownLanguage}
-          placeholder="Nome (ex: Italiano)"
-          type="text"
-          value={customLanguageName}
-        />
-        <input
-          className="flex-1 rounded-xl border border-slate-700/80 bg-slate-950 px-4 py-2.5 text-white text-xs placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 sm:text-sm"
-          onChange={handleCustomCodeChange}
-          onKeyDown={handleKeyDownLanguage}
-          placeholder="Código (ex: it)"
-          type="text"
-          value={customLanguageCode}
-        />
-        <button
-          className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 font-bold text-slate-200 text-xs hover:bg-slate-700"
-          onClick={addCustomLanguage}
-          type="button"
-        >
-          Adicionar
-        </button>
+      {/* Seção de Criação de Idioma Customizado (UI/UX Aprimorada) */}
+      <div className="space-y-3 rounded-xl border border-zinc-200 border-dashed bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+        <div className="flex items-center gap-2">
+          <Plus className="h-4 w-4 text-[#551EE7] dark:text-[#a388ff]" />
+          <span className="font-bold text-xs text-zinc-800 dark:text-zinc-200">
+            Adicionar Novo Idioma Personalizado
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+          <div className="sm:col-span-7">
+            <Label className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              Nome do Idioma
+            </Label>
+            <Input
+              className="mt-1 h-10 border-zinc-200 bg-white text-xs text-zinc-900 focus-visible:ring-1 focus-visible:ring-[#551EE7] sm:text-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+              onChange={handleCustomNameChange}
+              onKeyDown={handleKeyDownLanguage}
+              placeholder="Ex: Italiano, Sueco..."
+              type="text"
+              value={customLanguageName}
+            />
+          </div>
+
+          <div className="sm:col-span-3">
+            <Label className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              Sigla / Código
+            </Label>
+            <Input
+              className="mt-1 h-10 border-zinc-200 bg-white text-xs text-zinc-900 uppercase focus-visible:ring-1 focus-visible:ring-[#551EE7] sm:text-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+              maxLength={4}
+              onChange={handleCustomCodeChange}
+              onKeyDown={handleKeyDownLanguage}
+              placeholder="Ex: it"
+              type="text"
+              value={customLanguageCode}
+            />
+          </div>
+
+          <div className="flex items-end sm:col-span-2">
+            <Button
+              className="h-10 w-full bg-[#551EE7] font-semibold text-white text-xs hover:bg-[#4412c9] dark:bg-[#551EE7] dark:hover:bg-[#6833ff]"
+              disabled={!customLanguageName.trim()}
+              onClick={addCustomLanguage}
+              type="button"
+            >
+              Adicionar
+            </Button>
+          </div>
+        </div>
       </div>
 
-      <Separator />
+      <Separator className="my-2 bg-zinc-200 dark:bg-zinc-800" />
 
       {/* Rodapé de Navegação */}
-      <div className="flex items-center justify-end pt-2">
+      <div className="flex items-center justify-between pt-2">
+        {handleBackTab ? (
+          <Button
+            className="h-10 border-input bg-card px-7 py-4 font-bold text-foreground text-sm hover:bg-accent hover:text-accent-foreground"
+            onClick={handleBackTab}
+            type="button"
+          >
+            Voltar
+          </Button>
+        ) : (
+          <div />
+        )}
+
         <Button
-          className="h-10 rounded-xl bg-emerald-400 px-6 font-bold text-zinc-950 shadow-2xl shadow-emerald-500 hover:scale-105"
+          className="h-10 rounded-xl bg-[#551EE7] px-6 font-bold text-white text-xs shadow-[#551EE7]/20 shadow-lg transition-all hover:bg-[#4412c9] sm:text-sm dark:text-white"
           disabled={isNextDisabled}
           onClick={handleNextTab}
           type="button"

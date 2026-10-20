@@ -8,6 +8,9 @@ import UserAvatar from './user-avatar'
 export default async function HeaderPrivate() {
   const user = await getUser()
 
+  const userId = user?.id ?? ''
+
+
   return (
     <header className="flex w-full items-center justify-center bg-background-header p-4 sm:px-6 md:px-8">
       <div className="flex w-full items-center justify-between max-2xl:max-w-7xl">
@@ -17,7 +20,7 @@ export default async function HeaderPrivate() {
         </div>
 
         <div className="hidden items-center gap-4 md:flex">
-          <SelectLanguage userId={user?.id ?? ''} />
+          <SelectLanguage userId={userId} />
           <UserAvatar />
         </div>
 

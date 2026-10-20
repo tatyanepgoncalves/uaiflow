@@ -1,14 +1,6 @@
 import type React from 'react'
 import { useCallback, useState } from 'react'
-
-export const PRESET_DIFFICULTIES = [
-  'Pronúncia e sotaque',
-  'Entendimento de áudios rápidos',
-  'Gramática e conjugação',
-  'Vocabulário técnico / negócios',
-  'Bloqueio para falar (timidez)',
-  'Manter consistência diária',
-]
+import { PRESET_DIFFICULTIES } from '../data'
 
 export default function useDifficulties() {
   const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>([])

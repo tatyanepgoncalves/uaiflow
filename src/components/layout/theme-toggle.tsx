@@ -1,4 +1,3 @@
-// theme-toggle.tsx
 'use client'
 
 import { Monitor, Moon, Sun } from 'lucide-react'
@@ -62,7 +61,6 @@ export function ThemeToggle() {
           onClick={() => setTheme('dark')}
           title="Modo Escuro"
           type="button"
-          variant="theme"
         >
           <Moon className="h-4 w-4 shrink-0" />
           <p

@@ -1,17 +1,17 @@
-import { ChevronLeft, ChevronRight, Target } from 'lucide-react'
-import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
 import type { CEFRLevel } from '@/types/uaiFlow'
+import ButtonTabs from '../button-tabs'
 import { CEFR_LEVELS } from '../data'
 
 interface NivelCefrProps {
   currentLevel: string
-  handleBackTab: () => void
-  handleNextTab: () => void
+  handleBackTab?: () => void
+  handleNextTab?: () => void
   isLastTab: boolean
   isNextDisabled: boolean
+
   setCurrentLevel: (level: CEFRLevel) => void
   setTargetLevel: (level: CEFRLevel) => void
   targetLevel: string
@@ -24,23 +24,27 @@ export default function NivelCefr({
   setTargetLevel,
   handleBackTab,
   handleNextTab,
-  isLastTab,
   isNextDisabled,
+  isLastTab,
 }: NivelCefrProps) {
   return (
     <section className="space-y-4">
       {/* HEADER */}
-      <div className="w-full space-y-1.25">
-        <div className="flex items-center gap-3">
-          <Target className="shrink-0 text-indigo-500 md:h-6 md:w-6" />
-          <h2 className="font-bold text-base text-white md:text-lg">
-            Seu Nível CEFR Atual vs. Meta que Quer Atingir
-          </h2>
+      <div className="flex items-center gap-3">
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ECE5FD] dark:bg-[#551EE7]/20">
+          <span className="font-bold text-[#551EE7] text-xs dark:text-[#a388ff]">
+            6
+          </span>
         </div>
-        <p className="truncate text-xs text-zinc-400">
-          A escala europeia CEFR (A1 a C2) calibra a complexidade dos blocos e a
-          exigência de precisão gramatical.
-        </p>
+        <div>
+          <h3 className="font-bold font-heading text-base text-zinc-900 sm:text-lg dark:text-zinc-100">
+            Seu Nível CEFR Atual vs. Meta que Quer Atingir
+          </h3>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            A escala europeia CEFR (A1 a C2) calibra a complexidade dos blocos e
+            a exigência de precisão gramatical.
+          </p>
+        </div>
       </div>
 
       {/* CURRENT LEVEL */}
@@ -136,26 +140,12 @@ export default function NivelCefr({
       <Separator className="my-4 bg-zinc-800" />
 
       {/* NAVEGAÇÃO DA ABA */}
-      <div className="flex items-center justify-between pt-2">
-        <Button
-          className="h-10 rounded-xl border border-zinc-700 bg-zinc-800 px-5 text-zinc-300 hover:bg-zinc-700"
-          onClick={handleBackTab}
-          type="button"
-        >
-          <ChevronLeft className="mr-1 h-4 w-4" />
-          <span>Voltar</span>
-        </Button>
-
-        <Button
-          className="h-10 rounded-xl bg-emerald-400 px-6 font-bold text-zinc-950 shadow-2xl shadow-emerald-500 hover:scale-105"
-          disabled={isNextDisabled}
-          onClick={handleNextTab}
-          type="button"
-        >
-          <span>{isLastTab ? 'Concluir & Criar Chunks' : 'Avançar'}</span>
-          <ChevronRight className="ml-1 h-4 w-4" />
-        </Button>
-      </div>
+      <ButtonTabs
+        handleBackTab={handleBackTab}
+        handleNextTab={handleNextTab}
+        isLastTab={isLastTab}
+        isNextDisabled={isNextDisabled}
+      />
     </section>
   )
 }

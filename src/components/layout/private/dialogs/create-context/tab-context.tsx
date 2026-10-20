@@ -4,10 +4,10 @@ import DificuldadesTab from '@/components/private/contexto/dificuldades/dificuld
 import HobbiesInteresses from '@/components/private/contexto/hobbies-interesses/hobbies-interesses'
 import Languages from '@/components/private/contexto/idioma/languages'
 import SotaqueFoco from '@/components/private/contexto/idioma-sotaque/idioma-sotaque'
-import MetasAprendizagem from '@/components/private/contexto/metas-aprendizagem/metas-aprendizagem'
 import NivelCefr from '@/components/private/contexto/nivel-cefr/nivel-cefr'
 import TemasConteudos from '@/components/private/contexto/temas-conteudos/temas-conteudos'
 import useUserContext from '@/components/private/contexto/use-user-context'
+import MetasAprendizagem from '@/components/private/contextos/metas-aprendizagem/metas-aprendizagem'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 export default function TabContext() {

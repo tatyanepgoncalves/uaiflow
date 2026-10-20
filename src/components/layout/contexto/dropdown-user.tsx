@@ -52,7 +52,7 @@ export default function DropdownUser() {
           </AvatarFallback>
         </Avatar>
 
-        <p className='text-zinc-900 dark:text-zinc-100'>{user?.name}</p>
+        <p className="text-zinc-900 dark:text-zinc-100">{user?.name}</p>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-full space-y-4 rounded-md border-[#A855F7]/20 p-5 sm:w-[288px]">
         <div className="flex items-center gap-2">
@@ -72,7 +72,9 @@ export default function DropdownUser() {
           </Avatar>
 
           <div>
-            <p className="font-semibold text-xs text-zinc-900 dark:text-zinc-100">{user?.name}</p>
+            <p className="font-semibold text-xs text-zinc-900 dark:text-zinc-100">
+              {user?.name}
+            </p>
             <p className="text-xs text-zinc-500">{user?.email}</p>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import type { CEFRLevel } from '@/types/uaiFlow'
+import type { CEFRLevel, TargetLanguage } from '@/types/uaiFlow'
 
 export const PRESET_TOPICS = [
   'Tecnologia & Inteligência Artificial',
@@ -61,3 +61,23 @@ export const CEFR_LEVELS: { level: CEFRLevel; title: string; desc: string }[] =
       title: 'C2 - Domínio Pleno',
     },
   ]
+
+export const PRESET_DIFFICULTIES = [
+  'Pronúncia e sotaque',
+  'Entendimento de áudios rápidos',
+  'Gramática e conjugação',
+  'Vocabulário técnico / negócios',
+  'Bloqueio para falar (timidez)',
+  'Manter consistência diária',
+]
+
+export const PRESET_GOALS = [
+  'Carreira / Oportunidades de Trabalho',
+  'Viagens e Turismo',
+  'Morar no exterior / Imigração',
+  'Estudos / Certificações (TOEFL, IELTS, etc.)',
+  'Desenvolvimento Pessoal / Hobby',
+  'Consumir mídias (Filmes, Livros, Músicas)',
+]
+
+

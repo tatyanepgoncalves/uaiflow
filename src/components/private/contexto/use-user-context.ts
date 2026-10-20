@@ -4,24 +4,15 @@ import { useCallback, useState } from 'react'
 import { toast } from '@/components/ui/toast'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
 import { createUserContext } from '@/services/user-context-service'
-import useDifficulties from './dificuldades/use-difficulties'
-import useHobbiesInteresses from './hobbies-interesses/use-hobbies-interests'
+import { TABS } from '@/types/contexto'
 // Sub-hooks de cada aba
+import useDifficulties from '../contextos/dificuldades/use-difficulties'
+import useHobbiesInteresses from '../contextos/hobbies-interesses/use-hobbies-interests'
+import useLanguageAccent from '../contextos/idioma-sotaque/use-language-accent'
+import useGoals from '../contextos/metas-aprendizagem/use-goals'
+import useNivelCefr from '../contextos/nivel-cefr/use-nivel-cefr'
+import useTemaConteudos from '../contextos/temas-conteudos/use-tema-conteudos'
 import useLanguages from './idioma/use-languages'
-import useLanguageAccent from './idioma-sotaque/use-language-accent'
-import useGoals from './metas-aprendizagem/use-goals'
-import useNivelCefr from './nivel-cefr/use-nivel-cefr'
-import useTemaConteudos from './temas-conteudos/use-tema-conteudos'
-
-export const TABS = [
-  'idiomas',
-  'sotaque-foco',
-  'dificuldades',
-  'temas-conteudos',
-  'hobbies-interesses',
-  'nivel-cefr',
-  'metas-aprendizagem',
-] as const
 
 export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
@@ -29,6 +20,9 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   const [currentLevel, setCurrentLevel] = useState<
     'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
   >('A1')
+  const [activationMode, setActivationMode] = useState<'incubation' | 'active'>(
+    'incubation'
+  )
 
   // Instâncias dos sub-hooks
   const languageFlow = useLanguages()
@@ -46,6 +40,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
         languageFlow.selectedLanguage?.id || initialLanguageSlug,
         body
       ),
+    // biome-ignore lint/suspicious/noExplicitAny: it's necessary to display message
     onError: (error: any) => {
       toast.add({
         description: error?.message || 'Tente novamente em instantes.',
@@ -58,7 +53,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
         title: 'Contexto de aprendizado criado com sucesso!',
         type: 'success',
       })
-      router.push('/central-de-aprendizado') // redireciona após a criação
+      router.push('/dashboard') // redireciona após a criação
     },
   })
 
@@ -77,30 +72,35 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
         : []),
     ]
 
+    const isIncubationMode = activationMode === 'incubation'
+
     const payload: CreateUserContextBodyData = {
-      currentLevel, // 'A1' | 'A2' | 'B1' | ...
-      dailyGoalChunks: goalsFlow.dailyGoalChunks, // número de chunks diários[cite: 41]
-      difficultyNotes: difficultiesFlow.allDifficulties, // array com os obstáculos[cite: 41]
+      currentLevel, // 'A1' | 'A2' | 'B1' | 'C1' | 'C2'
+      dailyGoalChunks: goalsFlow.dailyGoalChunks, // número de chunks diários
+      difficultyNotes: difficultiesFlow.allDifficulties, // array com os obstáculos
       interests: combinedInterests, // array de strings ou nulo
-      isActive: true,
+      isActive: !isIncubationMode,
       languageId: languageFlow.selectedLanguage?.id || initialLanguageSlug,
       learningGoals: learningGoals.length > 0 ? learningGoals : null,
     }
 
     submitContextMutation.mutate(payload)
   }, [
+    activationMode,
     topicsFlow.favoriteTopics,
     hobbiesFlow.favoriteHobbies,
     accentFlow.selectedAccent,
     currentLevel,
     goalsFlow.dailyGoalChunks,
     difficultiesFlow.allDifficulties,
+    languageFlow.selectedLanguage?.id,
+    initialLanguageSlug,
     submitContextMutation,
   ])
 
   // Validações de navegação
-  const isFirstTab = activeTab === TABS[0]
-  const isLastTab = activeTab === TABS.at(-1)
+  const isFirstTab = activeTab === TABS[0].value
+  const isLastTab = activeTab === TABS.at(-1)?.value
 
   // Lógica para avançar abas ou finalizar no último passo
   const handleNextTab = useCallback(() => {
@@ -128,11 +128,12 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     // transição simples de abas
     const tabs = [
       'idiomas',
+      'sotaque-foco',
+      'dificuldades',
       'temas-conteudos',
       'hobbies-interesses',
       'nivel-cefr',
-      'sotaque-foco',
-      'dificuldades-chunks',
+      'metas-aprendizagem',
     ]
     const currentIndex = tabs.indexOf(activeTab)
 
@@ -143,8 +144,10 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
 
   return {
     accentFlow,
+    activationMode,
     activeTab,
     currentLevel,
+    dailyGoalChunks: goalsFlow.dailyGoalChunks,
     difficultiesFlow,
     goalsFlow,
     handleBackTab,
@@ -159,8 +162,10 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     // Repassa os estados dos sub-hooks para as abas
     languageFlow,
     levelCefrFlow,
+    setActivationMode,
     setActiveTab,
     setCurrentLevel,
+    setDailyGoalChunks: goalsFlow.setDailyGoalChunks,
     topicsFlow,
   }
 }

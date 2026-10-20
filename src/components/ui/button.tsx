@@ -26,6 +26,7 @@ const buttonVariants = cva(
       },
       variant: {
         auth: 'flex h-10 items-center justify-center space-x-2 rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 py-3 font-semibold text-md text-primary-foreground text-white shadow-[#6E44FF]/45 shadow-lg transition hover:bg-[#6E44FF] hover:bg-none disabled:opacity-50',
+        back: 'h-10 rounded-2xl border border-zinc-700 bg-zinc-800 px-6 font-bold text-xs text-zinc-200 hover:bg-zinc-700',
         default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         destructive:
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 dark:hover:bg-destructive/30',
@@ -35,6 +36,7 @@ const buttonVariants = cva(
           'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
         hero: 'flex items-center justify-center gap-2 rounded-xl bg-gradient-brand px-8 py-4 font-black text-primary-foreground text-sm shadow-primary/25 shadow-xl transition hover:bg-gradient-brand-hover sm:w-auto sm:text-base',
         link: 'text-primary underline-offset-4 hover:underline',
+        next: 'h-10 rounded-xl bg-[#551EE7] px-6 font-bold text-white text-xs shadow-[#551EE7]/20 shadow-lg transition-all hover:bg-[#4412c9] sm:text-sm dark:text-white',
         outline:
           'rounded-xl border-input bg-card px-7 py-4 font-bold text-foreground text-sm hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground sm:text-base',
         popoverContext:

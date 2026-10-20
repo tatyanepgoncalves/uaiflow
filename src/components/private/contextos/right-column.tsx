@@ -2,8 +2,6 @@ import { SlidersHorizontal } from 'lucide-react'
 import { useCallback } from 'react'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { Separator } from '@/components/ui/separator'
-import { Slider } from '@/components/ui/slider'
 import { cn } from '@/lib/utils'
 
 interface RightColumnProps {
@@ -16,26 +14,14 @@ interface RightColumnProps {
 export default function RightColumn({
   activationMode,
   setActivationMode,
-  dailyGoalChunks,
-  setDailyGoalChunks,
 }: RightColumnProps) {
   const handleActivationModeChange = useCallback(
     (value: string) => setActivationMode(value as 'incubation' | 'active'),
     [setActivationMode]
   )
 
-  const handleDailyGoalChange = useCallback(
-    (value: number | readonly number[]) => {
-      const chunks = typeof value === 'number' ? value : value[0]
-      if (chunks !== undefined) {
-        setDailyGoalChunks(chunks)
-      }
-    },
-    [setDailyGoalChunks]
-  )
-
   return (
-    <section className="flex w-full flex-col justify-between space-y-4 rounded-xl bg-white p-4 shadow-md sm:p-5 lg:col-span-12 lg:col-start-9 dark:border dark:border-[#b892ff]/15 dark:bg-[#15102a]">
+    <section className="flex flex-col space-y-3 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
       {/* Cabeçalho */}
       <div className="space-y-1">
         <div className="flex items-center justify-between">
@@ -111,31 +97,6 @@ export default function RightColumn({
           </div>
         </Label>
       </RadioGroup>
-
-      <div className="space-y-4">
-        <Separator className="bg-zinc-100 dark:bg-zinc-700" />
-
-        {/* Dose Diária Recomendada com Slider */}
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <h2 className="font-bold text-[#1c192a] text-xs sm:text-sm dark:text-zinc-200">
-              Dose Diária Recomendada
-            </h2>
-            <span className="font-bold text-[#551ee7] text-xs sm:text-sm dark:text-nav-link-active">
-              {dailyGoalChunks} chunks por dia
-            </span>
-          </div>
-
-          <Slider
-            className="py-2"
-            max={100}
-            min={1}
-            onValueChange={handleDailyGoalChange}
-            step={1}
-            value={[dailyGoalChunks]}
-          />
-        </div>
-      </div>
     </section>
   )
 }
