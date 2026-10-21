@@ -15,6 +15,7 @@ interface DificuldadesTabProps {
   handleCustomDifficultyChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   handleKeyDownDifficulty: (e: React.KeyboardEvent<HTMLInputElement>) => void
   handleNextTab?: () => void
+  isLastTab: boolean
   isNextDisabled: boolean
 
   selectedDifficulties: string[]
@@ -28,7 +29,7 @@ export default function DificuldadesTab({
   customDifficulty,
   handleCustomDifficultyChange,
   handleKeyDownDifficulty,
-
+  isLastTab,
   selectedDifficulties,
   toggleDifficulty,
   selectedLanguageName,
@@ -113,6 +114,7 @@ export default function DificuldadesTab({
       <ButtonTabs
         handleBackTab={handleBackTab}
         handleNextTab={handleNextTab}
+        isLastTab={isLastTab}
         isNextDisabled={isNextDisabled}
       />
     </div>

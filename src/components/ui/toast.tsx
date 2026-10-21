@@ -79,7 +79,7 @@ function ToastContent({ className, ...props }: ToastPrimitive.Content.Props) {
 function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
   return (
     <ToastPrimitive.Title
-      className={cn('font-medium text-sm font-sans', className)}
+      className={cn('font-medium font-sans text-sm', className)}
       data-slot="toast-title"
       {...props}
     />
@@ -92,7 +92,7 @@ function ToastDescription({
 }: ToastPrimitive.Description.Props) {
   return (
     <ToastPrimitive.Description
-      className={cn('text-muted-foreground font-sans text-sm', className)}
+      className={cn('font-sans text-muted-foreground text-sm', className)}
       data-slot="toast-description"
       {...props}
     />

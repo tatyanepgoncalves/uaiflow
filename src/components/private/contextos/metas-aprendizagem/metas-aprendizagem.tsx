@@ -1,16 +1,12 @@
 'use client'
 
+import type { UserContextFlow } from '../../contexto/use-user-context'
 import ButtonTabs from '../button-tabs'
 import RightColumn from '../right-column'
-import useUserContext from '../use-user-context'
 import Chunks from './chunks'
 import Metas from './metas'
-import useChunks from './use-chunks'
 
-export default function MetasAprendizagem() {
-  const flow = useUserContext()
-  const chunks = useChunks()
-
+export default function MetasAprendizagem({ flow }: { flow: UserContextFlow }) {
   return (
     <section className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[250px_100px_100px]">
       <Metas
@@ -24,10 +20,10 @@ export default function MetasAprendizagem() {
       />
 
       <Chunks
-        dailyGoalChunks={chunks.dailyGoalChunks}
-        handleDecreaseGoal={chunks.handleDecreaseGoal}
-        handleIncreaseGoal={chunks.handleIncreaseGoal}
-        handleSelectPresetGoal={chunks.handleSelectPresetGoal}
+        dailyGoalChunks={flow.chunksFlow.dailyGoalChunks}
+        handleDecreaseGoal={flow.chunksFlow.handleDecreaseGoal}
+        handleIncreaseGoal={flow.chunksFlow.handleIncreaseGoal}
+        handleSelectPresetGoal={flow.chunksFlow.handleSelectPresetGoal}
       />
 
       <RightColumn
@@ -42,7 +38,7 @@ export default function MetasAprendizagem() {
         className="w-full lg:col-span-12 lg:row-start-3"
         handleBackTab={flow.handleBackTab}
         handleNextTab={flow.handleNextTab}
-        isLastTab={flow.isFirstTab}
+        isLastTab={flow.isLastTab}
         isNextDisabled={flow.isNextDisabled}
       />
     </section>

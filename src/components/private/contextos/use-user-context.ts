@@ -6,14 +6,14 @@ import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-u
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
 // Sub-hooks de cada aba
-import useDifficulties from './dificuldades/use-difficulties'
-import useHobbiesInteresses from './hobbies-interesses/use-hobbies-interests'
-import useLanguageAccent from './idioma-sotaque/use-language-accent'
+import useDifficulties from '../contextos/dificuldades/use-difficulties'
+import useHobbiesInteresses from '../contextos/hobbies-interesses/use-hobbies-interests'
+import useLanguageAccent from '../contextos/idioma-sotaque/use-language-accent'
+import useChunks from '../contextos/metas-aprendizagem/use-chunks'
+import useGoals from '../contextos/metas-aprendizagem/use-goals'
+import useNivelCefr from '../contextos/nivel-cefr/use-nivel-cefr'
+import useTemaConteudos from '../contextos/temas-conteudos/use-tema-conteudos'
 import useLanguages from './languages/use-languages'
-import useChunks from './metas-aprendizagem/use-chunks'
-import useGoals from './metas-aprendizagem/use-goals'
-import useNivelCefr from './nivel-cefr/use-nivel-cefr'
-import useTemaConteudos from './temas-conteudos/use-tema-conteudos'
 
 export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
@@ -106,40 +106,19 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
 
   // Lógica para avançar abas ou finalizar no último passo
   const handleNextTab = useCallback(() => {
-    if (activeTab === 'metas-aprendizagem') {
+    const currentIndex = TABS.findIndex((tab) => tab.value === activeTab)
+    if (currentIndex === TABS.length - 1) {
       handleSubmitAll()
-    } else {
-      // transição simples de abas
-      const tabs = [
-        'idiomas',
-        'sotaque-foco',
-        'dificuldades',
-        'temas-conteudos',
-        'hobbies-interesses',
-        'nivel-cefr',
-      ]
-      const currentIndex = tabs.indexOf(activeTab)
-      if (currentIndex < tabs.length - 1) {
-        setActiveTab(tabs[currentIndex + 1])
-      }
+    } else if (currentIndex >= 0) {
+      setActiveTab(TABS[currentIndex + 1].value)
     }
   }, [activeTab, handleSubmitAll])
 
   const handleBackTab = useCallback(() => {
-    // transição simples de abas
-    const tabs = [
-      'idiomas',
-      'sotaque-foco',
-      'dificuldades',
-      'temas-conteudos',
-      'hobbies-interesses',
-      'nivel-cefr',
-      'metas-aprendizagem',
-    ]
-    const currentIndex = tabs.indexOf(activeTab)
+    const currentIndex = TABS.findIndex((tab) => tab.value === activeTab)
 
     if (currentIndex > 0) {
-      setActiveTab(tabs[currentIndex - 1])
+      setActiveTab(TABS[currentIndex - 1].value)
     }
   }, [activeTab])
 
@@ -158,8 +137,9 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     hobbiesFlow,
     isFirstTab,
     isLastTab,
-    isNextDisabled: false,
+    isNextDisabled: submitContextMutation.isPending,
     isSubmitting: submitContextMutation.isPending,
+
     // Repassa os estados dos sub-hooks para as abas
     languageFlow,
     levelCefrFlow,
@@ -170,3 +150,5 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     topicsFlow,
   }
 }
+
+export type UserContextFlow = ReturnType<typeof useUserContext>

@@ -8,6 +8,7 @@ export const menuLink = [
   { href: '/pratica-ativa', name: 'Prática Ativa' },
   { href: '/meu-acervo', name: 'Meu Acervo' },
   { href: '/estatisticas', name: 'Estatísticas SRS' },
+  { href: '/contextos', name: 'Contextos' },
 ]
 
 export const dropdownMenuLink = [

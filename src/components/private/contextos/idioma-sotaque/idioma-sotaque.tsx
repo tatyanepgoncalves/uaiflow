@@ -16,6 +16,7 @@ interface SotaqueFocoProps {
   handleCustomAccentChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   handleKeyDownAccent: (e: React.KeyboardEvent<HTMLInputElement>) => void
   handleNextTab?: () => void
+  isLastTab: boolean
   isNextDisabled: boolean
 
   selectedAccent: string
@@ -36,6 +37,7 @@ export default function SotaqueFoco({
   handleBackTab,
   handleNextTab,
   isNextDisabled,
+  isLastTab,
 }: SotaqueFocoProps) {
   return (
     <div className="space-y-4">
@@ -120,6 +122,7 @@ export default function SotaqueFoco({
       <ButtonTabs
         handleBackTab={handleBackTab}
         handleNextTab={handleNextTab}
+        isLastTab={isLastTab}
         isNextDisabled={isNextDisabled}
       />
     </div>

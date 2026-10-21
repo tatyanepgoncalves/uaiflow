@@ -148,26 +148,7 @@ export default function TabContext() {
       </TabsContent>
 
       <TabsContent className="px-2" value="metas-aprendizagem">
-        <MetasAprendizagem
-          customGoal={flow.goalsFlow.customGoal}
-          dailyGoalChunks={flow.goalsFlow.dailyGoalChunks}
-          handleAddCustomGoal={flow.goalsFlow.handleAddCustomGoal}
-          handleBackTab={flow.handleBackTab}
-          handleDecreaseGoal={flow.goalsFlow.handleDecreaseGoal}
-          handleIncreaseGoal={flow.goalsFlow.handleIncreaseGoal}
-          handleKeyDownGoal={flow.goalsFlow.handleKeyDownGoal}
-          handleNextTab={flow.handleNextTab}
-          handleRemoveGoal={flow.goalsFlow.handleRemoveGoal}
-          handleSelectPresetGoal={flow.goalsFlow.handleSelectPresetGoal}
-          isFirstTab={flow.isFirstTab}
-          isLastTab={flow.isLastTab}
-          isNextDisabled={flow.isNextDisabled}
-          isSubmitting={flow.isSubmitting}
-          presetGoals={flow.goalsFlow.presetGoals}
-          selectedGoals={flow.goalsFlow.selectedGoals}
-          setCustomGoal={flow.goalsFlow.setCustomGoal}
-          toggleGoal={flow.goalsFlow.toggleGoal}
-        />
+        <MetasAprendizagem flow={flow} />
       </TabsContent>
     </Tabs>
   )

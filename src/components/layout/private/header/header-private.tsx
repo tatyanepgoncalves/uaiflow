@@ -10,7 +10,6 @@ export default async function HeaderPrivate() {
 
   const userId = user?.id ?? ''
 
-
   return (
     <header className="flex w-full items-center justify-center bg-background-header p-4 sm:px-6 md:px-8">
       <div className="flex w-full items-center justify-between max-2xl:max-w-7xl">

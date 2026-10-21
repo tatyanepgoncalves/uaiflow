@@ -1,4 +1,4 @@
-import type { CEFRLevel, TargetLanguage } from '@/types/uaiFlow'
+import type { CEFRLevel } from '@/types/uaiFlow'
 
 export const PRESET_TOPICS = [
   'Tecnologia & Inteligência Artificial',
@@ -79,5 +79,3 @@ export const PRESET_GOALS = [
   'Desenvolvimento Pessoal / Hobby',
   'Consumir mídias (Filmes, Livros, Músicas)',
 ]
-
-
