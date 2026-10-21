@@ -5,7 +5,7 @@ import FormEntrar from './left/auth/form-entrar'
 
 export default function SectionRight() {
   return (
-    <Card className="h-fit w-full rounded-md border border-border/12 p-6 shadow-lg sm:max-w-xl md:p-10">
+    <Card className="h-fit w-full rounded-md border border-border/12 p-6 shadow-lg md:p-10 lg:max-w-xl">
       <Tabs className="space-y-4" defaultValue="entrar">
         <TabsList className="w-full">
           <TabsTrigger value="entrar">Entrar na conta</TabsTrigger>
