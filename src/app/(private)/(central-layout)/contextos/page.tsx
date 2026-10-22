@@ -7,8 +7,8 @@ export default async function Contextos() {
   const userId = user?.id ?? ''
 
   return (
-    <div className="flex w-full items-center justify-center p-4 sm:px-6">
-      <div className="w-full space-y-4 max-[1600px]:max-w-400">
+    <div className="flex w-full items-center justify-center px-4 py-6 sm:px-6 lg:px-8">
+      <div className="w-full max-w-400 space-y-6">
         <ContextosHeader />
 
         <ContextosSection userId={userId} />
