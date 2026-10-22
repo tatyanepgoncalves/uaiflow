@@ -27,8 +27,8 @@ export default function useLogin() {
 
         // Verifica se a Server Action retornou um erro
         // biome-ignore lint/suspicious/noUnnecessaryConditions: it's necessary
-        if (!response.success || response.message) {
-          throw new Error(response.message || 'Erro ao efetuar login.')
+        if (!response.success || response.error) {
+          throw new Error(response.error || 'Erro ao efetuar login.')
         }
 
         // Valida o payload de sucesso

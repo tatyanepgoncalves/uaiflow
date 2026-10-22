@@ -72,7 +72,7 @@ export async function registerUser(data: RegisterFormData) {
 export async function loginUser(data: LoginFormData) {
   try {
     const response = await api.post('/session', data)
-    const { user, token, message } = response.data
+    const { user, token, message, error } = response.data
 
     if (!(user && token)) {
       throw new Error('Resposta ou token inválido do servidor.')
@@ -80,7 +80,7 @@ export async function loginUser(data: LoginFormData) {
 
     await setToken(token)
 
-    return { message, success: true, token, user }
+    return { error, message, success: true, token, user }
   } catch (error) {
     if (isAxiosError(error)) {
       const apiMessage =
