@@ -1,3 +1,4 @@
+import FooterPrivate from '@/components/layout/private/footer-private'
 import HeaderPrivate from '@/components/layout/private/header/header-private'
 
 interface PrivateLayoutProps {
@@ -9,6 +10,7 @@ export default function PrivateLayout({ children }: PrivateLayoutProps) {
     <section className="space-y-3">
       <HeaderPrivate />
       <section>{children}</section>
+      <FooterPrivate />
     </section>
   )
 }

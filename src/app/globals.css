@@ -104,6 +104,12 @@
   --radius-4xl: 3rem;
 
   --shadow-avatar: var(--shadow-avatar);
+
+  /* FOOTER PRIVATE */
+  --color-footer: var(--bg-footer);
+  --color-footer-border: var(--bg-footer-border);
+  --color-footer-text-primary: var(--bg-footer-text-primary);
+  --color-footer-text-secondary: var(--bg-footer-text-secondary);
 }
 
 :root {
@@ -181,6 +187,12 @@
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
     "Courier New", monospace;
   --radius: 0.5rem;
+
+  /* FOOTER PRIVATE */
+  --footer: #fff;
+  --footer-border: #b892ff;
+  --footer-text-primary: #1c1537;
+  --footer-text-secondary: #6b6684;
 }
 
 .dark {
@@ -246,6 +258,12 @@
   --sidebar-ring: #9d7bff;
 
   --nav-link-active: #7a52ff;
+
+  /* FOOTER PRIVATE */
+  --footer: #0c0818;
+  --footer-border: #b892ff;
+  --footer-text-primary: #f5f2fd;
+  --footer-text-secondary: #9d93be;
 }
 
 @layer base {
