@@ -2,7 +2,7 @@
 
 import ButtonTabs from '../button-tabs'
 import RightColumn from '../right-column'
-import { UserContextFlow } from '../use-user-context'
+import type { UserContextFlow } from '../use-user-context'
 import Chunks from './chunks'
 import Metas from './metas'
 
