@@ -1,6 +1,14 @@
 'use client'
 
-import { ArrowRight, AtSign, Eye, EyeOff, IdCard, Lock } from 'lucide-react'
+import {
+  ArrowRight,
+  AtSign,
+  Eye,
+  EyeOff,
+  IdCard,
+  Loader2,
+  Lock,
+} from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -31,25 +39,47 @@ export default function FormCadastrar() {
       </div>
 
       <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
-        {/* E-mail */}
+        {/* Name */}
         <div className="space-y-2">
-          <Label className="tracking-[0.24px]" htmlFor="email">
+          <Label className="tracking-[0.24px]" htmlFor="name">
             Nome
           </Label>
           <div className="relative flex items-center">
             <IdCard className="absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2 text-text-tertiary" />
             <Input
               className="pr-4 pl-9"
-              id="email"
+              id="name"
               placeholder="Seu nome"
               type="text"
-              {...form.register('email')}
+              {...form.register('name')}
             />
           </div>
 
-          {form.formState.errors.email ? (
+          {form.formState.errors.name ? (
             <p className="text-red-500 text-sm">
-              {form.formState.errors.email.message}
+              {form.formState.errors.name.message}
+            </p>
+          ) : null}
+        </div>
+
+        {/* Área de Atuação */}
+        <div className="space-y-2">
+          <Label className="tracking-[0.24px]" htmlFor="professionArea">
+            Área de Atuação
+          </Label>
+          <div className="relative flex items-center">
+            <Input
+              className="pr-4"
+              id="professionArea"
+              placeholder="Ex: Desenvolvimento, Design..."
+              type="text"
+              {...form.register('professionArea')}
+            />
+          </div>
+
+          {form.formState.errors.professionArea ? (
+            <p className="text-red-500 text-sm">
+              {form.formState.errors.professionArea.message}
             </p>
           ) : null}
         </div>
@@ -146,7 +176,9 @@ export default function FormCadastrar() {
         </div>
 
         <button
+          aria-busy={form.formState.isSubmitting}
           className="group relative flex h-9 w-full items-center justify-center space-x-2 overflow-hidden rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 py-3 font-semibold text-md text-white shadow-[#6E44FF]/45 shadow-lg transition-all duration-300 active:scale-95 disabled:opacity-50"
+          disabled={form.formState.isSubmitting}
           type="submit"
         >
           {/* Camada de hover sólida que aparece suavemente */}
@@ -154,12 +186,21 @@ export default function FormCadastrar() {
 
           {/* Conteúdo do Botão (fica acima do overlay por causa do relative) */}
           <span className="relative z-10 flex items-center space-x-2 tracking-[0.14px]">
-            <span>Entrar no UAIFlow</span>
-            <ArrowRight className="h-4 w-4" />
+            {form.formState.isSubmitting ? (
+              <>
+                <p>Cadastrando...</p>
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+              </>
+            ) : (
+              <>
+                <span>Cadastrar no UAIFlow</span>
+                <ArrowRight className="h-4 w-4" />
+              </>
+            )}
           </span>
         </button>
 
-        <p className="text-[11px] text-text-tertiary tracking-[0.44px]">
+        <p className="text-center text-[11px] text-text-tertiary tracking-[0.44px]">
           Retome sua sequência para manter o estímulo sináptico ativo
         </p>
       </form>

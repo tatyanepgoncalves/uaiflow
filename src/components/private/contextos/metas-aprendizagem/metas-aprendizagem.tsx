@@ -1,8 +1,8 @@
 'use client'
 
-import type { UserContextFlow } from '../../contexto/use-user-context'
 import ButtonTabs from '../button-tabs'
 import RightColumn from '../right-column'
+import { UserContextFlow } from '../use-user-context'
 import Chunks from './chunks'
 import Metas from './metas'
 

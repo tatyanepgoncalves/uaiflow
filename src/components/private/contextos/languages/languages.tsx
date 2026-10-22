@@ -30,6 +30,7 @@ export default function Languages({
   addCustomLanguage,
   customLanguageCode,
   customLanguageName,
+
   handleCustomCodeChange,
   handleCustomNameChange,
   handleKeyDownLanguage,
@@ -47,7 +48,7 @@ export default function Languages({
       <div className="flex items-center gap-3">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ECE5FD] dark:bg-[#551EE7]/20">
           <span className="font-bold text-[#551EE7] text-xs dark:text-[#a388ff]">
-            1
+            2
           </span>
         </div>
         <div>

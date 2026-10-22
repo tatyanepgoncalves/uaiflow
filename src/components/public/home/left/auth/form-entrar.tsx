@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowRight, AtSign, Eye, EyeOff, Lock } from 'lucide-react'
+import { ArrowRight, AtSign, Eye, EyeOff, Loader2, Lock } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -85,7 +85,9 @@ export default function FormEntrar() {
         </div>
 
         <button
+          aria-busy={form.formState.isSubmitting}
           className="group relative flex h-9 w-full items-center justify-center space-x-2 overflow-hidden rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 py-3 font-semibold text-md text-white shadow-[#6E44FF]/45 shadow-lg transition-all duration-300 active:scale-95 disabled:opacity-50"
+          disabled={form.formState.isSubmitting}
           type="submit"
         >
           {/* Camada de hover sólida que aparece suavemente */}
@@ -93,8 +95,19 @@ export default function FormEntrar() {
 
           {/* Conteúdo do Botão (fica acima do overlay por causa do relative) */}
           <span className="relative z-10 flex items-center space-x-2 tracking-[0.14px]">
-            <span>Entrar no UAIFlow</span>
-            <ArrowRight className="h-4 w-4" />
+            {form.formState.isSubmitting ? (
+              <>
+                <p>Entrando...</p>
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+              </>
+            ) : (
+              <>
+                <span>Entrar no UAIFlow</span>
+                <ArrowRight className="h-4 w-4" />
+              </>
+            )}
+
+            {/*  */}
           </span>
         </button>
 

@@ -6,8 +6,8 @@ export const menuLink = [
     name: 'Dashboard',
   },
   { href: '/pratica-ativa', name: 'Prática Ativa' },
-  { href: '/meu-acervo', name: 'Meu Acervo' },
-  { href: '/estatisticas', name: 'Estatísticas SRS' },
+  { href: '/meu-acervo', name: 'Acervo' },
+  { href: '/estatisticas', name: 'Estatísticas' },
   { href: '/contextos', name: 'Contextos' },
 ]
 

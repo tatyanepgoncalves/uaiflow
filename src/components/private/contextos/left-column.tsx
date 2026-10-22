@@ -1,18 +1,36 @@
 'use client'
 
 import { TabsContent } from '@/components/ui/tabs'
-import type { UserContextFlow } from '../contexto/use-user-context'
 import DificuldadesTab from './dificuldades/dificuldades-tab'
+import Especificacao from './especificacao/especificacao'
 import HobbiesInteresses from './hobbies-interesses/hobbies-interesses'
 import SotaqueFoco from './idioma-sotaque/idioma-sotaque'
 import Languages from './languages/languages'
 import MetasAprendizagem from './metas-aprendizagem/metas-aprendizagem'
 import NivelCefr from './nivel-cefr/nivel-cefr'
 import TemasConteudos from './temas-conteudos/temas-conteudos'
+import type { UserContextFlow } from './use-user-context'
 
 export default function LeftColumn({ flow }: { flow: UserContextFlow }) {
   return (
     <div className="flex h-full w-full min-w-0 flex-col justify-between rounded-xl bg-white p-3.5 shadow-md sm:p-5 lg:col-span-8 lg:p-6 dark:border dark:border-[#b892ff]/15 dark:bg-[#15102a]">
+      {/* ESPECIFICACAO */}
+      <TabsContent
+        className="mt-0 h-full w-full focus-visible:outline-none"
+        value="especificacao"
+      >
+        <Especificacao
+          description={flow.description}
+          handleBackTab={flow.handleBackTab}
+          handleDescriptionChange={flow.handleDescriptionChange}
+          handleNextTab={flow.handleNextTab}
+          handleTitleChange={flow.handleTitleChange}
+          isLastTab={flow.isLastTab}
+          isNextDisabled={flow.isNextDisabled}
+          title={flow.title}
+        />
+      </TabsContent>
+
       {/* IDIOMAS */}
       <TabsContent
         className="mt-0 h-full w-full focus-visible:outline-none"

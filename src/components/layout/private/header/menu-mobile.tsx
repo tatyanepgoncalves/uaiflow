@@ -20,7 +20,7 @@ export default function MenuMobile() {
   const pathname = usePathname()
 
   return (
-    <div className="block md:hidden">
+    <div className="block min-[999px]:hidden">
       <Sheet>
         <SheetTrigger
           render={<Button size="icon-sm" type="button" variant="outline" />}

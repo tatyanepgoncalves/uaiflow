@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
-import { useCallback, useState } from 'react'
+import { type ChangeEvent, useCallback, useState } from 'react'
 import { toast } from '@/components/ui/toast'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
 import { createUserContext } from '@/services/user-context-service'
@@ -17,7 +17,9 @@ import useLanguages from './languages/use-languages'
 
 export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState('idiomas')
+  const [activeTab, setActiveTab] = useState('especificacao')
+  const [title, setTitle] = useState('')
+  const [description, setDescription] = useState('')
   const [currentLevel, setCurrentLevel] = useState<
     'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
   >('A1')
@@ -61,6 +63,12 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
 
   // Função para compilar e disparar todos os dados
   const handleSubmitAll = useCallback(() => {
+    const contextTitle = title.trim()
+    const contextDescription = description.trim()
+    if (!contextTitle) {
+      return
+    }
+
     // Agrupa interesses (Temas + Hobbies)
     const combinedInterests = [
       ...topicsFlow.favoriteTopics,
@@ -79,11 +87,13 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     const payload: CreateUserContextBodyData = {
       currentLevel, // 'A1' | 'A2' | 'B1' | 'C1' | 'C2'
       dailyGoalChunks: chunksFlow.dailyGoalChunks, // número de chunks diários
+      description: contextDescription,
       difficultyNotes: difficultiesFlow.allDifficulties, // array com os obstáculos
       interests: combinedInterests, // array de strings ou nulo
       isActive: !isIncubationMode,
       languageId: languageFlow.selectedLanguage?.id || initialLanguageSlug,
       learningGoals: learningGoals.length > 0 ? learningGoals : null,
+      title: contextTitle,
     }
 
     submitContextMutation.mutate(payload)
@@ -93,12 +103,25 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     hobbiesFlow.favoriteHobbies,
     accentFlow.selectedAccent,
     currentLevel,
+    description,
     chunksFlow.dailyGoalChunks,
     difficultiesFlow.allDifficulties,
     languageFlow.selectedLanguage?.id,
     initialLanguageSlug,
     submitContextMutation,
+    title,
   ])
+
+  const handleTitleChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => setTitle(event.target.value),
+    []
+  )
+
+  const handleDescriptionChange = useCallback(
+    (event: ChangeEvent<HTMLTextAreaElement>) =>
+      setDescription(event.target.value),
+    []
+  )
 
   // Validações de navegação
   const isFirstTab = activeTab === TABS[0].value
@@ -129,15 +152,20 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     chunksFlow,
     currentLevel,
     dailyGoalChunks: chunksFlow.dailyGoalChunks,
+    description,
     difficultiesFlow,
     goalsFlow,
     handleBackTab,
+    handleDescriptionChange,
     handleNextTab,
     handleSubmitAll,
+    handleTitleChange,
     hobbiesFlow,
     isFirstTab,
     isLastTab,
-    isNextDisabled: submitContextMutation.isPending,
+    isNextDisabled:
+      submitContextMutation.isPending ||
+      (activeTab === TABS.at(-1)?.value && !title.trim()),
     isSubmitting: submitContextMutation.isPending,
 
     // Repassa os estados dos sub-hooks para as abas
@@ -147,6 +175,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     setActiveTab,
     setCurrentLevel,
     setDailyGoalChunks: chunksFlow.setDailyGoalChunks,
+    title,
     topicsFlow,
   }
 }

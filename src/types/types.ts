@@ -17,15 +17,17 @@ export interface UserContext {
   createdAt: string
   currentLevel: string
   dailyGoalChunks: number
-  difficultyNotes: string | null
+  description: string
+  difficultyNotes: string[]
   goalLevel: string
   id: string
   interests: string[]
   isActive: boolean
   language: Language
-  learningGoals: string | null
+  learningGoals: string[]
   name: string
   professionArea: string[]
+  title: string
 
   updatedAt: string | null
 }

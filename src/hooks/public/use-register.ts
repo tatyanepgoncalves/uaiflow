@@ -62,7 +62,7 @@ export default function useRegister() {
       })
 
       form.reset()
-      router.push('/cadastrar-contexto')
+      router.push('/contexto')
 
       // biome-ignore lint/suspicious/noExplicitAny: it's necessary
     } catch (error: any) {
