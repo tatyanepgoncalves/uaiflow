@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ThemeProvider as NextThemesProvider } from 'next-themes'
 import { useState } from 'react'
 import { AuthProvider } from '@/context/auth-context'
+import { ModalContextProvider } from '@/hooks/contexts/use-modal-context'
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient())
@@ -16,7 +17,9 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         disableTransitionOnChange
         enableSystem
       >
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          <ModalContextProvider>{children}</ModalContextProvider>
+        </AuthProvider>
       </NextThemesProvider>
     </QueryClientProvider>
   )
