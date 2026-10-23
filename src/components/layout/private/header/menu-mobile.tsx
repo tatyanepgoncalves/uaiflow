@@ -1,63 +1,124 @@
 'use client'
 
-import { Menu } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetFooter,
-  SheetTrigger,
-} from '@/components/ui/sheet'
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { useAuth } from '@/context/auth-context'
 import { cn } from '@/lib/utils'
-import { menuLink } from '@/types/menu'
+import { dropdownMenuLink, menuLink } from '@/types/menu'
 import LogoutButton from '../../buttons/logout-button'
 import ThemeConfig from './theme-config'
 
 export default function MenuMobile() {
   const pathname = usePathname()
+  const { user } = useAuth()
+
+  // Correção segura para pegar a primeira letra do Nome e do Sobrenome
+  const initials =
+    user?.name
+      ?.split(' ')
+      .map((n) => n[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2) || 'U'
 
   return (
     <div className="block min-[999px]:hidden">
-      <Sheet>
-        <SheetTrigger
-          render={<Button size="icon-sm" type="button" variant="outline" />}
+      <DropdownMenu>
+        <DropdownMenuTrigger
+          render={
+            <Button className="h-10 w-10 border-0" variant="dropdownAvatar" />
+          }
         >
-          <Menu />
-        </SheetTrigger>
-        <SheetContent className="px-3">
-          <div className="mt-auto flex flex-col gap-3">
-            {menuLink.map((link) => {
-              const isActive = pathname === link.href
-              return (
-                <SheetClose
-                  key={link.name}
-                  render={
-                    <Link
-                      className={cn(
-                        'rounded-md px-4 py-2 text-sm text-zinc-500 tracking-[0.44px] transition-all duration-300 hover:bg-muted dark:hover:border dark:hover:border-nav-link-active/40 dark:hover:bg-nav-link-active/25 dark:hover:text-white',
-                        isActive
-                          ? 'bg-muted text-primary-hover dark:border dark:border-nav-link-active/40 dark:bg-nav-link-active/25 dark:text-white dark:shadow-md dark:shadow-nav-link-active/35'
-                          : 'hover:bg-muted hover:text-primary-hover dark:hover:border dark:hover:border-nav-link-active/40 dark:hover:bg-nav-link-active/25 dark:hover:text-white dark:hover:shadow-md dark:hover:shadow-nav-link-active/35'
-                      )}
-                      href={link.href}
-                    />
-                  }
-                >
-                  {link.name}
-                </SheetClose>
-              )
-            })}
+          <Avatar>
+            <AvatarImage
+              alt={`Imagem de ${user?.name}`}
+              src={user?.avatarUrl ?? ''}
+            />
+            <AvatarFallback className="items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] font-bold text-white text-xs uppercase dark:flex">
+              {initials}
+            </AvatarFallback>
+          </Avatar>
+        </DropdownMenuTrigger>
+
+        <DropdownMenuContent
+          className="flex w-full flex-col justify-between gap-4 rounded-md border-[#A855F7]/20 p-5 sm:w-150"
+          side="bottom"
+        >
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-bold text-black text-sm dark:text-white">
+                {user?.name}
+              </p>
+              <p className="text-[11px] text-zinc-800 dark:text-zinc-400">
+                {user?.email}
+              </p>
+            </div>
+
+            <div className="mt-1 flex items-center gap-1.5 text-[10px] text-emerald-800 dark:text-emerald-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-800 dark:bg-emerald-400" />
+              <span>Banco de chunks individual</span>
+            </div>
           </div>
 
-          <SheetFooter>
-            <ThemeConfig />
-            <LogoutButton />
-          </SheetFooter>
-        </SheetContent>
-      </Sheet>
+          <DropdownMenuSeparator />
+
+          <nav className="flex flex-col gap-2">
+            {menuLink.map((link) => {
+              const isActive = pathname === link.href
+
+              return (
+                <Link
+                  className={cn(
+                    'flex items-center gap-2 px-1 py-2 text-sm duration-300 hover:border-primary hover:border-b hover:text-zinc-800 dark:hover:text-zinc-300',
+                    isActive
+                      ? 'border-primary border-b font-medium text-zinc-950 dark:text-zinc-100'
+                      : 'text-zinc-600 dark:text-zinc-400'
+                  )}
+                  href={link.href}
+                  key={link.href}
+                >
+                  <p>{link.name}</p>
+                </Link>
+              )
+            })}
+
+            <DropdownMenuSeparator />
+            {dropdownMenuLink.map((link) => {
+              const isActive = pathname === link.href
+              return (
+                <Link
+                  className={cn(
+                    'flex items-center gap-2 px-1 py-2 text-sm duration-300 hover:border-primary hover:border-b hover:text-zinc-800 dark:hover:text-zinc-300',
+                    isActive
+                      ? 'border-primary border-b font-medium text-zinc-950 dark:text-zinc-100'
+                      : 'text-zinc-600 dark:text-zinc-400'
+                  )}
+                  href={link.href}
+                  key={link.href}
+                >
+                  <p>{link.name}</p>
+                </Link>
+              )
+            })}
+          </nav>
+
+          <DropdownMenuSeparator />
+
+          <ThemeConfig />
+
+          <DropdownMenuSeparator />
+
+          <LogoutButton />
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   )
 }

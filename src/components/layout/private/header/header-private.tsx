@@ -22,7 +22,6 @@ export default async function HeaderPrivate() {
           <SelectLanguage userId={userId} />
           <UserAvatar />
         </div>
-
         <MenuMobile />
       </div>
     </header>
