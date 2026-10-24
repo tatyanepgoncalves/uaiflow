@@ -3,6 +3,7 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
+import { usePathname } from 'next/navigation'
 
 function Tabs({
   className,
@@ -13,6 +14,7 @@ function Tabs({
     <TabsPrimitive.Root
       className={cn(
         'group/tabs flex gap-2 data-horizontal:flex-col',
+
         className
       )}
       data-orientation={orientation}
@@ -42,11 +44,18 @@ function TabsList({
   variant = 'default',
   ...props
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+  const pathname = usePathname()
+
+  const perfil = pathname === '/perfil'
+
   return (
     <TabsPrimitive.List
       className={cn(
         tabsListVariants({ variant }),
-        'flex w-full items-center justify-center rounded-lg border border-border/12 bg-muted py-4.5',
+        'flex w-full items-center justify-center rounded-lg border border-border/12py-4.5 dark:border-[#EAE6F8]/5',
+        perfil
+          ? 'bg-white dark:border-[#EAE6F8]/5 dark:bg-[#140D27]'
+          : 'bg-muted',
         className
       )}
       data-slot="tabs-list"

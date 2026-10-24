@@ -1,4 +1,5 @@
 import HeaderProfile from '@/components/private/perfil/header-profile/header-profile'
+import TabsOptions from '@/components/private/perfil/tabs-options'
 import UserSection from '@/components/private/perfil/user-profile/user-section'
 import { getUser } from '@/services/auth-service'
 
@@ -11,6 +12,8 @@ export default async function Perfil() {
         <HeaderProfile createdAt={user?.createdAt ?? ''} />
 
         <UserSection user={user} />
+
+        <TabsOptions />
       </div>
     </section>
   )
