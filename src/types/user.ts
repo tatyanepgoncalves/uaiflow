@@ -4,6 +4,8 @@ export interface User {
   email: string | null
   id: string
   name: string
+  nativeLanguage: string | null
+  password: string
   professionArea: string
   slug: string
   updatedAt: string | null

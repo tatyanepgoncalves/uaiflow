@@ -1,5 +1,6 @@
 import { RotateCwClock, TriangleAlert, User } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import DataSection from './dados-pessoais/data-section'
 
 const tabsOptionsPerfil = [
   { icon: User, title: 'Dados Pessoais & Conta' },
@@ -31,9 +32,7 @@ export default function TabsOptions() {
         className="w-full rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-xs transition-colors sm:p-8 dark:border-white/10 dark:bg-[#18112E]"
         value="Dados Pessoais & Conta"
       >
-        <p className="text-muted-foreground text-sm">
-          Aqui você pode atualizar seus dados pessoais e informações da conta.
-        </p>
+        <DataSection />
       </TabsContent>
       <TabsContent
         className="w-full rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-xs transition-colors sm:p-8 dark:border-white/10 dark:bg-[#18112E]"
