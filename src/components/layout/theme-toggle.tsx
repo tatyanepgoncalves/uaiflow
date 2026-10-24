@@ -2,7 +2,7 @@
 
 import { Monitor, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 export function ThemeToggle() {
@@ -13,6 +13,10 @@ export function ThemeToggle() {
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  const setLightTheme = useCallback(() => setTheme('light'), [setTheme])
+  const setDarkTheme = useCallback(() => setTheme('dark'), [setTheme])
+  const setSystemTheme = useCallback(() => setTheme('system'), [setTheme])
 
   if (!mounted) {
     return <div className="h-9 w-9" /> // Placeholder neutro
@@ -43,7 +47,7 @@ export function ThemeToggle() {
               ? 'bg-primary font-medium text-white'
               : 'text-zinc-400'
           )}
-          onClick={() => setTheme('light')}
+          onClick={setLightTheme}
           title="Modo Claro"
           type="button"
         >
@@ -58,7 +62,7 @@ export function ThemeToggle() {
               ? 'bg-primary font-medium text-white'
               : 'text-zinc-400'
           )}
-          onClick={() => setTheme('dark')}
+          onClick={setDarkTheme}
           title="Modo Escuro"
           type="button"
         >
@@ -80,7 +84,7 @@ export function ThemeToggle() {
               ? 'bg-primary font-medium text-white'
               : 'text-zinc-400'
           )}
-          onClick={() => setTheme('system')}
+          onClick={setSystemTheme}
           title="Seguir o Sistema"
           type="button"
         >

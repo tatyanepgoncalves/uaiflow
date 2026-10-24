@@ -2,10 +2,20 @@
 
 import { Monitor, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
-export default function ThemeConfig() {
+interface ThemeConfigProps {
+  button?: string
+  className?: string
+  text?: string
+}
+
+export default function ThemeConfig({
+  className,
+  button,
+  text,
+}: ThemeConfigProps) {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
@@ -14,53 +24,65 @@ export default function ThemeConfig() {
     setMounted(true)
   }, [])
 
+  const setLightTheme = useCallback(() => setTheme('light'), [setTheme])
+  const setDarkTheme = useCallback(() => setTheme('dark'), [setTheme])
+  const setSystemTheme = useCallback(() => setTheme('system'), [setTheme])
+
   if (!mounted) {
     return <div className="h-9 w-9" /> // Placeholder neutro
   }
 
   return (
-    <div className="flex w-full items-center justify-between gap-2">
+    <div
+      className={cn(
+        'flex w-full items-center justify-between gap-2',
+        className
+      )}
+    >
       <button
         className={cn(
           'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
           theme === 'light'
-            ? 'bg-primary font-medium text-white'
-            : 'text-zinc-400'
+            ? 'bg-primary font-medium text-white shadow-md shadow-primary/80'
+            : 'text-zinc-400',
+          button
         )}
-        onClick={() => setTheme('light')}
+        onClick={setLightTheme}
         title="Modo Claro"
         type="button"
       >
         <Sun className="h-4 w-4 shrink-0" />
-        <p>Claro</p>
+        <p className={cn(text)}>Claro</p>
       </button>
       <button
         className={cn(
           'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
           theme === 'dark'
-            ? 'bg-primary font-medium text-white'
-            : 'text-zinc-400'
+            ? 'bg-primary font-medium text-white shadow-md shadow-primary/80'
+            : 'text-zinc-400',
+          button
         )}
-        onClick={() => setTheme('dark')}
+        onClick={setDarkTheme}
         title="Modo Escuro"
         type="button"
       >
         <Moon className="h-4 w-4 shrink-0" />
-        <p>Escuro</p>
+        <p className={cn(text)}>Escuro</p>
       </button>
       <button
         className={cn(
           'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
           theme === 'system'
-            ? 'bg-primary font-medium text-white'
-            : 'text-zinc-400'
+            ? 'bg-primary font-medium text-white shadow-md shadow-primary/80'
+            : 'text-zinc-400',
+          button
         )}
-        onClick={() => setTheme('system')}
+        onClick={setSystemTheme}
         title="Seguir o Sistema"
         type="button"
       >
         <Monitor className="h-4 w-4 shrink-0" />
-        <p>Sistema</p>
+        <p className={cn(text)}>Sistema</p>
       </button>
     </div>
   )
