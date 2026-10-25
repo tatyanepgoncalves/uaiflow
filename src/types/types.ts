@@ -28,6 +28,6 @@ export interface UserContext {
   name: string
   professionArea: string[]
   title: string
-
+  totalChunks: number
   updatedAt: string | null
 }

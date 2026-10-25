@@ -1,5 +1,6 @@
-import { Search, Tag } from 'lucide-react'
+import { RotateCcw, Search, Tag } from 'lucide-react'
 import { type ChangeEvent, useCallback, useEffect, useRef } from 'react'
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -28,6 +29,10 @@ export default function FiltersContexts({
     (event: ChangeEvent<HTMLInputElement>) => setSearchTerm(event.target.value),
     [setSearchTerm]
   )
+  const handleClearFilters = useCallback(() => {
+    setSearchTerm('')
+    setIsActive(null)
+  }, [setIsActive, setSearchTerm])
   useEffect(() => {
     const focusSearch = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -40,13 +45,31 @@ export default function FiltersContexts({
     return () => window.removeEventListener('keydown', focusSearch)
   }, [])
   const handleActiveChange = useCallback(
-    (value: string | null) =>
-      setIsActive(value === 'all' ? null : value === 'true'),
+    (value: string | null) => {
+      if (value === 'Todos') {
+        setIsActive(null)
+        return
+      }
+      if (value === 'Ativos') {
+        setIsActive(true)
+        return
+      }
+      if (value === 'Incubados') {
+        setIsActive(false)
+      }
+    },
     [setIsActive]
   )
+  let activeFilterValue = 'Todos'
+  if (isActive === true) {
+    activeFilterValue = 'Ativos'
+  }
+  if (isActive === false) {
+    activeFilterValue = 'Incubados'
+  }
 
   return (
-    <div className="grid w-full gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-4 lg:grid-cols-[minmax(0,2fr)_minmax(12rem,1fr)_minmax(14rem,1fr)] dark:border-white/10">
+    <div className="grid w-full gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-4 lg:grid-cols-[minmax(0,2fr)_minmax(12rem,1fr)_auto] dark:border-white/10">
       <div className="relative flex min-w-0 items-center">
         <Search
           aria-hidden="true"
@@ -70,10 +93,7 @@ export default function FiltersContexts({
           aria-hidden="true"
           className="pointer-events-none absolute left-3 z-10 size-4 text-foreground"
         />
-        <Select
-          onValueChange={handleActiveChange}
-          value={isActive === null ? 'all' : String(isActive)}
-        >
+        <Select onValueChange={handleActiveChange} value={activeFilterValue}>
           <SelectTrigger
             aria-label="Filtrar por status"
             className="h-11! w-full max-w-none rounded-xl border-border bg-background pr-3 pl-10 dark:border-white/10"
@@ -82,12 +102,22 @@ export default function FiltersContexts({
           </SelectTrigger>
 
           <SelectContent>
-            <SelectItem value="all">Todos</SelectItem>
-            <SelectItem value="true">Ativos</SelectItem>
-            <SelectItem value="false">Incubados</SelectItem>
+            <SelectItem value="Todos">Todos</SelectItem>
+            <SelectItem value="Ativos">Ativos</SelectItem>
+            <SelectItem value="Incubados">Incubados</SelectItem>
           </SelectContent>
         </Select>
       </div>
+      <Button
+        className="h-11 rounded-xl"
+        disabled={!searchTerm.trim() && isActive === null}
+        onClick={handleClearFilters}
+        type="button"
+        variant="outline"
+      >
+        <RotateCcw aria-hidden="true" />
+        Limpar filtros
+      </Button>
     </div>
   )
 }

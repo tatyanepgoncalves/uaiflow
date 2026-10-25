@@ -75,12 +75,8 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
       ...hobbiesFlow.favoriteHobbies,
     ]
 
-    // Agrupa metas de aprendizado (Sotaque + Metas específicas)
-    const learningGoals = [
-      ...(accentFlow.selectedAccent
-        ? [`Sotaque/Foco: ${accentFlow.selectedAccent}`]
-        : []),
-    ]
+    // Agrupa metas de aprendizado (Metas específicas)
+    const learningGoals = [...goalsFlow.favoriteGoals]
 
     const isIncubationMode = activationMode === 'incubation'
 
@@ -101,7 +97,6 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     activationMode,
     topicsFlow.favoriteTopics,
     hobbiesFlow.favoriteHobbies,
-    accentFlow.selectedAccent,
     currentLevel,
     description,
     chunksFlow.dailyGoalChunks,
@@ -110,6 +105,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     initialLanguageSlug,
     submitContextMutation,
     title,
+    goalsFlow,
   ])
 
   const handleTitleChange = useCallback(
