@@ -1,11 +1,13 @@
 'use client'
 
+import type { UserContext } from '@/types/types'
 import DashboardHeader from './dashboard-header'
 import DashboardSidebar from './dashboard-sidebar'
 import useDashboard from './hooks/use-dashboard'
 import StudyHub from './study-hub'
 
 interface DashboardContentProps {
+  userContexts: UserContext[]
   userId: string
   userName: string
 }
@@ -13,6 +15,7 @@ interface DashboardContentProps {
 export default function DashboardContent({
   userId,
   userName,
+  userContexts,
 }: DashboardContentProps) {
   const {
     dailyGoal,

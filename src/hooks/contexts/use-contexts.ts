@@ -21,7 +21,7 @@ export default function useContexts(userId: string) {
     queryKey: ['userContexts', userId],
   })
 
-  return {
+   return {
     isErrorUserContexts,
     isLoadingUserContexts,
     userContexts,

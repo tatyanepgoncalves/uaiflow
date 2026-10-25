@@ -2,14 +2,12 @@ import HeaderProfile from '@/components/private/perfil/header-profile/header-pro
 import TabsOptions from '@/components/private/perfil/tabs-options'
 import UserSection from '@/components/private/perfil/user-profile/user-section'
 import { getUser } from '@/services/auth-service'
-import { getUserContext } from '@/services/user-context-service'
+import { getChunksCount } from '@/services/user-context-service'
 
 export default async function Perfil() {
   const user = await getUser()
   const userId = user?.id || ''
-  const userContext = await getUserContext(userId)
-
-  console.log('User Context: ', userContext)
+  const userContext = await getChunksCount(userId)
 
   return (
     <section className="flex w-full items-center justify-center px-4 py-6 sm:px-6 md:px-8">
