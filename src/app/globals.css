@@ -113,11 +113,13 @@
 
   --color-heading-primary: var(--heading-primary);
   --color-description-primary: var(--description-primary);
+  --color-description-secondary: var(--description-secondary);
 }
 
 :root {
   --heading-primary: #1c192a;
   --description-primary: #484456;
+  --description-secondary: #8c3354;
 
   /* Superfícies e texto */
   --background: #faf9fd;
@@ -204,6 +206,7 @@
 .dark {
   --heading-primary: #fff;
   --description-primary: #9e96bd;
+  --description-secondary: #e6dff7;
 
   --shadow-avatar: inset 0px 2px 4px rgba(0, 0, 0, 0.05);
   /* Superfícies e texto — violeta profundo */

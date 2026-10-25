@@ -57,3 +57,19 @@ export async function updateUserPassword(
 
   return { message, success: true, user }
 }
+
+export async function deleteUser() {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.delete('/users/delete', {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  return response.data
+}
