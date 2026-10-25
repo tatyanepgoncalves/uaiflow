@@ -1,5 +1,6 @@
 export interface User {
   avatarUrl: string | null
+
   createdAt: string
   email: string | null
   id: string

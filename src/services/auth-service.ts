@@ -37,7 +37,7 @@ export async function getUser(): Promise<User | null> {
     },
   })
 
-  const result = response.data?.user
+  const result = response.data?.user || response.data
 
   return result
 }
