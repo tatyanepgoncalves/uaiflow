@@ -110,9 +110,15 @@
   --color-footer-border: var(--bg-footer-border);
   --color-footer-text-primary: var(--bg-footer-text-primary);
   --color-footer-text-secondary: var(--bg-footer-text-secondary);
+
+  --color-heading-primary: var(--heading-primary);
+  --color-description-primary: var(--description-primary);
 }
 
 :root {
+  --heading-primary: #1c192a;
+  --description-primary: #484456;
+
   /* Superfícies e texto */
   --background: #faf9fd;
   --background-header: #fff;
@@ -196,6 +202,9 @@
 }
 
 .dark {
+  --heading-primary: #fff;
+  --description-primary: #9e96bd;
+
   --shadow-avatar: inset 0px 2px 4px rgba(0, 0, 0, 0.05);
   /* Superfícies e texto — violeta profundo */
   --background: #16121f;

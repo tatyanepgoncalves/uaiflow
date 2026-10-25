@@ -1,32 +1,34 @@
-import { RotateCwClock, TriangleAlert, User } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { cn } from '@/lib/utils'
+import { tabsOptionsPerfil } from '@/types/menu'
 import DataSection from './dados-pessoais/data-section'
-
-const tabsOptionsPerfil = [
-  { icon: User, title: 'Dados Pessoais & Conta' },
-  { icon: RotateCwClock, title: 'Segurança & Senha' },
-  {
-    className: 'text-[#BA1A1A] dark:text-[#EF7A85]',
-    icon: TriangleAlert,
-    title: 'Zona de Perigo',
-  },
-]
+import PasswordSection from './security-password/password-section'
+import TabMobile from './tab-mobile'
 
 export default function TabsOptions() {
   return (
-    <Tabs className="border-[#EAE6F8]" defaultValue="Dados Pessoais & Conta">
-      <TabsList className="my-10">
+    <Tabs
+      className="space-y-4 border-[#EAE6F8]"
+      defaultValue="Dados Pessoais & Conta"
+    >
+      <TabsList className="my-10 w-full py-6 max-[600px]:hidden">
         {tabsOptionsPerfil.map((tab) => {
           const Icon = tab.icon
 
           return (
-            <TabsTrigger key={tab.title} value={tab.title}>
+            <TabsTrigger
+              className={cn('h-10', tab.className ?? '')}
+              key={tab.title}
+              value={tab.title}
+            >
               <Icon className="h-4 w-4" />
-              {tab.title}
+              <p className="truncate">{tab.title}</p>
             </TabsTrigger>
           )
         })}
       </TabsList>
+
+      <TabMobile />
 
       <TabsContent
         className="w-full rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-xs transition-colors sm:p-8 dark:border-white/10 dark:bg-[#18112E]"
@@ -38,9 +40,7 @@ export default function TabsOptions() {
         className="w-full rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-xs transition-colors sm:p-8 dark:border-white/10 dark:bg-[#18112E]"
         value="Segurança & Senha"
       >
-        <p className="text-muted-foreground text-sm">
-          Gerencie sua segurança e altere sua senha aqui.
-        </p>
+        <PasswordSection />
       </TabsContent>
       <TabsContent
         className="w-full rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-xs transition-colors sm:p-8 dark:border-white/10 dark:bg-[#18112E]"

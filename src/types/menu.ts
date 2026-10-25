@@ -1,10 +1,17 @@
-import { BellRing, SlidersHorizontal, User } from 'lucide-react'
+import {
+  BellRing,
+  RotateCwClock,
+  SlidersHorizontal,
+  TriangleAlert,
+  User,
+} from 'lucide-react'
 
 export const menuLink = [
   {
     href: '/dashboard',
     name: 'Dashboard',
   },
+  { href: '/gerar-chunks', name: 'Gerar Chunks' },
   { href: '/pratica-ativa', name: 'Prática Ativa' },
   { href: '/meu-acervo', name: 'Acervo' },
   { href: '/estatisticas', name: 'Estatísticas' },
@@ -13,10 +20,20 @@ export const menuLink = [
 
 export const dropdownMenuLink = [
   {
-    href: '/meu-perfil',
+    href: '/perfil',
     icon: User,
-    name: 'Meu perfil',
+    name: 'Perfil',
   },
   { href: '/preferencias', icon: SlidersHorizontal, name: 'Preferências SRS' },
   { href: '/notificacoes', icon: BellRing, name: 'Notificações' },
+]
+
+export const tabsOptionsPerfil = [
+  { icon: User, title: 'Dados Pessoais & Conta' },
+  { icon: RotateCwClock, title: 'Segurança & Senha' },
+  {
+    className: 'text-[#BA1A1A] dark:text-[#EF7A85]',
+    icon: TriangleAlert,
+    title: 'Zona de Perigo',
+  },
 ]
