@@ -15,7 +15,9 @@ export default function HeaderProfile({ createdAt }: HeaderProfileProps) {
           CONTA & IDENTIDADE SINÁPTICA • LGPD CONFORME
         </div>
         <div className="w-fit rounded-full border border-[#ff90b3]/40 bg-[#ffd9e2] px-3 py-1 font-semibold text-[#8c3354] text-[11px] tracking-[0.55px] dark:border-[#ff90b3]/25 dark:bg-[#ff90b3]/12 dark:text-[#ff90b3]">
-          Membro Fundador • desde {formattedDate}
+          {formattedDate
+            ? `Membro Fundador • desde ${formattedDate}`
+            : 'Membro Fundador'}
         </div>
       </div>
       <HeaderText />
