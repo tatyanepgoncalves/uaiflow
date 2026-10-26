@@ -34,8 +34,11 @@ export default function StudyHub({
           Este contexto está em incubação
         </h3>
         <p className="mt-2 max-w-md text-muted-foreground text-sm">
-          Ative “{selectedContext.title || selectedContext.name}” para começar
-          uma prática e acompanhar sua meta diária.
+          Ative{' '}
+          <strong>
+            “{selectedContext.language.name || selectedContext.title}”
+          </strong>{' '}
+          para começar começar uma prática e acompanhar sua meta diária.
         </p>
         <Link
           className="mt-5 inline-flex items-center gap-1 font-semibold text-primary text-sm hover:text-primary-hover"

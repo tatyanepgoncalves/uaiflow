@@ -59,6 +59,7 @@ export default function useDashboard(userId: string) {
     languages,
     selectedActiveContexts,
     selectedContext,
+    selectedContextId,
     totalChunks,
   }
 }
