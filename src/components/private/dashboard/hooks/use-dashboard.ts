@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import useContexts from '@/hooks/contexts/use-contexts'
 import useModalContext from '@/hooks/contexts/use-modal-context'
 import { getUniqueLanguageChunks } from '@/lib/get-unique-language-chunks'
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 
 export default function useDashboard(userId: string) {
   const { userContexts, isLoadingUserContexts, isErrorUserContexts } =

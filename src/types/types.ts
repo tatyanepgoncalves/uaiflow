@@ -5,29 +5,12 @@ export interface Language {
   id: string
   name: string
   totalChunks: number
+  totalSentences: number
 }
+
 export interface Accent {
   description: string
   flag: string
   id: string
   name: string
-}
-
-export interface UserContext {
-  createdAt: string
-  currentLevel: string
-  dailyGoalChunks: number
-  description: string
-  difficultyNotes: string[]
-  goalLevel: string
-  id: string
-  interests: string[]
-  isActive: boolean
-  language: Language
-  learningGoals: string[]
-  name: string
-  professionArea: string[]
-  title: string
-  totalChunks: number
-  updatedAt: string | null
 }

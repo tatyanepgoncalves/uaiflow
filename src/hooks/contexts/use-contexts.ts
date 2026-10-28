@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { getUserContext } from '@/services/user-context-service'
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 
 export default function useContexts(userId: string) {
   const {
@@ -8,20 +8,12 @@ export default function useContexts(userId: string) {
     isLoading: isLoadingUserContexts,
     isError: isErrorUserContexts,
   } = useQuery<UserContext[]>({
-    enabled: Boolean(userId && userId.trim() !== ''),
-    queryFn: async () => {
-      const contexts: unknown = await getUserContext(userId)
-
-      if (!Array.isArray(contexts)) {
-        throw new Error('A resposta de contextos não está no formato esperado.')
-      }
-
-      return contexts
-    },
+    enabled: !!userId,
+    queryFn: () => getUserContext(userId),
     queryKey: ['userContexts', userId],
   })
 
-   return {
+  return {
     isErrorUserContexts,
     isLoadingUserContexts,
     userContexts,
