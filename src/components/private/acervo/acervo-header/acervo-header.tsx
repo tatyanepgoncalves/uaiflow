@@ -19,8 +19,8 @@ export default function AcervoHeader({
 }: AcervoHeaderProps) {
   return (
     <section className="flex w-full flex-col gap-6">
-      <div className="flex flex-col items-center gap-6 md:flex-row md:justify-between">
-        <div className="w-full space-y-4">
+      <div className="flex flex-col md:items-center gap-6 md:flex-row md:justify-between">
+        <div className="w-full space-y-4 md:w-fit">
           <div className="flex w-fit items-center gap-1 rounded-full bg-[#ebdcff] px-3 py-1 text-[#260059] dark:border dark:border-[#6E44FF]/30 dark:bg-[#241747] dark:text-[#cabeff] dark:shadow-md">
             <NotebookPen className="h-4 w-4 shrink-0 dark:text-[#6e44ff]" />
             <p className="font-semibold text-[11px] uppercase tracking-[0.55px]">

@@ -1,6 +1,7 @@
 import type { Language } from './types'
 
 export interface Chunks {
+  associativePhoneticMethod: string
   createdAt: string
   exampleSentence: string
   explanationContext: string | null

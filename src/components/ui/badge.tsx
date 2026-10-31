@@ -24,6 +24,8 @@ const badgeVariants = cva(
           'bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80',
         success:
           'bg-success text-success-foreground focus-visible:ring-success/20 dark:focus-visible:ring-success/40 [a]:hover:bg-success/90',
+        tertiary:
+          'border bg-[#B892FF]/30 px-2.5 py-1 text-[#4A228B] dark:border-[#6E44FF]/30 dark:bg-[#301B6B] dark:text-[#CABEFF]',
         vibrant:
           'bg-pink-glow text-pink-glow-foreground focus-visible:ring-pink-glow/20 dark:focus-visible:ring-pink-glow/40 [a]:hover:bg-pink-glow/90',
         warning:

@@ -18,15 +18,12 @@ export default function AcervoStats({
 }: AcervoStatsProps) {
   const values = [
     { label: 'Chunks Ativos', value: totalChunks },
-    { label: 'Frases Ativas', value: totalSentences },
+    { label: 'Frases Criadas', value: totalSentences },
   ]
   return (
-    <div className="flex w-full items-center gap-3 md:w-fit">
+    <div className="flex w-full flex-wrap md:flex-nowrap items-center gap-3 md:w-fit">
       {values.map((item) => (
-        <Card
-          className="w-full md:w-50 dark:border-[#B892FF]/12"
-          key={item.label}
-        >
+        <Card className="w-full md:w-30 lg:w-50" key={item.label}>
           <CardHeader className="flex items-center justify-between">
             <CardDescription className="text-[#6b6684] text-[11px] tracking-[0.44px] dark:text-[#8e83b3]">
               {item.label}

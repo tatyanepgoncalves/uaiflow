@@ -8,30 +8,52 @@ export default function useChunks(userContextId: string) {
   const [type, setType] = useState<
     'COLLOCATION' | 'IDIOM' | 'PHRASAL VERB' | 'FIXED PHRASE' | 'CHUNK' | ''
   >('')
+  const [page, setPage] = useState(1)
+  const limit = 4
 
-  const {
-    data: chunks = [],
-    isLoading,
-    isError,
-  } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     enabled: !!userContextId,
     queryFn: () =>
       getChunks(userContextId, {
         expression: expression.trim() || undefined,
+        limit,
+        page,
         type: type || undefined,
       }),
-    queryKey: ['chunks', userContextId, { expression, type }],
+    queryKey: ['chunks', userContextId, { expression, limit, page, type }],
   })
 
+  function updateExpression(value: string) {
+    setExpression(value)
+    setPage(1)
+  }
+
+  function updateType(
+    value:
+      | 'COLLOCATION'
+      | 'IDIOM'
+      | 'PHRASAL VERB'
+      | 'FIXED PHRASE'
+      | 'CHUNK'
+      | ''
+  ) {
+    setType(value)
+    setPage(1)
+  }
+
   return {
-    chunks,
+    chunks: data?.chunks ?? [],
     expression,
     isError,
     isLoading,
     language,
-    setExpression,
+    limit,
+    page,
+    pagination: data?.pagination,
+    setExpression: updateExpression,
     setLanguage,
-    setType,
+    setPage,
+    setType: updateType,
     type,
   }
 }

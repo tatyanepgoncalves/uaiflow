@@ -3,9 +3,9 @@
 import useUserContextDetails from '@/hooks/contexts/use-user-context-details'
 import useDashboard from '../dashboard/hooks/use-dashboard'
 import AcervoHeader from './acervo-header/acervo-header'
+import ListChunks from './chunks/list-chunks'
 import AcervoError from './states/acervo-error'
 import AcervoLoading from './states/acervo-loading'
-import ListChunks from './chunks/list-chunks'
 
 interface AcervoContentProps {
   userId: string
@@ -19,8 +19,6 @@ export default function AcervoContent({ userId }: AcervoContentProps) {
     refetchUserContext,
     userContext,
   } = useUserContextDetails(selectedContext?.id || '')
-
-  console.log('Contexto selecionado:', selectedContext)
 
   return (
     <section className="flex w-full items-center justify-center px-4 py-6 sm:px-6 md:px-8">

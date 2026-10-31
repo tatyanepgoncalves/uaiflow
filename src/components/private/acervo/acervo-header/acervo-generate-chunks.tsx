@@ -11,7 +11,7 @@ export default function AcervoGenerateChunks({
   userContextId,
 }: AcervoGenerateChunksProps) {
   return (
-    <section className="flex w-full items-center justify-between p-4 dark:border dark:border-[#6E44FF]/12">
+    <section className="flex w-full items-center justify-between p-4">
       <div className="flex items-center gap-2">
         <Brain className="h-4 w-4 shrink-0 text-[#551ee7]" />
         <p className="text-muted-foreground text-xs">

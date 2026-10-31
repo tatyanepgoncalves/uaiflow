@@ -3,10 +3,21 @@ import type { GetChunksFilter } from '@/schemas/chunks/get-chunks-schema'
 import type { Chunks } from '@/types/chunks'
 import { getToken } from './auth-service'
 
+export interface ChunksPagination {
+  page: number
+  total: number
+  totalPages: number
+}
+
+export interface GetChunksResponse {
+  chunks: Chunks[]
+  pagination?: ChunksPagination
+}
+
 export async function getChunks(
   userContextId: string,
   filters?: GetChunksFilter
-): Promise<Chunks[] | null> {
+): Promise<GetChunksResponse> {
   const token = await getToken()
 
   if (!token) {
@@ -29,7 +40,15 @@ export async function getChunks(
     params: cleanedParams,
   })
 
-  const result = response.data?.chunks ?? response.data
+  const result = response.data
+  const chunks = Array.isArray(result) ? result : result?.chunks
 
-  return result
+  if (!Array.isArray(chunks)) {
+    throw new Error('Resposta inválida ao buscar chunks.')
+  }
+
+  return {
+    chunks,
+    pagination: Array.isArray(result) ? undefined : result.pagination,
+  }
 }
