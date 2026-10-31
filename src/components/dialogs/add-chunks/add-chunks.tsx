@@ -1,10 +1,8 @@
 'use client'
 
 import { Plus } from 'lucide-react'
-import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
-import useAutocompleteChunk from '@/hooks/chunks/use-autocomplete-chunk'
 import AddChunksInputs from './add-chunks-inputs'
 import BannerAutocomplete from './banner-autocomplete'
 import ButtonsFooter from './buttons-footer'
@@ -12,45 +10,50 @@ import ChunkExpressionLevel from './chunk-expression-level'
 import DialogHeaderChunk from './dialog-header-chunk'
 import SelectTypeChunk from './select-type-chunk'
 import StatusAlgoritmo from './status-algoritmo'
+import useAddChunk from './use-add-chunk'
 
 interface AddChunksProps {
   languageId: string
+  userContextId: string
 }
 
-export default function AddChunks({ languageId }: AddChunksProps) {
+export default function AddChunks({
+  languageId,
+  userContextId,
+}: AddChunksProps) {
   const {
-    form,
-    onGenerate: onGenerateAutocomplete,
+    associativePhoneticMethod,
+    cefrLevelValue,
+    cognitiveTip,
+    commonMistake,
+    contextPhrase,
+    createChunkForm,
+    expression,
+    grammarPattern,
+    handleAiAutocomplete,
+    handleAssociativePhoneticMethodChange,
+    handleCefrLevelChange,
+    handleCognitiveTipChange,
+    handleCommonMistakeChange,
+    handleContextPhraseChange,
+    handleExpressionChange,
+    handleGrammarPatternChange,
+    handleInvalidSubmit,
+    handleMeaningChange,
+    handleTypeChange,
     isGenerating,
     isOpen,
+    meaning,
+    onSubmit,
+    selectedType,
+    contextExamples,
     setIsOpen,
-  } = useAutocompleteChunk(languageId)
+    setContextExamples
+  } = useAddChunk({
+    languageId,
 
-  const [selectedType, setSelectedType] = useState('PHRASAL VERB')
-  const [expression, setExpression] = useState('')
-  const [cefrLevelValue, setCefrLevelValue] = useState('A2')
-  const [meaning, setMeaning] = useState('')
-  const [contextPhrase, setContextPhrase] = useState('')
-  const [cognitiveTip, setCognitiveTip] = useState('')
-
-  const handleAiAutocomplete = () => {
-    onGenerateAutocomplete({
-      cefrLevelTarget: cefrLevelValue as
-        | 'A1'
-        | 'A2'
-        | 'B1'
-        | 'B2'
-        | 'C1'
-        | 'C2',
-      expression,
-      type: selectedType as
-        | 'COLLOCATION'
-        | 'IDIOM'
-        | 'PHRASAL VERB'
-        | 'FIXED PHRASE'
-        | 'CHUNK',
-    })
-  }
+    userContextId,
+  })
 
   return (
     <Dialog onOpenChange={setIsOpen} open={isOpen}>
@@ -61,47 +64,73 @@ export default function AddChunks({ languageId }: AddChunksProps) {
         <p>Add Chunks</p>
       </DialogTrigger>
 
-      <DialogContent className="no-scrollbar max-h-[85vh] overflow-y-auto rounded-3xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-2xl sm:max-w-2xl dark:border-[#ab55f7]/20 dark:bg-[#15102a] dark:text-white">
+      <DialogContent className="no-scrollbar z-50 max-h-[85vh] overflow-y-auto rounded-3xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-2xl sm:max-w-2xl dark:border-[#ab55f7]/20 dark:bg-[#15102a] dark:text-white">
         <DialogHeaderChunk />
 
         <form
           className="w-full space-y-4 pt-2"
-          onSubmit={(e) => e.preventDefault()}
+          id="add-chunk-form"
+          onSubmit={createChunkForm.handleSubmit(onSubmit, handleInvalidSubmit)}
         >
-          {/* Tipo de Estrutura */}
           <SelectTypeChunk
+            error={createChunkForm.formState.errors.type?.message}
             selectedType={selectedType}
-            setSelectedType={setSelectedType}
+            setSelectedType={handleTypeChange}
           />
 
-          {/* Grid: Expressão & Nível CEFR */}
           <ChunkExpressionLevel
             cefrLevelValue={cefrLevelValue}
+            errorCefrLevel={createChunkForm.formState.errors.cefrLevel?.message}
+            errorExpression={
+              createChunkForm.formState.errors.expression?.message
+            }
             expression={expression}
-            setCefrLevelValue={setCefrLevelValue}
-            setExpression={setExpression}
+            setCefrLevelValue={handleCefrLevelChange}
+            setExpression={handleExpressionChange}
           />
 
-          {/* Banner de Autocompletar com IA */}
           <BannerAutocomplete
             handleAiAutocomplete={handleAiAutocomplete}
             isGenerating={isGenerating}
           />
 
-          {/* Significado + Frase de Contexto + Dica Cognitiva */}
           <AddChunksInputs
+           contextExamples={contextExamples}
+           setContextExamples={setContextExamples}
+           errorContextExamples={createChunkForm.formState.errors.contextExamples?.message}
+            associativePhoneticMethod={associativePhoneticMethod}
             cognitiveTip={cognitiveTip}
+            commonMistake={commonMistake}
             contextPhrase={contextPhrase}
+            errorAssociativePhoneticMethod={
+              createChunkForm.formState.errors.associativePhoneticMethod
+                ?.message
+            }
+            errorCognitiveTip={
+              createChunkForm.formState.errors.explanationContext?.message
+            }
+            errorCommonMistake={
+              createChunkForm.formState.errors.commonMistake?.message
+            }
+            errorContextPhrase={
+              createChunkForm.formState.errors.exampleSentence?.message
+            }
+            errorGrammarPattern={
+              createChunkForm.formState.errors.grammarPattern?.message
+            }
+            errorMeaning={createChunkForm.formState.errors.meaning?.message}
+            grammarPattern={grammarPattern}
             meaning={meaning}
-            setCognitiveTip={setCognitiveTip}
-            setContextPhrase={setContextPhrase}
-            setMeaning={setMeaning}
+            setAssociativePhoneticMethod={handleAssociativePhoneticMethodChange}
+            setCognitiveTip={handleCognitiveTipChange}
+            setCommonMistake={handleCommonMistakeChange}
+            setContextPhrase={handleContextPhraseChange}
+            setGrammarPattern={handleGrammarPatternChange}
+            setMeaning={handleMeaningChange}
           />
 
-          {/* Status Algoritmo SRS */}
           <StatusAlgoritmo />
 
-          {/* Botões do Rodapé */}
           <ButtonsFooter setIsOpen={setIsOpen} />
         </form>
       </DialogContent>

@@ -17,7 +17,7 @@ export default function BannerAutocomplete({
           <Sparkles className="h-4 w-4" />
         </div>
         <div>
-          <h4 className="font-bold text-xs text-zinc-900 dark:text-white font-heading">
+          <h4 className="font-bold font-heading text-xs text-zinc-900 dark:text-white">
             Autocompletar com IA
           </h4>
           <p className="text-[11px] text-zinc-500 dark:text-zinc-400">

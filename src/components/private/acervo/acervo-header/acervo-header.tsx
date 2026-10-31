@@ -7,6 +7,7 @@ interface AcervoHeaderProps {
   languageName: string
   totalChunks: number
   totalSentences: number
+  userContextId: string
 }
 
 export default function AcervoHeader({
@@ -14,6 +15,7 @@ export default function AcervoHeader({
   languageId,
   totalSentences,
   totalChunks,
+  userContextId,
 }: AcervoHeaderProps) {
   return (
     <section className="flex w-full flex-col gap-6">
@@ -43,7 +45,10 @@ export default function AcervoHeader({
         />
       </div>
 
-      <AcervoGenerateChunks languageId={languageId} />
+      <AcervoGenerateChunks
+        languageId={languageId}
+        userContextId={userContextId}
+      />
     </section>
   )
 }

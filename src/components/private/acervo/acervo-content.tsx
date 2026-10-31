@@ -29,6 +29,7 @@ export default function AcervoContent({ userId }: AcervoContentProps) {
           languageName={selectedContext?.language.name || ''}
           totalChunks={selectedContext?.language.totalChunks ?? 0}
           totalSentences={selectedContext?.language.totalSentences ?? 0}
+          userContextId={selectedContext?.id || ''}
         />
 
         {isErrorUserContext ? <AcervoError /> : null}
