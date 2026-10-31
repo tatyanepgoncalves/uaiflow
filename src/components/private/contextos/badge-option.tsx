@@ -9,6 +9,7 @@ interface BadgeOptionProps {
   border?: string
   className?: string
   color?: string
+  disabled?: boolean
   Icon: React.ComponentType<{ className?: string }>
   isSelected: boolean
   onToggle: (topic: string) => void
@@ -19,6 +20,7 @@ interface BadgeOptionProps {
 
 export default function BadgeOption({
   isSelected,
+  disabled = false,
   Icon,
   color,
   onToggle,
@@ -39,6 +41,7 @@ export default function BadgeOption({
           : 'border-[#eae6fb] bg-[#FAF9FD] hover:border-zinc-300 hover:bg-zinc-100/60 dark:border-[#b892ff]/15 dark:bg-[#1b1435] dark:hover:bg-[#221945]',
         className
       )}
+      disabled={disabled}
       onClick={handleClick}
       type="button"
     >

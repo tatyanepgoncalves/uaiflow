@@ -5,6 +5,7 @@ import useDashboard from '../dashboard/hooks/use-dashboard'
 import AcervoHeader from './acervo-header/acervo-header'
 import AcervoError from './states/acervo-error'
 import AcervoLoading from './states/acervo-loading'
+import ListChunks from './chunks/list-chunks'
 
 interface AcervoContentProps {
   userId: string
@@ -37,7 +38,7 @@ export default function AcervoContent({ userId }: AcervoContentProps) {
 
         {/* <AcervoItem key={userContext.id} userContext={userContext} /> */}
         {!isErrorUserContext || (!isLoadingUserContext && userContext) ? (
-          <div className="space-y-6">OI</div>
+          <ListChunks userContextId={selectedContext?.id || ''} />
         ) : null}
       </div>
     </section>

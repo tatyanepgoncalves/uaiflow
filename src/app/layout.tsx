@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         )}
         suppressHydrationWarning
       >
-        <Toaster  />
+        <Toaster />
         <Providers>{children}</Providers>
       </body>
     </html>

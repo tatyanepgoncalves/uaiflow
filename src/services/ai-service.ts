@@ -3,6 +3,7 @@ import type { GenerateAIChunksForm } from '@/schemas/ia/generate-ai-chunks-schem
 import type {
   AutocompleteChunksForm,
   CreateAIChunksForm,
+  CreateChunkForm,
 } from '@/schemas/ia-chunks-schema'
 import { getToken } from './auth-service'
 
@@ -24,20 +25,46 @@ export async function generateAiChunksApi(data: GenerateAIChunksForm) {
   return { chunks, message, success: true }
 }
 
-export async function createChunksAI(data: CreateAIChunksForm) {
+export async function createChunksAI(
+  languageId: string,
+  data: CreateAIChunksForm
+) {
   const token = await getToken()
 
   if (!token) {
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const response = await api.post('chunks/generate-ai', data, {
+  const response = await api.post(`/chunks/autocomplete/${languageId}`, data, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
   })
 
   const { chunk, message } = response.data
+
+  return { chunk, message, success: true }
+}
+
+export async function createChunk(
+  userContextId: string,
+  data: CreateChunkForm
+) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.post(`/chunks/${userContextId}`, data, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const { chunk, message } = response.data
+
+  console.log('Chunk criado: ', response.data)
 
   return { chunk, message, success: true }
 }
@@ -59,6 +86,8 @@ export async function autocompleteChunksAI(
   })
 
   const { chunk, message } = response.data
+
+  console.log('Autocomplete chunks: ', response.data)
 
   return { chunk, message, success: true }
 }

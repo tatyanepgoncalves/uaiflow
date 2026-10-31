@@ -27,6 +27,8 @@ const buttonVariants = cva(
       variant: {
         auth: 'flex h-10 items-center justify-center space-x-2 rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 py-3 font-semibold text-md text-primary-foreground text-white shadow-[#6E44FF]/45 shadow-lg transition hover:bg-[#6E44FF] hover:bg-none disabled:opacity-50',
         back: 'h-10 rounded-2xl border border-zinc-700 bg-zinc-800 px-6 font-bold text-xs text-zinc-200 hover:bg-zinc-700',
+        chunkSecondary:
+          'rounded-full border border-[#ece5fd] bg-white px-4 text-[#6b6684] dark:border-[#B892FF]/15 dark:bg-[#181130] dark:text-white',
         default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         destructive:
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 dark:hover:bg-destructive/30',

@@ -1,6 +1,6 @@
 import { CheckCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 
 interface ListLanguageProps {
   currentContext: UserContext

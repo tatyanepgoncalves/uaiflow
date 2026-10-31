@@ -28,7 +28,7 @@ export default function ContextosSection({ userId }: ContextosSectionProps) {
     setNameLanguage,
     setSelectedContextId,
     totalChunks,
-    activeContexts
+    activeContexts,
   } = useContextosSection({ userId })
 
   if (isErrorUserContexts) {
