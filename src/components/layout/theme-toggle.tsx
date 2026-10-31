@@ -39,7 +39,7 @@ export function ThemeToggle() {
           {currentThemeLabel}
         </span>
       </div>
-      <div className="flex h-10 items-center justify-between rounded-md border">
+      <div className="flex h-10 items-center justify-between rounded-md border dark:border-border/12">
         <button
           className={cn(
             'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',

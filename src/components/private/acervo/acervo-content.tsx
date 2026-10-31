@@ -13,12 +13,8 @@ interface AcervoContentProps {
 
 export default function AcervoContent({ userId }: AcervoContentProps) {
   const { selectedContext } = useDashboard(userId)
-  const {
-    isErrorUserContext,
-    isLoadingUserContext,
-    refetchUserContext,
-    userContext,
-  } = useUserContextDetails(selectedContext?.id || '')
+  const { isErrorUserContext, isLoadingUserContext, userContext } =
+    useUserContextDetails(selectedContext?.id || '')
 
   return (
     <section className="flex w-full items-center justify-center px-4 py-6 sm:px-6 md:px-8">
@@ -34,7 +30,6 @@ export default function AcervoContent({ userId }: AcervoContentProps) {
         {isErrorUserContext ? <AcervoError /> : null}
         {isLoadingUserContext ? <AcervoLoading /> : null}
 
-        {/* <AcervoItem key={userContext.id} userContext={userContext} /> */}
         {!isErrorUserContext || (!isLoadingUserContext && userContext) ? (
           <ListChunks userContextId={selectedContext?.id || ''} />
         ) : null}

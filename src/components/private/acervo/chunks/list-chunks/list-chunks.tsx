@@ -1,6 +1,7 @@
 'use client'
 
 import { Clock, Volume2 } from 'lucide-react'
+import Link from 'next/link'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -109,6 +110,7 @@ export default function ListChunks({ userContextId }: ListChunksProps) {
                 <div>
                   <Button
                     className="font-semibold text-sm tracking-[0.24px] dark:text-[#CFC7EA]"
+                    render={<Link href={`/acervo/${chunk.slug}`} />}
                     variant="link"
                   >
                     Detalhes

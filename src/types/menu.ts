@@ -13,7 +13,7 @@ export const menuLink = [
   },
   { href: '/gerar-chunks', name: 'Gerar Chunks' },
   { href: '/pratica-ativa', name: 'Prática Ativa' },
-  { href: '/meu-acervo', name: 'Acervo' },
+  { href: '/acervo', name: 'Acervo' },
   { href: '/estatisticas', name: 'Estatísticas' },
   { href: '/contextos', name: 'Contextos' },
 ]

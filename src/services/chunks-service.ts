@@ -52,3 +52,21 @@ export async function getChunks(
     pagination: Array.isArray(result) ? undefined : result.pagination,
   }
 }
+
+export async function getChunkBySlug(slug: string) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.get(`/chunk/${slug}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const result = response.data?.chunk || response.data
+
+  return result
+}

@@ -1,7 +1,7 @@
 import AcervoContent from '@/components/private/acervo/acervo-content'
 import { getUser } from '@/services/auth-service'
 
-export default async function MeuAcervo() {
+export default async function Acervo() {
   const user = await getUser()
   const userId = user?.id || ''
 
