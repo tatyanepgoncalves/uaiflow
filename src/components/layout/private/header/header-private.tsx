@@ -18,11 +18,15 @@ export default async function HeaderPrivate() {
           <Menu />
         </div>
 
-        <div className="hidden items-center gap-4 min-[999px]:flex">
+        <div className='flex gap-4 items-center'>
+
           <SelectLanguage userId={userId} />
-          <UserAvatar />
+          <div className="hidden items-center gap-4 min-[999px]:flex">
+            <UserAvatar />
+          </div>
+          <MenuMobile />
         </div>
-        <MenuMobile />
+        
       </div>
     </header>
   )
