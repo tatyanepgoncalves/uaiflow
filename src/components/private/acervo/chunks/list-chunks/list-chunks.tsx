@@ -1,12 +1,14 @@
 'use client'
 
-import { BookOpen, Clock, Volume2 } from 'lucide-react'
+import { Clock, Volume2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import useChunks from '@/hooks/chunks/use-chunks'
 import ChunksPagination from '../chunks-pagination'
 import HighlightedSentence from '../highlighted-sentence'
+import FilterChunks from './filter-chunks'
+import FilterChunksEmpty from './filter-chunks-empty'
 import ListEmpty from './list-empty'
 
 interface ListChunksProps {
@@ -14,13 +16,30 @@ interface ListChunksProps {
 }
 
 export default function ListChunks({ userContextId }: ListChunksProps) {
-  const { chunks, isError, isLoading, limit, page, pagination, setPage } =
-    useChunks(userContextId)
+  const {
+    chunks,
+    expression,
+    isError,
+    isLoading,
+    limit,
+    page,
+    pagination,
+    setExpression,
+    setPage,
+    setType,
+    type,
+  } = useChunks(userContextId)
   const hasNextPage = pagination
     ? page < pagination.totalPages
     : chunks.length === limit
   const isEmpty =
     !!userContextId && !isError && !isLoading && chunks.length === 0
+  const hasActiveFilters = Boolean(expression.trim() || type)
+
+  function clearFilters() {
+    setExpression('')
+    setType('')
+  }
 
   function previousPage() {
     setPage((currentPage) => currentPage - 1)
@@ -32,9 +51,19 @@ export default function ListChunks({ userContextId }: ListChunksProps) {
 
   return (
     <>
-      {isEmpty ? (
-        <ListEmpty />
+      <FilterChunks
+        clearFilters={clearFilters}
+        expression={expression}
+        hasActiveFilters={hasActiveFilters}
+        setExpression={setExpression}
+        setType={setType}
+        type={type}
+      />
+
+      {isEmpty && hasActiveFilters ? (
+        <FilterChunksEmpty clearFilters={clearFilters} />
       ) : null}
+      {isEmpty && !hasActiveFilters ? <ListEmpty /> : null}
 
       {!isLoading && chunks.length > 0 ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
