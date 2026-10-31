@@ -3,7 +3,7 @@
 import useUserContextDetails from '@/hooks/contexts/use-user-context-details'
 import useDashboard from '../dashboard/hooks/use-dashboard'
 import AcervoHeader from './acervo-header/acervo-header'
-import ListChunks from './chunks/list-chunks'
+import ListChunks from './chunks/list-chunks/list-chunks'
 import AcervoError from './states/acervo-error'
 import AcervoLoading from './states/acervo-loading'
 
