@@ -21,7 +21,7 @@ export default function AcervoStats({
     { label: 'Frases Criadas', value: totalSentences },
   ]
   return (
-    <div className="flex w-full flex-wrap md:flex-nowrap items-center gap-3 md:w-fit">
+    <div className="flex w-full flex-wrap items-center gap-3 md:w-fit md:flex-nowrap">
       {values.map((item) => (
         <Card className="w-full md:w-30 lg:w-50" key={item.label}>
           <CardHeader className="flex items-center justify-between">

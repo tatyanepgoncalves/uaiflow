@@ -1,21 +1,27 @@
-import { Button } from "@/components/ui/button"
-import { Chunks } from "@/types/chunks"
+import { Button } from '@/components/ui/button'
+import type { Chunks } from '@/types/chunks'
 
 interface ChunksPaginationProps {
+  chunks: Chunks[]
+  hasNextPage: boolean
   isLoading: boolean
+  nextPage: () => void
   page: number
   pagination: any
-  hasNextPage: boolean
   previousPage: () => void
-  nextPage: () => void
-  chunks: Chunks[]
 }
 
-export default function ChunksPagination({ isLoading, page, pagination, hasNextPage, previousPage, nextPage, chunks
- }: ChunksPaginationProps) {
+export default function ChunksPagination({
+  isLoading,
+  page,
+  pagination,
+  hasNextPage,
+  previousPage,
+  nextPage,
+  chunks,
+}: ChunksPaginationProps) {
   return (
     <>
-    
       {!isLoading && chunks.length > 0 ? (
         <nav
           aria-label="Paginação dos chunks"
