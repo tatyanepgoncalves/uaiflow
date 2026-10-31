@@ -2,6 +2,7 @@
 
 import { ChevronDown, Plus } from 'lucide-react'
 import Link from 'next/link'
+import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Popover,
@@ -22,7 +23,8 @@ interface SelectLanguageProps {
 }
 
 export default function SelectLanguage({ userId }: SelectLanguageProps) {
-  const { userContexts, isLoadingUserContexts } = useContexts(userId)
+  const { userContexts, isErrorUserContexts, isLoadingUserContexts } =
+    useContexts(userId)
   const { listContexts } = useListContexts({ contexts: userContexts })
 
   const {
@@ -37,7 +39,31 @@ export default function SelectLanguage({ userId }: SelectLanguageProps) {
   // Contexto selecionado (ou o primeiro como padrão)
   const currentContext =
     listContexts.find((item) => item.id === selectedContextId) ||
+    listContexts.find((item) => item.isActive) ||
     listContexts[0]
+
+  useEffect(() => {
+    if (isLoadingUserContexts || isErrorUserContexts) {
+      return
+    }
+
+    const selectedContextExists = listContexts.some(
+      (context) => context.id === selectedContextId
+    )
+    if (selectedContextExists) {
+      return
+    }
+
+    const defaultContext =
+      listContexts.find((context) => context.isActive) || listContexts[0]
+    setSelectedContextId(defaultContext?.id ?? null)
+  }, [
+    isLoadingUserContexts,
+    isErrorUserContexts,
+    listContexts,
+    selectedContextId,
+    setSelectedContextId,
+  ])
 
   // Filtro de idiomas dinâmico pelo termo de busca
   const filteredContexts = listContexts.filter((item) =>

@@ -14,6 +14,7 @@ export default function useDashboard(userId: string) {
   const selectedContext = useMemo<UserContext | undefined>(
     () =>
       userContexts.find((context) => context.id === selectedContextId) ??
+      userContexts.find((context) => context.isActive) ??
       userContexts[0],
     [selectedContextId, userContexts]
   )
