@@ -25,7 +25,7 @@ export default function SelectTypeChunk({
           return (
             <button
               className={cn(
-                'rounded-full border flex items-center gap-2 px-3.5 py-1.5 font-semibold text-xs transition-all',
+                'flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-semibold text-xs transition-all',
                 isSelected
                   ? 'border-[#551EE7] bg-[#551EE7] text-white shadow-xs dark:border-[#7A52FF] dark:bg-[#7A52FF]'
                   : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80'
@@ -35,7 +35,7 @@ export default function SelectTypeChunk({
               type="button"
             >
               <p>{chunk.label}</p>
-              {isSelected && <Check className='w-3 h-3 shrink-0' />}
+              {isSelected && <Check className="h-3 w-3 shrink-0" />}
             </button>
           )
         })}

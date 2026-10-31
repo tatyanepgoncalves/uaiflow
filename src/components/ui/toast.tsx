@@ -199,7 +199,7 @@ function Toaster({
   return (
     <ToastProvider toastManager={toastManager} {...props}>
       {children}
-      <ToastPortal >
+      <ToastPortal>
         <ToastViewport>
           <ToastList />
         </ToastViewport>

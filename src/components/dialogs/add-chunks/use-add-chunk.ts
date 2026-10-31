@@ -78,7 +78,7 @@ export default function useAddChunk({
         'type',
         value as NonNullable<AutocompleteChunksForm['type']>
       )
-    }
+    },
   })
 
   const resetCreateChunkForm = createChunkForm.reset
@@ -232,14 +232,11 @@ export default function useAddChunk({
   }
 
   return {
-    handleContextExamplesChange, 
-    setContextExamples, 
-    contextExamples,
-    
     associativePhoneticMethod,
     cefrLevelValue,
     cognitiveTip,
     commonMistake,
+    contextExamples,
     contextPhrase,
     createChunkForm,
     expression,
@@ -250,6 +247,7 @@ export default function useAddChunk({
     handleCefrLevelChange,
     handleCognitiveTipChange,
     handleCommonMistakeChange,
+    handleContextExamplesChange,
     handleContextPhraseChange,
     handleExpressionChange,
     handleGrammarPatternChange,
@@ -266,6 +264,7 @@ export default function useAddChunk({
     setCefrLevelValue,
     setCognitiveTip,
     setCommonMistake,
+    setContextExamples,
     setContextPhrase,
     setExpression,
     setGrammarPattern,

@@ -48,7 +48,7 @@ export default function AddChunks({
     selectedType,
     contextExamples,
     setIsOpen,
-    setContextExamples
+    setContextExamples,
   } = useAddChunk({
     languageId,
 
@@ -95,12 +95,10 @@ export default function AddChunks({
           />
 
           <AddChunksInputs
-           contextExamples={contextExamples}
-           setContextExamples={setContextExamples}
-           errorContextExamples={createChunkForm.formState.errors.contextExamples?.message}
             associativePhoneticMethod={associativePhoneticMethod}
             cognitiveTip={cognitiveTip}
             commonMistake={commonMistake}
+            contextExamples={contextExamples}
             contextPhrase={contextPhrase}
             errorAssociativePhoneticMethod={
               createChunkForm.formState.errors.associativePhoneticMethod
@@ -111,6 +109,9 @@ export default function AddChunks({
             }
             errorCommonMistake={
               createChunkForm.formState.errors.commonMistake?.message
+            }
+            errorContextExamples={
+              createChunkForm.formState.errors.contextExamples?.message
             }
             errorContextPhrase={
               createChunkForm.formState.errors.exampleSentence?.message
@@ -124,6 +125,7 @@ export default function AddChunks({
             setAssociativePhoneticMethod={handleAssociativePhoneticMethodChange}
             setCognitiveTip={handleCognitiveTipChange}
             setCommonMistake={handleCommonMistakeChange}
+            setContextExamples={setContextExamples}
             setContextPhrase={handleContextPhraseChange}
             setGrammarPattern={handleGrammarPatternChange}
             setMeaning={handleMeaningChange}

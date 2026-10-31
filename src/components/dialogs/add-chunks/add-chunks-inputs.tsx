@@ -7,21 +7,21 @@ interface AddChunksInputsProps {
   associativePhoneticMethod: string
   cognitiveTip: string
   commonMistake: string
-  contextPhrase: string
   contextExamples: string[]
+  contextPhrase: string
   errorAssociativePhoneticMethod?: string
   errorCognitiveTip?: string
   errorCommonMistake?: string
-  errorContextPhrase?: string
   errorContextExamples?: string
+  errorContextPhrase?: string
   errorGrammarPattern?: string
   errorMeaning?: string
   grammarPattern: string
   meaning: string
   setAssociativePhoneticMethod: (value: string) => void
   setCognitiveTip: (value: string) => void
-  setContextExamples: (value: string[]) => void
   setCommonMistake: (value: string) => void
+  setContextExamples: (value: string[]) => void
   setContextPhrase: (value: string) => void
   setGrammarPattern: (value: string) => void
   setMeaning: (value: string) => void
@@ -63,8 +63,12 @@ export default function AddChunksInputs({
     setGrammarPattern(event.target.value)
   const handleCommonMistakeChange = (event: ChangeEvent<HTMLInputElement>) =>
     setCommonMistake(event.target.value)
-  const handleContextExamplesChange = (event: ChangeEvent<HTMLTextAreaElement>) =>
-    setContextExamples(event.target.value.split('\n').filter((v): v is string => !!v))
+  const handleContextExamplesChange = (
+    event: ChangeEvent<HTMLTextAreaElement>
+  ) =>
+    setContextExamples(
+      event.target.value.split('\n').filter((v): v is string => !!v)
+    )
 
   return (
     <>
@@ -145,7 +149,7 @@ export default function AddChunksInputs({
           </p>
         ) : null}
       </div>
-    
+
       {/* Frases de Exemplos de Contexto */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
@@ -206,8 +210,6 @@ export default function AddChunksInputs({
           </p>
         ) : null}
       </div>
-
-
     </>
   )
 }
