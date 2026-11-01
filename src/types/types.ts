@@ -1,7 +1,6 @@
 export interface Language {
   accent: Accent
   code: string
-  flag: string
   id: string
   name: string
   totalChunks: number

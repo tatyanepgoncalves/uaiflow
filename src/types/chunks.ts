@@ -1,17 +1,34 @@
+import type { Sentences } from './sentences'
 import type { Language } from './types'
 
 export interface Chunks {
   associativePhoneticMethod: string
+  audioUrl: string | null
+  cefrLevel: string | null
+  contextExamples: string[] | null
   createdAt: string
   exampleSentence: string
   explanationContext: string | null
   expression: string
   id: string
+  isSeparable: boolean
   language: Language
   meaning: string
+  microCollocations: MicroCollocations[] | null
+  sentences: Sentences[] | null
   slug: string
   totalSentences: number
   type: string
+  updatedAt: string | null
+  usageContext: string | null
+  visuospatialAnchor: string | null
+}
+
+interface MicroCollocations {
+  category: string
+  example: string
+  frequency: string
+  pattern: string
 }
 
 export const cefrLevel = [

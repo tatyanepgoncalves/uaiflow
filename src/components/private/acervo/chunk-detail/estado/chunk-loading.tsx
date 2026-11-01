@@ -6,7 +6,7 @@ interface ChunkLoadingProps {
 
 export default function ChunkLoading({ expression }: ChunkLoadingProps) {
   return (
-    <section className="flex h-screen nax-sm:min-h-screen w-full items-center justify-center lg:h-[70vh]">
+    <section className="flex h-screen w-full items-center justify-center max-sm:min-h-screen lg:h-[70vh]">
       <div className="flex w-full max-w-md items-center justify-center gap-3">
         <LoaderCircle className="h-4 w-4 animate-spin text-muted-foreground" />
         <p
