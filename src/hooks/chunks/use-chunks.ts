@@ -9,7 +9,7 @@ export default function useChunks(userContextId: string) {
     'COLLOCATION' | 'IDIOM' | 'PHRASAL VERB' | 'FIXED PHRASE' | 'CHUNK' | ''
   >('')
   const [page, setPage] = useState(1)
-  const limit = 4
+  const limit = 8
 
   const { data, isLoading, isError } = useQuery({
     enabled: !!userContextId,
