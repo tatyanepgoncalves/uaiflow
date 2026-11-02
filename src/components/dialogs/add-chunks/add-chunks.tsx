@@ -3,11 +3,11 @@
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
-import AddChunksInputs from './add-chunks-inputs'
 import BannerAutocomplete from './banner-autocomplete'
 import ButtonsFooter from './buttons-footer'
 import ChunkExpressionLevel from './chunk-expression-level'
 import DialogHeaderChunk from './dialog-header-chunk'
+import AddChunksInputs from './inputs/add-chunks-inputs'
 import SelectTypeChunk from './select-type-chunk'
 import StatusAlgoritmo from './status-algoritmo'
 import useAddChunk from './use-add-chunk'
@@ -35,20 +35,28 @@ export default function AddChunks({
     handleCefrLevelChange,
     handleCognitiveTipChange,
     handleCommonMistakeChange,
+    handleContextExamplesChange,
     handleContextPhraseChange,
     handleExpressionChange,
     handleGrammarPatternChange,
     handleInvalidSubmit,
+    handleIsSeparableChange,
+    handleMicroCollocationsChange,
     handleMeaningChange,
     handleTypeChange,
+    handleUsageContextChange,
+    handleVisuospatialAnchorChange,
     isGenerating,
+    isSeparable,
     isOpen,
     meaning,
+    microCollocations,
     onSubmit,
     selectedType,
     contextExamples,
     setIsOpen,
-    setContextExamples,
+    usageContext,
+    visuospatialAnchor,
   } = useAddChunk({
     languageId,
 
@@ -121,14 +129,25 @@ export default function AddChunks({
             }
             errorMeaning={createChunkForm.formState.errors.meaning?.message}
             grammarPattern={grammarPattern}
+            hasMicroCollocationError={
+              !!createChunkForm.formState.errors.microCollocations
+            }
+            isSeparable={isSeparable}
             meaning={meaning}
+            microCollocations={microCollocations}
             setAssociativePhoneticMethod={handleAssociativePhoneticMethodChange}
             setCognitiveTip={handleCognitiveTipChange}
             setCommonMistake={handleCommonMistakeChange}
-            setContextExamples={setContextExamples}
+            setContextExamples={handleContextExamplesChange}
             setContextPhrase={handleContextPhraseChange}
             setGrammarPattern={handleGrammarPatternChange}
+            setIsSeparable={handleIsSeparableChange}
             setMeaning={handleMeaningChange}
+            setMicroCollocations={handleMicroCollocationsChange}
+            setUsageContext={handleUsageContextChange}
+            setVisuospatialAnchor={handleVisuospatialAnchorChange}
+            usageContext={usageContext}
+            visuospatialAnchor={visuospatialAnchor}
           />
 
           <StatusAlgoritmo />

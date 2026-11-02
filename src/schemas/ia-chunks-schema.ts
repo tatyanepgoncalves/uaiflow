@@ -1,5 +1,23 @@
 import { z } from 'zod'
 
+export const microCollocationSchema = z.object({
+  category: z.string().optional(),
+  example: z
+    .string()
+    .trim()
+    .min(1, 'O exemplo da microcolocação é obrigatório.'),
+  frequency: z
+    .string()
+    .trim()
+    .min(1, 'A frequência da microcolocação é obrigatória.'),
+  pattern: z
+    .string()
+    .trim()
+    .min(1, 'O padrão da microcolocação é obrigatório.'),
+})
+
+export type MicroCollocationForm = z.infer<typeof microCollocationSchema>
+
 export const createAiChunksSchema = z.object({
   cefrLevelTarget: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']).optional(),
   expression: z.string().optional(),
@@ -27,52 +45,39 @@ export type AutocompleteChunksForm = z.infer<typeof autocompleteChunksSchema>
 
 export const createChunkSchema = z.object({
   associativePhoneticMethod: z
-    .string({
-      message: 'O método fonético associativo é obrigatório.',
-    })
+    .string()
     .trim()
-    .min(1, 'O método fonético associativo é obrigatório.'), // Método fonético associativo para falar a expressão
-  cefrLevel: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']), // Nivel da expressão
-  commonMistake: z.string({ message: 'O erro comum é opcional.' }).optional(), // Erro comum de uso da expressão
-
-  contextExamples: z.array(z.string()).optional(), // Exemplos de frases com a expressão de acordo com o contexto
-  createdByAiForUserId: z.string().uuid().optional(),
+    .min(1, 'O método fonético associativo é obrigatório.'),
+  cefrLevel: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
+  commonMistake: z.string().nullable(),
+  contextExamples: z.array(z.string()).nullable(),
   exampleSentence: z
-    .string({
-      message: 'A sentença de exemplo é obrigatória.',
-    })
+    .string()
     .trim()
     .min(1, 'A sentença de exemplo é obrigatória.'),
   explanationContext: z
-    .string({
-      message: 'A explicação contextual é obrigatória.',
-    })
+    .string()
     .trim()
     .min(1, 'A explicação contextual é obrigatória.'),
-  expression: z
-    .string({ message: 'A expressão é obrigatória.' })
-    .trim()
-    .min(1, 'A expressão é obrigatória.'), // Expressão
-  grammarPattern: z
-    .string({ message: 'O padrão gramatical é opcional.' })
-    .optional(), // Padrão gramatical
-  languageId: z.string().uuid({ message: 'O ID do idioma é obrigatório.' }),
-  meaning: z
-    .string({ message: 'O significado é obrigatório.' })
-    .trim()
-    .min(1, 'O significado é obrigatório.'), // Significado da expressão
-  slug: z
-    .string({ message: 'O slug é obrigatório.' })
-    .trim()
-    .min(1, 'O slug é obrigatório.'),
-
+  expression: z.string().trim().min(1, 'A expressão é obrigatória.'),
+  grammarPattern: z.string().nullable(),
+  isSeparable: z.boolean(),
+  languageId: z.string().uuid('O ID do idioma é inválido.'),
+  meaning: z.union([
+    z.array(z.string().trim().min(1, 'Informe um significado.')).min(1),
+    z.string().trim().min(1, 'O significado é obrigatório.'),
+  ]),
+  microCollocations: z.array(microCollocationSchema).nullable(),
+  slug: z.string().trim().min(1, 'O slug é obrigatório.'),
   type: z.enum([
     'COLLOCATION',
     'IDIOM',
     'PHRASAL VERB',
     'FIXED PHRASE',
     'CHUNK',
-  ]), // Tipo da expressão
+  ]),
+  usageContext: z.string().nullable(),
+  visuospatialAnchor: z.string().nullable(),
 })
 
 export type CreateChunkForm = z.infer<typeof createChunkSchema>

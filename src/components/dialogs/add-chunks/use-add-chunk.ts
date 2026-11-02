@@ -3,6 +3,7 @@ import { toast } from '@/components/ui/toast'
 import useAutocompleteChunk from '@/hooks/chunks/use-autocomplete-chunk'
 import useCreateChunk from '@/hooks/chunks/use-create-chunk'
 import type { AutocompleteChunksForm } from '@/schemas/ia-chunks-schema'
+import type { MicroCollocationDraft } from './types'
 
 interface UseAddChunkProps {
   languageId: string
@@ -24,6 +25,12 @@ export default function useAddChunk({
   const [associativePhoneticMethod, setAssociativePhoneticMethod] = useState('')
   const [grammarPattern, setGrammarPattern] = useState('')
   const [commonMistake, setCommonMistake] = useState('')
+  const [isSeparable, setIsSeparable] = useState(false)
+  const [usageContext, setUsageContext] = useState('')
+  const [visuospatialAnchor, setVisuospatialAnchor] = useState('')
+  const [microCollocations, setMicroCollocations] = useState<
+    MicroCollocationDraft[]
+  >([])
   const [resetVersion, setResetVersion] = useState(0)
   const [contextExamples, setContextExamples] = useState<string[]>([])
 
@@ -58,6 +65,7 @@ export default function useAddChunk({
       createChunkForm.setValue('commonMistake', value)
     },
     setContextExamples: (value) => {
+      setContextExamples(value ?? [])
       createChunkForm.setValue('contextExamples', value)
     },
     setContextPhrase: (value) => {
@@ -68,9 +76,22 @@ export default function useAddChunk({
       setGrammarPattern(value)
       createChunkForm.setValue('grammarPattern', value)
     },
+    setIsSeparable: (value) => {
+      setIsSeparable(value)
+      createChunkForm.setValue('isSeparable', value)
+    },
     setMeaning: (value) => {
       setMeaning(value)
       createChunkForm.setValue('meaning', value)
+    },
+    setMicroCollocations: (value) => {
+      setMicroCollocations(
+        (value ?? []).map((item) => ({
+          ...item,
+          id: crypto.randomUUID(),
+        }))
+      )
+      createChunkForm.setValue('microCollocations', value)
     },
     setSelectedType: (value) => {
       setSelectedType(value as AutocompleteChunksForm['type'])
@@ -78,6 +99,14 @@ export default function useAddChunk({
         'type',
         value as NonNullable<AutocompleteChunksForm['type']>
       )
+    },
+    setUsageContext: (value) => {
+      setUsageContext(value ?? '')
+      createChunkForm.setValue('usageContext', value || null)
+    },
+    setVisuospatialAnchor: (value) => {
+      setVisuospatialAnchor(value ?? '')
+      createChunkForm.setValue('visuospatialAnchor', value || null)
     },
   })
 
@@ -107,6 +136,10 @@ export default function useAddChunk({
     setAssociativePhoneticMethod('')
     setGrammarPattern('')
     setCommonMistake('')
+    setIsSeparable(false)
+    setUsageContext('')
+    setVisuospatialAnchor('')
+    setMicroCollocations([])
     setContextExamples([])
 
     resetCreateChunkForm({
@@ -118,10 +151,14 @@ export default function useAddChunk({
       explanationContext: '',
       expression: '',
       grammarPattern: '',
+      isSeparable: false,
       languageId,
       meaning: '',
+      microCollocations: [],
       slug: '',
       type: 'COLLOCATION',
+      usageContext: null,
+      visuospatialAnchor: null,
     })
     resetAutocompleteForm({
       cefrLevelTarget: 'A2',
@@ -210,6 +247,34 @@ export default function useAddChunk({
     })
   }
 
+  const handleIsSeparableChange = (value: boolean) => {
+    setIsSeparable(value)
+    createChunkForm.setValue('isSeparable', value, { shouldValidate: true })
+  }
+
+  const handleUsageContextChange = (value: string) => {
+    setUsageContext(value)
+    createChunkForm.setValue('usageContext', value || null, {
+      shouldValidate: true,
+    })
+  }
+
+  const handleVisuospatialAnchorChange = (value: string) => {
+    setVisuospatialAnchor(value)
+    createChunkForm.setValue('visuospatialAnchor', value || null, {
+      shouldValidate: true,
+    })
+  }
+
+  const handleMicroCollocationsChange = (value: MicroCollocationDraft[]) => {
+    setMicroCollocations(value)
+    createChunkForm.setValue(
+      'microCollocations',
+      value.map(({ id: _id, ...item }) => item),
+      { shouldValidate: true }
+    )
+  }
+
   const handleContextExamplesChange = (value: string[]) => {
     setContextExamples(value)
     createChunkForm.setValue('contextExamples', value, {
@@ -252,24 +317,22 @@ export default function useAddChunk({
     handleExpressionChange,
     handleGrammarPatternChange,
     handleInvalidSubmit,
+    handleIsSeparableChange,
     handleMeaningChange,
+    handleMicroCollocationsChange,
     handleTypeChange,
+    handleUsageContextChange,
+    handleVisuospatialAnchorChange,
     isGenerating,
     isOpen,
+    isSeparable,
     meaning,
+    microCollocations,
     onGenerateAutocomplete,
     onSubmit,
     selectedType,
-    setAssociativePhoneticMethod,
-    setCefrLevelValue,
-    setCognitiveTip,
-    setCommonMistake,
-    setContextExamples,
-    setContextPhrase,
-    setExpression,
-    setGrammarPattern,
     setIsOpen,
-    setMeaning,
-    setSelectedType,
+    usageContext,
+    visuospatialAnchor,
   }
 }

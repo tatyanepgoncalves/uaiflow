@@ -27,10 +27,14 @@ export default function useCreateChunk(
       explanationContext: '',
       expression: '',
       grammarPattern: '',
+      isSeparable: false,
       languageId,
       meaning: '',
+      microCollocations: [],
       slug: '',
       type: 'COLLOCATION',
+      usageContext: null,
+      visuospatialAnchor: null,
     },
     resolver: zodResolver(createChunkSchema),
   })
@@ -38,6 +42,8 @@ export default function useCreateChunk(
   async function onSubmit(data: CreateChunkForm) {
     const payload = {
       ...data,
+      usageContext: data.usageContext ?? '',
+      visuospatialAnchor: data.visuospatialAnchor ?? '',
     }
 
     try {
@@ -58,10 +64,14 @@ export default function useCreateChunk(
         explanationContext: '',
         expression: '',
         grammarPattern: '',
+        isSeparable: false,
         languageId,
         meaning: '',
+        microCollocations: [],
         slug: '',
         type: 'COLLOCATION',
+        usageContext: null,
+        visuospatialAnchor: null,
       })
 
       onCreated()

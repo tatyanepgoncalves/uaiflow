@@ -17,11 +17,15 @@ interface useAutocompleteChunkProps {
   setCefrLevelValue: (val: CreateChunkForm['cefrLevel']) => void
   setCognitiveTip: (val: string) => void
   setCommonMistake: (val: string) => void
-  setContextExamples?: (val: string[]) => void
+  setContextExamples: (val: CreateChunkForm['contextExamples']) => void
   setContextPhrase: (val: string) => void
   setGrammarPattern: (val: string) => void
+  setIsSeparable: (val: boolean) => void
   setMeaning: (val: string) => void
+  setMicroCollocations: (val: CreateChunkForm['microCollocations']) => void
   setSelectedType: (val: CreateChunkForm['type']) => void
+  setUsageContext: (val: CreateChunkForm['usageContext']) => void
+  setVisuospatialAnchor: (val: CreateChunkForm['visuospatialAnchor']) => void
 }
 
 function applyAutocompleteChunk(
@@ -33,7 +37,11 @@ function applyAutocompleteChunk(
   }
 
   if (chunkData.meaning) {
-    setters.setMeaning(chunkData.meaning)
+    setters.setMeaning(
+      Array.isArray(chunkData.meaning)
+        ? chunkData.meaning.join(', ')
+        : chunkData.meaning
+    )
   }
   if (chunkData.exampleSentence) {
     setters.setContextPhrase(chunkData.exampleSentence)
@@ -47,8 +55,20 @@ function applyAutocompleteChunk(
   if (chunkData.associativePhoneticMethod) {
     setters.setAssociativePhoneticMethod(chunkData.associativePhoneticMethod)
   }
-  if (chunkData.contextExamples) {
-    setters.setContextExamples?.(chunkData.contextExamples)
+  if (chunkData.contextExamples !== undefined) {
+    setters.setContextExamples(chunkData.contextExamples)
+  }
+  if (chunkData.isSeparable !== undefined) {
+    setters.setIsSeparable(chunkData.isSeparable)
+  }
+  if (chunkData.microCollocations !== undefined) {
+    setters.setMicroCollocations(chunkData.microCollocations)
+  }
+  if (chunkData.usageContext !== undefined) {
+    setters.setUsageContext(chunkData.usageContext)
+  }
+  if (chunkData.visuospatialAnchor !== undefined) {
+    setters.setVisuospatialAnchor(chunkData.visuospatialAnchor)
   }
   if (chunkData.type) {
     setters.setSelectedType(chunkData.type)
@@ -58,9 +78,6 @@ function applyAutocompleteChunk(
   }
   if (chunkData.commonMistake) {
     setters.setCommonMistake(chunkData.commonMistake)
-  }
-  if (chunkData.contextExamples) {
-    setters.setContextExamples?.(chunkData.contextExamples)
   }
 }
 
