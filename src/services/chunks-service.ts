@@ -1,5 +1,6 @@
 import { api } from '@/lib/axios'
 import type { GetChunksFilter } from '@/schemas/chunks/get-chunks-schema'
+import type { UpdateChunkBySlugInput } from '@/schemas/chunks/update-chunk-by-slug-schema'
 import type { Chunks } from '@/types/chunks'
 import { getToken } from './auth-service'
 
@@ -61,6 +62,27 @@ export async function getChunkBySlug(slug: string) {
   }
 
   const response = await api.get(`/chunk/${slug}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const result = response.data?.chunk || response.data
+
+  return result
+}
+
+export async function updateChunkBySlug(
+  slug: string,
+  data: UpdateChunkBySlugInput
+) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.patch(`/chunk/update/${slug}`, data, {
     headers: {
       Authorization: `Bearer ${token}`,
     },

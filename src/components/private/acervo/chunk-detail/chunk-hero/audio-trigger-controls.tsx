@@ -9,6 +9,7 @@ interface AudioTriggerControlsProps {
   /** URL de um arquivo de áudio customizado (opcional) */
   audioUrl?: string
   className?: string
+  isEditing: boolean
   languageFocus: string
   /** Texto para reproduzir usando Web Speech Synthesis (opcional) */
   textToSpeak?: string
@@ -19,6 +20,7 @@ export default function AudioTriggerControls({
   audioUrl,
   className,
   languageFocus,
+  isEditing,
 }: AudioTriggerControlsProps) {
   const { isPlaying, handlePlayNormal, handlePlaySlow } = useChunkInfo({
     audioUrl,
@@ -29,7 +31,9 @@ export default function AudioTriggerControls({
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-100 p-1 shadow-sm dark:border-[#b892ff]/15 dark:bg-[#0e091f]/90',
+        isEditing
+          ? 'hidden'
+          : 'inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-100 p-1 shadow-sm dark:border-[#b892ff]/15 dark:bg-[#0e091f]/90',
         className
       )}
     >
