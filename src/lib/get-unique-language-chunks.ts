@@ -1,4 +1,4 @@
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 
 export function getUniqueLanguageChunks(contexts: UserContext[]) {
   const chunksByLanguage = new Map<string, number>()

@@ -1,5 +1,6 @@
 import type { Chunks } from '@/types/chunks'
 import AudioTriggerControls from './audio-trigger-controls'
+import ChunkExamples from './chunk-examples'
 import ChunkMeaning from './chunk-meaning'
 
 interface ChunkInformationProps {
@@ -9,22 +10,22 @@ interface ChunkInformationProps {
 export default function ChunkInformation({ chunk }: ChunkInformationProps) {
   return (
     <div className="flex flex-col gap-1 rounded-lg border bg-white p-4 shadow-md backdrop-blur-sm md:p-6 dark:border-[#362c5e]/80 dark:bg-[#1a1530]">
-      <div className="flex w-fit items-center gap-3 rounded-full bg-[#f7f1ff] px-3 py-1 font-semibold text-[#6e49b1] text-[11px] tracking-[0.44px] dark:border dark:border-[#312852] dark:bg-[#130f24] dark:text-[#c4b5fd]">
+      <div className="flex w-fit items-center gap-3 rounded-full bg-[#f7f1ff] px-3 py-1 font-semibold text-[#6e49b1] tracking-[0.44px] dark:border dark:border-[#312852] dark:bg-[#130f24] dark:text-[#c4b5fd]">
         <p className="font-bold text-xl">{chunk.language.code}</p>
 
-        <p>
+        <p className="text-[11px]">
           {chunk.language.name} • {chunk.language.accent.name}
         </p>
       </div>
 
-      <div className="flex lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="font-semibold text-5xl text-[#1c192a] tracking-[-1px] dark:text-[#f5f0ff]">
+          <h1 className="font-semibold text-3xl text-[#1c192a] tracking-[-1px] md:text-4xl lg:text-5xl dark:text-[#f5f0ff]">
             {chunk.expression}
           </h1>
 
           <div className="flex items-center gap-2">
-            <p className="text-[#6b6684] tracking-[0.4px] dark:text-[#b8aed6]">
+            <p className="text-[#6b6684] text-xs tracking-[0.4px] dark:text-[#b8aed6]">
               {chunk.associativePhoneticMethod}
             </p>
 
@@ -44,6 +45,11 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
       </div>
 
       <ChunkMeaning meaning={chunk.meaning} usageContext={chunk.usageContext} />
+
+      <ChunkExamples
+        contextExamples={chunk.contextExamples}
+        exampleSentence={chunk.exampleSentence}
+      />
     </div>
   )
 }

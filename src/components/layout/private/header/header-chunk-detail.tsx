@@ -9,8 +9,8 @@ interface HeaderChunkDetailProps {
 export default function HeaderChunkDetail({ slug }: HeaderChunkDetailProps) {
   return (
     <header className="flex w-full items-center justify-center p-6 md:px-8">
-      <div className="flex w-full items-center justify-between max-2xl:max-w-7xl">
-        <div className="flex items-center gap-2 font-semibold text-sm tracking-[0.24px]">
+      <div className="flex w-full flex-col gap-2 max-2xl:max-w-7xl sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-1 font-semibold text-sm tracking-[0.24px]">
           <Link
             className="flex items-center gap-1 text-[#551ee7] dark:text-[#9D72FF]"
             href="/acervo"
@@ -18,10 +18,14 @@ export default function HeaderChunkDetail({ slug }: HeaderChunkDetailProps) {
             <ArrowLeft className="size-3" />
             <p>Voltar ao Acervo</p>
           </Link>
-          <p className="text-[#cac3d9] dark:text-[#443869]">/</p>
-          <p className="text-[#6b6684] dark:text-[#8e82b3]">Acervo</p>
-          <p className="text-[#cac3d9] dark:text-[#443869]">/</p>
-          <p className="text-[#1c192a] dark:text-[#f5f0ff]"> {slug}</p>
+
+          <p className="hidden text-[#cac3d9] sm:block dark:text-[#443869]">
+            /
+          </p>
+          <p className="hidden truncate text-[#1c192a] sm:block dark:text-zinc-400">
+            {' '}
+            {slug}
+          </p>
         </div>
 
         <div className="w-fit max-w-50">
