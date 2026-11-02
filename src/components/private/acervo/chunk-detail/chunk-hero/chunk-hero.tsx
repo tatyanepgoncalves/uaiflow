@@ -7,7 +7,7 @@ interface ChunkHeroProps {
 
 export default function ChunkHero({ chunkDetail }: ChunkHeroProps) {
   return (
-    <section className="border border-red-900 lg:col-span-7 lg:col-start-1">
+    <section className="lg:col-span-7 lg:col-start-1">
       <ChunkInformation chunk={chunkDetail} />
     </section>
   )
