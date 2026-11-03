@@ -2,6 +2,9 @@
 
 import useCloudChunks from '@/hooks/chunks/use-cloud-chunks'
 import useDashboard from '../dashboard/hooks/use-dashboard'
+import CloudEmpty from './estado/cloud-empty'
+import CloudError from './estado/cloud-error'
+import CloudLoading from './estado/cloud-loading'
 import WordCloudPractice from './word-cloud-practice'
 
 interface CloudPracticeContentProps {
@@ -14,31 +17,22 @@ export default function CloudPracticeContent({
   const { selectedContext } = useDashboard(userId)
   const userContextId = selectedContext?.id ?? null
   const {
-    chunksCloud,
     isErrorChunksCloud,
     isLoadingChunksCloud,
     handleCompleteChunk,
     chunks,
   } = useCloudChunks({ userContextId })
 
-  if (isLoadingChunksCloud) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="font-medium text-purple-600 dark:text-purple-400">
-          Carregando sua nuvem de chunks...
-        </p>
-      </div>
-    )
+  if (isLoadingChunksCloud && chunks) {
+    return <CloudLoading />
   }
 
   if (isErrorChunksCloud) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="font-medium text-red-600 dark:text-red-400">
-          Não foi possível carregar seus chunks. Tente novamente.
-        </p>
-      </div>
-    )
+    return <CloudError />
+  }
+
+  if (chunks.length === 0) {
+    return <CloudEmpty />
   }
 
   return (
