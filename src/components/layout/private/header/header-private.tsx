@@ -12,18 +12,19 @@ export default async function HeaderPrivate() {
 
   return (
     <header className="flex w-full items-center justify-center bg-background-header p-4 sm:px-6 md:px-8">
-      <div className="flex w-full items-center justify-between max-2xl:max-w-7xl">
-        <div className="flex items-center gap-6">
+      <div className="flex w-full items-center justify-between">
+        <div className="flex items-center gap-1">
           <Logo />
+
           <Menu />
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1">
           <SelectLanguage userId={userId} />
-          <div className="hidden items-center gap-4 min-[999px]:flex">
+          <MenuMobile />
+          <div className="hidden md:block">
             <UserAvatar />
           </div>
-          <MenuMobile />
         </div>
       </div>
     </header>

@@ -32,8 +32,7 @@ const buttonVariants = cva(
         default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
         destructive:
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 dark:hover:bg-destructive/30',
-        dropdownAvatar:
-          'rounded-full border border-zinc-200 bg-white py-2 pr-3 pl-2 shadow-[0,1px,2px,0_rgba(0,0,0,0.05)] dark:border-[#B892FF]/15 dark:bg-[#1F173D]/80',
+        dropdownAvatar: 'rounded-full py-2 pr-3 pl-2',
         ghost:
           'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
         hero: 'flex items-center justify-center gap-2 rounded-xl bg-gradient-brand px-8 py-4 font-black text-primary-foreground text-sm shadow-primary/25 shadow-xl transition hover:bg-gradient-brand-hover sm:w-auto sm:text-base',
@@ -42,7 +41,7 @@ const buttonVariants = cva(
         outline:
           'rounded-xl border-input bg-card px-7 py-4 font-bold text-foreground text-sm hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground sm:text-base',
         popoverContext:
-          'border border-zinc-200 bg-popover px-4 text-popover-foreground hover:bg-popover-hover dark:border-white/10 dark:text-white',
+          'bg-transparent px-4 text-popover-foreground hover:bg-popover-hover dark:text-white',
         secondary:
           'bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
         theme:

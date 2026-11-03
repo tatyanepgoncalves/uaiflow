@@ -93,7 +93,7 @@ export default function SelectLanguage({ userId }: SelectLanguageProps) {
         <span className="font-semibold text-xs text-zinc-900 tracking-[0.24px] dark:text-white">
           {currentContext?.language?.name || ''}
         </span>
-        <div className="flex items-center justify-center rounded-sm border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-1.5 py-0.5 font-bold text-[#7A52FF] text-[11px] tracking-[0.44px] dark:text-[#CBB1FB]">
+        <div className="hidden items-center justify-center rounded-sm border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-1.5 py-0.5 font-bold text-[#7A52FF] text-[11px] tracking-[0.44px] md:flex dark:text-[#CBB1FB]">
           {currentContext?.goalLevel || ''}
         </div>
         <ChevronDown
@@ -106,7 +106,7 @@ export default function SelectLanguage({ userId }: SelectLanguageProps) {
 
       <PopoverContent
         align="end"
-        className="z-50 w-80 rounded-2xl border border-zinc-200 bg-white p-3 text-zinc-900 shadow-2xl backdrop-blur-2xl dark:border-[#ab55f7]/20 dark:bg-[#15102a] dark:text-white"
+        className="z-50 w-70 rounded-2xl border border-zinc-200 bg-white p-3 text-zinc-900 shadow-2xl backdrop-blur-2xl md:w-80 dark:border-[#ab55f7]/20 dark:bg-[#15102a] dark:text-white"
       >
         {/* Cabeçalho */}
         <div className="px-1">

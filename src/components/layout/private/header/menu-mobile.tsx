@@ -30,7 +30,7 @@ export default function MenuMobile() {
       .slice(0, 2) || 'U'
 
   return (
-    <div className="block min-[999px]:hidden">
+    <div className="block md:hidden">
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -49,10 +49,10 @@ export default function MenuMobile() {
         </DropdownMenuTrigger>
 
         <DropdownMenuContent
-          className="flex w-full flex-col justify-between gap-4 rounded-md border-[#A855F7]/20 p-5 sm:w-150"
+          className="flex w-70 max-w-full flex-col justify-between gap-4 rounded-md border-[#A855F7]/20 p-5 sm:w-150"
           side="bottom"
         >
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-0.5">
             <div>
               <p className="font-bold text-black text-sm dark:text-white">
                 {user?.name}
@@ -62,7 +62,7 @@ export default function MenuMobile() {
               </p>
             </div>
 
-            <div className="mt-1 flex items-center gap-1.5 text-[10px] text-emerald-800 dark:text-emerald-400">
+            <div className="flex items-center gap-1.5 text-[10px] text-emerald-800 dark:text-emerald-400">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-800 dark:bg-emerald-400" />
               <span>Banco de chunks individual</span>
             </div>
@@ -112,7 +112,7 @@ export default function MenuMobile() {
 
           <DropdownMenuSeparator />
 
-          <ThemeConfig />
+          <ThemeConfig button="w-10 rounded-full" text="hidden" />
 
           <DropdownMenuSeparator />
 

@@ -9,13 +9,13 @@ import {
 export const menuLink = [
   {
     href: '/dashboard',
-    name: 'Dashboard',
+    name: 'Início',
   },
   { href: '/aprendizagem', name: 'Aprendizagem' },
-  { href: '/gerar-chunks', name: 'Gerar Chunks' },
-  { href: '/pratica-ativa', name: 'Prática Ativa' },
+  // { href: '/gerar-chunks', name: 'Gerar Chunks' },
+  // { href: '/pratica-ativa', name: 'Prática Ativa' },
   { href: '/acervo', name: 'Acervo' },
-  { href: '/estatisticas', name: 'Estatísticas' },
+  // { href: '/estatisticas', name: 'Estatísticas' },
   { href: '/contextos', name: 'Contextos' },
 ]
 
