@@ -2,11 +2,13 @@ import { Sparkles, Wand2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 interface BannerAutocompleteProps {
+  description?: string
   handleAiAutocomplete: () => void
   isGenerating: boolean
 }
 
 export default function BannerAutocomplete({
+  description = 'Preenche significado, contexto real e dica gramatical',
   isGenerating,
   handleAiAutocomplete,
 }: BannerAutocompleteProps) {
@@ -21,7 +23,7 @@ export default function BannerAutocomplete({
             Autocompletar com IA
           </h4>
           <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-            Preenche significado, contexto real e dica gramatical
+            {description}
           </p>
         </div>
       </div>

@@ -1,18 +1,28 @@
 import type { Chunks } from '@/types/chunks'
 
-interface ChunkDraft {
+export interface ChunkDraft {
   associativePhoneticMethod: string
   contextExamples: ContextExampleDraft[]
   exampleSentence: string
   expression: string
   isSeparable: boolean
   meaning: string
+  microCollocations: MicroCollocationDraft[]
   usageContext: string
+  visuospatialAnchor: string
 }
 
-interface ContextExampleDraft {
+export interface ContextExampleDraft {
   id: string
   text: string
+}
+
+export interface MicroCollocationDraft {
+  category: string
+  example: string
+  frequency: string
+  id: string
+  pattern: string
 }
 
 export default function createChunkDraft(chunk: Chunks): ChunkDraft {
@@ -26,6 +36,13 @@ export default function createChunkDraft(chunk: Chunks): ChunkDraft {
     expression: chunk.expression,
     isSeparable: chunk.isSeparable,
     meaning: chunk.meaning,
+    microCollocations: (chunk.microCollocations ?? []).map(
+      (microCollocation, index) => ({
+        ...microCollocation,
+        id: `${chunk.slug}-micro-collocation-${index}`,
+      })
+    ),
     usageContext: chunk.usageContext ?? '',
+    visuospatialAnchor: chunk.visuospatialAnchor ?? '',
   }
 }

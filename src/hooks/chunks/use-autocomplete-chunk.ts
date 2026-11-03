@@ -9,6 +9,7 @@ import {
   type AutocompleteChunksForm,
   autocompleteChunksSchema,
   type CreateChunkForm,
+  createChunkSchema,
 } from '@/schemas/ia-chunks-schema'
 import { autocompleteChunksAI } from '@/services/ai-service'
 
@@ -30,60 +31,87 @@ interface useAutocompleteChunkProps {
 
 function applyAutocompleteChunk(
   chunkData: Partial<CreateChunkForm> | undefined,
-  setters: useAutocompleteChunkProps
+  setters: Partial<useAutocompleteChunkProps>
 ) {
   if (!chunkData) {
     return
   }
 
   if (chunkData.meaning) {
-    setters.setMeaning(
+    setters.setMeaning?.(
       Array.isArray(chunkData.meaning)
         ? chunkData.meaning.join(', ')
         : chunkData.meaning
     )
   }
   if (chunkData.exampleSentence) {
-    setters.setContextPhrase(chunkData.exampleSentence)
+    setters.setContextPhrase?.(chunkData.exampleSentence)
   }
   if (chunkData.explanationContext) {
-    setters.setCognitiveTip(chunkData.explanationContext)
+    setters.setCognitiveTip?.(chunkData.explanationContext)
   }
   if (chunkData.cefrLevel) {
-    setters.setCefrLevelValue(chunkData.cefrLevel)
+    setters.setCefrLevelValue?.(chunkData.cefrLevel)
   }
   if (chunkData.associativePhoneticMethod) {
-    setters.setAssociativePhoneticMethod(chunkData.associativePhoneticMethod)
+    setters.setAssociativePhoneticMethod?.(chunkData.associativePhoneticMethod)
   }
   if (chunkData.contextExamples !== undefined) {
-    setters.setContextExamples(chunkData.contextExamples)
+    setters.setContextExamples?.(chunkData.contextExamples)
   }
   if (chunkData.isSeparable !== undefined) {
-    setters.setIsSeparable(chunkData.isSeparable)
+    setters.setIsSeparable?.(chunkData.isSeparable)
   }
   if (chunkData.microCollocations !== undefined) {
-    setters.setMicroCollocations(chunkData.microCollocations)
+    setters.setMicroCollocations?.(chunkData.microCollocations)
   }
   if (chunkData.usageContext !== undefined) {
-    setters.setUsageContext(chunkData.usageContext)
+    setters.setUsageContext?.(chunkData.usageContext)
   }
   if (chunkData.visuospatialAnchor !== undefined) {
-    setters.setVisuospatialAnchor(chunkData.visuospatialAnchor)
+    setters.setVisuospatialAnchor?.(chunkData.visuospatialAnchor)
   }
   if (chunkData.type) {
-    setters.setSelectedType(chunkData.type)
+    setters.setSelectedType?.(chunkData.type)
   }
   if (chunkData.grammarPattern) {
-    setters.setGrammarPattern(chunkData.grammarPattern)
+    setters.setGrammarPattern?.(chunkData.grammarPattern)
   }
   if (chunkData.commonMistake) {
-    setters.setCommonMistake(chunkData.commonMistake)
+    setters.setCommonMistake?.(chunkData.commonMistake)
   }
+}
+
+function normalizeAutocompleteChunk(
+  chunkData: unknown
+): Partial<CreateChunkForm> | undefined {
+  if (
+    typeof chunkData !== 'object' ||
+    chunkData === null ||
+    Array.isArray(chunkData)
+  ) {
+    return undefined
+  }
+
+  const data = chunkData as Record<string, unknown>
+  const normalizedData = {
+    ...data,
+    microCollocations:
+      data.microCollocations ?? data.micro_collocations ?? data.microllocations,
+    usageContext: data.usageContext ?? data.usage_context,
+    visuospatialAnchor:
+      data.visuospatialAnchor ??
+      data.visuospatial_anchor ??
+      data.visuospacial_anchor,
+  }
+  const result = createChunkSchema.partial().safeParse(normalizedData)
+
+  return result.success ? result.data : undefined
 }
 
 export default function useAutocompleteChunk(
   languageId: string,
-  setters: useAutocompleteChunkProps
+  setters: Partial<useAutocompleteChunkProps>
 ) {
   const form = useForm<
     z.input<typeof autocompleteChunksSchema>,
@@ -112,14 +140,24 @@ export default function useAutocompleteChunk(
       console.log('Autocomplete Error: ', error)
     },
     onSuccess: (response) => {
+      const chunkData = normalizeAutocompleteChunk(response?.chunk || response)
+
+      if (!chunkData) {
+        toast.add({
+          description:
+            'A resposta da IA não contém campos válidos para preencher.',
+          title: 'Não foi possível aplicar o autocomplete',
+          type: 'error',
+        })
+        return
+      }
+
+      applyAutocompleteChunk(chunkData, setters)
       toast.add({
         description: 'Os campos foram preenchidos automaticamente.',
         title: 'IA aplicada com sucesso!',
         type: 'success',
       })
-
-      const chunkData = response?.chunk || response
-      applyAutocompleteChunk(chunkData, setters)
     },
   })
 
