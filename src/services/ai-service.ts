@@ -91,3 +91,23 @@ export async function autocompleteChunksAI(
 
   return { chunk, message, success: true }
 }
+
+export async function getOrCreateChunks(userContextId: string) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.get(`/chunks/daily/${userContextId}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const { chunk, message } = response.data
+
+  console.log('Get or create chunks: ', response.data)
+
+  return { chunk, message, success: true }
+}

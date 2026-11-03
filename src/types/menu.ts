@@ -11,6 +11,7 @@ export const menuLink = [
     href: '/dashboard',
     name: 'Dashboard',
   },
+  { href: '/aprendizagem', name: 'Aprendizagem' },
   { href: '/gerar-chunks', name: 'Gerar Chunks' },
   { href: '/pratica-ativa', name: 'Prática Ativa' },
   { href: '/acervo', name: 'Acervo' },
