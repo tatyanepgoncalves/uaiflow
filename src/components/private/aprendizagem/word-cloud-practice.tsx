@@ -2,72 +2,31 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react'
-import { useMemo, useState } from 'react'
 import { Button } from '@/components/ui/button'
-
-export interface ChunkPracticeItem {
-  associativePhoneticMethod: string
-  cefrLevel: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
-  exampleSentence: string
-  expression: string
-  id: string
-  meaning: string
-  type: string
-}
+import useWordCloudPractice, {
+  type ChunkPracticeItem,
+} from '@/hooks/chunks/use-word-cloud-practice'
+import { levelBadgeStyles } from '@/lib/level-badge-styles-cefr'
 
 interface WordCloudPracticeProps {
   chunks: ChunkPracticeItem[]
   onCompleteChunk?: (chunkId: string, userInput: string) => void
 }
 
-// Estilos dinâmicos baseados na complexidade do Chunk ou retenção
-const levelBadgeStyles = {
-  A1: 'text-xs px-3 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
-  A2: 'text-sm px-3.5 py-1.5 bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20',
-  B1: 'text-base px-4 py-2 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20',
-  B2: 'text-lg px-4.5 py-2 bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20 font-medium',
-  C1: 'text-xl px-5 py-2.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20 font-semibold',
-  C2: 'text-2xl px-6 py-3 bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20 font-bold',
-}
-
 export default function WordCloudPractice({
   chunks,
   onCompleteChunk,
 }: WordCloudPracticeProps) {
-  const [selectedChunk, setSelectedChunk] = useState<ChunkPracticeItem | null>(
-    null
-  )
-  const [completedIds, setCompletedIds] = useState<string[]>([])
-  const [userInput, setUserInput] = useState('')
-
-  // Embaralha levemente as posições para criar o efeito orgânico de nuvem
-  const shuffledChunks = useMemo(
-    () => [...chunks].sort(() => Math.random() - 0.5),
-    [chunks]
-  )
-
-  const handleSelect = (chunk: ChunkPracticeItem) => {
-    if (completedIds.includes(chunk.id)) {
-      return
-    }
-    setSelectedChunk(chunk)
-    setUserInput('')
-  }
-
-  const handlePracticeSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!(selectedChunk && userInput.trim())) {
-      return
-    }
-
-    if (onCompleteChunk) {
-      onCompleteChunk(selectedChunk.id, userInput)
-    }
-
-    setCompletedIds((prev) => [...prev, selectedChunk.id])
-    setSelectedChunk(null)
-    setUserInput('')
-  }
+  const {
+    completedIds,
+    handlePracticeSubmit,
+    handleSelect,
+    selectedChunk,
+    setSelectedChunk,
+    setUserInput,
+    shuffledChunks,
+    userInput,
+  } = useWordCloudPractice({ chunks, onCompleteChunk })
 
   return (
     <div className="relative mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-6xl flex-col justify-between p-6">
@@ -168,6 +127,21 @@ export default function WordCloudPractice({
                   {selectedChunk.associativePhoneticMethod}
                 </div>
               ) : null}
+
+              {/* Frases de Exemplo / Contexto Adicionais */}
+              {selectedChunk.contextExamples &&
+                selectedChunk.contextExamples.length > 0 && (
+                  <div className="space-y-1.5 rounded-xl border border-purple-200/50 bg-purple-50/50 p-3 text-xs dark:border-purple-800/30 dark:bg-[#251842]/40">
+                    <p className="font-semibold text-purple-900 dark:text-purple-200">
+                      📚 Frases de Auxílio (Outros Contextos):
+                    </p>
+                    <ul className="list-disc space-y-1 pl-4 text-zinc-700 dark:text-zinc-300">
+                      {selectedChunk.contextExamples.map((ex, index) => (
+                        <li key={index}>{ex}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
               {/* Formulário de Produção de Frase (Active Recall) */}
               <form className="space-y-3 pt-2" onSubmit={handlePracticeSubmit}>

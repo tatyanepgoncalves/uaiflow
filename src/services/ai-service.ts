@@ -105,9 +105,9 @@ export async function getOrCreateChunks(userContextId: string) {
     },
   })
 
-  const { chunk, message } = response.data
+  const { chunks, message } = response.data
 
   console.log('Get or create chunks: ', response.data)
 
-  return { chunk, message, success: true }
+  return { chunks, message, success: true }
 }
