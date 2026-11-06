@@ -2,7 +2,7 @@ import { ArrowRight, BookOpen, Plus } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 import StudyContextCard from './study-context-card'
 
 interface StudyHubProps {

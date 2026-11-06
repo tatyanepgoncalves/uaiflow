@@ -54,20 +54,26 @@ export async function getChunks(
   }
 }
 
-export async function getChunkBySlug(slug: string) {
+export async function getChunkBySlug(slug: string): Promise<Chunks> {
   const token = await getToken()
 
   if (!token) {
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const response = await api.get(`/chunk/${slug}`, {
+  const response = await api.get(`/chunk/${encodeURIComponent(slug)}`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
   })
 
-  const result = response.data?.chunk || response.data
+  const responseData = response.data
+  const data = responseData?.data ?? responseData
+  const result = data?.chunk ?? data
+
+  if (!result || typeof result !== 'object') {
+    throw new Error('Resposta inválida ao buscar o chunk.')
+  }
 
   return result
 }

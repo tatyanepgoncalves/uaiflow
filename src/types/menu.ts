@@ -13,7 +13,7 @@ export const menuLink = [
   },
   { href: '/aprendizagem', name: 'Aprendizagem' },
   // { href: '/gerar-chunks', name: 'Gerar Chunks' },
-  // { href: '/pratica-ativa', name: 'Prática Ativa' },
+  { href: '/pratica-ativa', name: 'Prática Ativa' },
   { href: '/acervo', name: 'Acervo' },
   // { href: '/estatisticas', name: 'Estatísticas' },
   { href: '/contextos', name: 'Contextos' },

@@ -5,24 +5,34 @@ import type {
   CreateAIChunksForm,
   CreateChunkForm,
 } from '@/schemas/ia-chunks-schema'
+import type { Chunks } from '@/types/chunks'
 import { getToken } from './auth-service'
 
-export async function generateAiChunksApi(data: GenerateAIChunksForm) {
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+export async function generateAiChunks(
+  userContextId: string,
+  data: GenerateAIChunksForm
+) {
   const token = await getToken()
 
   if (!token) {
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const response = await api.post('/chunks/ai', data, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  })
+  const response = await api.post(
+    `/chunks/ai/generate/${userContextId}`,
+    data,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
 
-  const { chunks, message } = response.data
-
-  return { chunks, message, success: true }
+  return response.data
 }
 
 export async function createChunksAI(
@@ -92,6 +102,28 @@ export async function autocompleteChunksAI(
   return { chunk, message, success: true }
 }
 
+export async function getChunksPractice(userContextId: string) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.get(`/chunks/daily/${userContextId}/practice`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const { chunks, message } = response.data
+
+  return {
+    chunks,
+    message,
+    success: true,
+  }
+}
+
 export async function getOrCreateChunks(userContextId: string) {
   const token = await getToken()
 
@@ -105,9 +137,43 @@ export async function getOrCreateChunks(userContextId: string) {
     },
   })
 
-  const { chunks, message } = response.data
+  const responseData: unknown = response.data
+  const envelope = isRecord(responseData) ? responseData : null
+  const data = isRecord(envelope?.data) ? envelope.data : envelope
+  const rawChunks = Array.isArray(responseData) ? responseData : data?.chunks
 
-  console.log('Get or create chunks: ', response.data)
+  if (!Array.isArray(rawChunks)) {
+    throw new Error('Resposta inválida ao buscar os chunks diários.')
+  }
 
-  return { chunks, message, success: true }
+  const chunks: Chunks[] = rawChunks.map((rawChunk, index) => {
+    if (!isRecord(rawChunk)) {
+      throw new Error(`Chunk diário inválido na posição ${index}.`)
+    }
+
+    const nestedChunk = isRecord(rawChunk.chunk) ? rawChunk.chunk : null
+    const rootSlug =
+      typeof rawChunk.slug === 'string' ? rawChunk.slug.trim() : ''
+    const nestedSlug =
+      typeof nestedChunk?.slug === 'string' ? nestedChunk.slug.trim() : ''
+    const chunkSlug =
+      typeof rawChunk.chunkSlug === 'string' ? rawChunk.chunkSlug.trim() : ''
+    const slug = rootSlug || nestedSlug || chunkSlug
+
+    if (!slug) {
+      throw new Error(`Slug ausente no chunk diário da posição ${index}.`)
+    }
+
+    return {
+      ...rawChunk,
+      ...nestedChunk,
+      slug,
+    } as Chunks
+  })
+
+  return {
+    chunks,
+    message: typeof data?.message === 'string' ? data.message : undefined,
+    success: true,
+  }
 }

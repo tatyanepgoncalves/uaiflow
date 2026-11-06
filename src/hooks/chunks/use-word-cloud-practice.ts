@@ -1,23 +1,26 @@
-import { Language } from '@/types/types'
 import type React from 'react'
 import { useMemo, useState } from 'react'
+import type { Language } from '@/types/types'
+import type { CEFRLevel } from '@/types/uaiFlow'
+import useCreateSentence from './use-create-sentence'
 
 export interface ChunkPracticeItem {
   associativePhoneticMethod: string
-  cefrLevel: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
+  audioUrl: string | null
+  cefrLevel: CEFRLevel
   contextExamples: string[] | null
   exampleSentence: string
   expression: string
   id: string
-  meaning: string
-  type: string
-  audioUrl: string | null
   language: Language
+  meaning: string
+  slug: string
+  type: string
 }
 
 interface UseWordCloudPracticeProps {
   chunks: ChunkPracticeItem[]
-  onCompleteChunk?: (chunkId: string, userInput: string) => void
+  onCompleteChunk?: (chunkSlug: string, userInput: string) => void
 }
 
 export default function useWordCloudPractice({
@@ -28,7 +31,8 @@ export default function useWordCloudPractice({
     null
   )
   const [completedIds, setCompletedIds] = useState<string[]>([])
-  const [userInput, setUserInput] = useState('')
+  const [userInput, setUserInputState] = useState('')
+  const { form, onSubmit } = useCreateSentence()
 
   // Embaralha levemente as posições para criar o efeito orgânico de nuvem
   const shuffledChunks = useMemo(
@@ -44,25 +48,40 @@ export default function useWordCloudPractice({
     setUserInput('')
   }
 
-  const handlePracticeSubmit = (e: React.FormEvent) => {
+  const setUserInput = (input: string) => {
+    setUserInputState(input)
+    form.setValue('userInput', input)
+  }
+
+  const handlePracticeSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    if (!(selectedChunk && userInput.trim())) {
+
+    if (!selectedChunk) {
       return
     }
 
-    if (onCompleteChunk) {
-      onCompleteChunk(selectedChunk.id, userInput)
-    }
+    form.setValue('userInput', userInput)
 
-    setCompletedIds((prev) => [...prev, selectedChunk.id])
-    setSelectedChunk(null)
-    setUserInput('')
+    await form.handleSubmit(async (data) => {
+      const isCreated = await onSubmit(selectedChunk.slug, data)
+      if (!isCreated) {
+        return
+      }
+
+      onCompleteChunk?.(selectedChunk.slug, data.userInput)
+      setCompletedIds((prev) =>
+        prev.includes(selectedChunk.id) ? prev : [...prev, selectedChunk.id]
+      )
+      setSelectedChunk(null)
+      setUserInput('')
+    })(e)
   }
 
   return {
     completedIds,
     handlePracticeSubmit,
     handleSelect,
+    isCreating: form.formState.isSubmitting,
     selectedChunk,
     setCompletedIds,
     setSelectedChunk,

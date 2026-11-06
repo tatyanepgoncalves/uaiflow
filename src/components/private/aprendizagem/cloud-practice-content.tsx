@@ -16,16 +16,11 @@ export default function CloudPracticeContent({
 }: CloudPracticeContentProps) {
   const { selectedContext } = useDashboard(userId)
   const userContextId = selectedContext?.id ?? null
-  const {
-    isErrorChunksCloud,
-    isLoadingChunksCloud,
-    handleCompleteChunk,
-    chunks,
-  } = useCloudChunks({ userContextId })
+  const { isErrorChunksCloud, isLoadingChunksCloud, chunks } = useCloudChunks({
+    userContextId,
+  })
 
-  console.log('Retorno de chunks: ', chunks)
-
-  if (isLoadingChunksCloud && chunks) {
+  if (isLoadingChunksCloud) {
     return <CloudLoading />
   }
 
@@ -37,12 +32,5 @@ export default function CloudPracticeContent({
     return <CloudEmpty />
   }
 
-  return (
-    <main className="py-6">
-      <ChunkCloudPractice
-        chunks={chunks}
-        onCompleteChunk={handleCompleteChunk}
-      />
-    </main>
-  )
+  return <ChunkCloudPractice chunks={chunks} />
 }

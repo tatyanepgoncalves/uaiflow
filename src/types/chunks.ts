@@ -1,10 +1,11 @@
 import type { Sentences } from './sentences'
 import type { Language } from './types'
+import type { CEFRLevel } from './uaiFlow'
 
 export interface Chunks {
   associativePhoneticMethod: string
   audioUrl: string | null
-  cefrLevel: string | null
+  cefrLevel: CEFRLevel
   contextExamples: string[] | null
   createdAt: string
   exampleSentence: string
