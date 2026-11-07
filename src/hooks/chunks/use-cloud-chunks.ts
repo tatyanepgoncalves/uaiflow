@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getChunksPractice } from '@/services/ai-service'
+import { getOrCreateChunks } from '@/services/ai-service'
 import type { Chunks } from '@/types/chunks'
 import type { ChunkPracticeItem } from './use-word-cloud-practice'
 
@@ -26,7 +26,7 @@ export default function useCloudChunks({ userContextId }: UseCloudChunksProps) {
         throw new Error('User context ID is required')
       }
 
-      return getChunksPractice(userContextId)
+      return getOrCreateChunks(userContextId)
     },
     queryKey: ['daily-chunks', userContextId],
   })

@@ -15,7 +15,7 @@ export default function HeaderChunkPractice({
         <div className="flex items-center gap-1 font-semibold text-sm tracking-[0.24px]">
           <Link
             className="flex items-center gap-1 text-[#551ee7] dark:text-[#9D72FF]"
-            href="/aprendizagem"
+            href="/central-de-aprendizado"
           >
             <ArrowLeft className="size-3" />
             <p>Voltar à nuvem de chunks</p>

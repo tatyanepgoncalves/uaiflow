@@ -79,8 +79,6 @@ export default function useCreateChunk(
       const message =
         error instanceof Error ? error.message : 'Tente novamente em instantes.'
 
-      console.log('Error de adição de chunk: ', message)
-
       toast.add({
         description: message,
         title: 'Erro inesperado ao cadastrar chunk',

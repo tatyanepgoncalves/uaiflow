@@ -1,3 +1,4 @@
+import { isRecord } from '@/helpers/is-record'
 import { api } from '@/lib/axios'
 import type { GenerateAIChunksForm } from '@/schemas/ia/generate-ai-chunks-schema'
 import type {
@@ -7,10 +8,6 @@ import type {
 } from '@/schemas/ia-chunks-schema'
 import type { Chunks } from '@/types/chunks'
 import { getToken } from './auth-service'
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
 
 export async function generateAiChunks(
   userContextId: string,
@@ -73,8 +70,6 @@ export async function createChunk(
   })
 
   const { chunk, message } = response.data
-
-  console.log('Chunk criado: ', response.data)
 
   return { chunk, message, success: true }
 }
@@ -139,8 +134,15 @@ export async function getOrCreateChunks(userContextId: string) {
 
   const responseData: unknown = response.data
   const envelope = isRecord(responseData) ? responseData : null
-  const data = isRecord(envelope?.data) ? envelope.data : envelope
-  const rawChunks = Array.isArray(responseData) ? responseData : data?.chunks
+
+  // O backend retorna um objeto contendo { chunks: [...], message: "..." }
+  let rawChunks: unknown[] | null = null
+
+  if (Array.isArray(responseData)) {
+    rawChunks = responseData
+  } else if (Array.isArray(envelope?.chunks)) {
+    rawChunks = envelope.chunks
+  }
 
   if (!Array.isArray(rawChunks)) {
     throw new Error('Resposta inválida ao buscar os chunks diários.')
@@ -151,29 +153,21 @@ export async function getOrCreateChunks(userContextId: string) {
       throw new Error(`Chunk diário inválido na posição ${index}.`)
     }
 
-    const nestedChunk = isRecord(rawChunk.chunk) ? rawChunk.chunk : null
-    const rootSlug =
-      typeof rawChunk.slug === 'string' ? rawChunk.slug.trim() : ''
-    const nestedSlug =
-      typeof nestedChunk?.slug === 'string' ? nestedChunk.slug.trim() : ''
-    const chunkSlug =
-      typeof rawChunk.chunkSlug === 'string' ? rawChunk.chunkSlug.trim() : ''
-    const slug = rootSlug || nestedSlug || chunkSlug
+    const slug = typeof rawChunk.slug === 'string' ? rawChunk.slug.trim() : ''
 
     if (!slug) {
       throw new Error(`Slug ausente no chunk diário da posição ${index}.`)
     }
 
-    return {
-      ...rawChunk,
-      ...nestedChunk,
-      slug,
-    } as Chunks
+    return rawChunk as unknown as Chunks
   })
 
   return {
     chunks,
-    message: typeof data?.message === 'string' ? data.message : undefined,
+    message:
+      envelope && typeof envelope.message === 'string'
+        ? envelope.message
+        : undefined,
     success: true,
   }
 }
