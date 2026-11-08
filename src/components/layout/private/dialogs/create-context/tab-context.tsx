@@ -69,8 +69,10 @@ export default function TabContext() {
           handleCustomAccentChange={flow.accentFlow.handleCustomAccentChange}
           handleKeyDownAccent={flow.accentFlow.handleKeyDownAccent}
           handleNextTab={flow.handleNextTab}
+          isErrorAccents={flow.accentFlow.isErrorAccents}
           isFirstTab={flow.isFirstTab}
           isLastTab={flow.isLastTab}
+          isLoadingAccents={flow.accentFlow.isLoadingAccents}
           isNextDisabled={flow.isNextDisabled}
           selectedAccent={flow.accentFlow.selectedAccent}
           selectedLanguageName={

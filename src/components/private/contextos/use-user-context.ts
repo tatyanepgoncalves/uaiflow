@@ -48,12 +48,14 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
         type: 'error',
       })
     },
-    onSuccess: () => {
+    onSuccess: (context) => {
       toast.add({
         title: 'Contexto de aprendizado criado com sucesso!',
         type: 'success',
       })
-      router.push('/dashboard') // redireciona após a criação
+      router.push(
+        `/metas-desafios?userContextId=${encodeURIComponent(context.id)}`
+      )
     },
   })
 

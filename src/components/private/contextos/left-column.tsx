@@ -7,7 +7,6 @@ import SotaqueFoco from './idioma-sotaque/idioma-sotaque'
 import Languages from './languages/languages'
 import MetasAprendizagem from './metas-aprendizagem/metas-aprendizagem'
 import NivelCefr from './nivel-cefr/nivel-cefr'
-import ObjetivosDificuldadesContent from './objetivos-dificuldades/objetivos-dificuldades-content'
 import TemasConteudos from './temas-conteudos/temas-conteudos'
 import type { UserContextFlow } from './use-user-context'
 
@@ -73,10 +72,6 @@ export default function LeftColumn({ flow }: { flow: UserContextFlow }) {
           }
           toggleAccent={flow.accentFlow.toggleAccent}
         />
-      </TabsContent>
-
-      <TabsContent value="objetivos-dificuldades">
-        <ObjetivosDificuldadesContent />
       </TabsContent>
 
       {/* TEMAS & CONTEUDOS */}

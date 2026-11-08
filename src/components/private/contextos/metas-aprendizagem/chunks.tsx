@@ -38,7 +38,7 @@ export default function Chunks({
   )
 
   return (
-    <section className="space-y-3 lg:col-span-12 lg:col-start-1 lg:row-start-2">
+    <section className="space-y-3 lg:col-span-8 lg:col-start-1">
       {/* Cabeçalho da Seção */}
       <div className="flex items-center gap-3">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ECE5FD] dark:bg-[#551EE7]/20">

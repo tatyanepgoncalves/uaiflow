@@ -4,21 +4,10 @@ import ButtonTabs from '../button-tabs'
 import RightColumn from '../right-column'
 import type { UserContextFlow } from '../use-user-context'
 import Chunks from './chunks'
-import Metas from './metas'
 
 export default function MetasAprendizagem({ flow }: { flow: UserContextFlow }) {
   return (
-    <section className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-[250px_100px_100px]">
-      <Metas
-        addCustomGoal={flow.goalsFlow.addCustomGoal}
-        allGoals={flow.goalsFlow.allGoals}
-        customGoal={flow.goalsFlow.customGoal}
-        favoriteGoals={flow.goalsFlow.favoriteGoals}
-        handleCustomGoalChange={flow.goalsFlow.handleCustomGoalChange}
-        handleKeyDown={flow.goalsFlow.handleKeyDownGoal}
-        toggleGoal={flow.goalsFlow.toggleGoal}
-      />
-
+    <section className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12">
       <Chunks
         dailyGoalChunks={flow.chunksFlow.dailyGoalChunks}
         handleDecreaseGoal={flow.chunksFlow.handleDecreaseGoal}
@@ -35,7 +24,7 @@ export default function MetasAprendizagem({ flow }: { flow: UserContextFlow }) {
 
       {/* BLOCO 4: Navegação por Abas / Botões de Ação (12 colunas) */}
       <ButtonTabs
-        className="w-full lg:col-span-12 lg:row-start-3"
+        className="w-full lg:col-span-12"
         handleBackTab={flow.handleBackTab}
         handleNextTab={flow.handleNextTab}
         isLastTab={flow.isLastTab}

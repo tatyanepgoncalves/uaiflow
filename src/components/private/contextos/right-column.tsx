@@ -21,7 +21,7 @@ export default function RightColumn({
   )
 
   return (
-    <section className="flex flex-col space-y-3 lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-1">
+    <section className="flex flex-col space-y-3 lg:col-span-4 lg:col-start-9">
       {/* Cabeçalho */}
       <div className="space-y-1">
         <div className="flex items-center justify-between">
