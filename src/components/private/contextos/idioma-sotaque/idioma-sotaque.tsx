@@ -5,18 +5,21 @@ import { CircleCheck, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
-import BadgeOption from '../badge-option'
+import type { Accent } from '@/types/types'
 import ButtonTabs from '../button-tabs'
+import AccentOption from './accent-option'
 
 interface SotaqueFocoProps {
   addCustomAccent: () => void
-  availableAccents: string[]
+  availableAccents: Accent[]
   customAccentName: string
   handleBackTab?: () => void
   handleCustomAccentChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   handleKeyDownAccent: (e: React.KeyboardEvent<HTMLInputElement>) => void
   handleNextTab?: () => void
+  isErrorAccents: boolean
   isLastTab: boolean
+  isLoadingAccents: boolean
   isNextDisabled: boolean
 
   selectedAccent: string
@@ -36,9 +39,50 @@ export default function SotaqueFoco({
   toggleAccent,
   handleBackTab,
   handleNextTab,
+  isErrorAccents,
+  isLoadingAccents,
   isNextDisabled,
   isLastTab,
 }: SotaqueFocoProps) {
+  const renderAccents = () => {
+    if (isLoadingAccents) {
+      return (
+        <p className="py-2 text-xs text-zinc-500">Carregando sotaques...</p>
+      )
+    }
+
+    if (isErrorAccents) {
+      return (
+        <p className="py-2 text-red-600 text-xs" role="alert">
+          Não foi possível carregar os sotaques deste idioma.
+        </p>
+      )
+    }
+
+    if (availableAccents.length === 0) {
+      return (
+        <p className="py-2 text-xs text-zinc-500">
+          Nenhum sotaque predefinido mapeado para este idioma. Adicione um
+          personalizado abaixo.
+        </p>
+      )
+    }
+
+    return (
+      <div className="flex flex-wrap gap-2 pt-2">
+        {availableAccents.map((accent) => (
+          <AccentOption
+            accent={accent}
+            Icon={CircleCheck}
+            isSelected={selectedAccent === accent.name}
+            key={accent.id}
+            onToggle={toggleAccent}
+          />
+        ))}
+      </div>
+    )
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
@@ -60,24 +104,7 @@ export default function SotaqueFoco({
       </div>
 
       {/* Lista de Sotaques do Idioma Selecionado */}
-      {availableAccents.length > 0 ? (
-        <div className="flex flex-wrap gap-2 pt-2">
-          {availableAccents.map((accent) => (
-            <BadgeOption
-              Icon={CircleCheck}
-              isSelected={selectedAccent === accent}
-              key={accent}
-              onToggle={toggleAccent}
-              topic={accent}
-            />
-          ))}
-        </div>
-      ) : (
-        <p className="py-2 text-xs text-zinc-500">
-          Nenhum sotaque predefinido mapeado para este idioma. Adicione um
-          personalizado abaixo.
-        </p>
-      )}
+      {renderAccents()}
 
       {/* Input com Idioma pré-preenchido + Input para Novo Sotaque */}
       <section className="space-y-3 rounded-xl border border-zinc-200 border-dashed bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">

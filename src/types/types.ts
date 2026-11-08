@@ -12,4 +12,5 @@ export interface Accent {
   flag: string
   id: string
   name: string
+  slug: string
 }

@@ -6,11 +6,9 @@ import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-u
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
 // Sub-hooks de cada aba
-import useDifficulties from '../contextos/dificuldades/use-difficulties'
 import useHobbiesInteresses from '../contextos/hobbies-interesses/use-hobbies-interests'
 import useLanguageAccent from '../contextos/idioma-sotaque/use-language-accent'
 import useChunks from '../contextos/metas-aprendizagem/use-chunks'
-import useGoals from '../contextos/metas-aprendizagem/use-goals'
 import useNivelCefr from '../contextos/nivel-cefr/use-nivel-cefr'
 import useTemaConteudos from '../contextos/temas-conteudos/use-tema-conteudos'
 import useLanguages from './languages/use-languages'
@@ -32,8 +30,6 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   const topicsFlow = useTemaConteudos()
   const hobbiesFlow = useHobbiesInteresses()
   const accentFlow = useLanguageAccent(languageFlow.selectedLanguage?.id || '')
-  const difficultiesFlow = useDifficulties()
-  const goalsFlow = useGoals()
   const levelCefrFlow = useNivelCefr()
   const chunksFlow = useChunks()
 
@@ -76,7 +72,6 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     ]
 
     // Agrupa metas de aprendizado (Metas específicas)
-    const learningGoals = [...goalsFlow.favoriteGoals]
 
     const isIncubationMode = activationMode === 'incubation'
 
@@ -84,11 +79,9 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
       currentLevel, // 'A1' | 'A2' | 'B1' | 'C1' | 'C2'
       dailyGoalChunks: chunksFlow.dailyGoalChunks, // número de chunks diários
       description: contextDescription,
-      difficultyNotes: difficultiesFlow.allDifficulties, // array com os obstáculos
       interests: combinedInterests, // array de strings ou nulo
       isActive: !isIncubationMode,
       languageId: languageFlow.selectedLanguage?.id || initialLanguageSlug,
-      learningGoals: learningGoals.length > 0 ? learningGoals : null,
       title: contextTitle,
     }
 
@@ -100,12 +93,10 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     currentLevel,
     description,
     chunksFlow.dailyGoalChunks,
-    difficultiesFlow.allDifficulties,
     languageFlow.selectedLanguage?.id,
     initialLanguageSlug,
     submitContextMutation,
     title,
-    goalsFlow,
   ])
 
   const handleTitleChange = useCallback(
@@ -149,8 +140,6 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     currentLevel,
     dailyGoalChunks: chunksFlow.dailyGoalChunks,
     description,
-    difficultiesFlow,
-    goalsFlow,
     handleBackTab,
     handleDescriptionChange,
     handleNextTab,

@@ -83,7 +83,7 @@ export default function useLanguageAccent(selectedLanguageId: string) {
     setSelectedAccent((prev) => (prev === accent ? '' : accent))
   }
 
-  const availableAccents = apiAccents.map((item) => item.name)
+  const availableAccents = apiAccents
 
   return {
     addCustomAccent,

@@ -3,14 +3,15 @@ import type { CreateAccentsBody } from '@/schemas/accents-schema'
 import { getToken } from './auth-service'
 
 export interface AccentItem {
-  code?: string
-  id?: string
-  languageCode?: string
+  description: string
+  flag: string
+  id: string
+  languageId: string
   name: string
+  slug: string
 }
 
-// GET /accents (ou por idioma: /accents?languageCode=en)
-export async function getAccentsByLanguage(id: string) {
+export async function getAccentsByLanguage(id: string): Promise<AccentItem[]> {
   const token = await getToken()
 
   if (!token) {
@@ -23,7 +24,13 @@ export async function getAccentsByLanguage(id: string) {
     },
   })
 
-  return response.data?.accents || response.data
+  const accents = response.data?.accents ?? response.data
+
+  if (!Array.isArray(accents)) {
+    throw new Error('Resposta inválida ao buscar sotaques.')
+  }
+
+  return accents
 }
 
 // POST /accents (Caso o utilizador crie um sotaque customizado)

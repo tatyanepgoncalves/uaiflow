@@ -1,13 +1,13 @@
 'use client'
 
 import { TabsContent } from '@/components/ui/tabs'
-import DificuldadesTab from './dificuldades/dificuldades-tab'
 import Especificacao from './especificacao/especificacao'
 import HobbiesInteresses from './hobbies-interesses/hobbies-interesses'
 import SotaqueFoco from './idioma-sotaque/idioma-sotaque'
 import Languages from './languages/languages'
 import MetasAprendizagem from './metas-aprendizagem/metas-aprendizagem'
 import NivelCefr from './nivel-cefr/nivel-cefr'
+import ObjetivosDificuldadesContent from './objetivos-dificuldades/objetivos-dificuldades-content'
 import TemasConteudos from './temas-conteudos/temas-conteudos'
 import type { UserContextFlow } from './use-user-context'
 
@@ -63,7 +63,9 @@ export default function LeftColumn({ flow }: { flow: UserContextFlow }) {
           handleCustomAccentChange={flow.accentFlow.handleCustomAccentChange}
           handleKeyDownAccent={flow.accentFlow.handleKeyDownAccent}
           handleNextTab={flow.handleNextTab}
+          isErrorAccents={flow.accentFlow.isErrorAccents}
           isLastTab={flow.isLastTab}
+          isLoadingAccents={flow.accentFlow.isLoadingAccents}
           isNextDisabled={flow.isNextDisabled}
           selectedAccent={flow.accentFlow.selectedAccent}
           selectedLanguageName={
@@ -73,28 +75,8 @@ export default function LeftColumn({ flow }: { flow: UserContextFlow }) {
         />
       </TabsContent>
 
-      {/* DIFICULDADES */}
-      <TabsContent value="dificuldades">
-        <DificuldadesTab
-          addCustomDifficulty={flow.difficultiesFlow.addCustomDifficulty}
-          allDifficulties={flow.difficultiesFlow.allDifficulties}
-          customDifficulty={flow.difficultiesFlow.customDifficulty}
-          handleBackTab={flow.handleBackTab}
-          handleCustomDifficultyChange={
-            flow.difficultiesFlow.handleCustomDifficultyChange
-          }
-          handleKeyDownDifficulty={
-            flow.difficultiesFlow.handleKeyDownDifficulty
-          }
-          handleNextTab={flow.handleNextTab}
-          isLastTab={flow.isLastTab}
-          isNextDisabled={flow.isNextDisabled}
-          selectedDifficulties={flow.difficultiesFlow.selectedDifficulties}
-          selectedLanguageName={
-            flow.languageFlow.selectedLanguage?.name || 'Idioma selecionado'
-          }
-          toggleDifficulty={flow.difficultiesFlow.toggleDifficulty}
-        />
+      <TabsContent value="objetivos-dificuldades">
+        <ObjetivosDificuldadesContent />
       </TabsContent>
 
       {/* TEMAS & CONTEUDOS */}
