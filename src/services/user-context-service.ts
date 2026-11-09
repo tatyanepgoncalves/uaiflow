@@ -74,7 +74,7 @@ export async function getChunksCount(userId: string) {
 export async function createUserContext(
   languageId: string,
   data: CreateUserContextBodyData
-) {
+): Promise<{ id: string }> {
   const token = await getToken()
 
   if (!token) {
@@ -90,5 +90,14 @@ export async function createUserContext(
     },
   })
 
-  return response.data
+  const context = response.data?.context ?? response.data?.userContext
+  const id = context?.id ?? response.data?.contextId ?? response.data?.id
+
+  if (typeof id !== 'string' || !id) {
+    throw new Error(
+      'O contexto foi criado, mas a resposta não trouxe seu identificador.'
+    )
+  }
+
+  return { id }
 }
