@@ -84,6 +84,28 @@ export default function FormCadastrar() {
           ) : null}
         </div>
 
+        {/* Idioma nativo */}
+        <div className="space-y-2">
+          <Label className="tracking-[0.24px]" htmlFor="nativeLanguage">
+            Idioma nativo
+          </Label>
+          <div className="relative flex items-center">
+            <Input
+              className="pr-4"
+              id="nativeLanguage"
+              placeholder="Português, Inglês..."
+              type="text"
+              {...form.register('nativeLanguage')}
+            />
+          </div>
+
+          {form.formState.errors.nativeLanguage ? (
+            <p className="text-red-500 text-sm">
+              {form.formState.errors.nativeLanguage.message}
+            </p>
+          ) : null}
+        </div>
+
         {/* E-mail */}
         <div className="space-y-2">
           <Label className="tracking-[0.24px]" htmlFor="email">

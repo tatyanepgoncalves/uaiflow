@@ -103,7 +103,10 @@ export default function ListChunks({ userContextId }: ListChunksProps) {
                 </div>
 
                 <div>
-                  <HighlightedSentence sentence={chunk.exampleSentence} />
+                  <HighlightedSentence
+                    mark="bg-[#E6DEFF] px-2 py-0.5 font-bold text-[#551EE7] dark:border dark:border-[#6E44FF]/20 dark:bg-[#3B2282] dark:text-white rounded-full"
+                    sentence={chunk.exampleSentence}
+                  />
                 </div>
               </div>
 

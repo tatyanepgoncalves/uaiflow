@@ -60,7 +60,7 @@ export default function useCreateSentence() {
       })
 
       router.refresh()
-      return true
+      return response
     } catch (error: unknown) {
       console.log('Error', error)
       toast.add({

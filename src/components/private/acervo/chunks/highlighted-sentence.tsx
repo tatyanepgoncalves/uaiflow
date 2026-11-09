@@ -36,10 +36,7 @@ export default function HighlightedSentence({
 
           return (
             <mark
-              className={cn(
-                'mx-0.5 rounded-full bg-[#E6DEFF] px-2 py-0.5 font-bold text-[#551EE7] dark:border dark:border-[#6E44FF]/20 dark:bg-[#3B2282] dark:text-white',
-                mark
-              )}
+              className={cn('mx-0.5 bg-transparent', mark)}
               key={`${part}-${occurrence}`}
             >
               {content}

@@ -1,10 +1,12 @@
 export interface Sentences {
+  aiFeedback: string | null
+  aiScore: string | null
   audioUrl: string | null
   createdAt: string
-  feedback: string
   grammarTag: string | null
   id: string
-  score: string
-  sentence: string
+  nativeSuggestion: string | null
+  sentenceId: string
   status: string | null
+  userInput: string
 }
