@@ -3,7 +3,7 @@ import type { CreateAccentsBody } from '@/schemas/accents-schema'
 import { getToken } from './auth-service'
 
 export interface AccentItem {
-  description: string
+  description: string[]
   flag: string
   id: string
   languageId: string

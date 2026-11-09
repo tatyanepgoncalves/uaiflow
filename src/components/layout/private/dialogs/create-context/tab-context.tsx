@@ -61,11 +61,20 @@ export default function TabContext() {
         <SotaqueFoco
           addCustomAccent={flow.accentFlow.addCustomAccent}
           availableAccents={flow.accentFlow.availableAccents}
+          customAccentDescription={flow.accentFlow.customAccentDescription}
+          customAccentFlag={flow.accentFlow.customAccentFlag}
           customAccentName={flow.accentFlow.customAccentName}
           handleBackTab={flow.handleBackTab}
           handleCustomAccentChange={flow.accentFlow.handleCustomAccentChange}
+          handleCustomAccentDescriptionChange={
+            flow.accentFlow.handleCustomAccentDescriptionChange
+          }
+          handleCustomAccentFlagChange={
+            flow.accentFlow.handleCustomAccentFlagChange
+          }
           handleKeyDownAccent={flow.accentFlow.handleKeyDownAccent}
           handleNextTab={flow.handleNextTab}
+          isCreatingAccent={flow.accentFlow.isCreatingAccent}
           isErrorAccents={flow.accentFlow.isErrorAccents}
           isLastTab={flow.isLastTab}
           isLoadingAccents={flow.accentFlow.isLoadingAccents}
@@ -75,6 +84,7 @@ export default function TabContext() {
             flow.languageFlow.selectedLanguage?.name || 'Idioma selecionado'
           }
           toggleAccent={flow.accentFlow.toggleAccent}
+          
         />
       </TabsContent>
 

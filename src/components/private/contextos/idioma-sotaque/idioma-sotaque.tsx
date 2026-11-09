@@ -1,10 +1,11 @@
 'use client'
 
-import { Input } from '@base-ui/react'
+import { Input } from '@/components/ui/input'
 import { CircleCheck, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
+import { Textarea } from '@/components/ui/textarea'
 import type { Accent } from '@/types/types'
 import ButtonTabs from '../button-tabs'
 import AccentOption from './accent-option'
@@ -12,11 +13,18 @@ import AccentOption from './accent-option'
 interface SotaqueFocoProps {
   addCustomAccent: () => void
   availableAccents: Accent[]
+  customAccentDescription: string
+  customAccentFlag: string
   customAccentName: string
-  handleBackTab?: () => void
+  handleBackTab: () => void
   handleCustomAccentChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+  handleCustomAccentDescriptionChange: (
+    e: React.ChangeEvent<HTMLTextAreaElement>
+  ) => void
+  handleCustomAccentFlagChange:  (e: React.ChangeEvent<HTMLInputElement>) => void
   handleKeyDownAccent: (e: React.KeyboardEvent<HTMLInputElement>) => void
   handleNextTab?: () => void
+  isCreatingAccent: boolean
   isErrorAccents: boolean
   isLastTab: boolean
   isLoadingAccents: boolean
@@ -30,8 +38,12 @@ interface SotaqueFocoProps {
 export default function SotaqueFoco({
   addCustomAccent,
   availableAccents,
+  customAccentDescription,
+  customAccentFlag,
   customAccentName,
   handleCustomAccentChange,
+  handleCustomAccentDescriptionChange,
+  handleCustomAccentFlagChange,
   handleKeyDownAccent,
 
   selectedAccent,
@@ -39,6 +51,7 @@ export default function SotaqueFoco({
   toggleAccent,
   handleBackTab,
   handleNextTab,
+  isCreatingAccent,
   isErrorAccents,
   isLoadingAccents,
   isNextDisabled,
@@ -133,12 +146,39 @@ export default function SotaqueFoco({
           <div className="flex items-end sm:col-span-2">
             <Button
               className="h-10 w-full bg-[#551EE7] font-semibold text-white text-xs hover:bg-[#4412c9] dark:bg-[#551EE7] dark:hover:bg-[#6833ff]"
-              disabled={!customAccentName.trim()}
+              disabled={!customAccentName.trim() || isCreatingAccent}
               onClick={addCustomAccent}
               type="button"
             >
-              Adicionar
+              {isCreatingAccent ? 'Adicionando...' : 'Adicionar'}
             </Button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+          <div className="sm:col-span-8">
+            <Label className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              Descrição
+            </Label>
+            <Textarea
+              className="mt-1 min-h-20 rounded-xl border-zinc-200 bg-white text-xs text-zinc-900 focus-visible:ring-1 focus-visible:ring-[#551EE7] sm:text-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+              onChange={handleCustomAccentDescriptionChange}
+              placeholder="Uma descrição por linha..."
+              value={customAccentDescription}
+            />
+          </div>
+
+          <div className="sm:col-span-4">
+            <Label className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              Código
+            </Label>
+            <Input
+              className="mt-1 h-10 w-full rounded-xl border-zinc-200 bg-white pl-3 text-xs text-zinc-900 focus-visible:ring-1 focus-visible:ring-[#551EE7] sm:text-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-white"
+              onChange={handleCustomAccentFlagChange}
+              placeholder="Ex: GB"
+              type="text"
+              value={customAccentFlag}
+            />
           </div>
         </div>
       </section>

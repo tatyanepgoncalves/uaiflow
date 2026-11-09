@@ -6,10 +6,13 @@ import {
   createAccent,
   getAccentsByLanguage,
 } from '@/services/accent-service'
+import { generateCode } from '@/lib/generates-slug'
 
 export default function useLanguageAccent(selectedLanguageId: string) {
   const queryClient = useQueryClient()
   const [customAccentName, setCustomAccentName] = useState('')
+  const [customAccentDescription, setCustomAccentDescription] = useState('')
+  const [customAccentFlag, setCustomAccentFlag] = useState('')
   const [selectedAccent, setSelectedAccent] = useState('')
 
   // Busca sotaques filtrados pelo ID do idioma selecionado
@@ -28,10 +31,13 @@ export default function useLanguageAccent(selectedLanguageId: string) {
     mutationFn: ({
       name,
       description,
+      flag,
     }: {
       name: string
       description?: string
-    }) => createAccent({ description, languageId: selectedLanguageId, name }),
+      flag?: string
+    }) =>
+      createAccent({ description, flag, languageId: selectedLanguageId, name }),
     // biome-ignore lint/suspicious/noExplicitAny: it's necessary
     onError: (error: any) => {
       toast.add({
@@ -45,9 +51,11 @@ export default function useLanguageAccent(selectedLanguageId: string) {
         queryKey: ['accents', selectedLanguageId],
       })
       setSelectedAccent(newAccent.name)
+      setCustomAccentDescription('')
+      setCustomAccentFlag('')
       setCustomAccentName('')
       toast.add({
-        title: 'Sotaque adicionado com sucesso!',
+        title: `Sotaque ${newAccent.name} adicionado com sucesso!`,
         type: 'success',
       })
     },
@@ -55,19 +63,48 @@ export default function useLanguageAccent(selectedLanguageId: string) {
 
   const handleCustomAccentChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
-      setCustomAccentName(e.target.value)
+      const name = e.target.value
+      
+      setCustomAccentName(name)
+      setCustomAccentFlag(generateCode(name))
+    },
+    []
+  )
+
+  const handleCustomAccentDescriptionChange = useCallback(
+    (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+      setCustomAccentDescription(e.target.value)
+    },
+    []
+  )
+
+  const handleCustomAccentFlagChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) => {
+      setCustomAccentFlag(e.target.value.toUpperCase().trim())
     },
     []
   )
 
   const addCustomAccent = useCallback(() => {
     const name = customAccentName.trim()
-    if (!(name && selectedLanguageId)) {
+    const flag = customAccentFlag.trim()
+    const description = customAccentDescription.trim()
+    if (!(name && selectedLanguageId && flag && description) || createAccentMutation.isPending) {
       return
     }
 
-    createAccentMutation.mutate({ name })
-  }, [customAccentName, selectedLanguageId, createAccentMutation])
+    createAccentMutation.mutate({
+      flag,
+      description,
+      name,
+    })
+  }, [
+    customAccentDescription,
+    customAccentFlag,
+    customAccentName,
+    selectedLanguageId,
+    createAccentMutation,
+  ])
 
   const handleKeyDownAccent = useCallback(
     (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -88,8 +125,12 @@ export default function useLanguageAccent(selectedLanguageId: string) {
   return {
     addCustomAccent,
     availableAccents,
+    customAccentDescription,
+    customAccentFlag,
     customAccentName,
     handleCustomAccentChange,
+    handleCustomAccentDescriptionChange,
+    handleCustomAccentFlagChange,
     handleKeyDownAccent,
     isCreatingAccent: createAccentMutation.isPending,
     isErrorAccents,

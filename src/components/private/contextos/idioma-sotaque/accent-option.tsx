@@ -51,11 +51,7 @@ export default function AccentOption({
           </AccordionTrigger>
 
           <AccordionContent>
-            {accent.description ? (
-              <p className="font-sans text-xs text-zinc-600 leading-relaxed dark:text-zinc-300">
-                {accent.description}
-              </p>
-            ) : null}
+            <p>{accent.description}</p>
           </AccordionContent>
         </AccordionItem>
       </Accordion>
