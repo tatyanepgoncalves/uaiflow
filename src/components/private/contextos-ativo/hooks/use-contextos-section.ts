@@ -39,7 +39,6 @@ export default function useContextosSection({
         context.language.name,
         context.language.accent?.name,
         ...context.interests,
-        ...context.difficultyNotes,
       ]
       const matchesSearch =
         !search ||

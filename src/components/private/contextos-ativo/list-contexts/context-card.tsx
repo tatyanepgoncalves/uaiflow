@@ -3,7 +3,7 @@
 import { Check } from 'lucide-react'
 import { useCallback } from 'react'
 import { cn } from '@/lib/utils'
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 import ContextDetails from './context-details'
 import ContextFooter from './context-footer'
 import ContextStatus from './context-status'
@@ -101,15 +101,6 @@ export default function ContextCard({
             </span>
           ))}
         </div>
-      )}
-
-      {context.difficultyNotes.length > 0 && (
-        <p className="mt-3 text-muted-foreground text-xs">
-          <span className="font-medium text-foreground">
-            Pontos de atenção:{' '}
-          </span>
-          {context.difficultyNotes.join(' · ')}
-        </p>
       )}
 
       <ContextFooter context={context} />

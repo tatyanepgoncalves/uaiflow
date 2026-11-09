@@ -1,5 +1,5 @@
 import { FlaskConical, Layers3 } from 'lucide-react'
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 
 export default function ContextDetails({ context }: { context: UserContext }) {
   if (!context.isActive) {

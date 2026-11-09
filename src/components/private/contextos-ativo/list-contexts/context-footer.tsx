@@ -1,7 +1,7 @@
 import { ArrowRight, CirclePlay } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 
 export default function ContextFooter({ context }: { context: UserContext }) {
   if (!context.isActive) {
@@ -18,7 +18,7 @@ export default function ContextFooter({ context }: { context: UserContext }) {
     <footer className="mt-auto flex gap-2 pt-5">
       <Button
         className="min-w-0 flex-1 rounded-xl"
-        render={<Link href="/pratica-ativa" />}
+        render={<Link href="/central-de-aprendizado" />}
       >
         Praticar agora
         <ArrowRight aria-hidden="true" className="size-4" />

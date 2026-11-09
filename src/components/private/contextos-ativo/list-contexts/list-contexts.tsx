@@ -1,4 +1,4 @@
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 import ContextCard from './context-card'
 
 interface ListContextsProps {
