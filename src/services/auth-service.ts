@@ -25,7 +25,8 @@ export async function setToken(token: string) {
 
 // Busca informações do usuário logado
 export async function getUser(): Promise<User | null> {
-  const token = await getToken()
+ try {
+   const token = await getToken()
 
   if (!token) {
     return null
@@ -40,6 +41,10 @@ export async function getUser(): Promise<User | null> {
   const result = response.data?.user || response.data
 
   return result
+ } catch (error) {
+   console.error('Erro ao buscar informações do usuário:', error)
+   return null
+ }
 }
 
 // Remove o token
