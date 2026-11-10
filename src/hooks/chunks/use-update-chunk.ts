@@ -5,7 +5,7 @@ import { toast } from '@/components/ui/toast'
 import {
   type UpdateChunkBySlugInput,
   updateChunkBySlugSchema,
-} from '@/schemas/chunks/update-chunk-by-slug-schema'
+} from '@/schemas/user-contexto/chunks/update-chunk-by-slug-schema'
 import { updateChunkBySlug } from '@/services/chunks-service'
 
 export default function useUpdateChunk(slug: string) {

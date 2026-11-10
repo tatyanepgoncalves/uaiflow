@@ -16,10 +16,20 @@ import ListObjectives from './list-objectives'
 import LoadingObjectives from './loading-objectives'
 
 interface ListaFilterProps {
+  editingDescription: string
+  editingId: string | null
   filterType: 'GOAL' | 'DIFFICULTY' | undefined
+  handleDelete: (id: string) => void
+  handleSaveEdit: (id: string) => void
+  handleStartEdit: (obj: Objectives) => void
+  handleToggleStatus: (id: string, status: string) => void
+  isDeleting: boolean
   isErrorObjectives: boolean
   isLoadingObjectives: boolean
+  isUpdating: boolean
   objectives: Objectives[]
+  setEditingDescription: (description: string) => void
+  setEditingId: (id: string | null) => void
   setFilterType: (type: 'GOAL' | 'DIFFICULTY' | undefined) => void
 }
 
@@ -29,6 +39,16 @@ export default function ListaFilter({
   isErrorObjectives,
   isLoadingObjectives,
   objectives,
+  editingId,
+  handleDelete,
+  handleStartEdit,
+  handleToggleStatus,
+  isDeleting,
+  isUpdating,
+  handleSaveEdit,
+  setEditingDescription,
+  setEditingId,
+  editingDescription,
 }: ListaFilterProps) {
   const handleShowAll = useCallback(
     () => setFilterType(undefined),
@@ -42,6 +62,9 @@ export default function ListaFilter({
     () => setFilterType('DIFFICULTY'),
     [setFilterType]
   )
+  const filteredObjectives = filterType
+    ? objectives.filter((objective) => objective.type === filterType)
+    : objectives
 
   return (
     <Accordion>
@@ -101,12 +124,32 @@ export default function ListaFilter({
             {isErrorObjectives ? <ErrorObjectives /> : null}
 
             {!(isLoadingObjectives || isErrorObjectives) &&
+            filteredObjectives.length === 0 &&
             objectives.length === 0 ? (
               <EmptyObjectives />
             ) : null}
             {!(isLoadingObjectives || isErrorObjectives) &&
+            filteredObjectives.length === 0 &&
             objectives.length > 0 ? (
-              <ListObjectives objectives={objectives} />
+              <div className="rounded-3xl border border-border border-dashed bg-card p-8 py-12 text-center text-muted-foreground">
+                Nenhum registro encontrado para este filtro.
+              </div>
+            ) : null}
+            {!(isLoadingObjectives || isErrorObjectives) &&
+            filteredObjectives.length > 0 ? (
+              <ListObjectives
+                editingDescription={editingDescription}
+                editingId={editingId}
+                handleDelete={handleDelete}
+                handleSaveEdit={handleSaveEdit}
+                handleStartEdit={handleStartEdit}
+                handleToggleStatus={handleToggleStatus}
+                isDeleting={isDeleting}
+                isUpdating={isUpdating}
+                objectives={filteredObjectives}
+                setEditingDescription={setEditingDescription}
+                setEditingId={setEditingId}
+              />
             ) : null}
           </div>
         </AccordionContent>

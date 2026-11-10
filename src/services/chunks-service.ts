@@ -1,6 +1,6 @@
 import { api } from '@/lib/axios'
-import type { GetChunksFilter } from '@/schemas/chunks/get-chunks-schema'
-import type { UpdateChunkBySlugInput } from '@/schemas/chunks/update-chunk-by-slug-schema'
+import type { GetChunksFilter } from '@/schemas/user-contexto/chunks/get-chunks-schema'
+import type { UpdateChunkBySlugInput } from '@/schemas/user-contexto/chunks/update-chunk-by-slug-schema'
 import type { Chunks } from '@/types/chunks'
 import { getToken } from './auth-service'
 

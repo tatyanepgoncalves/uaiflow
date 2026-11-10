@@ -3,7 +3,8 @@ import { api } from '@/lib/axios'
 import type {
   CreateUserObjectivesBody,
   ListUserObjectivesFilters,
-} from '@/schemas/user-objectives-schema' // Ou o caminho correspondente do schema zod no front
+  UpdateUserObjectiveBody,
+} from '@/schemas/user-objectives-schema'
 import { getToken } from './auth-service'
 
 export async function getUserObjectives(
@@ -19,7 +20,7 @@ export async function getUserObjectives(
   const cleanedParams = filters
     ? Object.fromEntries(
         Object.entries(filters).filter(
-          ([_, value]) => value !== undefined && value !== ''
+          ([_, value]) => value !== undefined
         )
       )
     : {}
@@ -36,26 +37,27 @@ export async function getUserObjectives(
 
 export async function listUserObjectives(
   userContextId: string,
-  type?: 'GOAL' | 'DIFFICULTY',
-  status?: 'ACTIVE' | 'RESOLVED' | 'ARCHIVED'
+  filters?: ListUserObjectivesFilters,
 ) {
   const token = await getToken()
   if (!token) {
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const params = new URLSearchParams()
-  if (type) {
-    params.append('type', type)
-  }
-  if (status) {
-    params.append('status', status)
-  }
+  // Limpa filtros vazios ou indefinidos para não poluir a URL de requisição
+    const cleanedParams = filters
+      ? Object.fromEntries(
+          Object.entries(filters).filter(
+            ([_, value]) => value !== undefined
+          )
+        )
+      : {}
 
-  const response = await api.get(
-    `/user-objectives/${userContextId}?${params.toString()}`,
+
+  const response = await api.get(`/user-objectives/${userContextId}`,
     {
       headers: { Authorization: `Bearer ${token}` },
+      params: Object.keys(cleanedParams).length > 0 ? cleanedParams : undefined
     }
   )
 
@@ -74,6 +76,39 @@ export async function createUserObjective(
   }
 
   const response = await api.post(`/user-objectives/${userContextId}`, data, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+
+  const { message, objective } = response.data
+
+  return { message, objective }
+}
+
+export async function updateUserObjective(
+  id: string,
+  data: UpdateUserObjectiveBody
+) {
+  const token = await getToken()
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.patch(`/user-objectives/${id}`, data, {
+    headers: { Authorization: `Bearer ${token}` },
+  })
+
+  const { message, objective } = response.data
+
+  return { message, objective }
+}
+
+export async function deleteUserObjective(id: string) {
+  const token = await getToken()
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.delete(`/user-objectives/${id}`, {
     headers: { Authorization: `Bearer ${token}` },
   })
 

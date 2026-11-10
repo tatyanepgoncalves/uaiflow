@@ -8,16 +8,24 @@ export const userObjectiveStatusEnum = z.enum([
 ])
 
 export const listUserObjectiveSchema = z.object({
-  status: userObjectiveTypeEnum,
-  type: userObjectiveTypeEnum,
+  status: userObjectiveStatusEnum.optional(),
+  type: userObjectiveTypeEnum.optional(),
 })
 
 export type ListUserObjectivesFilters = z.infer<typeof listUserObjectiveSchema>
 
 export const createUserObjectiveSchema = z.object({
-  description: z.string().min(2).trim(),
+  description: z.string().min(2),
+  title: z.string().min(2),
   status: userObjectiveStatusEnum.default('ACTIVE'),
   type: userObjectiveTypeEnum,
 })
 
 export type CreateUserObjectivesBody = z.infer<typeof createUserObjectiveSchema>
+
+export const updateUserObjectiveSchema = z.object({
+  description: z.string().min(2).trim(),
+  status: userObjectiveStatusEnum,
+}).partial()
+
+export type UpdateUserObjectiveBody = z.infer<typeof updateUserObjectiveSchema>

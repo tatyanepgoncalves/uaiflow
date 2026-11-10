@@ -3,23 +3,29 @@ import { useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
+import { Input } from '@/components/ui/input'
 
 interface MetaFormProps {
   description: string
   handleSubmit: (e: React.FormEvent) => void
   isCreating: boolean
   setDescription: (description: string) => void
+  setTitle: (title: string) => void
   setType: (type: 'GOAL' | 'DIFFICULTY') => void
   type: 'GOAL' | 'DIFFICULTY'
+  title: string
 }
 
 export default function MetaForm({
   description,
+  title,
+  
   type,
   handleSubmit,
   setType,
   setDescription,
   isCreating,
+  setTitle
 }: MetaFormProps) {
   const handleSelectGoal = useCallback(() => setType('GOAL'), [setType])
   const handleSelectDifficulty = useCallback(
@@ -30,6 +36,11 @@ export default function MetaForm({
     (e: React.ChangeEvent<HTMLTextAreaElement>) =>
       setDescription(e.target.value),
     [setDescription]
+  )
+  const handleTitleChange = useCallback(
+    (e: React.ChangeEvent<HTMLInputElement>) =>
+      setTitle(e.target.value),
+    [setTitle]
   )
 
   return (
@@ -66,6 +77,14 @@ export default function MetaForm({
           <AlertCircle className="mr-2 size-4" /> Dificuldade
         </Button>
       </div>
+
+      <Input className='min-w-28 border-input bg-surface-container-lowest p-4 text-sm focus-visible:ring-1 focus-visible:ring-ring' onChange={handleTitleChange} 
+      required
+      value={title}
+        placeholder={
+          type === "GOAL" ? "Título do objetivo..." : "Título da dificuldade..."
+        }
+      />
 
       <Textarea
         className="min-h-28 rounded-2xl border-input bg-surface-container-lowest p-4 text-foreground text-sm focus-visible:ring-1 focus-visible:ring-ring"

@@ -33,7 +33,6 @@ export async function getAccentsByLanguage(id: string): Promise<AccentItem[]> {
   return accents
 }
 
-// POST /accents (Caso o utilizador crie um sotaque customizado)
 export async function createAccent(data: CreateAccentsBody) {
   const token = await getToken()
 

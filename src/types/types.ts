@@ -8,7 +8,7 @@ export interface Language {
 }
 
 export interface Accent {
-  description: string
+  description: string[]
   flag: string
   id: string
   name: string

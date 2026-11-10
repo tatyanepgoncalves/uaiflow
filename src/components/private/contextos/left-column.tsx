@@ -57,11 +57,28 @@ export default function LeftColumn({ flow }: { flow: UserContextFlow }) {
         <SotaqueFoco
           addCustomAccent={flow.accentFlow.addCustomAccent}
           availableAccents={flow.accentFlow.availableAccents}
+          customAccentDescription={flow.accentFlow.customAccentDescription}
+          customAccentFlag={flow.accentFlow.customAccentFlag}
           customAccentName={flow.accentFlow.customAccentName}
           handleBackTab={flow.handleBackTab}
+          handleBackTab={flow.handleBackTab}
           handleCustomAccentChange={flow.accentFlow.handleCustomAccentChange}
+          handleCustomAccentChange={flow.accentFlow.handleCustomAccentChange}
+          handleCustomAccentDescriptionChange={
+            flow.accentFlow.handleCustomAccentDescriptionChange
+          }
+          handleCustomAccentDescriptionChange={
+            flow.accentFlow.handleCustomAccentDescriptionChange
+          }
+          handleCustomAccentFlagChange={
+            flow.accentFlow.handleCustomAccentFlagChange
+          }
+          handleCustomAccentFlagChange={
+            flow.accentFlow.handleCustomAccentFlagChange
+          }
           handleKeyDownAccent={flow.accentFlow.handleKeyDownAccent}
           handleNextTab={flow.handleNextTab}
+          isCreatingAccent={flow.accentFlow.isCreatingAccent}
           isErrorAccents={flow.accentFlow.isErrorAccents}
           isLastTab={flow.isLastTab}
           isLoadingAccents={flow.accentFlow.isLoadingAccents}
