@@ -1,5 +1,4 @@
 import type { Sentences } from './sentences'
-import type { Language } from './types'
 import type { CEFRLevel } from './uaiFlow'
 
 export interface Chunks {
@@ -13,8 +12,8 @@ export interface Chunks {
   expression: string
   id: string
   isSeparable: boolean
-  language: Language
-  meaning: string
+  language: LanguageChunk
+  meaning: string[]
   microCollocations: MicroCollocations[] | null
   sentences: Sentences[] | null
   slug: string
@@ -23,6 +22,19 @@ export interface Chunks {
   updatedAt: string | null
   usageContext: string | null
   visuospatialAnchor: string | null
+}
+
+export interface LanguageChunk {
+  accent: AccentChunk
+  code: string
+  id: string
+  name: string
+}
+
+export interface AccentChunk {
+  flag: string
+  id: string
+  name: string
 }
 
 interface MicroCollocations {

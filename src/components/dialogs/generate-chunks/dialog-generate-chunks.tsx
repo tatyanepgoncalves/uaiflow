@@ -120,9 +120,9 @@ export default function GenerateAiChunksDialog({
               {...register('quantity', { valueAsNumber: true })}
               className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-purple-900/50 dark:bg-[#120b24] dark:text-white"
             />
-            {errors.quantity && (
+            {errors.quantity ? (
               <p className="text-red-500 text-xs">{errors.quantity.message}</p>
-            )}
+            ) : null}
           </div>
 
           {/* Níveis CEFR */}
@@ -149,11 +149,11 @@ export default function GenerateAiChunksDialog({
                 )
               })}
             </div>
-            {errors.cefrLevels && (
+            {errors.cefrLevels ? (
               <p className="text-red-500 text-xs">
                 {errors.cefrLevels.message}
               </p>
-            )}
+            ) : null}
           </div>
 
           {/* Tipos de Chunks (Opcional) */}
@@ -240,9 +240,9 @@ export default function GenerateAiChunksDialog({
                 </motion.div>
               ))}
             </div>
-            {errors.topics && (
+            {errors.topics ? (
               <p className="text-red-500 text-xs">{errors.topics.message}</p>
-            )}
+            ) : null}
           </div>
 
           {/* Botões de Ação */}

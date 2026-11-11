@@ -11,24 +11,26 @@ function getCefrLevel(level: string | null): ChunkPracticeItem['cefrLevel'] {
 }
 
 interface UseCloudChunksProps {
-  userContextId: string | null
+  userContextSlug: string | null
 }
 
-export default function useCloudChunks({ userContextId }: UseCloudChunksProps) {
+export default function useCloudChunks({
+  userContextSlug,
+}: UseCloudChunksProps) {
   const {
     data: chunksCloud,
     isError: isErrorChunksCloud,
     isLoading: isLoadingChunksCloud,
   } = useQuery({
-    enabled: !!userContextId,
+    enabled: !!userContextSlug,
     queryFn: () => {
-      if (!userContextId) {
-        throw new Error('User context ID is required')
+      if (!userContextSlug) {
+        throw new Error('O slug do contexto do usuário é obrigatório')
       }
 
-      return getOrCreateChunks(userContextId)
+      return getOrCreateChunks(userContextSlug)
     },
-    queryKey: ['daily-chunks', userContextId],
+    queryKey: ['daily-chunks', userContextSlug],
   })
 
   // A camada de serviço normaliza e valida o slug antes de expor a nuvem.
