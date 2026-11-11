@@ -86,7 +86,9 @@ Crie um arquivo `.env.local` na raiz do projeto:
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:3333
-
+COOKIE_NAME=ADD_COOKIE_NAME
+COOKIE_STATUS=ADD_COOKIE_STATUS
+NODE_ENV="production"
 ```
 
 ### 3. Executar o Servidor de Desenvolvimento
