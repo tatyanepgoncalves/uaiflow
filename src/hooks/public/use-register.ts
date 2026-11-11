@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
+import type z from 'zod'
 import { toast } from '@/components/ui/toast'
 import { useAuth } from '@/context/auth-context'
 import {
@@ -13,11 +14,12 @@ export default function useRegister() {
   const router = useRouter()
   const { login } = useAuth()
 
-  const form = useForm<RegisterFormData>({
+  const form = useForm<z.input<typeof registerSchema>, RegisterFormData>({
     defaultValues: {
       confirmPassword: '',
       email: '',
       name: '',
+      nativeLanguage: 'Português',
       password: '',
       professionArea: '',
     },
@@ -62,7 +64,7 @@ export default function useRegister() {
       })
 
       form.reset()
-      router.push('/cadastrar-contexto')
+      router.push('/contexto')
 
       // biome-ignore lint/suspicious/noExplicitAny: it's necessary
     } catch (error: any) {

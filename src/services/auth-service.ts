@@ -25,7 +25,8 @@ export async function setToken(token: string) {
 
 // Busca informações do usuário logado
 export async function getUser(): Promise<User | null> {
-  const token = await getToken()
+ try {
+   const token = await getToken()
 
   if (!token) {
     return null
@@ -37,9 +38,13 @@ export async function getUser(): Promise<User | null> {
     },
   })
 
-  const result = response.data?.user
+  const result = response.data?.user || response.data
 
   return result
+ } catch (error) {
+   console.error('Erro ao buscar informações do usuário:', error)
+   return null
+ }
 }
 
 // Remove o token
@@ -72,7 +77,7 @@ export async function registerUser(data: RegisterFormData) {
 export async function loginUser(data: LoginFormData) {
   try {
     const response = await api.post('/session', data)
-    const { user, token, message } = response.data
+    const { user, token, message, error } = response.data
 
     if (!(user && token)) {
       throw new Error('Resposta ou token inválido do servidor.')
@@ -80,7 +85,7 @@ export async function loginUser(data: LoginFormData) {
 
     await setToken(token)
 
-    return { message, success: true, token, user }
+    return { error, message, success: true, token, user }
   } catch (error) {
     if (isAxiosError(error)) {
       const apiMessage =

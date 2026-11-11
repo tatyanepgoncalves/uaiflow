@@ -9,14 +9,16 @@ export default function LogoutButton() {
 
   return (
     <Button
-      className="w-full justify-start gap-2"
+      className="h-10 w-full justify-start gap-2 dark:bg-transparent"
       disabled={isLoggingOut}
       onClick={handleLogout}
       type="button"
       variant="destructive"
     >
       <LogOut />
-      <span className="group-data-[collapsible=icon]:sr-only">Sair</span>
+      <span className="font-semibold group-data-[collapsible=icon]:sr-only">
+        Sair da conta
+      </span>
     </Button>
   )
 }

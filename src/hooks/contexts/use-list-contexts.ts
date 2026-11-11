@@ -8,7 +8,7 @@ interface UseListContextsProps {
 export default function useListContexts({ contexts }: UseListContextsProps) {
   const [nameLanguage, setNameLanguage] = useState<string>('')
   const [slugLanguage, setSlugLanguage] = useState<string>('')
-  const [isActive, setIsActive] = useState<string | boolean | null>(null)
+  const [isActive, setIsActive] = useState<boolean | null>(null)
 
   const listContexts = Array.isArray(contexts) ? contexts : []
 

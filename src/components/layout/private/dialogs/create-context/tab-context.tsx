@@ -1,13 +1,12 @@
 'use client'
 
-import DificuldadesTab from '@/components/private/contexto/dificuldades/dificuldades-tab'
-import HobbiesInteresses from '@/components/private/contexto/hobbies-interesses/hobbies-interesses'
-import Languages from '@/components/private/contexto/idioma/languages'
-import SotaqueFoco from '@/components/private/contexto/idioma-sotaque/idioma-sotaque'
-import MetasAprendizagem from '@/components/private/contexto/metas-aprendizagem/metas-aprendizagem'
-import NivelCefr from '@/components/private/contexto/nivel-cefr/nivel-cefr'
-import TemasConteudos from '@/components/private/contexto/temas-conteudos/temas-conteudos'
-import useUserContext from '@/components/private/contexto/use-user-context'
+import HobbiesInteresses from '@/components/private/contextos/hobbies-interesses/hobbies-interesses'
+import SotaqueFoco from '@/components/private/contextos/idioma-sotaque/idioma-sotaque'
+import Languages from '@/components/private/contextos/languages/languages'
+import MetasAprendizagem from '@/components/private/contextos/metas-aprendizagem/metas-aprendizagem'
+import NivelCefr from '@/components/private/contextos/nivel-cefr/nivel-cefr'
+import TemasConteudos from '@/components/private/contextos/temas-conteudos/temas-conteudos'
+import useUserContext from '@/components/private/contextos/use-user-context'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 export default function TabContext() {
@@ -25,9 +24,6 @@ export default function TabContext() {
         <TabsTrigger value="idiomas">Idiomas</TabsTrigger>
         <TabsTrigger disabled={!flow.handleNextTab} value="sotaque-foco">
           Sotaque & Foco
-        </TabsTrigger>
-        <TabsTrigger disabled={!flow.handleNextTab} value="dificuldades">
-          Dificuldades
         </TabsTrigger>
         <TabsTrigger disabled={!flow.handleNextTab} value="temas-conteudos">
           Temas & Conteúdos
@@ -53,6 +49,7 @@ export default function TabContext() {
           handleCustomNameChange={flow.languageFlow.handleCustomNameChange}
           handleKeyDownLanguage={flow.languageFlow.handleKeyDownLanguage}
           handleNextTab={flow.handleNextTab}
+          isLastTab={flow.isLastTab}
           isNextDisabled={flow.isNextDisabled}
           languages={flow.languageFlow.languages}
           selectedLanguageCode={flow.languageFlow.selectedLanguageCode}
@@ -64,40 +61,30 @@ export default function TabContext() {
         <SotaqueFoco
           addCustomAccent={flow.accentFlow.addCustomAccent}
           availableAccents={flow.accentFlow.availableAccents}
+          customAccentDescription={flow.accentFlow.customAccentDescription}
+          customAccentFlag={flow.accentFlow.customAccentFlag}
           customAccentName={flow.accentFlow.customAccentName}
           handleBackTab={flow.handleBackTab}
           handleCustomAccentChange={flow.accentFlow.handleCustomAccentChange}
+          handleCustomAccentDescriptionChange={
+            flow.accentFlow.handleCustomAccentDescriptionChange
+          }
+          handleCustomAccentFlagChange={
+            flow.accentFlow.handleCustomAccentFlagChange
+          }
           handleKeyDownAccent={flow.accentFlow.handleKeyDownAccent}
           handleNextTab={flow.handleNextTab}
-          isFirstTab={flow.isFirstTab}
+          isCreatingAccent={flow.accentFlow.isCreatingAccent}
+          isErrorAccents={flow.accentFlow.isErrorAccents}
           isLastTab={flow.isLastTab}
+          isLoadingAccents={flow.accentFlow.isLoadingAccents}
           isNextDisabled={flow.isNextDisabled}
           selectedAccent={flow.accentFlow.selectedAccent}
           selectedLanguageName={
             flow.languageFlow.selectedLanguage?.name || 'Idioma selecionado'
           }
           toggleAccent={flow.accentFlow.toggleAccent}
-        />
-      </TabsContent>
-
-      <TabsContent className="px-2" value="dificuldades">
-        <DificuldadesTab
-          addCustomDifficulty={flow.difficultiesFlow.addCustomDifficulty}
-          allDifficulties={flow.difficultiesFlow.allDifficulties}
-          customDifficulty={flow.difficultiesFlow.customDifficulty}
-          handleBackTab={flow.handleBackTab}
-          handleCustomDifficultyChange={
-            flow.difficultiesFlow.handleCustomDifficultyChange
-          }
-          handleKeyDownDifficulty={
-            flow.difficultiesFlow.handleKeyDownDifficulty
-          }
-          handleNextTab={flow.handleNextTab}
-          isFirstTab={flow.isFirstTab}
-          isLastTab={flow.isLastTab}
-          isNextDisabled={flow.isNextDisabled}
-          selectedDifficulties={flow.difficultiesFlow.selectedDifficulties}
-          toggleDifficulty={flow.difficultiesFlow.toggleDifficulty}
+          
         />
       </TabsContent>
 
@@ -111,7 +98,6 @@ export default function TabContext() {
           handleCustomTopicChange={flow.topicsFlow.handleCustomTopicChange}
           handleKeyDown={flow.topicsFlow.handleKeyDown}
           handleNextTab={flow.handleNextTab}
-          isFirstTab={flow.isFirstTab}
           isLastTab={flow.isLastTab}
           isNextDisabled={flow.isNextDisabled}
           toggleTopic={flow.topicsFlow.toggleTopic}
@@ -148,26 +134,7 @@ export default function TabContext() {
       </TabsContent>
 
       <TabsContent className="px-2" value="metas-aprendizagem">
-        <MetasAprendizagem
-          customGoal={flow.goalsFlow.customGoal}
-          dailyGoalChunks={flow.goalsFlow.dailyGoalChunks}
-          handleAddCustomGoal={flow.goalsFlow.handleAddCustomGoal}
-          handleBackTab={flow.handleBackTab}
-          handleDecreaseGoal={flow.goalsFlow.handleDecreaseGoal}
-          handleIncreaseGoal={flow.goalsFlow.handleIncreaseGoal}
-          handleKeyDownGoal={flow.goalsFlow.handleKeyDownGoal}
-          handleNextTab={flow.handleNextTab}
-          handleRemoveGoal={flow.goalsFlow.handleRemoveGoal}
-          handleSelectPresetGoal={flow.goalsFlow.handleSelectPresetGoal}
-          isFirstTab={flow.isFirstTab}
-          isLastTab={flow.isLastTab}
-          isNextDisabled={flow.isNextDisabled}
-          isSubmitting={flow.isSubmitting}
-          presetGoals={flow.goalsFlow.presetGoals}
-          selectedGoals={flow.goalsFlow.selectedGoals}
-          setCustomGoal={flow.goalsFlow.setCustomGoal}
-          toggleGoal={flow.goalsFlow.toggleGoal}
-        />
+        <MetasAprendizagem flow={flow} />
       </TabsContent>
     </Tabs>
   )

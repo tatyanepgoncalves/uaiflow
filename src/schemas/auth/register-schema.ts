@@ -11,8 +11,16 @@ export const registerSchema = z
       .string()
       .min(2, 'O nome deve ter no mínimo 2 caracteres')
       .max(100, 'O nome deve ter no máximo 100 caracteres'),
+    nativeLanguage: z
+      .string()
+      .min(2, 'O idioma nativo deve ter no mínimo 2 caracteres')
+      .max(100, 'O idioma nativo deve ter no máximo 100 caracteres')
+      .default('Português'),
     password: z.string().min(8, 'A senha deve ter no mínimo 8 caracteres'),
-    professionArea: z.union([z.string().min(2), z.array(z.string().min(2))]),
+    professionArea: z.union([
+      z.string().min(1, 'Selecione ou informe a área de atuação'),
+      z.array(z.string()).min(1, 'Selecione ao menos uma área de atuação'),
+    ]),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'As senhas não coincidem',

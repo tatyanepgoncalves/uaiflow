@@ -11,7 +11,8 @@ const badgeVariants = cva(
     },
     variants: {
       variant: {
-        default: 'bg-primary text-primary-foreground [a]:hover:bg-primary/80',
+        default:
+          'bg-primary text-primary-foreground [a]:hover:bg-primary-hover',
         destructive:
           'bg-destructive/10 text-destructive focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 [a]:hover:bg-destructive/20',
         ghost:
@@ -21,6 +22,14 @@ const badgeVariants = cva(
           'border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground',
         secondary:
           'bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80',
+        success:
+          'bg-success text-success-foreground focus-visible:ring-success/20 dark:focus-visible:ring-success/40 [a]:hover:bg-success/90',
+        tertiary:
+          'border bg-[#B892FF]/30 px-2.5 py-1 text-[#4A228B] dark:border-[#6E44FF]/30 dark:bg-[#301B6B] dark:text-[#CABEFF]',
+        vibrant:
+          'bg-pink-glow text-pink-glow-foreground focus-visible:ring-pink-glow/20 dark:focus-visible:ring-pink-glow/40 [a]:hover:bg-pink-glow/90',
+        warning:
+          'bg-warning text-warning-foreground focus-visible:ring-warning/20 dark:focus-visible:ring-warning/40 [a]:hover:bg-warning/90',
       },
     },
   }

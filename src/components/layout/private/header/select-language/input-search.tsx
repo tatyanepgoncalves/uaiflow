@@ -10,11 +10,11 @@ export default function InputSearch({
   searchTerm,
 }: InputSearchProps) {
   return (
-    <div className="p-2 pb-1">
-      <div className="flex items-center rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5">
-        <Search className="mr-2 h-3.5 w-3.5 shrink-0 text-zinc-500" />
+    <div className="pb-2">
+      <div className="flex items-center rounded-xl border border-zinc-300 bg-zinc-100 px-3 py-2 transition-all dark:border-zinc-800 dark:bg-zinc-950/80">
+        <Search className="mr-2 h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
         <input
-          className="w-full bg-transparent text-white text-xs placeholder-zinc-500 focus:outline-none"
+          className="w-full bg-transparent text-xs text-zinc-900 placeholder-zinc-400 focus:outline-none dark:text-white dark:placeholder-zinc-500"
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Buscar idioma..."
           value={searchTerm}

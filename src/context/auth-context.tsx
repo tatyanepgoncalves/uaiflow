@@ -19,6 +19,7 @@ import type { User } from '@/types/user'
  * Contrato de dados e métodos expostos pelo AuthContext
  */
 interface AuthContextType {
+  clearSession: () => void
   loading: boolean
   login: (userData: User, token: string) => void
   logout: () => Promise<void>
@@ -126,6 +127,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [isProd]
   )
 
+  const clearSession = useCallback(() => {
+    destroyCookie(null, COOKIE_NAME, { path: '/' })
+    destroyCookie(null, COOKIE_STATUS, { path: '/' })
+    setUser(null)
+  }, [])
+
   /**
    * Finaliza a sessão do usuário, invalidando a sessão no servidor (Redis/Fastify)
    * e removendo as credenciais locais.
@@ -139,15 +146,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       throw new Error('Erro ao efetuar logout no servidor.')
     } finally {
       // Garante a remoção dos cookies locais em qualquer cenário
-      destroyCookie(null, COOKIE_NAME, { path: '/' })
-      destroyCookie(null, COOKIE_STATUS, { path: '/' })
-      setUser(null)
+      clearSession()
       setLoading(false)
 
       // Redireciona o leitor/usuário para a tela de login
       router.push('/')
     }
-  }, [router])
+  }, [clearSession, router])
 
   /**
    * Prevenção contra a gravação acidental de formulários por atalho (Ctrl+S / Cmd+S)
@@ -165,7 +170,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <AuthContext.Provider value={{ loading, login, logout, user }}>
+    <AuthContext.Provider
+      value={{ clearSession, loading, login, logout, user }}
+    >
       {children}
     </AuthContext.Provider>
   )

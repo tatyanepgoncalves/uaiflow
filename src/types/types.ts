@@ -1,21 +1,16 @@
 export interface Language {
+  accent: Accent
   code: string
+  id: string
+  name: string
+  totalChunks: number
+  totalSentences: number
+}
+
+export interface Accent {
+  description: string[]
   flag: string
   id: string
   name: string
-}
-
-export interface UserContext {
-  createdAt: string
-  dailyGoalChunks: number
-  difficultyNotes: string | null
-  id: string
-  interests: string[]
-  isActive: boolean
-  language: Language
-  learningGoals: string | null
-  name: string
-
-  professionArea: string[]
-  updatedAt: string | null
+  slug: string
 }

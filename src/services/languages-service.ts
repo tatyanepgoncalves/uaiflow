@@ -6,6 +6,7 @@ export interface LanguageItem {
   code: string
   id: string
   name: string
+  slug: string
 }
 
 export async function getLanguage(): Promise<LanguageItem[]> {

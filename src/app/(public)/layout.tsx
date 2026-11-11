@@ -1,5 +1,4 @@
-import FooterPublic from '@/components/layout/public/footer-public'
-import HeaderPublic from '@/components/layout/public/header-public'
+import PublicHeader from '@/components/layout/public/public-header'
 
 interface PublicLayoutProps {
   children: React.ReactNode
@@ -8,9 +7,10 @@ interface PublicLayoutProps {
 export default function PublicLayout({ children }: PublicLayoutProps) {
   return (
     <section>
-      <HeaderPublic />
-      <main>{children}</main>
-      <FooterPublic />
+      <PublicHeader />
+      <main className="flex w-full items-center justify-center">
+        {children}
+      </main>
     </section>
   )
 }

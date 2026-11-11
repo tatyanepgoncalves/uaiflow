@@ -3,6 +3,7 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
+import { usePathname } from 'next/navigation'
 
 function Tabs({
   className,
@@ -13,6 +14,7 @@ function Tabs({
     <TabsPrimitive.Root
       className={cn(
         'group/tabs flex gap-2 data-horizontal:flex-col',
+
         className
       )}
       data-orientation={orientation}
@@ -42,11 +44,18 @@ function TabsList({
   variant = 'default',
   ...props
 }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+  const pathname = usePathname()
+
+  const perfil = pathname === '/perfil'
+
   return (
     <TabsPrimitive.List
       className={cn(
         tabsListVariants({ variant }),
-        'flex w-full items-center justify-center rounded-xl border border-zinc-800 bg-zinc-950/60 py-4.5',
+        'flex w-full items-center justify-center rounded-lg border border-border/12py-4.5 dark:border-[#EAE6F8]/5',
+        perfil
+          ? 'bg-white dark:border-[#EAE6F8]/5 dark:bg-[#140D27]'
+          : 'bg-muted',
         className
       )}
       data-slot="tabs-list"
@@ -60,9 +69,9 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
       className={cn(
-        "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-4.5 font-medium text-xs text-zinc-400 transition-all hover:text-white focus-visible:border-ring focus-visible:outline-1 focus-visible:outline-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none dark:text-muted-foreground dark:hover:text-foreground [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "relative inline-flex h-[calc(100%-1px)] w-full flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-4.5 font-medium text-text-tertiary text-xs transition-all hover:text-foreground focus-visible:border-ring focus-visible:outline-1 focus-visible:outline-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         'group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent',
-        'data-active:bg-emerald-500 data-active:text-white data-active:shadow-emerald-500/20 data-active:shadow-md dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground',
+        'data-active:bg-primary data-active:text-border data-active:shadow-md data-active:shadow-primary/20 dark:text-[#B8AECD] dark:data-active:bg-[#6E44FF] dark:data-active:text-white',
         'after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-horizontal/tabs:after:-bottom-1.25 group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100',
         className
       )}

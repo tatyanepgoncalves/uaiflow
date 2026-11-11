@@ -1,7 +1,8 @@
 'use client'
 
-import { ChevronsUpDown, Globe } from 'lucide-react'
-import { useState } from 'react'
+import { ChevronDown, Plus } from 'lucide-react'
+import Link from 'next/link'
+import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Popover,
@@ -11,8 +12,8 @@ import {
 import { Separator } from '@/components/ui/separator'
 import useContexts from '@/hooks/contexts/use-contexts'
 import useListContexts from '@/hooks/contexts/use-list-contexts'
-import CreateContextModal from '../../dialogs/create-context/create-context-modal'
-import FooterSelect from './footer-select'
+import useModalContext from '@/hooks/contexts/use-modal-context'
+import { cn } from '@/lib/utils'
 import InputSearch from './input-search'
 import ListLanguage from './list-language'
 import LoadingUserContexts from './loading-user-contexts'
@@ -22,20 +23,49 @@ interface SelectLanguageProps {
 }
 
 export default function SelectLanguage({ userId }: SelectLanguageProps) {
-  const { userContexts, isLoadingUserContexts } = useContexts(userId)
+  const { userContexts, isErrorUserContexts, isLoadingUserContexts } =
+    useContexts(userId)
   const { listContexts } = useListContexts({ contexts: userContexts })
 
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [open, setOpen] = useState(false)
-  const [selectedContextId, setSelectedContextId] = useState<string>('')
-  const [searchTerm, setSearchTerm] = useState('')
+  const {
+    open,
+    setOpen,
+    selectedContextId,
+    setSelectedContextId,
+    searchTerm,
+    setSearchTerm,
+  } = useModalContext()
 
   // Contexto selecionado (ou o primeiro como padrão)
   const currentContext =
     listContexts.find((item) => item.id === selectedContextId) ||
+    listContexts.find((item) => item.isActive) ||
     listContexts[0]
 
-  // Filtro de idiomas
+  useEffect(() => {
+    if (isLoadingUserContexts || isErrorUserContexts) {
+      return
+    }
+
+    const selectedContextExists = listContexts.some(
+      (context) => context.id === selectedContextId
+    )
+    if (selectedContextExists) {
+      return
+    }
+
+    const defaultContext =
+      listContexts.find((context) => context.isActive) || listContexts[0]
+    setSelectedContextId(defaultContext?.id ?? null)
+  }, [
+    isLoadingUserContexts,
+    isErrorUserContexts,
+    listContexts,
+    selectedContextId,
+    setSelectedContextId,
+  ])
+
+  // Filtro de idiomas dinâmico pelo termo de busca
   const filteredContexts = listContexts.filter((item) =>
     item.language.name.toLowerCase().includes(searchTerm.toLowerCase())
   )
@@ -45,57 +75,87 @@ export default function SelectLanguage({ userId }: SelectLanguageProps) {
   }
 
   return (
-    <>
-      <Popover onOpenChange={setOpen} open={open}>
-        <PopoverTrigger
-          render={
-            <Button
-              aria-expanded={open}
-              className="h-10 w-42.5 justify-between border-zinc-800 bg-zinc-900 px-3 text-white transition-colors hover:bg-zinc-800 hover:text-white"
-              role="combobox"
-              variant="outline"
-            />
-          }
-        >
-          <div className="flex items-center gap-2 truncate font-medium text-xs">
-            {currentContext?.language?.code ? (
-              <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 font-bold text-[10px] text-emerald-400 uppercase">
-                {currentContext.language.code}
-              </span>
-            ) : (
-              <Globe className="h-4 w-4 shrink-0 text-zinc-400" />
-            )}
-            <span className="truncate">
-              {currentContext?.language?.name || 'Selecione'}
-            </span>
+    <Popover onOpenChange={setOpen} open={open}>
+      <PopoverTrigger
+        render={
+          <Button
+            aria-expanded={open}
+            className="flex h-10 items-center gap-2"
+            role="combobox"
+            type="button"
+            variant="popoverContext"
+          />
+        }
+      >
+        <span className="font-medium text-xs text-zinc-700 dark:text-zinc-400">
+          {currentContext?.language?.code || ''}
+        </span>
+        <span className="font-semibold text-xs text-zinc-900 tracking-[0.24px] dark:text-white">
+          {currentContext?.language?.name || ''}
+        </span>
+        <div className="hidden items-center justify-center rounded-sm border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-1.5 py-0.5 font-bold text-[#7A52FF] text-[11px] tracking-[0.44px] md:flex dark:text-[#CBB1FB]">
+          {currentContext?.goalLevel || ''}
+        </div>
+        <ChevronDown
+          className={cn(
+            'h-3.5 w-3.5 text-zinc-400 transition-transform duration-200',
+            open ? 'rotate-180' : ''
+          )}
+        />
+      </PopoverTrigger>
+
+      <PopoverContent
+        align="end"
+        className="z-50 w-70 rounded-2xl border border-zinc-200 bg-white p-3 text-zinc-900 shadow-2xl backdrop-blur-2xl md:w-80 dark:border-[#ab55f7]/20 dark:bg-[#15102a] dark:text-white"
+      >
+        {/* Cabeçalho */}
+        <div className="px-1">
+          <div className="flex items-center justify-between">
+            <h3 className="font-sans font-semibold text-xs text-zinc-900 tracking-[0.24px] dark:text-white">
+              Meus idiomas
+            </h3>
+            <div className="flex items-center justify-center rounded-full border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-2 py-0.5 font-bold text-[#7A52FF] text-[10px] tracking-[0.44px] dark:text-[#CBB1FB]">
+              {listContexts.filter((ctx) => ctx.isActive === true).length}{' '}
+              {listContexts.filter((ctx) => ctx.isActive === true).length === 1
+                ? 'ativo'
+                : 'ativos'}
+            </div>
           </div>
-          <ChevronsUpDown className="ml-2 h-3.5 w-3.5 shrink-0 opacity-50" />
-        </PopoverTrigger>
+          <p className="font-semibold text-[11px] text-zinc-500 tracking-[0.44px] dark:text-[#CABEFF]">
+            Progresso e trilhas isoladas
+          </p>
+        </div>
 
-        <PopoverContent align="end" className="w-60 space-y-2">
-          <InputSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+        <Separator className="my-2 bg-zinc-200 dark:bg-white/10" />
 
-          <Separator className="bg-zinc-700/40" />
+        {/* Input de Pesquisa integrado */}
+        <InputSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
 
+        <div className="py-2">
           <ListLanguage
             currentContext={currentContext}
             filteredContexts={filteredContexts}
-            selectedContextId={selectedContextId}
+            selectedContextId={selectedContextId ?? ''}
             setOpen={setOpen}
             setSelectedContextId={setSelectedContextId}
           />
+        </div>
 
-          <Separator className="bg-zinc-700/40" />
+        <Separator className="my-1 bg-zinc-200 dark:bg-white/10" />
 
-          <FooterSelect setIsModalOpen={setIsModalOpen} setOpen={setOpen} />
-        </PopoverContent>
-      </Popover>
-
-      <CreateContextModal
-        onOpenChange={setIsModalOpen}
-        open={isModalOpen}
-        userId={userId}
-      />
-    </>
+        {/* Ação de Adicionar / Incubadora */}
+        <Link
+          className="flex items-center gap-2.5 rounded-xl p-2 transition-colors hover:bg-zinc-100 dark:hover:bg-white/5"
+          href="/contexto"
+        >
+          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-500/20 text-[#7A52FF] dark:text-[#B892FF]">
+            <Plus className="h-4 w-4 shrink-0" />
+          </div>
+          <span className="font-semibold text-[#7A52FF] text-xs tracking-[0.24px] dark:text-[#B892FF]">
+            Adicionar ou Incubiar Novo Idioma
+          </span>
+        </Link>
+      </PopoverContent>
+    </Popover>
   )
 }

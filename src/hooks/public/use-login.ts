@@ -46,7 +46,7 @@ export default function useLogin() {
         login(userData, response.token)
         form.reset()
 
-        router.push('/central-de-chunks')
+        router.push('/dashboard')
 
         return response.message || `Bem-vindo(a) de volta, ${userData.name}!`
       })(),
