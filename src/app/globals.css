@@ -103,6 +103,7 @@
   --radius-3xl: 2.5rem;
   --radius-4xl: 3rem;
 
+  --breakpoint-2xl: 1500px;
   --breakpoint-3xl: 1800px;
 
   --shadow-avatar: var(--shadow-avatar);

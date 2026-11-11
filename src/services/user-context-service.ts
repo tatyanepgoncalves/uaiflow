@@ -35,14 +35,14 @@ export async function getUserContext(userId: string): Promise<UserContext[]> {
   return contexts
 }
 
-export async function getUserContextByIdDetails(userContextId: string) {
+export async function getUserContextBySlugDetails(userContextSlug: string) {
   const token = await getToken()
 
   if (!token) {
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const response = await api.get(`/context/${userContextId}`, {
+  const response = await api.get(`/context/${userContextSlug}`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },

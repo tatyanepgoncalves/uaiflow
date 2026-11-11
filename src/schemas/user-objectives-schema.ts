@@ -17,15 +17,17 @@ export type ListUserObjectivesFilters = z.infer<typeof listUserObjectiveSchema>
 export const createUserObjectiveSchema = z.object({
   description: z.string().min(2),
   title: z.string().min(2),
-  status: userObjectiveStatusEnum.default('ACTIVE'),
   type: userObjectiveTypeEnum,
 })
 
 export type CreateUserObjectivesBody = z.infer<typeof createUserObjectiveSchema>
 
-export const updateUserObjectiveSchema = z.object({
-  description: z.string().min(2).trim(),
-  status: userObjectiveStatusEnum,
-}).partial()
+export const updateUserObjectiveSchema = z
+  .object({
+    description: z.string().min(2).optional(),
+    status: userObjectiveStatusEnum,
+    title: z.string().min(2).optional(),
+  })
+  .partial()
 
 export type UpdateUserObjectiveBody = z.infer<typeof updateUserObjectiveSchema>

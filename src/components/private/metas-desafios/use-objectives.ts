@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { useUserObjectives } from './use-user-objectives'
 
 interface UseObjectivesProps {
-  userContextId: string
+  userContextSlug: string
 }
 
-export default function useObjectives({ userContextId }: UseObjectivesProps) {
+export default function useObjectives({ userContextSlug }: UseObjectivesProps) {
   const [filterType, setFilterType] = useState<
     'GOAL' | 'DIFFICULTY' | undefined
   >(undefined)
@@ -28,19 +28,17 @@ export default function useObjectives({ userContextId }: UseObjectivesProps) {
     isDeleting,
     isUpdating,
     updateObjective,
-  } = useUserObjectives({ userContextId })
+  } = useUserObjectives({ userContextSlug })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!(description.trim() && userContextId)) {
+    if (!(description.trim() && title.trim() && userContextSlug)) {
       return
     }
 
     await createObjective({
       description,
-      status: 'ACTIVE',
       title,
-      
       type,
     })
 
@@ -48,16 +46,24 @@ export default function useObjectives({ userContextId }: UseObjectivesProps) {
     setTitle('')
   }
 
-  const handleStartEdit = (obj: { id: string; description: string }) => {
+  const handleStartEdit = (obj: {
+    id: string
+    description: string
+    title: string
+  }) => {
     setEditingId(obj.id)
     setEditingDescription(obj.description)
+    setEditingTitle(obj.title)
   }
 
   const handleSaveEdit = async (id: string) => {
     if (!editingDescription.trim()) {
       return
     }
-    await updateObjective({ data: { description: editingDescription }, id })
+    await updateObjective({
+      data: { description: editingDescription, title: editingTitle },
+      id,
+    })
     setEditingId(null)
   }
 
@@ -73,10 +79,10 @@ export default function useObjectives({ userContextId }: UseObjectivesProps) {
   }
 
   return {
-    title, setTitle, editingTitle, setEditingTitle,
     description,
     editingDescription,
     editingId,
+    editingTitle,
     filterType,
     handleDelete,
     handleSaveEdit,
@@ -93,8 +99,11 @@ export default function useObjectives({ userContextId }: UseObjectivesProps) {
     setDescription,
     setEditingDescription,
     setEditingId,
+    setEditingTitle,
     setFilterType,
+    setTitle,
     setType,
+    title,
     type,
   }
 }

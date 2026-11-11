@@ -36,7 +36,7 @@ export async function getUserObjectives(
 }
 
 export async function listUserObjectives(
-  userContextId: string,
+  userContextSlug: string,
   filters?: ListUserObjectivesFilters,
 ) {
   const token = await getToken()
@@ -44,30 +44,27 @@ export async function listUserObjectives(
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  // Limpa filtros vazios ou indefinidos para não poluir a URL de requisição
-    const cleanedParams = filters
-      ? Object.fromEntries(
-          Object.entries(filters).filter(
-            ([_, value]) => value !== undefined
-          )
-        )
-      : {}
+  const cleanedParams = filters
+    ? Object.fromEntries(
+        Object.entries(filters).filter(([_, value]) => value !== undefined)
+      )
+    : {}
 
-
-  const response = await api.get(`/user-objectives/${userContextId}`,
-    {
-      headers: { Authorization: `Bearer ${token}` },
-      params: Object.keys(cleanedParams).length > 0 ? cleanedParams : undefined
-    }
-  )
+  // Envia o slug na URL para bater com a rota do backend
+  const response = await api.get(`/user-objectives/${userContextSlug}`, {
+    headers: { Authorization: `Bearer ${token}` },
+    params: Object.keys(cleanedParams).length > 0 ? cleanedParams : undefined,
+  })
 
   const { message, objectives } = response.data
+  
+  
 
   return { message, objectives }
 }
 
 export async function createUserObjective(
-  userContextId: string,
+  userContextSlug: string,
   data: CreateUserObjectivesBody
 ) {
   const token = await getToken()
@@ -75,7 +72,7 @@ export async function createUserObjective(
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const response = await api.post(`/user-objectives/${userContextId}`, data, {
+  const response = await api.post(`/user-objectives/${userContextSlug}`, data, {
     headers: { Authorization: `Bearer ${token}` },
   })
 

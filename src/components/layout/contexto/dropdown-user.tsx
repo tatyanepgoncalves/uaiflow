@@ -52,7 +52,7 @@ export default function DropdownUser() {
           </AvatarFallback>
         </Avatar>
 
-        <p className="truncate text-zinc-900 capitalize dark:text-zinc-100">
+        <p className="truncate text-zinc-900 capitalize max-sm:w-20 dark:text-zinc-100">
           {user?.name}
         </p>
       </DropdownMenuTrigger>

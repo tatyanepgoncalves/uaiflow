@@ -6,7 +6,7 @@ interface MetaHeaderProps {
 
 export default function MetaHeader({ selectedContext }: MetaHeaderProps) {
   return (
-    <header className="space-y-3 text-center">
+    <header className="w-full space-y-3 text-center">
       <span className="inline-flex items-center rounded-full border border-[#b892ff]/25 bg-[#f7f1ff] px-3 py-1 font-semibold text-[#552f97] text-xs dark:bg-[#1f173d] dark:text-[#c7b5ff]">
         Contexto criado
       </span>

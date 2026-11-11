@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
 import { toast } from '@/components/ui/toast'
 import type {
   CreateUserObjectivesBody,
@@ -10,31 +11,35 @@ import {
   listUserObjectives,
   updateUserObjective,
 } from '@/services/objectives-service'
-import { useState } from 'react'
 
 interface UseUserObjectivesProps {
-  userContextId: string
+  userContextSlug: string
 }
 
-export function useUserObjectives({
-  userContextId,
-}: UseUserObjectivesProps) {
+export function useUserObjectives({ userContextSlug }: UseUserObjectivesProps) {
   const queryClient = useQueryClient()
 
-  const [type, setType] = useState<'GOAL' | 'DIFFICULTY'| undefined>(undefined)
-  const [status, setStatus] = useState<'ACTIVE' | 'RESOLVED' | 'ARCHIVED' | undefined>(undefined)
+  const [type, setType] = useState<'GOAL' | 'DIFFICULTY' | undefined>(undefined)
+  const [status, setStatus] = useState<
+    'ACTIVE' | 'RESOLVED' | 'ARCHIVED' | undefined
+  >(undefined)
 
   // Lista dificuldades/objetivos
-  const { data: objectivesData, isLoading, isError, refetch } = useQuery({
-    enabled: !!userContextId,
-    queryFn: () => listUserObjectives(userContextId),
-    queryKey: ['user-objectives', userContextId, type, status],
+  const {
+    data: objectivesData,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
+    enabled: !!userContextSlug,
+    queryFn: () => listUserObjectives(userContextSlug),
+    queryKey: ['user-objectives', userContextSlug, type, status],
   })
 
   // Cria nova dificuldade/objetivo
   const createMutation = useMutation({
     mutationFn: (newObjective: CreateUserObjectivesBody) =>
-      createUserObjective(userContextId, newObjective),
+      createUserObjective(userContextSlug, newObjective),
     onError: (error: unknown) => {
       const message =
         error instanceof Error ? error.message : 'Erro ao cadastrar objetivo.'
@@ -51,7 +56,7 @@ export function useUserObjectives({
         type: 'success',
       })
       queryClient.invalidateQueries({
-        queryKey: ['user-objectives', userContextId],
+        queryKey: ['user-objectives', userContextSlug],
       })
     },
   })
@@ -72,7 +77,7 @@ export function useUserObjectives({
         type: 'success',
       })
       queryClient.invalidateQueries({
-        queryKey: ['user-objectives', userContextId],
+        queryKey: ['user-objectives', userContextSlug],
       })
     },
   })
@@ -92,7 +97,7 @@ export function useUserObjectives({
         type: 'success',
       })
       queryClient.invalidateQueries({
-        queryKey: ['user-objectives', userContextId, type, status],
+        queryKey: ['user-objectives', userContextSlug, type, status],
       })
     },
   })
@@ -108,9 +113,10 @@ export function useUserObjectives({
     isUpdating: updateMutation.isPending,
     objectives: objectivesData?.objectives || [],
     refetchObjectives: refetch,
+    setType,
+
+    type,
 
     updateObjective: updateMutation.mutateAsync,
-
-    type, setType, status, setStatus
   }
 }

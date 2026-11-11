@@ -71,7 +71,7 @@ export default function ListObjectives({
                   <AlertCircle className="size-5" />
                 )}
               </div>
-              <div className="space-y-1">
+              <div className="w-full max-w-130 space-y-1">
                 <div className="flex items-center gap-2">
                   <span
                     className={cn(
@@ -90,34 +90,17 @@ export default function ListObjectives({
                   </span>
                 </div>
                 <p className="font-medium text-description text-sm sm:text-base">
-                  {obj.description}
+                  {obj.title}
                 </p>
 
                 {/* Modo Edição Inline */}
                 {isEditing ? (
                   <div className="flex items-center gap-2 pt-1">
                     <Textarea
-                      className="min-h-20 rounded-xl text-sm"
+                      className="min-h-20"
                       onChange={(e) => setEditingDescription(e.target.value)}
                       value={editingDescription}
                     />
-                    <div className="flex flex-col gap-1">
-                      <Button
-                        disabled={isUpdating}
-                        onClick={() => handleSaveEdit(obj.id)}
-                        size="icon"
-                        variant="ghost"
-                      >
-                        <Save className="size-4 text-primary" />
-                      </Button>
-                      <Button
-                        onClick={handleCancelEdit}
-                        size="icon"
-                        variant="ghost"
-                      >
-                        <X className="size-4 text-muted-foreground" />
-                      </Button>
-                    </div>
                   </div>
                 ) : (
                   <p
@@ -130,49 +113,64 @@ export default function ListObjectives({
             </div>
 
             {/* Ações */}
-            <div className="flex shrink-0 items-center gap-2 self-end border-border border-t pt-3 sm:self-center sm:border-t-0 sm:pt-0">
-              {/* Alterar Status (Resolve / Reativa) */}
-              <Button
-                className="h-8 rounded-full text-xs"
-                disabled={isUpdating}
-                onClick={() => handleToggleStatus(obj.id, obj.status)}
-                size="sm"
-                variant="outline"
-              >
-                {isResolved ? (
-                  <>
-                    <RotateCcw className="mr-1 size-3.5" /> Reativar
-                  </>
-                ) : (
-                  <>
-                    <CheckCircle2 className="mr-1 size-3.5 text-success" />{' '}
-                    Concluir
-                  </>
-                )}
-              </Button>
-
-              {/* Editar */}
-              {!isEditing && (
+            <div>
+              {isEditing && (
+                <div className="flex gap-1">
+                  <Button
+                    disabled={isUpdating}
+                    onClick={() => handleSaveEdit(obj.id)}
+                    size="icon"
+                    variant="ghost"
+                  >
+                    <Save className="size-4 text-primary" />
+                  </Button>
+                  <Button
+                    onClick={handleCancelEdit}
+                    size="icon"
+                    variant="ghost"
+                  >
+                    <X className="size-4 text-muted-foreground" />
+                  </Button>
+                </div>
+              )}
+              <div className="flex shrink-0 items-center gap-2 self-end border-border border-t pt-3 sm:self-center sm:border-t-0 sm:pt-0">
+                {/* Alterar Status (Resolve / Reativa) */}
                 <Button
-                  className="h-8 w-8 rounded-full text-muted-foreground hover:text-heading-primary"
-                  onClick={() => handleStartEdit(obj)}
+                  disabled={isUpdating}
+                  onClick={() => handleToggleStatus(obj.id, obj.status)}
+                  size="icon-sm"
+                  variant="ghost"
+                >
+                  {isResolved ? (
+                    <RotateCcw className="size-3.5" />
+                  ) : (
+                    <CheckCircle2 className="size-3.5 text-success" />
+                  )}
+                </Button>
+
+                {/* Editar */}
+                {!isEditing && (
+                  <Button
+                    className="h-8 w-8 rounded-full text-muted-foreground hover:text-heading-primary"
+                    onClick={() => handleStartEdit(obj)}
+                    size="icon"
+                    variant="ghost"
+                  >
+                    <Pencil className="size-4" />
+                  </Button>
+                )}
+
+                {/* Excluir */}
+                <Button
+                  className="h-8 w-8 rounded-full text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
+                  disabled={isDeleting}
+                  onClick={() => handleDelete(obj.id)}
                   size="icon"
                   variant="ghost"
                 >
-                  <Pencil className="size-4" />
+                  <Trash2 className="size-4" />
                 </Button>
-              )}
-
-              {/* Excluir */}
-              <Button
-                className="h-8 w-8 rounded-full text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
-                disabled={isDeleting}
-                onClick={() => handleDelete(obj.id)}
-                size="icon"
-                variant="ghost"
-              >
-                <Trash2 className="size-4" />
-              </Button>
+              </div>
             </div>
           </div>
         )

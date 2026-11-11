@@ -10,10 +10,10 @@ import {
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { Objectives } from '@/types/objectives'
-import EmptyObjectives from './empty-objectives'
-import ErrorObjectives from './error-objectives'
+import EmptyObjectives from './estado/empty-objectives'
+import ErrorObjectives from './estado/error-objectives'
+import LoadingObjectives from './estado/loading-objectives'
 import ListObjectives from './list-objectives'
-import LoadingObjectives from './loading-objectives'
 
 interface ListaFilterProps {
   editingDescription: string
@@ -67,7 +67,7 @@ export default function ListaFilter({
     : objectives
 
   return (
-    <Accordion>
+    <Accordion className="max-w-3xl rounded-md border dark:border-border/25">
       <AccordionItem className="p-4">
         <AccordionTrigger>
           <h3 className="font-bold font-heading text-heading-primary text-xl">
@@ -126,14 +126,12 @@ export default function ListaFilter({
             {!(isLoadingObjectives || isErrorObjectives) &&
             filteredObjectives.length === 0 &&
             objectives.length === 0 ? (
-              <EmptyObjectives />
+              <EmptyObjectives text="Nenhum objetivo ou dificuldade cadastrado neste contexto." />
             ) : null}
             {!(isLoadingObjectives || isErrorObjectives) &&
             filteredObjectives.length === 0 &&
             objectives.length > 0 ? (
-              <div className="rounded-3xl border border-border border-dashed bg-card p-8 py-12 text-center text-muted-foreground">
-                Nenhum registro encontrado para este filtro.
-              </div>
+              <EmptyObjectives text="Nenhum registro encontrado para este filtro." />
             ) : null}
             {!(isLoadingObjectives || isErrorObjectives) &&
             filteredObjectives.length > 0 ? (
