@@ -25,26 +25,26 @@ export async function setToken(token: string) {
 
 // Busca informações do usuário logado
 export async function getUser(): Promise<User | null> {
- try {
-   const token = await getToken()
+  try {
+    const token = await getToken()
 
-  if (!token) {
+    if (!token) {
+      return null
+    }
+
+    const response = await api.get('/users/me', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+
+    const result = response.data?.user || response.data
+
+    return result
+  } catch (error) {
+    console.error('Erro ao buscar informações do usuário:', error)
     return null
   }
-
-  const response = await api.get('/users/me', {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  })
-
-  const result = response.data?.user || response.data
-
-  return result
- } catch (error) {
-   console.error('Erro ao buscar informações do usuário:', error)
-   return null
- }
 }
 
 // Remove o token

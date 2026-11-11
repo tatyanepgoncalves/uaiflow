@@ -6,7 +6,7 @@ export interface ChunkDraft {
   exampleSentence: string
   expression: string
   isSeparable: boolean
-  meaning: string
+  meaning: string[]
   microCollocations: MicroCollocationDraft[]
   usageContext: string
   visuospatialAnchor: string

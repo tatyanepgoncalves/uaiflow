@@ -84,7 +84,6 @@ export default function TabContext() {
             flow.languageFlow.selectedLanguage?.name || 'Idioma selecionado'
           }
           toggleAccent={flow.accentFlow.toggleAccent}
-          
         />
       </TabsContent>
 

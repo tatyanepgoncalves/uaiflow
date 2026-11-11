@@ -2,14 +2,14 @@ import { ArrowRight, Layers3 } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 
 interface StudyContextCardProps {
   context: UserContext
 }
 
 export default function StudyContextCard({ context }: StudyContextCardProps) {
-  const languageFlag = context.language.accent.flag || context.language.flag
+  const languageFlag = context.language.accent.flag || context.language.code
 
   return (
     <article className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md dark:border-white/10">
@@ -41,7 +41,7 @@ export default function StudyContextCard({ context }: StudyContextCardProps) {
 
       {context.interests.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {context.interests.slice(0, 3).map((interest) => (
+          {context.interests.slice(0, 3).map((interest: string) => (
             <span
               className="rounded-md border border-primary/15 bg-primary/5 px-2 py-1 text-primary text-xs"
               key={interest}

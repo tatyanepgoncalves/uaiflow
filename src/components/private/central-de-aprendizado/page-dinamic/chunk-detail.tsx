@@ -14,7 +14,8 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
         <span
           className={cn(
             'text-xs',
-            typeBadgeStyles[chunkDetail.type] || typeBadgeStyles.CHUNK
+            typeBadgeStyles[chunkDetail.type as keyof typeof typeBadgeStyles] ??
+              typeBadgeStyles.CHUNK
           )}
         >
           {chunkDetail.type}

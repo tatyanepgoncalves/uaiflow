@@ -32,12 +32,13 @@ export default function ChunkPractice() {
   }
 
   return (
-    <main 
+    <main
       className={cn(
-        "flex h-fit w-full select-none flex-col items-center justify-center gap-6 px-4 py-8 sm:px-6", 
-        isLoadingCorrection  && "md:items-start md:flex-row",
-        activeCorrection && "md:items-start md:flex-row"
-      )}>
+        'flex h-fit w-full select-none flex-col items-center justify-center gap-6 px-4 py-8 sm:px-6',
+        isLoadingCorrection && 'md:flex-row md:items-start',
+        activeCorrection && 'md:flex-row md:items-start'
+      )}
+    >
       <div className="w-full max-w-3xl rounded-md border border-input shadow-md">
         {/* DETALHES DO CHUNK */}
         <ChunkDetail chunkDetail={chunkDetail} />

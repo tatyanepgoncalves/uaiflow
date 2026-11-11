@@ -20,15 +20,11 @@ export async function createSentence(
   const response = await api.post<{
     evaluation?: Sentences | null
     message?: string
-  }>(
-    `/sentences/${encodeURIComponent(slug)}`,
-    data,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  )
+  }>(`/sentences/${encodeURIComponent(slug)}`, data, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
 
   console.log('Response:', response.data)
   const { evaluation, message } = response.data

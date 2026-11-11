@@ -1,11 +1,11 @@
 import { AlertTriangle, Trash } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
-import type { UserContextResponse } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 
 interface MessageAlertProps {
   handleDelete: () => void
-  userContext: UserContextResponse
+  userContext: UserContext
 }
 
 export default function MessageAlert({
@@ -25,7 +25,7 @@ export default function MessageAlert({
           </h2>
           <p className="text-description-secondary text-sm lg:text-md">
             Ao confirmar a exclusão, todos os seus{' '}
-            <strong>{userContext.totalChunksGeral}</strong> consolidados,
+            <strong>{userContext.language.totalChunks}</strong> consolidados,
             métricas de retenção SM-2 e gravações de áudio fonético serão{' '}
             <strong>permanentemente destruídos</strong> dos nossos clusters,
             respeitando integralmente o direito ao esquecimento previsto na

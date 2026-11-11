@@ -19,6 +19,8 @@ export default function FormCadastrar() {
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
+  const handleSubmit = form.handleSubmit((values) => onSubmit(values as never))
+
   const handleTogglePassword = useCallback(() => {
     setShowPassword((current) => !current)
   }, [])
@@ -38,7 +40,7 @@ export default function FormCadastrar() {
         </p>
       </div>
 
-      <form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
+      <form className="space-y-4" onSubmit={handleSubmit}>
         {/* Name */}
         <div className="space-y-2">
           <Label className="tracking-[0.24px]" htmlFor="name">

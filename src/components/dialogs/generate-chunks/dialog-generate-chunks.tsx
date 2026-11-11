@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Loader2, Plus, Sparkles, Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -42,37 +42,65 @@ export default function GenerateAiChunksDialog({
   const {
     register,
     watch,
+    getValues,
     setValue,
     formState: { errors },
   } = form
   const selectedLevels = watch('cefrLevels') || []
   const selectedTypes = watch('type') || []
 
-  const toggleCefrLevel = (level: string) => {
-    const exists = selectedLevels.includes(level as any)
-    if (exists) {
-      if (selectedLevels.length > 1) {
-        setValue(
-          'cefrLevels',
-          selectedLevels.filter((l) => l !== level)
-        )
+  const toggleCefrLevel = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      const level = event.currentTarget.dataset
+        .level as (typeof CEFR_LEVELS)[number]
+      const currentLevels = getValues('cefrLevels') || []
+      if (currentLevels.includes(level)) {
+        if (currentLevels.length > 1) {
+          setValue(
+            'cefrLevels',
+            currentLevels.filter((item) => item !== level)
+          )
+        }
+      } else {
+        setValue('cefrLevels', [...currentLevels, level])
       }
-    } else {
-      setValue('cefrLevels', [...selectedLevels, level as any])
-    }
-  }
+    },
+    [getValues, setValue]
+  )
 
-  const toggleChunkType = (type: string) => {
-    const exists = selectedTypes.includes(type as any)
-    if (exists) {
-      setValue(
-        'type',
-        selectedTypes.filter((t) => t !== type)
-      )
-    } else {
-      setValue('type', [...selectedTypes, type as any])
-    }
-  }
+  const toggleChunkType = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      const type = event.currentTarget.dataset
+        .type as (typeof CHUNK_TYPES)[number]['value']
+      const currentTypes = getValues('type') || []
+      if (currentTypes.includes(type)) {
+        setValue(
+          'type',
+          currentTypes.filter((item) => item !== type)
+        )
+      } else {
+        setValue('type', [...currentTypes, type])
+      }
+    },
+    [getValues, setValue]
+  )
+
+  const handleAppendTopic = useCallback(() => {
+    append({ context: '', topic: '' })
+  }, [append])
+
+  const handleRemoveTopic = useCallback(
+    (index: number) => () => {
+      remove(index)
+    },
+    [remove]
+  )
+
+  const handleCloseDialog = useCallback(() => {
+    setIsOpen(false)
+  }, [])
+
+  // const handle
 
   return (
     <Dialog onOpenChange={setIsOpen} open={isOpen}>
@@ -110,10 +138,14 @@ export default function GenerateAiChunksDialog({
         <form className="space-y-6 pt-4" onSubmit={onSubmit}>
           {/* Quantidade */}
           <div className="space-y-2">
-            <label className="font-medium text-sm text-zinc-700 dark:text-zinc-300">
+            <label
+              className="font-medium text-sm text-zinc-700 dark:text-zinc-300"
+              htmlFor="quantity"
+            >
               Quantidade de Chunks
             </label>
             <input
+              id="quantity"
               max={30}
               min={1}
               type="number"
@@ -127,7 +159,10 @@ export default function GenerateAiChunksDialog({
 
           {/* Níveis CEFR */}
           <div className="space-y-2">
-            <label className="font-medium text-sm text-zinc-700 dark:text-zinc-300">
+            <label
+              className="font-medium text-sm text-zinc-700 dark:text-zinc-300"
+              htmlFor="cefrLevels"
+            >
               Níveis CEFR Desejados
             </label>
             <div className="flex flex-wrap gap-2">
@@ -140,8 +175,9 @@ export default function GenerateAiChunksDialog({
                         ? 'border-purple-600 bg-purple-600 text-white shadow-md shadow-purple-500/20'
                         : 'border-zinc-200 bg-zinc-100 text-zinc-700 hover:border-purple-500/50 dark:border-purple-900/30 dark:bg-[#1f163b] dark:text-zinc-300'
                     }`}
+                    data-level={level}
                     key={level}
-                    onClick={() => toggleCefrLevel(level)}
+                    onClick={toggleCefrLevel}
                     type="button"
                   >
                     {level}
@@ -158,12 +194,17 @@ export default function GenerateAiChunksDialog({
 
           {/* Tipos de Chunks (Opcional) */}
           <div className="space-y-2">
-            <label className="font-medium text-sm text-zinc-700 dark:text-zinc-300">
+            <label
+              className="font-medium text-sm text-zinc-700 dark:text-zinc-300"
+              htmlFor="chunkTypes"
+            >
               Tipos de Chunks (Opcional)
             </label>
             <div className="flex flex-wrap gap-2">
               {CHUNK_TYPES.map((t) => {
-                const isSelected = selectedTypes.includes(t.value as any)
+                const isSelected = selectedTypes.some(
+                  (type) => type === t.value
+                )
                 return (
                   <button
                     className={`rounded-lg border px-3 py-1.5 font-medium text-xs transition-all ${
@@ -171,8 +212,9 @@ export default function GenerateAiChunksDialog({
                         ? 'border-indigo-600 bg-indigo-600 text-white'
                         : 'border-zinc-200 bg-zinc-100 text-zinc-600 hover:border-indigo-500/50 dark:border-purple-900/30 dark:bg-[#1f163b] dark:text-zinc-400'
                     }`}
+                    data-type={t.value}
                     key={t.value}
-                    onClick={() => toggleChunkType(t.value)}
+                    onClick={toggleChunkType}
                     type="button"
                   >
                     {t.label}
@@ -185,12 +227,15 @@ export default function GenerateAiChunksDialog({
           {/* Tópicos e Contextos */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label className="font-medium text-sm text-zinc-700 dark:text-zinc-300">
+              <label
+                className="font-medium text-sm text-zinc-700 dark:text-zinc-300"
+                htmlFor="topics"
+              >
                 Assuntos e Contextos
               </label>
               <Button
                 className="gap-1 rounded-xl border-purple-500/30 text-purple-600 text-xs hover:bg-purple-50 dark:text-purple-300 dark:hover:bg-purple-950/30"
-                onClick={() => append({ context: '', topic: '' })}
+                onClick={handleAppendTopic}
                 size="sm"
                 type="button"
                 variant="outline"
@@ -215,7 +260,7 @@ export default function GenerateAiChunksDialog({
                     {fields.length > 1 && (
                       <button
                         className="text-zinc-400 transition-colors hover:text-red-500"
-                        onClick={() => remove(index)}
+                        onClick={handleRemoveTopic(index)}
                         type="button"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -249,7 +294,7 @@ export default function GenerateAiChunksDialog({
           <div className="flex items-center justify-end gap-3 border-zinc-200 border-t pt-4 dark:border-purple-900/30">
             <Button
               className="rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-purple-950/30"
-              onClick={() => setIsOpen(false)}
+              onClick={handleCloseDialog}
               type="button"
               variant="ghost"
             >

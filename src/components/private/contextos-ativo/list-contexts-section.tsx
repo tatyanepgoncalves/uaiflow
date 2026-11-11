@@ -15,10 +15,6 @@ export default function ListContextsSection({
   const { listContexts } = useListContexts({ contexts: userContexts })
 
   return (
-    <>
-      {!isLoadingUserContexts && listContexts.length > 0 && (
-        <ListEmpty userContext={listContexts[0]} />
-      )}
-    </>
+    <>{!isLoadingUserContexts && listContexts.length > 0 && <ListEmpty />}</>
   )
 }

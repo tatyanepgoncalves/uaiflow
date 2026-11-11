@@ -1,4 +1,5 @@
-import type { ChangeEvent } from 'react'
+import { type ChangeEvent, useCallback } from 'react'
+import type { MicroCollocationDraft } from '../types'
 import { FormField } from './form-field'
 
 interface AddChunksInputsProps {
@@ -15,14 +16,22 @@ interface AddChunksInputsProps {
   errorGrammarPattern?: string
   errorMeaning?: string
   grammarPattern: string
+  isSeparable: boolean
   meaning: string
+  microCollocations: MicroCollocationDraft[]
   setAssociativePhoneticMethod: (value: string) => void
   setCognitiveTip: (value: string) => void
   setCommonMistake: (value: string) => void
   setContextExamples: (value: string[]) => void
   setContextPhrase: (value: string) => void
   setGrammarPattern: (value: string) => void
+  setIsSeparable: (value: boolean) => void
   setMeaning: (value: string) => void
+  setMicroCollocations: (value: MicroCollocationDraft[]) => void
+  setUsageContext: (value: string) => void
+  setVisuospatialAnchor: (value: string) => void
+  usageContext: string
+  visuospatialAnchor: string
 }
 
 export default function AddChunksInputs({
@@ -48,6 +57,48 @@ export default function AddChunksInputs({
   errorMeaning,
   errorAssociativePhoneticMethod,
 }: AddChunksInputsProps) {
+  const handleMeaningChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      setMeaning(event.target.value)
+    },
+    [setMeaning]
+  )
+
+  const handleAssociativePhoneticMethodChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      setAssociativePhoneticMethod(event.target.value)
+    },
+    [setAssociativePhoneticMethod]
+  )
+
+  const handleCognitiveTipChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      setCognitiveTip(event.target.value)
+    },
+    [setCognitiveTip]
+  )
+
+  const handleContextPhraseChange = useCallback(
+    (event: ChangeEvent<HTMLTextAreaElement>) => {
+      setContextPhrase(event.target.value)
+    },
+    [setContextPhrase]
+  )
+
+  const handleGrammarPatternChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      setGrammarPattern(event.target.value)
+    },
+    [setGrammarPattern]
+  )
+
+  const handleCommonMistakeChange = useCallback(
+    (event: ChangeEvent<HTMLInputElement>) => {
+      setCommonMistake(event.target.value)
+    },
+    [setCommonMistake]
+  )
+
   // Helper para conversão de textarea de exemplos em array
   const handleContextExamplesChange = (
     event: ChangeEvent<HTMLTextAreaElement>
@@ -61,7 +112,7 @@ export default function AddChunksInputs({
       <FormField
         error={errorMeaning}
         label="Significado / Tradução Explicativa *"
-        onChange={(e) => setMeaning(e.target.value)}
+        onChange={handleMeaningChange}
         placeholder="ex: esperar ansiosamente por algo no futuro com alegria"
         value={meaning}
       />
@@ -69,7 +120,7 @@ export default function AddChunksInputs({
       <FormField
         error={errorAssociativePhoneticMethod}
         label="Método Fonético Associativo *"
-        onChange={(e) => setAssociativePhoneticMethod(e.target.value)}
+        onChange={handleAssociativePhoneticMethodChange}
         placeholder="Informe a associação fonética para memorizar a expressão"
         value={associativePhoneticMethod}
       />
@@ -77,7 +128,7 @@ export default function AddChunksInputs({
       <FormField
         error={errorCognitiveTip}
         label="Explicação Contextual *"
-        onChange={(e) => setCognitiveTip(e.target.value)}
+        onChange={handleCognitiveTipChange}
         placeholder="Explicação contextual da expressão"
         value={cognitiveTip}
       />
@@ -87,7 +138,7 @@ export default function AddChunksInputs({
         error={errorContextPhrase}
         hint="Destaque com colchetes ou aspas"
         label="Frase de Contexto / Exemplo Prático *"
-        onChange={(e) => setContextPhrase(e.target.value)}
+        onChange={handleContextPhraseChange}
         placeholder="ex: I am really looking forward to hearing your feedback..."
         value={contextPhrase}
       />
@@ -105,7 +156,7 @@ export default function AddChunksInputs({
       <FormField
         error={errorGrammarPattern}
         label="Padrão Gramatical (opcional)"
-        onChange={(e) => setGrammarPattern(e.target.value)}
+        onChange={handleGrammarPatternChange}
         placeholder="ex: Exige verbo no gerúndio (-ing) pós-preposição: look forward to seeing"
         value={grammarPattern}
       />
@@ -113,7 +164,7 @@ export default function AddChunksInputs({
       <FormField
         error={errorCommonMistake}
         label="Erro comum (opcional)"
-        onChange={(e) => setCommonMistake(e.target.value)}
+        onChange={handleCommonMistakeChange}
         placeholder="ex: descrição do erro comum"
         value={commonMistake}
       />
