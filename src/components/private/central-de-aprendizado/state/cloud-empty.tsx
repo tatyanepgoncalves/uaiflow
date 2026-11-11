@@ -1,7 +1,7 @@
 import DialogGenerateChunks from '@/components/dialogs/generate-chunks/dialog-generate-chunks'
 
 interface CloudEmptyProps {
-  userContextId: string | ''
+  userContextId: string
 }
 
 export default function CloudEmpty({ userContextId }: CloudEmptyProps) {

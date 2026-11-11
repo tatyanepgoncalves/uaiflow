@@ -1,4 +1,3 @@
-// app/aprendizagem/[slug]/page.tsx
 'use client'
 
 import { useParams } from 'next/navigation'
@@ -9,6 +8,7 @@ import SentenceCorrection from '@/components/private/central-de-aprendizado/page
 import ChunkError from '@/components/private/central-de-aprendizado/state/chunk-error'
 import ChunkLoading from '@/components/private/central-de-aprendizado/state/chunk-loading'
 import useChunkPractice from '@/hooks/sentences/use-chunk-practice'
+import { cn } from '@/lib/utils'
 
 export default function ChunkPractice() {
   const { slug } = useParams<{ slug: string }>()
@@ -32,16 +32,23 @@ export default function ChunkPractice() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-6 border px-4 py-8 sm:px-6">
-      {/* DETALHES DO CHUNK */}
-      <ChunkDetail chunkDetail={chunkDetail} />
+    <main 
+      className={cn(
+        "flex h-fit w-full select-none flex-col items-center justify-center gap-6 px-4 py-8 sm:px-6", 
+        isLoadingCorrection  && "md:items-start md:flex-row",
+        activeCorrection && "md:items-start md:flex-row"
+      )}>
+      <div className="w-full max-w-3xl rounded-md border border-input shadow-md">
+        {/* DETALHES DO CHUNK */}
+        <ChunkDetail chunkDetail={chunkDetail} />
 
-      {/* FORMULÁRIO DE CRIAÇÃO DE FRASE */}
-      <FormCreateSentence
-        chunkDetail={chunkDetail}
-        form={form as unknown as UseFormReturn<{ userInput: string }>}
-        handleFormSubmit={handleFormSubmit}
-      />
+        {/* FORMULÁRIO DE CRIAÇÃO DE FRASE */}
+        <FormCreateSentence
+          chunkDetail={chunkDetail}
+          form={form as unknown as UseFormReturn<{ userInput: string }>}
+          handleFormSubmit={handleFormSubmit}
+        />
+      </div>
 
       {/* CARD DE RESULTADO / CORREÇÃO BUSCADA PELO HOOK */}
       {isLoadingCorrection || activeCorrection ? (

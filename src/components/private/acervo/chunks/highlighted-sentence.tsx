@@ -17,7 +17,7 @@ export default function HighlightedSentence({
   return (
     <p
       className={cn(
-        'font-semibold text-[#1C192A] text-base leading-relaxed md:text-lg dark:text-zinc-100',
+        'font-semibold text-[#1C192A] text-xs leading-relaxed dark:text-zinc-100',
         className
       )}
     >

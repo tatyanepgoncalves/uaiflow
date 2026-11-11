@@ -1,5 +1,5 @@
-import { getUserContextBySlugDetails } from '@/services/user-context-service'
 import { useQuery } from '@tanstack/react-query'
+import { getUserContextBySlugDetails } from '@/services/user-context-service'
 
 export default function useUserContextDetails(userContextSlug: string) {
   const {

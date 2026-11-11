@@ -54,7 +54,7 @@ export async function getChunks(
   }
 }
 
-export async function getChunkBySlug(slug: string): Promise<Chunks> {
+export async function getChunkBySlug(slug: string) {
   const token = await getToken()
 
   if (!token) {

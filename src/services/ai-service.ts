@@ -1,18 +1,12 @@
-import { isRecord } from '@/helpers/is-record'
 import { api } from '@/lib/axios'
-import type { GenerateAIChunksForm } from '@/schemas/ia/generate-ai-chunks-schema'
 import type {
   AutocompleteChunksForm,
   CreateAIChunksForm,
   CreateChunkForm,
 } from '@/schemas/ia-chunks-schema'
-import type { Chunks } from '@/types/chunks'
 import { getToken } from './auth-service'
 
-export async function generateAiChunks(
-  userContextId: string,
-  data: GenerateAIChunksForm
-) {
+export async function generateAiChunks(userContextSlug: string) {
   const token = await getToken()
 
   if (!token) {
@@ -20,8 +14,8 @@ export async function generateAiChunks(
   }
 
   const response = await api.post(
-    `/chunks/ai/generate/${userContextId}`,
-    data,
+    `/chunks/ai/generate/${userContextSlug}`,
+
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -119,55 +113,23 @@ export async function getChunksPractice(userContextId: string) {
   }
 }
 
-export async function getOrCreateChunks(userContextId: string) {
-  const token = await getToken()
+export async function getOrCreateChunks(userContextSlug: string) {
+  try {
+    const token = await getToken()
 
-  if (!token) {
-    throw new Error('Token não encontrado ou inválido.')
-  }
-
-  const response = await api.get(`/chunks/daily/${userContextId}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  })
-
-  const responseData: unknown = response.data
-  const envelope = isRecord(responseData) ? responseData : null
-
-  // O backend retorna um objeto contendo { chunks: [...], message: "..." }
-  let rawChunks: unknown[] | null = null
-
-  if (Array.isArray(responseData)) {
-    rawChunks = responseData
-  } else if (Array.isArray(envelope?.chunks)) {
-    rawChunks = envelope.chunks
-  }
-
-  if (!Array.isArray(rawChunks)) {
-    throw new Error('Resposta inválida ao buscar os chunks diários.')
-  }
-
-  const chunks: Chunks[] = rawChunks.map((rawChunk, index) => {
-    if (!isRecord(rawChunk)) {
-      throw new Error(`Chunk diário inválido na posição ${index}.`)
+    if (!token) {
+      throw new Error('Token não encontrado ou inválido.')
     }
 
-    const slug = typeof rawChunk.slug === 'string' ? rawChunk.slug.trim() : ''
+    const response = await api.get(`/chunks/daily/${userContextSlug}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
 
-    if (!slug) {
-      throw new Error(`Slug ausente no chunk diário da posição ${index}.`)
-    }
-
-    return rawChunk as unknown as Chunks
-  })
-
-  return {
-    chunks,
-    message:
-      envelope && typeof envelope.message === 'string'
-        ? envelope.message
-        : undefined,
-    success: true,
+    return response.data
+  } catch (error: unknown) {
+    console.log('Error: ', (error as Error).message)
+    return 'Erro ao buscar os chunks diários.'
   }
 }

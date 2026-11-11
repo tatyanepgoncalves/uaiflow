@@ -15,8 +15,9 @@ interface CentralContentProps {
 export default function CentralContent({ userId }: CentralContentProps) {
   const { selectedContext } = useDashboard(userId)
   const userContextId = selectedContext?.id ?? null
+  const userContextSlug = selectedContext?.slug ?? null
   const { isErrorChunksCloud, isLoadingChunksCloud, chunks } = useCloudChunks({
-    userContextId,
+    userContextSlug,
   })
 
   const { completedIds, handleSelect, selectedChunk, shuffledChunks } =
@@ -25,19 +26,24 @@ export default function CentralContent({ userId }: CentralContentProps) {
   return (
     <section className="flex h-[80vh] max-h-[90vh] w-full items-center justify-center px-6 py-4 md:px-8 lg:h-[77vh]">
       <div className="flex w-full flex-col items-center justify-center space-y-8 max-2xl:max-w-7xl">
-        {isLoadingChunksCloud ? <CloudLoading /> : null}
-        {isErrorChunksCloud ? <CloudError /> : null}
-
-        {chunks.length === 0 ? (
-          <CloudEmpty userContextId={userContextId ?? ''} />
+        {isLoadingChunksCloud && !isErrorChunksCloud && !chunks ? (
+          <CloudLoading />
+        ) : null}
+        {isErrorChunksCloud && !chunks && !isLoadingChunksCloud ? (
+          <CloudError />
         ) : null}
 
-        <ChunksCloudPractice
-          completedIds={completedIds}
-          handleSelect={handleSelect}
-          selectedChunk={selectedChunk}
-          shuffledChunks={shuffledChunks}
-        />
+        {!(isLoadingChunksCloud || isErrorChunksCloud) &&
+        chunks.length === 0 ? (
+          <CloudEmpty userContextId={userContextId ?? ''} />
+        ) : (
+          <ChunksCloudPractice
+            completedIds={completedIds}
+            handleSelect={handleSelect}
+            selectedChunk={selectedChunk}
+            shuffledChunks={shuffledChunks}
+          />
+        )}
       </div>
     </section>
   )
