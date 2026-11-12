@@ -21,50 +21,14 @@ export default function AddChunks({
   languageId,
   userContextId,
 }: AddChunksProps) {
-  const {
-    associativePhoneticMethod,
-    cefrLevelValue,
-    cognitiveTip,
-    commonMistake,
-    contextPhrase,
-    createChunkForm,
-    expression,
-    grammarPattern,
-    handleAiAutocomplete,
-    handleAssociativePhoneticMethodChange,
-    handleCefrLevelChange,
-    handleCognitiveTipChange,
-    handleCommonMistakeChange,
-    handleContextExamplesChange,
-    handleContextPhraseChange,
-    handleExpressionChange,
-    handleGrammarPatternChange,
-    handleInvalidSubmit,
-    handleIsSeparableChange,
-    handleMicroCollocationsChange,
-    handleMeaningChange,
-    handleTypeChange,
-    handleUsageContextChange,
-    handleVisuospatialAnchorChange,
-    isGenerating,
-    isSeparable,
-    isOpen,
-    meaning,
-    microCollocations,
-    onSubmit,
-    selectedType,
-    contextExamples,
-    setIsOpen,
-    usageContext,
-    visuospatialAnchor,
-  } = useAddChunk({
+  const chunk = useAddChunk({
     languageId,
 
     userContextId,
   })
 
   return (
-    <Dialog onOpenChange={setIsOpen} open={isOpen}>
+    <Dialog onOpenChange={chunk.setIsOpen} open={chunk.isOpen}>
       <DialogTrigger
         render={<Button className="py-5" variant="chunkSecondary" />}
       >
@@ -78,81 +42,84 @@ export default function AddChunks({
         <form
           className="w-full space-y-4 pt-2"
           id="add-chunk-form"
-          onSubmit={createChunkForm.handleSubmit(onSubmit, handleInvalidSubmit)}
+          onSubmit={chunk.createChunkForm.handleSubmit(chunk.onSubmit)}
         >
           <SelectTypeChunk
-            error={createChunkForm.formState.errors.type?.message}
-            selectedType={selectedType}
-            setSelectedType={handleTypeChange}
+            error={chunk.createChunkForm.formState.errors.type?.message}
+            selectedType={chunk.selectedType}
+            setSelectedType={chunk.handleTypeChange}
           />
 
           <ChunkExpressionLevel
-            cefrLevelValue={cefrLevelValue}
-            errorCefrLevel={createChunkForm.formState.errors.cefrLevel?.message}
-            errorExpression={
-              createChunkForm.formState.errors.expression?.message
+            cefrLevelValue={chunk.cefrLevelValue}
+            errorCefrLevel={
+              chunk.createChunkForm.formState.errors.cefrLevel?.message
             }
-            expression={expression}
-            setCefrLevelValue={handleCefrLevelChange}
-            setExpression={handleExpressionChange}
+            errorExpression={
+              chunk.createChunkForm.formState.errors.expression?.message
+            }
+            expression={chunk.expression}
+            setCefrLevelValue={chunk.handleCefrLevelChange}
+            setExpression={chunk.handleExpressionChange}
           />
 
           <BannerAutocomplete
-            handleAiAutocomplete={handleAiAutocomplete}
-            isGenerating={isGenerating}
+            handleAiAutocomplete={chunk.handleAiAutocomplete}
+            isGenerating={chunk.isGenerating}
           />
 
           <AddChunksInputs
-            associativePhoneticMethod={associativePhoneticMethod}
-            cognitiveTip={cognitiveTip}
-            commonMistake={commonMistake}
-            contextExamples={contextExamples}
-            contextPhrase={contextPhrase}
+            associativePhoneticMethod={chunk.associativePhoneticMethod}
+            cognitiveTip={chunk.cognitiveTip}
+            commonMistake={chunk.commonMistake}
+            contextExamples={chunk.contextExamples}
+            contextPhrase={chunk.contextPhrase}
             errorAssociativePhoneticMethod={
-              createChunkForm.formState.errors.associativePhoneticMethod
+              chunk.createChunkForm.formState.errors.associativePhoneticMethod
                 ?.message
             }
             errorCognitiveTip={
-              createChunkForm.formState.errors.explanationContext?.message
+              chunk.createChunkForm.formState.errors.explanationContext?.message
             }
             errorCommonMistake={
-              createChunkForm.formState.errors.commonMistake?.message
+              chunk.createChunkForm.formState.errors.commonMistake?.message
             }
             errorContextExamples={
-              createChunkForm.formState.errors.contextExamples?.message
+              chunk.createChunkForm.formState.errors.contextExamples?.message
             }
             errorContextPhrase={
-              createChunkForm.formState.errors.exampleSentence?.message
+              chunk.createChunkForm.formState.errors.exampleSentence?.message
             }
             errorGrammarPattern={
-              createChunkForm.formState.errors.grammarPattern?.message
+              chunk.createChunkForm.formState.errors.grammarPattern?.message
             }
-            errorMeaning={createChunkForm.formState.errors.meaning?.message}
-            grammarPattern={grammarPattern}
-            hasMicroCollocationError={
-              !!createChunkForm.formState.errors.microCollocations
+            errorMeaning={
+              chunk.createChunkForm.formState.errors.meaning?.message
             }
-            isSeparable={isSeparable}
-            meaning={meaning}
-            microCollocations={microCollocations}
-            setAssociativePhoneticMethod={handleAssociativePhoneticMethodChange}
-            setCognitiveTip={handleCognitiveTipChange}
-            setCommonMistake={handleCommonMistakeChange}
-            setContextExamples={handleContextExamplesChange}
-            setContextPhrase={handleContextPhraseChange}
-            setGrammarPattern={handleGrammarPatternChange}
-            setIsSeparable={handleIsSeparableChange}
-            setMeaning={handleMeaningChange}
-            setMicroCollocations={handleMicroCollocationsChange}
-            setUsageContext={handleUsageContextChange}
-            setVisuospatialAnchor={handleVisuospatialAnchorChange}
-            usageContext={usageContext}
-            visuospatialAnchor={visuospatialAnchor}
+            grammarPattern={chunk.grammarPattern}
+            isSeparable={chunk.isSeparable}
+            meaning={chunk.meaning}
+            microCollocations={chunk.microCollocations}
+            setAssociativePhoneticMethod={
+              chunk.handleAssociativePhoneticMethodChange
+            }
+            setCognitiveTip={chunk.handleCognitiveTipChange}
+            setCommonMistake={chunk.handleCommonMistakeChange}
+            setContextExamples={chunk.handleContextExamplesChange}
+            setContextPhrase={chunk.handleContextPhraseChange}
+            setGrammarPattern={chunk.handleGrammarPatternChange}
+            setIsSeparable={chunk.handleIsSeparableChange}
+            setMeaning={chunk.handleMeaningChange}
+            setMicroCollocations={chunk.handleMicroCollocationsChange}
+            setUsageContext={chunk.handleUsageContextChange}
+            setVisuospatialAnchor={chunk.handleVisuospatialAnchorChange}
+            usageContext={chunk.usageContext}
+            visuospatialAnchor={chunk.visuospatialAnchor}
           />
 
           <StatusAlgoritmo />
 
-          <ButtonsFooter setIsOpen={setIsOpen} />
+          <ButtonsFooter setIsOpen={chunk.setIsOpen} />
         </form>
       </DialogContent>
     </Dialog>

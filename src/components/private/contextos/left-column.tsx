@@ -61,17 +61,9 @@ export default function LeftColumn({ flow }: { flow: UserContextFlow }) {
           customAccentFlag={flow.accentFlow.customAccentFlag}
           customAccentName={flow.accentFlow.customAccentName}
           handleBackTab={flow.handleBackTab}
-          handleBackTab={flow.handleBackTab}
-          handleCustomAccentChange={flow.accentFlow.handleCustomAccentChange}
           handleCustomAccentChange={flow.accentFlow.handleCustomAccentChange}
           handleCustomAccentDescriptionChange={
             flow.accentFlow.handleCustomAccentDescriptionChange
-          }
-          handleCustomAccentDescriptionChange={
-            flow.accentFlow.handleCustomAccentDescriptionChange
-          }
-          handleCustomAccentFlagChange={
-            flow.accentFlow.handleCustomAccentFlagChange
           }
           handleCustomAccentFlagChange={
             flow.accentFlow.handleCustomAccentFlagChange

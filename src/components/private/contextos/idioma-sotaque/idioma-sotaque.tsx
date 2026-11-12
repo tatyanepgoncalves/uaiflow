@@ -1,8 +1,8 @@
 'use client'
 
-import { Input } from '@/components/ui/input'
 import { CircleCheck, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
@@ -21,7 +21,7 @@ interface SotaqueFocoProps {
   handleCustomAccentDescriptionChange: (
     e: React.ChangeEvent<HTMLTextAreaElement>
   ) => void
-  handleCustomAccentFlagChange:  (e: React.ChangeEvent<HTMLInputElement>) => void
+  handleCustomAccentFlagChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   handleKeyDownAccent: (e: React.KeyboardEvent<HTMLInputElement>) => void
   handleNextTab?: () => void
   isCreatingAccent: boolean

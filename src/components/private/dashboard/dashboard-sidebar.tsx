@@ -1,6 +1,6 @@
 import { ArrowRight, BookOpen, Lightbulb, Sparkles } from 'lucide-react'
 import Link from 'next/link'
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 
 interface DashboardSidebarProps {
   languages: Array<{

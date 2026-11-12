@@ -1,4 +1,4 @@
-// chunk-meaning.tsx
+
 import { Briefcase, Lightbulb } from 'lucide-react'
 import type { ChangeEvent } from 'react'
 import { Textarea } from '@/components/ui/textarea'
@@ -6,7 +6,7 @@ import { Textarea } from '@/components/ui/textarea'
 interface ChunkMeaningProps {
   isEditing: boolean
   isUpdating: boolean
-  meaning: string
+  meaning: string[]
   onMeaningChange: (meaning: string) => void
   onUsageContextChange: (usageContext: string) => void
   usageContext: string | null

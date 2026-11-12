@@ -49,7 +49,10 @@ export default function useChunkEditor({ chunk, slug }: UseChunkEditorProps) {
       setDraft((current) => ({ ...current, isSeparable }))
     },
     setMeaning: (meaning) => {
-      setDraft((current) => ({ ...current, meaning }))
+      setDraft((current) => ({
+        ...current,
+        meaning: Array.isArray(meaning) ? meaning : [meaning ?? ''],
+      }))
     },
     setMicroCollocations: (microCollocations) => {
       setDraft((current) => ({
@@ -111,7 +114,7 @@ export default function useChunkEditor({ chunk, slug }: UseChunkEditorProps) {
   }
 
   function handleMeaningChange(meaning: string) {
-    setDraft((current) => ({ ...current, meaning }))
+    setDraft((current) => ({ ...current, meaning: [meaning] }))
   }
 
   function handleUsageContextChange(usageContext: string) {

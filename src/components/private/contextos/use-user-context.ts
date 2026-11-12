@@ -12,7 +12,6 @@ import useChunks from '../contextos/metas-aprendizagem/use-chunks'
 import useNivelCefr from '../contextos/nivel-cefr/use-nivel-cefr'
 import useTemaConteudos from '../contextos/temas-conteudos/use-tema-conteudos'
 import useLanguages from './languages/use-languages'
-import { UserContext } from '@/types/user-context'
 
 export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
@@ -49,14 +48,12 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
         type: 'error',
       })
     },
-    onSuccess: (context: UserContext) => {
+    onSuccess: (context) => {
       toast.add({
         title: 'Contexto de aprendizado criado com sucesso!',
         type: 'success',
       })
-      router.push(
-        `/metas-desafios/${context.slug}`
-      )
+      router.push(`/metas-desafios/${context.id}`)
     },
   })
 

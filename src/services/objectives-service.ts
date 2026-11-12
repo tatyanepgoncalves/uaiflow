@@ -19,9 +19,7 @@ export async function getUserObjectives(
   // Limpa filtros vazios ou indefinidos para não poluir a URL de requisição
   const cleanedParams = filters
     ? Object.fromEntries(
-        Object.entries(filters).filter(
-          ([_, value]) => value !== undefined
-        )
+        Object.entries(filters).filter(([_, value]) => value !== undefined)
       )
     : {}
 
@@ -37,7 +35,7 @@ export async function getUserObjectives(
 
 export async function listUserObjectives(
   userContextSlug: string,
-  filters?: ListUserObjectivesFilters,
+  filters?: ListUserObjectivesFilters
 ) {
   const token = await getToken()
   if (!token) {
@@ -57,8 +55,6 @@ export async function listUserObjectives(
   })
 
   const { message, objectives } = response.data
-  
-  
 
   return { message, objectives }
 }

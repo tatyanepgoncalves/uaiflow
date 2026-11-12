@@ -1,12 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useState } from 'react'
 import { toast } from '@/components/ui/toast'
+import { generateCode } from '@/lib/generates-slug'
 import {
   type AccentItem,
   createAccent,
   getAccentsByLanguage,
 } from '@/services/accent-service'
-import { generateCode } from '@/lib/generates-slug'
 
 export default function useLanguageAccent(selectedLanguageId: string) {
   const queryClient = useQueryClient()
@@ -64,7 +64,7 @@ export default function useLanguageAccent(selectedLanguageId: string) {
   const handleCustomAccentChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const name = e.target.value
-      
+
       setCustomAccentName(name)
       setCustomAccentFlag(generateCode(name))
     },
@@ -89,13 +89,16 @@ export default function useLanguageAccent(selectedLanguageId: string) {
     const name = customAccentName.trim()
     const flag = customAccentFlag.trim()
     const description = customAccentDescription.trim()
-    if (!(name && selectedLanguageId && flag && description) || createAccentMutation.isPending) {
+    if (
+      !(name && selectedLanguageId && flag && description) ||
+      createAccentMutation.isPending
+    ) {
       return
     }
 
     createAccentMutation.mutate({
-      flag,
       description,
+      flag,
       name,
     })
   }, [

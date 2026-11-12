@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { UserContext } from '@/types/types'
+import type { UserContext } from '@/types/user-context'
 
 interface UseListContextsProps {
   contexts: UserContext[]

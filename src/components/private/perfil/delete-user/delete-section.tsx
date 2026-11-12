@@ -1,15 +1,15 @@
 'use client'
 
 import useUserDelete from '@/hooks/perfil/use-user-delete'
-import type { UserContextResponse } from '@/types/types'
 import type { User } from '@/types/user'
+import type { UserContext } from '@/types/user-context'
 import DialogDelete from './dialog-delete'
 import MessageAlert from './message-alert'
 
 interface DeleteSectionProps {
   onSuccess?: () => void
   user: User | null
-  userContext: UserContextResponse
+  userContext: UserContext
 }
 
 export default function DeleteSection({

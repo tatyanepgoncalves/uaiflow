@@ -4,7 +4,6 @@
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { toast } from '@/components/ui/toast'
-import type { GenerateAIChunksForm } from '@/schemas/ia/generate-ai-chunks-schema'
 import { generateAiChunks } from '@/services/ai-service'
 
 interface UseGenerateAiChunksProps {
@@ -19,11 +18,11 @@ export function useGenerateAiChunks({
   const router = useRouter()
 
   const mutation = useMutation({
-    mutationFn: (data: GenerateAIChunksForm) => {
-      if (!userContextId) {
+    mutationFn: ({ userContextId: contextId }: { topic: string[]; userContextId: string }) => {
+      if (!contextId) {
         throw new Error('Contexto de aprendizado não encontrado.')
       }
-      return generateAiChunks(userContextId, data)
+      return generateAiChunks(contextId)
     },
     onError: (error: unknown) => {
       const message =

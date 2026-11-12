@@ -1,8 +1,8 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/lib/utils'
 import { tabsOptionsPerfil } from '@/types/menu'
-import type { UserContextResponse } from '@/types/types'
 import type { User } from '@/types/user'
+import type { UserContext } from '@/types/user-context'
 import DataSection from './dados-pessoais/data-section'
 import DeleteSection from './delete-user/delete-section'
 import PasswordSection from './security-password/password-section'
@@ -10,7 +10,7 @@ import TabMobile from './tab-mobile'
 
 interface TabsOptionsProps {
   user: User | null
-  userContext: UserContextResponse
+  userContext: UserContext
 }
 
 export default function TabsOptions({ user, userContext }: TabsOptionsProps) {
