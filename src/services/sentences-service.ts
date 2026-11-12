@@ -26,7 +26,6 @@ export async function createSentence(
     },
   })
 
-  console.log('Response:', response.data)
   const { evaluation, message } = response.data
 
   if (!evaluation) {

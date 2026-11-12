@@ -9,18 +9,18 @@ interface ChunkDetailProps {
 
 export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
   return (
-    <section className="w-full space-y-4 rounded-3xl p-6 sm:p-8">
+    <section className="w-full space-y-4">
       <div className="flex items-center justify-between gap-2">
         <span
           className={cn(
-            'text-xs',
+            'text-[10px]',
             typeBadgeStyles[chunkDetail.type as keyof typeof typeBadgeStyles] ??
               typeBadgeStyles.CHUNK
           )}
         >
           {chunkDetail.type}
         </span>
-        <span className="text-muted-foreground text-xs">
+        <span className="text-muted-foreground text-[10px]">
           Nível CEFR {chunkDetail.cefrLevel}
         </span>
       </div>
@@ -29,10 +29,10 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
         {chunkDetail.expression}
       </h1>
 
-      <div className="flex flex-row items-center gap-2">
+      <div className="flex flex-col gap-1">
         {chunkDetail.meaning.map((meaning) => (
           <p
-            className="text-description text-xs leading-relaxed sm:text-md"
+            className="text-zinc-600 dark:text-zinc-400  text-[10px] leading-tight sm:text-md"
             key={meaning}
           >
             {meaning}{' '}

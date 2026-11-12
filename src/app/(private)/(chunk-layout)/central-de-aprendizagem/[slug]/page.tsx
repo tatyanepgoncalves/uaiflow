@@ -1,14 +1,15 @@
 'use client'
 
 import { useParams } from 'next/navigation'
-import type { UseFormReturn } from 'react-hook-form'
-import ChunkDetail from '@/components/private/central-de-aprendizado/page-dinamic/chunk-detail'
-import FormCreateSentence from '@/components/private/central-de-aprendizado/page-dinamic/form-create-sentence'
 import SentenceCorrection from '@/components/private/central-de-aprendizado/page-dinamic/sentence-correction'
 import ChunkError from '@/components/private/central-de-aprendizado/state/chunk-error'
 import ChunkLoading from '@/components/private/central-de-aprendizado/state/chunk-loading'
 import useChunkPractice from '@/hooks/sentences/use-chunk-practice'
+import FormCreateSentence from '@/components/private/central-de-aprendizado/page-dinamic/form-create-sentence'
+import { UseFormReturn } from 'react-hook-form'
+import ChunkDetail from '@/components/private/central-de-aprendizado/page-dinamic/chunk-detail'
 import { cn } from '@/lib/utils'
+
 
 export default function ChunkPractice() {
   const { slug } = useParams<{ slug: string }>()
@@ -33,14 +34,12 @@ export default function ChunkPractice() {
 
   return (
     <main
-      className={cn(
-        'flex h-fit w-full select-none flex-col items-center justify-center gap-6 px-4 py-8 sm:px-6',
-        isLoadingCorrection && 'md:flex-row md:items-start',
-        activeCorrection && 'md:flex-row md:items-start'
-      )}
+      className='flex h-[80vh] w-full select-none flex-col items-center justify-center gap-6 px-4 py-8 sm:px-6'
     >
-      <div className="w-full max-w-3xl rounded-md border border-input shadow-md">
-        {/* DETALHES DO CHUNK */}
+      
+
+      <div className={cn("w-full max-w-3xl p-4 space-y-4", activeCorrection && 'hidden')}>
+         {/* DETALHES DO CHUNK  */}
         <ChunkDetail chunkDetail={chunkDetail} />
 
         {/* FORMULÁRIO DE CRIAÇÃO DE FRASE */}
@@ -49,7 +48,7 @@ export default function ChunkPractice() {
           form={form as unknown as UseFormReturn<{ userInput: string }>}
           handleFormSubmit={handleFormSubmit}
         />
-      </div>
+      </div> 
 
       {/* CARD DE RESULTADO / CORREÇÃO BUSCADA PELO HOOK */}
       {isLoadingCorrection || activeCorrection ? (

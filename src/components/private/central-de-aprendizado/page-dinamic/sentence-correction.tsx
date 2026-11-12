@@ -1,5 +1,6 @@
 import { CheckCircle2, RefreshCcw } from 'lucide-react'
 import type { Sentences } from '@/types/sentences'
+import LoadingCorrection from './loading-correction'
 
 interface SentenceCorrectionProps {
   correction: Sentences | null
@@ -12,14 +13,9 @@ export default function SentenceCorrection({
 }: SentenceCorrectionProps) {
   return (
     <section className="w-full max-w-3xl space-y-4">
-      {isLoadingCorrection && !correction ? (
-        <div className="flex items-center justify-center gap-2 py-6 text-description">
-          <RefreshCcw className="size-4 animate-spin" />
-          <span>Buscando detalhes da correção...</span>
-        </div>
-      ) : null}
+     
       {!isLoadingCorrection && correction ? (
-        <div className="rounded-md border border-input p-4 shadow-md sm:px-6 md:px-8">
+        <div className="rounded-md border border-input p-4 shadow-md sm:px-6 md:px-8 space-y-4">
           <div className="flex items-center justify-between border-border border-b pb-4 dark:border-border/20">
             <div className="flex items-center gap-2.5">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-success/10 text-success">
@@ -78,7 +74,9 @@ export default function SentenceCorrection({
             ) : null}
           </div>
         </div>
-      ) : null}
+      ) : (
+        <LoadingCorrection />
+      )}
     </section>
   )
 }

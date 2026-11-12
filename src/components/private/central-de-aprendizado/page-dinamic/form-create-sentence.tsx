@@ -17,7 +17,7 @@ export default function FormCreateSentence({
 }: FormCreateSentenceProps) {
   return (
     <form
-      className="space-y-4 rounded-3xl p-6 sm:p-8"
+      className="space-y-4"
       onSubmit={handleFormSubmit}
     >
       <div>
@@ -35,7 +35,7 @@ export default function FormCreateSentence({
 
       <Textarea
         {...form.register('userInput')}
-        className="min-h-32 w-full bg-surface-container-lowest p-4 text-foreground text-sm focus-visible:ring-1 focus-visible:ring-ring"
+        className="min-h-25 w-full bg-surface-container-lowest p-4 text-foreground text-sm focus-visible:ring-1 focus-visible:ring-ring"
       />
       {form.formState.errors.userInput ? (
         <p className="text-destructive text-sm" role="alert">
