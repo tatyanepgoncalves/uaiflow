@@ -42,10 +42,5 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "ultracite": "^7.12.1"
-  },
-  "pnpm": {
-    "overrides": {
-      "next": "16.4.6"
-    }
   }
 }
