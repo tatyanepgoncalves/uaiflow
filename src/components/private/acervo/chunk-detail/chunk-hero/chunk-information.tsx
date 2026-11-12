@@ -1,4 +1,3 @@
-// chunk-information.tsx
 'use client'
 
 import { Pencil, Save, X } from 'lucide-react'

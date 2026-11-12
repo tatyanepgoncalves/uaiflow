@@ -1,4 +1,4 @@
-// chunk-additional-fields.tsx
+
 
 import { BookOpenText, MapPin, Plus, Trash2 } from 'lucide-react'
 import type { ChangeEvent } from 'react'

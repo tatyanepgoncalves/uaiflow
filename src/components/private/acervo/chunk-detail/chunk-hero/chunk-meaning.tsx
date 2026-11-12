@@ -1,4 +1,4 @@
-// chunk-meaning.tsx
+
 import { Briefcase, Lightbulb } from 'lucide-react'
 import type { ChangeEvent } from 'react'
 import { Textarea } from '@/components/ui/textarea'
