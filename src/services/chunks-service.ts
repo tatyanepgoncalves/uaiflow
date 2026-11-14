@@ -16,9 +16,9 @@ export interface GetChunksResponse {
 }
 
 export async function getChunks(
-  userContextId: string,
+  userContextSlug: string,
   filters?: GetChunksFilter
-): Promise<GetChunksResponse> {
+) {
   const token = await getToken()
 
   if (!token) {
@@ -34,24 +34,16 @@ export async function getChunks(
       )
     : {}
 
-  const response = await api.get(`/chunks/${userContextId}`, {
+  const response = await api.get(`/chunks/${userContextSlug}`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
     params: cleanedParams,
   })
 
-  const result = response.data
-  const chunks = Array.isArray(result) ? result : result?.chunks
+  const result = response.data?.chunks || response.data
 
-  if (!Array.isArray(chunks)) {
-    throw new Error('Resposta inválida ao buscar chunks.')
-  }
-
-  return {
-    chunks,
-    pagination: Array.isArray(result) ? undefined : result.pagination,
-  }
+  return result
 }
 
 export async function getChunkBySlug(slug: string) {

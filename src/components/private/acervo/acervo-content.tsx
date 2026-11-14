@@ -13,8 +13,14 @@ interface AcervoContentProps {
 
 export default function AcervoContent({ userId }: AcervoContentProps) {
   const { selectedContext } = useDashboard(userId)
+  const userContextSlug = selectedContext?.slug || ''
+  const userContextId = selectedContext?.id || ''
   const { isErrorUserContext, isLoadingUserContext, userContext } =
-    useUserContextDetails(selectedContext?.id || '')
+    useUserContextDetails(userContextSlug)
+  
+  console.log('Selecionado: ', selectedContext)
+  console.log('SLUG: ', userContextSlug)
+  console.log('Chunks: ', userContext?.chunks)
 
   return (
     <section className="flex w-full items-center justify-center px-4 py-6 sm:px-6 md:px-8">
@@ -24,14 +30,14 @@ export default function AcervoContent({ userId }: AcervoContentProps) {
           languageName={selectedContext?.language.name || ''}
           totalChunks={selectedContext?.language.totalChunks ?? 0}
           totalSentences={selectedContext?.language.totalSentences ?? 0}
-          userContextId={selectedContext?.id || ''}
+          userContextId={userContextId}
         />
 
         {isErrorUserContext ? <AcervoError /> : null}
         {isLoadingUserContext ? <AcervoLoading /> : null}
 
         {!isErrorUserContext || (!isLoadingUserContext && userContext) ? (
-          <ListChunks userContextId={selectedContext?.id || ''} />
+          <ListChunks userContextSlug={userContextSlug} />
         ) : null}
       </div>
     </section>

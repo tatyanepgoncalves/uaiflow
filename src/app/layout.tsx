@@ -14,8 +14,8 @@ const fraunces = Fraunces({
 })
 
 export const metadata: Metadata = {
-  description: 'UAIFlow',
-  title: 'Neurociência & Produção Ativa Multilíngue',
+  title: 'UAIFlow',
+  description: 'Neurociência & Produção Ativa Multilíngue',
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

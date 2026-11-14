@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { getChunks } from '@/services/chunks-service'
 
-export default function useChunks(userContextId: string) {
+export default function useChunks(userContextSlug: string) {
   const [expression, setExpression] = useState<string>('')
   const [language, setLanguage] = useState<string>('')
   const [type, setType] = useState<
@@ -12,15 +12,15 @@ export default function useChunks(userContextId: string) {
   const limit = 8
 
   const { data, isLoading, isError } = useQuery({
-    enabled: !!userContextId,
+    enabled: !!userContextSlug,
     queryFn: () =>
-      getChunks(userContextId, {
+      getChunks(userContextSlug, {
         expression: expression.trim() || undefined,
         limit,
         page,
         type: type || undefined,
       }),
-    queryKey: ['chunks', userContextId, { expression, limit, page, type }],
+    queryKey: ['chunks', userContextSlug, { expression, limit, page, type }],
   })
 
   function updateExpression(value: string) {

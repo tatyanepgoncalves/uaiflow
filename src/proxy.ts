@@ -12,6 +12,14 @@ const publicRoutes = [
     whenAuthenticated: 'redirect',
   },
   {
+    path: '/esqueci-senha',
+    whenAuthenticated: 'redirect',
+  },
+  {
+    path: '/redefinir-senha',
+    whenAuthenticated: 'redirect',
+  },
+  {
     path: '/entrar',
     whenAuthenticated: 'redirect',
   },

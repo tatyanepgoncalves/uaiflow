@@ -5,6 +5,7 @@ import { useCallback, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import useLogin from '@/hooks/public/use-login'
+import Link from 'next/link'
 
 export default function FormEntrar() {
   const { form, onSubmit } = useLogin()
@@ -55,27 +56,33 @@ export default function FormEntrar() {
           <Label className="tracking-[0.24px]" htmlFor="password">
             Senha
           </Label>
-          <div className="relative flex items-center">
-            <Lock className="absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2 text-text-tertiary" />
-            <Input
-              className="pr-4 pl-9"
-              id="password"
-              placeholder="••••••••••••"
-              type={showPassword ? 'text' : 'password'}
-              {...form.register('password')}
-            />
+          <div className='flex flex-col gap-1'>
+            <div className="relative flex items-center">
+              <Lock className="absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2 text-text-tertiary" />
+              <Input
+                className="pr-4 pl-9"
+                id="password"
+                placeholder="••••••••••••"
+                type={showPassword ? 'text' : 'password'}
+                {...form.register('password')}
+              />
 
-            <button
-              className="absolute right-3.5"
-              onClick={handleTogglePassword}
-              type="button"
-            >
-              {showPassword ? (
-                <EyeOff className="h-4 w-4 text-text-tertiary" />
-              ) : (
-                <Eye className="h-4 w-4 text-text-tertiary" />
-              )}
-            </button>
+              <button
+                className="absolute right-3.5"
+                onClick={handleTogglePassword}
+                type="button"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4 text-text-tertiary" />
+                ) : (
+                  <Eye className="h-4 w-4 text-text-tertiary" />
+                )}
+              </button>
+            </div>
+
+            <Link href="/esqueci-senha" className="text-xs text-zinc-600 hover:underline text-right dark:text-zinc-400">
+              Esqueceu sua senha?
+            </Link>
           </div>
           {form.formState.errors.password ? (
             <p className="text-red-500 text-sm">

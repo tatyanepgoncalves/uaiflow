@@ -12,12 +12,13 @@ import HighlightedSentence from '../highlighted-sentence'
 import FilterChunks from './filter-chunks'
 import FilterChunksEmpty from './filter-chunks-empty'
 import ListEmpty from './list-empty'
+import { Chunks } from '@/types/chunks'
 
 interface ListChunksProps {
-  userContextId: string
+  userContextSlug: string
 }
 
-export default function ListChunks({ userContextId }: ListChunksProps) {
+export default function ListChunks({ userContextSlug }: ListChunksProps) {
   const {
     chunks,
     expression,
@@ -30,13 +31,15 @@ export default function ListChunks({ userContextId }: ListChunksProps) {
     setPage,
     setType,
     type,
-  } = useChunks(userContextId)
+  } = useChunks(userContextSlug)
   const hasNextPage = pagination
     ? page < pagination.totalPages
     : chunks.length === limit
   const isEmpty =
-    !!userContextId && !isError && !isLoading && chunks.length === 0
+    !!userContextSlug && !isError && !isLoading && chunks.length === 0
   const hasActiveFilters = Boolean(expression.trim() || type)
+
+  // console.log('Chunks:', chunks)
 
   function clearFilters() {
     setExpression('')
@@ -70,7 +73,7 @@ export default function ListChunks({ userContextId }: ListChunksProps) {
       {!isLoading && chunks.length > 0 ? (
         /* Grid responsivo: 1 col (mobile), 2 cols (tablet md), 4 cols (desktop lg) */
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {chunks.map((chunk) => (
+          {chunks.map((chunk: Chunks) => (
             <Card
               className="flex flex-col justify-between space-y-4 rounded-xl p-5 shadow-sm"
               key={chunk.id}
