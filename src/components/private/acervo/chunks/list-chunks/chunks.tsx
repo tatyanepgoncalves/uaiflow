@@ -30,7 +30,7 @@ export default function Chunks({ userContextId }: ChunksProps) {
 
       {!isLoadingChunks && !isErrorChunks && chunks.length > 0 ? (
         <>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 items-center justify-center">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 items-center justify-center w-full">
             {listHooks.currentChunks.map((chunk) => (
               <ChunkItem key={chunk.id} chunk={chunk} />
             ))}

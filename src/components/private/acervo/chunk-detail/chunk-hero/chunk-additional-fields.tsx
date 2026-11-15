@@ -163,17 +163,12 @@ export default function ChunkAdditionalFields({
   return (
     <section className="grid gap-x-6 gap-y-5 space-y-5 border-zinc-100 border-t pt-4 md:grid-cols-2 dark:border-white/5">
       {/* Âncora Visuoespacial */}
-      <div className="space-y-3 rounded-xl border border-zinc-100 bg-zinc-50 p-5 dark:border-white/5 dark:bg-zinc-950">
-        <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
-          <MapPin className="size-5 shrink-0" strokeWidth={2.5} />
-          <h2 className="font-bold text-sm text-zinc-700 uppercase tracking-wide dark:text-zinc-200">
-            Âncora Visuoespacial (Mnemônico)
-          </h2>
-        </div>
+      <div className="space-y-3">
+      
         {isEditing ? (
           <Textarea
             aria-label="Âncora visuoespacial mnemônica"
-            className="border-zinc-200 text-sm dark:border-white/10 dark:bg-zinc-900"
+            className="border-zinc-200 text-sm dark:border-zinc-800 dark:bg-zinc-900"
             disabled={isUpdating}
             onChange={handleVisuospatialAnchorChange}
             placeholder="Descreva uma imagem ou cenário para memorizar o chunk."
@@ -188,18 +183,12 @@ export default function ChunkAdditionalFields({
 
       {/* Microcolocações */}
       <div className="space-y-3">
-        <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-300">
-          <BookOpenText className="size-5 shrink-0" strokeWidth={2.5} />
-          <h2 className="font-bold text-sm text-zinc-700 uppercase tracking-wide dark:text-zinc-200">
-            Microcolocações Associadas
-          </h2>
-        </div>
 
         {microCollocations.length ? (
           <ul className="space-y-3">
             {microCollocations.map((item, index) => (
               <li
-                className="space-y-2 rounded-lg border border-zinc-200 bg-white p-4 dark:border-white/5 dark:bg-zinc-900"
+                className="space-y-2"
                 key={item.id}
               >
                 <MicroCollocationRow

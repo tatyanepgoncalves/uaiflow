@@ -1,6 +1,7 @@
 import { api } from '@/lib/axios'
 import type { GetChunksFilter } from '@/schemas/chunks/get-chunks-schema'
 import type { UpdateChunkBySlugInput } from '@/schemas/chunks/update-chunk-by-slug-schema'
+import type { Chunks } from '@/types/chunks'
 import { getToken } from './auth-service'
 
 
@@ -59,26 +60,30 @@ export async function getChunks(
   return response.data
 }
 
-export async function getChunkBySlug(slug: string) {
+type ChunkDetailPayload = Chunks | { chunk: Chunks }
+type ChunkDetailResponse =
+  | ChunkDetailPayload
+  | { data: ChunkDetailPayload }
+
+export async function getChunkBySlug(slug: string): Promise<Chunks> {
   const token = await getToken()
 
   if (!token) {
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const response = await api.get(`/chunk/${encodeURIComponent(slug)}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  })
+  const response = await api.get<ChunkDetailResponse>(
+    `/chunk/${encodeURIComponent(slug)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
 
   const responseData = response.data
-  const data = responseData?.data ?? responseData
-  const result = data?.chunk ?? data
-
-  if (!result || typeof result !== 'object') {
-    throw new Error('Resposta inválida ao buscar o chunk.')
-  }
+  const data = 'data' in responseData ? responseData.data : responseData
+  const result = 'chunk' in data ? data.chunk : data
 
   return result
 }

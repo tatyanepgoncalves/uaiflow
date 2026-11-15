@@ -29,13 +29,7 @@ export default function ChunkMeaning({
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-5 dark:border-white/5 dark:bg-zinc-950">
-      <div className="flex items-center gap-2.5 text-[#551ee7] dark:text-[#B892FF]">
-        <Lightbulb className="size-5 shrink-0" strokeWidth={2.5} />
-        <p className="font-semibold text-sm tracking-[0.24px]">
-          Significado Essencial & Nuance Cognitiva
-        </p>
-      </div>
+    <section className="space-y-3">
       {isEditing ? (
         <Textarea
           aria-label="Significado Essencial"
@@ -46,14 +40,14 @@ export default function ChunkMeaning({
           value={meaning}
         />
       ) : (
-        <p className="font-medium text-base text-zinc-950 md:text-lg dark:text-zinc-50">
-          {meaning}
+        <p className="font-medium text-xs text-zinc-950 md:text-md dark:text-zinc-50">
+          {meaning.join(' • ')}
         </p>
       )}
 
       {/* Caixa de Uso Corporativo (Sempre visível, mas condicional na edição) */}
-      <div className="flex gap-3 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 dark:border-white/5 dark:bg-zinc-900">
-        <Briefcase className="size-5 shrink-0 text-[#8c3354] dark:text-[#e06b94]" />
+      <div className="flex gap-2 items-center">
+        <Briefcase className="size-4 shrink-0 text-[#8c3354] dark:text-[#e06b94]" />
 
         {isEditing ? (
           <div className="min-w-0 flex-1 space-y-1.5">

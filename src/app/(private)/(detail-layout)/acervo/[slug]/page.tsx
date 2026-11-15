@@ -1,11 +1,12 @@
 'use client'
 
 import { useParams } from 'next/navigation'
-import ChunkHero from '@/components/private/acervo/chunk-detail/chunk-hero/chunk-hero'
 import ChunkProduction from '@/components/private/acervo/chunk-detail/chunk-production/chunk-production'
+import ChunkInformation from '@/components/private/acervo/chunk-detail/chunk-hero/chunk-information'
 import ChunkError from '@/components/private/acervo/chunk-detail/estado/chunk-error'
 import ChunkLoading from '@/components/private/acervo/chunk-detail/estado/chunk-loading'
 import useChunkDetail from '@/hooks/chunks/use-chunk-detail'
+import { Separator } from '@/components/ui/separator'
 
 export default function ChunkDetail() {
   const { slug } = useParams<{ slug: string }>()
@@ -19,15 +20,14 @@ export default function ChunkDetail() {
     return <ChunkError expression={chunkDetail?.expression || ''} />
   }
 
-  console.log('Chunk detalhes: ', chunkDetail)
-
   return (
     <section className="flex w-full items-center justify-center px-4 py-6 sm:px-6 md:px-8">
-      <div className="w-full space-y-4 max-2xl:max-w-7xl">
-        <section className="grid h-screen grid-cols-1 gap-6">
-          <ChunkHero chunkDetail={chunkDetail} />
-          <ChunkProduction />
-        </section>
+      <div className="w-full space-y-6 max-2xl:max-w-7xl">
+        <ChunkInformation chunk={chunkDetail} />
+
+        <Separator />
+
+        <ChunkProduction sentences={chunkDetail.sentences ?? []} />
       </div>
     </section>
   )

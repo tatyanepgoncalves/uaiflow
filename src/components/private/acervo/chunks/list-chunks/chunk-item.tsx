@@ -16,7 +16,7 @@ export default function ChunkItem({ chunk }: ChunkItemProps) {
 
 
   return (
-    <div className="w-full max-w-md space-y-3 border border-input p-4 rounded-md">
+    <div className="w-full md:max-w-md space-y-3 border border-input p-4 rounded-md">
       <div className="flex items-center justify-between">
         <Badge variant="tertiary">
           <p  className="text-[10px] tracking-[0.28px]">{chunk.type}</p>

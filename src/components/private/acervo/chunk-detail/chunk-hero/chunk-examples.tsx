@@ -98,10 +98,7 @@ export default function ChunkExamples({
   }
 
   return (
-    <section className="space-y-4 border-zinc-100 border-t pt-4 dark:border-white/5">
-      <h2 className="font-semibold text-2xl text-zinc-950 dark:text-zinc-50">
-        Frases de exemplos
-      </h2>
+    <section className="space-y-4 border-input border-t pt-4 ">
 
       {/* Grid responsivo: 1 col (mobile), 2 col (md+) */}
       <div
@@ -111,10 +108,7 @@ export default function ChunkExamples({
         )}
       >
         {/* Exemplo Principal */}
-        <div className="space-y-2.5 rounded-xl border border-zinc-100 bg-zinc-50 p-5 dark:border-white/5 dark:bg-zinc-950">
-          <h3 className="font-bold text-xs text-zinc-600 dark:text-zinc-400">
-            Exemplo principal
-          </h3>
+        <div className="space-y-2.5">
           {isEditing ? (
             <Textarea
               aria-label="Exemplo principal"
@@ -136,9 +130,6 @@ export default function ChunkExamples({
         {/* Exemplos de Contexto */}
         {(contextExamples.length > 0 || isEditing) && (
           <div className="space-y-2.5">
-            <h3 className="font-bold text-xs text-zinc-600 dark:text-zinc-400">
-              Exemplos de contexto
-            </h3>
             <ul className="space-y-2.5">
               {contextExamples.map((example, index) => (
                 <li className="flex items-start gap-2.5" key={example.id}>

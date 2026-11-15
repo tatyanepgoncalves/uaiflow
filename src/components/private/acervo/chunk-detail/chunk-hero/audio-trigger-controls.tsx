@@ -1,4 +1,3 @@
-// audio-trigger-controls.tsx
 'use client'
 
 import { Pause, Play } from 'lucide-react'

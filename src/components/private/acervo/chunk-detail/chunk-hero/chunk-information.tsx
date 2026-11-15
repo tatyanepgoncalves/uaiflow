@@ -50,11 +50,11 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
 
   return (
     <form
-      className="flex flex-col gap-6 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm md:p-8 dark:border-white/10 dark:bg-[#0e091f]"
+      className="flex flex-col gap-6"
       onSubmit={handleSubmit}
     >
       {/* Cabeçalho do Card */}
-      <header className="flex items-center justify-between gap-4 border-zinc-100 border-b pb-5 dark:border-white/5">
+      <header className="flex items-center justify-between gap-4 pb-5 ">
         <div className="flex w-fit items-center gap-2 rounded-full bg-zinc-100 px-3 py-1 font-semibold text-zinc-700 tracking-[0.44px] dark:border dark:border-white/5 dark:bg-zinc-900 dark:text-zinc-200">
           <p className="font-black text-2xl text-[#7A52FF] dark:text-[#A855F7]">
             {chunk.language.code}
