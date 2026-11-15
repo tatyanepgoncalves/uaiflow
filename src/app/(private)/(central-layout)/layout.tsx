@@ -7,10 +7,9 @@ interface PrivateLayoutProps {
 
 export default function PrivateLayout({ children }: PrivateLayoutProps) {
   return (
-    <section className="h-screen max-h-screen space-y-3">
+    <section className="space-y-3">
       <HeaderPrivate />
       <section>{children}</section>
-      <FooterPrivate />
     </section>
   )
 }

@@ -7,36 +7,40 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import useChunks from '@/hooks/chunks/use-chunks'
+import useListChunks from '@/hooks/chunks/use-list-chunks'
+import type { ChunkSearchResult } from '@/services/chunks-service'
 import ChunksPagination from '../chunks-pagination'
 import HighlightedSentence from '../highlighted-sentence'
 import FilterChunks from './filter-chunks'
 import FilterChunksEmpty from './filter-chunks-empty'
 import ListEmpty from './list-empty'
-import { Chunks } from '@/types/chunks'
 
 interface ListChunksProps {
-  userContextSlug: string
+  userContextId: string
 }
 
-export default function ListChunks({ userContextSlug }: ListChunksProps) {
+export default function ListChunks({ userContextId }: ListChunksProps) {
   const {
-    chunks,
+    chunks: chunksResponse,
     expression,
-    isError,
-    isLoading,
-    limit,
-    page,
-    pagination,
+    isErrorChunks,
+    isLoadingChunks,
     setExpression,
-    setPage,
     setType,
     type,
-  } = useChunks(userContextSlug)
-  const hasNextPage = pagination
-    ? page < pagination.totalPages
-    : chunks.length === limit
+  } = useChunks(userContextId)
+  const chunks = chunksResponse
+  const {
+    currentPage,
+    currentChunks,
+    handlePageChange,
+    totalPages,
+  } = useListChunks({ chunks })
   const isEmpty =
-    !!userContextSlug && !isError && !isLoading && chunks.length === 0
+    !!userContextId &&
+    !isErrorChunks &&
+    !isLoadingChunks &&
+    chunks.length === 0
   const hasActiveFilters = Boolean(expression.trim() || type)
 
   // console.log('Chunks:', chunks)
@@ -44,14 +48,6 @@ export default function ListChunks({ userContextSlug }: ListChunksProps) {
   function clearFilters() {
     setExpression('')
     setType('')
-  }
-
-  function previousPage() {
-    setPage((currentPage) => currentPage - 1)
-  }
-
-  function nextPage() {
-    setPage((currentPage) => currentPage + 1)
   }
 
   return (
@@ -70,10 +66,10 @@ export default function ListChunks({ userContextSlug }: ListChunksProps) {
       ) : null}
       {isEmpty && !hasActiveFilters ? <ListEmpty /> : null}
 
-      {!isLoading && chunks.length > 0 ? (
+      {!isLoadingChunks && chunks.length > 0 ? (
         /* Grid responsivo: 1 col (mobile), 2 cols (tablet md), 4 cols (desktop lg) */
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {chunks.map((chunk: Chunks) => (
+          {currentChunks.map((chunk: ChunkSearchResult) => (
             <Card
               className="flex flex-col justify-between space-y-4 rounded-xl p-5 shadow-sm"
               key={chunk.id}
@@ -101,14 +97,14 @@ export default function ListChunks({ userContextSlug }: ListChunksProps) {
                   </h2>
 
                   <p className="line-clamp-2 text-wrap font-light text-[#6B6684] text-xs dark:text-[#8E83B3]">
-                    {chunk.meaning}
+                    {chunk.meaning.join(', ')}
                   </p>
                 </div>
 
                 <div>
                   <HighlightedSentence
                     mark="bg-[#E6DEFF] px-2 py-0.5 font-bold text-[#551EE7] dark:border dark:border-[#6E44FF]/20 dark:bg-[#3B2282] dark:text-white rounded-full"
-                    sentence={chunk.exampleSentence}
+                    sentence={chunk.exampleSentence ?? ''}
                   />
                 </div>
               </div>
@@ -137,15 +133,13 @@ export default function ListChunks({ userContextSlug }: ListChunksProps) {
         </div>
       ) : null}
 
-      <ChunksPagination
-        chunks={chunks}
-        hasNextPage={hasNextPage}
-        isLoading={isLoading}
-        nextPage={nextPage}
-        page={page}
-        pagination={pagination}
-        previousPage={previousPage}
-      />
+      {!isLoadingChunks && chunks.length > 0 ? (
+        <ChunksPagination
+          currentPage={currentPage}
+          onPageChange={handlePageChange}
+          totalPages={totalPages}
+        />
+      ) : null}
     </>
   )
 }

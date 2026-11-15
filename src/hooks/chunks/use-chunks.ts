@@ -2,30 +2,29 @@ import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { getChunks } from '@/services/chunks-service'
 
-export default function useChunks(userContextSlug: string) {
+export default function useChunks(userContextId: string) {
   const [expression, setExpression] = useState<string>('')
   const [language, setLanguage] = useState<string>('')
   const [type, setType] = useState<
     'COLLOCATION' | 'IDIOM' | 'PHRASAL VERB' | 'FIXED PHRASE' | 'CHUNK' | ''
   >('')
-  const [page, setPage] = useState(1)
-  const limit = 8
 
-  const { data, isLoading, isError } = useQuery({
-    enabled: !!userContextSlug,
+  const {
+    data: chunksResponse,
+    isLoading: isLoadingChunks,
+    isError: isErrorChunks,
+  } = useQuery({
+    enabled: !!userContextId,
     queryFn: () =>
-      getChunks(userContextSlug, {
+      getChunks(userContextId, {
         expression: expression.trim() || undefined,
-        limit,
-        page,
         type: type || undefined,
       }),
-    queryKey: ['chunks', userContextSlug, { expression, limit, page, type }],
+    queryKey: ['chunks', userContextId, { expression, type }],
   })
 
   function updateExpression(value: string) {
     setExpression(value)
-    setPage(1)
   }
 
   function updateType(
@@ -38,21 +37,16 @@ export default function useChunks(userContextSlug: string) {
       | ''
   ) {
     setType(value)
-    setPage(1)
   }
 
   return {
-    chunks: data?.chunks ?? [],
+    chunks: chunksResponse?.chunks ?? [],
     expression,
-    isError,
-    isLoading,
+    isErrorChunks,
+    isLoadingChunks,
     language,
-    limit,
-    page,
-    pagination: data?.pagination,
     setExpression: updateExpression,
     setLanguage,
-    setPage,
     setType: updateType,
     type,
   }

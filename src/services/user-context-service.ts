@@ -1,21 +1,16 @@
 import { api } from '@/lib/axios'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
-import type { UserContext } from '@/types/user-context'
+import type { UserContext, UserContextResponse } from '@/types/user-context'
 import { getToken } from './auth-service'
 
-interface GetUserContextResponse {
-  contexts: UserContext[]
-  message: string
-}
-
-export async function getUserContext(userId: string): Promise<UserContext[]> {
+export async function getUserContext(userId: string) {
   const token = await getToken()
 
   if (!token) {
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const response = await api.get<GetUserContextResponse | UserContext[]>(
+  const response = await api.get(
     `/contexts/${userId}`,
     {
       headers: {
@@ -24,33 +19,34 @@ export async function getUserContext(userId: string): Promise<UserContext[]> {
     }
   )
 
-  const contexts = Array.isArray(response.data)
-    ? response.data
-    : response.data.contexts
-
-  if (!Array.isArray(contexts)) {
-    throw new Error('Resposta inválida ao buscar os contextos do usuário.')
-  }
-
-  return contexts
-}
-
-export async function getUserContextBySlugDetails(userContextSlug: string) {
-  const token = await getToken()
-
-  if (!token) {
-    throw new Error('Token não encontrado ou inválido.')
-  }
-
-  const response = await api.get(`/context/${userContextSlug}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  })
-
-  const result = response.data?.context || response.data
+  const result = response.data?.contexts || response.data
 
   return result
+}
+
+export async function getUserContextBySlugDetails(slug: string) {
+  try {
+    const token = await getToken()
+  
+    if (!token) {
+      throw new Error('Token não encontrado ou inválido.')
+    }
+  
+    const response = await api.get(`/context/${slug}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+  
+    const result = response.data?.context || response.data
+  
+  
+    return result
+
+  } catch (error) {
+    console.log(error.message)
+    throw new Error('Erro ao carregar detalhes do contexto.')
+  }
 }
 
 export async function getChunksCount(userId: string) {

@@ -17,6 +17,10 @@ export default function AcervoContent({ userId }: AcervoContentProps) {
   const userContextId = selectedContext?.id || ''
   const { isErrorUserContext, isLoadingUserContext, userContext } =
     useUserContextDetails(userContextSlug)
+
+  if (isLoadingUserContext || !selectedContext?.slug) {
+    return null
+  }
   
   console.log('Selecionado: ', selectedContext)
   console.log('SLUG: ', userContextSlug)
@@ -37,7 +41,7 @@ export default function AcervoContent({ userId }: AcervoContentProps) {
         {isLoadingUserContext ? <AcervoLoading /> : null}
 
         {!isErrorUserContext || (!isLoadingUserContext && userContext) ? (
-          <ListChunks userContextSlug={userContextSlug} />
+          <ListChunks userContextId={userContextId} />
         ) : null}
       </div>
     </section>

@@ -22,6 +22,11 @@ export interface Chunks {
   updatedAt: string | null
   usageContext: string | null
   visuospatialAnchor: string | null
+  userProgress: UserProgress
+}
+
+export interface UserProgress {
+  nextReviewAt: string | null
 }
 
 export interface LanguageChunk {

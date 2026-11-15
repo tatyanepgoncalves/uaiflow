@@ -1,3 +1,5 @@
+import { Chunks } from "./chunks"
+
 export interface Language {
   accent: Accent
   code: string

@@ -11,13 +11,18 @@ export default function useDashboard(userId: string) {
     useContexts(userId)
   const { selectedContextId } = useModalContext()
 
+  const safeUserContexts = Array.isArray(userContexts)
+    ? (userContexts as UserContext[])
+    : []
+
   const selectedContext = useMemo<UserContext | undefined>(
     () =>
-      userContexts.find((context) => context.id === selectedContextId) ??
-      userContexts.find((context) => context.isActive) ??
-      userContexts[0],
-    [selectedContextId, userContexts]
+      safeUserContexts.find((context) => context.id === selectedContextId) ??
+      safeUserContexts.find((context) => context.isActive) ??
+      safeUserContexts[0],
+    [safeUserContexts, selectedContextId]
   )
+
   const selectedActiveContexts = useMemo(
     () => (selectedContext?.isActive ? [selectedContext] : []),
     [selectedContext]

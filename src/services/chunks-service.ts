@@ -1,49 +1,62 @@
 import { api } from '@/lib/axios'
 import type { GetChunksFilter } from '@/schemas/chunks/get-chunks-schema'
 import type { UpdateChunkBySlugInput } from '@/schemas/chunks/update-chunk-by-slug-schema'
-import type { Chunks } from '@/types/chunks'
 import { getToken } from './auth-service'
 
-export interface ChunksPagination {
-  page: number
-  total: number
-  totalPages: number
-}
 
 export interface GetChunksResponse {
-  chunks: Chunks[]
-  pagination?: ChunksPagination
+  chunks: ChunkSearchResult[]
+  message: string
+}
+
+export interface ChunkSearchResult {
+  associativePhoneticMethod: string | null
+  createdAt: string
+  exampleSentence: string | null
+  explanationContext: string | null
+  expression: string
+  id: string
+  language: {
+    id: string
+    name: string
+  }
+  meaning: string[]
+  slug: string
+  type: string | null
+  userProgress: {
+    nextReviewAt: string | null
+  }
 }
 
 export async function getChunks(
-  userContextSlug: string,
+  userContextId: string,
   filters?: GetChunksFilter
-) {
+): Promise<GetChunksResponse> {
   const token = await getToken()
 
   if (!token) {
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  // Limpa filtros vazios ou indefinidos para não poluir a URL de requisição
   const cleanedParams = filters
     ? Object.fromEntries(
         Object.entries(filters).filter(
-          ([_, value]) => value !== undefined && value !== ''
+          ([, value]) => value !== undefined && value !== ''
         )
       )
     : {}
 
-  const response = await api.get(`/chunks/${userContextSlug}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-    params: cleanedParams,
-  })
+  const response = await api.get<GetChunksResponse>(
+    `/chunks/${userContextId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      params: cleanedParams,
+    }
+  )
 
-  const result = response.data?.chunks || response.data
-
-  return result
+  return response.data
 }
 
 export async function getChunkBySlug(slug: string) {
