@@ -27,7 +27,7 @@ export default function ChunkDetail() {
 
         <Separator />
 
-        <ChunkProduction sentences={chunkDetail.sentences ?? []} />
+        <ChunkProduction sentences={chunkDetail.sentences} />
       </div>
     </section>
   )

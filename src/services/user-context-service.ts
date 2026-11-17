@@ -44,7 +44,6 @@ export async function getUserContextBySlugDetails(slug: string) {
     return result
 
   } catch (error) {
-    console.log(error.message)
     throw new Error('Erro ao carregar detalhes do contexto.')
   }
 }
@@ -70,7 +69,7 @@ export async function getChunksCount(userId: string) {
 export async function createUserContext(
   languageId: string,
   data: CreateUserContextBodyData
-): Promise<{ id: string }> {
+) {
   const token = await getToken()
 
   if (!token) {
@@ -86,14 +85,7 @@ export async function createUserContext(
     },
   })
 
-  const context = response.data?.context ?? response.data?.userContext
-  const id = context?.id ?? response.data?.contextId ?? response.data?.id
+  const { message, context} = response.data
 
-  if (typeof id !== 'string' || !id) {
-    throw new Error(
-      'O contexto foi criado, mas a resposta não trouxe seu identificador.'
-    )
-  }
-
-  return { id }
+  return { message, context }
 }

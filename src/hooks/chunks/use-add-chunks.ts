@@ -32,18 +32,18 @@ export default function useAddChunks(languageId: string) {
       if (!response.success) {
         toast.add({
           description: response.message || 'Falha ao gerar chunks de IA',
-          title: `Chunk ${response.chunk} criado com sucesso.`,
+          title: `Chunk ${response.chunks} criado com sucesso.`,
           type: 'error',
         })
 
         return
       }
 
-      const { chunk, message } = response
+      const { chunks, message } = response
 
       toast.add({
         description: message || 'Chunk de IA gerados com sucesso',
-        title: `Chunk ${chunk} criado com sucesso.`,
+        title: `Chunk ${chunks} criado com sucesso.`,
         type: 'success',
       })
 

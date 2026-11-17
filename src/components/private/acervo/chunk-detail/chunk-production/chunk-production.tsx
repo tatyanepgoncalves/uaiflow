@@ -2,15 +2,16 @@ interface ProductionSentence {
   id: string
   sentence?: string
   userInput?: string
-  nativeSuggestion?: string
+  nativeSuggestion?: string | null
   createdAt?: string
 }
 
 interface ChunkProductionProps {
-  sentences: ProductionSentence[]
+  sentences: ProductionSentence[] | null
 }
 
-export default function ChunkProduction({ sentences = [] }: ChunkProductionProps) {
+export default function ChunkProduction({ sentences }: ChunkProductionProps) {
+  const productionSentences = sentences ?? []
 
   return (
     <section
@@ -20,12 +21,12 @@ export default function ChunkProduction({ sentences = [] }: ChunkProductionProps
 
        <h2 className="text-xl text-zinc-900 dark:text-zinc-100">Frases criadas</h2>
 
-       <p className="text-zinc-600 dark:text-zinc-400"><strong>{sentences.length}</strong> frases criadas</p>
+       <p className="text-zinc-600 dark:text-zinc-400"><strong>{productionSentences.length}</strong> frases criadas</p>
       </div>
 
       <section className="grid grid-cols-1 gap-4">
 
-        {sentences.map((sentence) => (
+        {productionSentences.map((sentence) => (
           <div className="flex gap-3 w-full justify-between" key={sentence.id}>
             <div>
 
