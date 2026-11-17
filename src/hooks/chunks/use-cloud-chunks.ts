@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 
-import { getOrCreateChunks } from '@/services/ai-service'
+import { getChunksPractice, getOrCreateChunks } from '@/services/ai-service'
 import type { Chunks } from '@/types/chunks'
 import type { ChunkPracticeItem } from './use-word-cloud-practice'
 
@@ -11,42 +11,32 @@ function getCefrLevel(level: string | null): ChunkPracticeItem['cefrLevel'] {
 }
 
 interface UseCloudChunksProps {
-  userContextSlug: string | null
+  userContextId: string
 }
 
 export default function useCloudChunks({
-  userContextSlug,
+  userContextId,
 }: UseCloudChunksProps) {
   const {
     data: chunksCloud,
     isError: isErrorChunksCloud,
     isLoading: isLoadingChunksCloud,
   } = useQuery({
-    enabled: !!userContextSlug,
-    queryFn: () => {
-      if (!userContextSlug) {
-        throw new Error('O slug do contexto do usuário é obrigatório')
-      }
-
-      return getOrCreateChunks(userContextSlug)
-    },
-    queryKey: ['daily-chunks', userContextSlug],
+    enabled: !!userContextId,
+    queryFn: () => getChunksPractice(userContextId),
+    queryKey: ['daily-chunks', userContextId],
   })
 
   // A camada de serviço normaliza e valida o slug antes de expor a nuvem.
   const chunks: ChunkPracticeItem[] = (chunksCloud?.chunks || []).map(
     (item: Chunks) => ({
-      associativePhoneticMethod: item.associativePhoneticMethod,
-      audioUrl: item.audioUrl ?? null,
       cefrLevel: getCefrLevel(item.cefrLevel),
       contextExamples: item.contextExamples ?? [],
-      exampleSentence: item.exampleSentence,
       expression: item.expression,
+      explanationContext: item.explanationContext,
       id: item.id,
-      language: item.language,
       meaning: item.meaning,
       slug: item.slug,
-      type: item.type,
     })
   )
 

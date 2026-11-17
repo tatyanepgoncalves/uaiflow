@@ -29,16 +29,9 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
         {chunkDetail.expression}
       </h1>
 
-      <div className="flex flex-col gap-1">
-        {chunkDetail.meaning.map((meaning) => (
-          <p
-            className="text-zinc-600 dark:text-zinc-400  text-[10px] leading-tight sm:text-md"
-            key={meaning}
-          >
-            {meaning}{' '}
-          </p>
-        ))}
-      </div>
+      <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-tight sm:text-md">
+        {chunkDetail.meaning.join(" • ")}
+      </p>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
         {chunkDetail.exampleSentence ? (

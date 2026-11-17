@@ -14,10 +14,10 @@ interface CentralContentProps {
 
 export default function CentralContent({ userId }: CentralContentProps) {
   const { selectedContext } = useDashboard(userId)
-  const userContextId = selectedContext?.id ?? null
+  const userContextId = selectedContext?.id ?? ''
   const userContextSlug = selectedContext?.slug ?? null
   const { isErrorChunksCloud, isLoadingChunksCloud, chunks } = useCloudChunks({
-    userContextSlug,
+    userContextId,
   })
 
   const { completedIds, handleSelect, selectedChunk, shuffledChunks } =
@@ -35,7 +35,7 @@ export default function CentralContent({ userId }: CentralContentProps) {
 
         {!(isLoadingChunksCloud || isErrorChunksCloud) &&
         chunks.length === 0 ? (
-          <CloudEmpty userContextId={userContextId ?? ''} />
+          <CloudEmpty userContextSlug={userContextSlug ?? ''} userContextId={userContextId ?? ''} />
         ) : (
           <ChunksCloudPractice
             completedIds={completedIds}

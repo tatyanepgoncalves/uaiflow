@@ -1,0 +1,41 @@
+import { toast } from "@/components/ui/toast"
+import { generateAiChunks } from "@/services/ai-service"
+import { useMutation } from "@tanstack/react-query"
+import { useRouter } from "next/navigation"
+
+interface UseButtonGenerateChunksProps {
+  userContextSlug: string
+}
+
+export default function useButtonGenerateChunks({ userContextSlug }: UseButtonGenerateChunksProps) {
+  const router = useRouter()
+
+  const mutation = useMutation({
+    mutationFn: () => generateAiChunks(userContextSlug),
+    onError: (error) => {
+      console.error("Error generating AI chunks:", error)
+      toast.add({
+        description: error.message || 'Erro ao gerar chunks com IA. Tente novamente.',
+        title: 'Error ao gerar chunks', 
+        type: 'error'
+      })
+    },
+    onSuccess: (response) => {
+      toast.add({
+        description: 'Chunks gerados com sucesso!',
+        title: 'Sucesso',
+        type: 'success'
+      })
+
+      router.refresh()
+    }
+  })
+
+  const handleClickGenerate = () => {
+    mutation.mutate()
+  }
+
+  return {
+    mutation, handleClickGenerate
+  }
+}

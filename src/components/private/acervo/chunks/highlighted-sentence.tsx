@@ -11,7 +11,7 @@ export default function HighlightedSentence({
   className,
   mark,
 }: HighlightedSentenceProps) {
-  const parts = sentence.split(/(<mark>.*?<\/mark>|'[^']*'|\[[^\]]*\])/g)
+  const parts = sentence.split(/(\([^)]*\)|\[[^\]]*\]|\{[^}]*\})/g)
   const highlightedParts = new Map<string, number>()
 
   return (
@@ -22,17 +22,15 @@ export default function HighlightedSentence({
       )}
     >
       {parts.map((part) => {
-        const isMarkTag = part.startsWith('<mark>') && part.endsWith('</mark>')
         const isDelimitedText =
-          (part.startsWith("'") && part.endsWith("'")) ||
-          (part.startsWith('[') && part.endsWith(']'))
+          (part.startsWith('(') && part.endsWith(')')) ||
+          (part.startsWith('[') && part.endsWith(']')) ||
+          (part.startsWith('{') && part.endsWith('}'))
 
-        if (isMarkTag || isDelimitedText) {
+        if (isDelimitedText) {
           const occurrence = highlightedParts.get(part) ?? 0
           highlightedParts.set(part, occurrence + 1)
-          const content = isMarkTag
-            ? part.replace(/<\/?mark>/g, '')
-            : part.slice(1, -1)
+          const content = part.slice(1, -1)
 
           return (
             <mark

@@ -5,17 +5,13 @@ import type { CEFRLevel } from '@/types/uaiFlow'
 import useCreateSentence from './use-create-sentence'
 
 export interface ChunkPracticeItem {
-  associativePhoneticMethod: string
-  audioUrl: string | null
   cefrLevel: CEFRLevel
   contextExamples: string[] | null
-  exampleSentence: string
+  explanationContext: string
   expression: string
   id: string
-  language: Language
   meaning: string
   slug: string
-  type: string
 }
 
 interface UseWordCloudPracticeProps {

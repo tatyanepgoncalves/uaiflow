@@ -15,8 +15,8 @@ export default function SentenceCorrection({
     <section className="w-full max-w-3xl space-y-4">
      
       {!isLoadingCorrection && correction ? (
-        <div className="rounded-md border border-input p-4 shadow-md sm:px-6 md:px-8 space-y-4">
-          <div className="flex items-center justify-between border-border border-b pb-4 dark:border-border/20">
+        <div className=" p-4 sm:px-6 md:px-8 space-y-4">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-success/10 text-success">
                 <CheckCircle2 className="size-5 shrink-0" />
@@ -34,7 +34,7 @@ export default function SentenceCorrection({
             {correction.aiScore !== undefined &&
               correction.aiScore !== null && (
                 <div className="w-fit rounded-full bg-success/10 px-3.5 py-1 font-bold text-success text-xs">
-                  {correction.aiScore}/100
+                  {correction.aiScore}/10
                 </div>
               )}
           </div>

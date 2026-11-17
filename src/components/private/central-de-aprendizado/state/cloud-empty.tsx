@@ -1,10 +1,17 @@
+'use client'
+
 import DialogGenerateChunks from '@/components/dialogs/generate-chunks/dialog-generate-chunks'
+import useButtonGenerateChunks from '@/components/dialogs/generate-chunks/hooks/use-button-generate-chunks'
+import { Button } from '@/components/ui/button'
 
 interface CloudEmptyProps {
   userContextId: string
+  userContextSlug: string
 }
 
-export default function CloudEmpty({ userContextId }: CloudEmptyProps) {
+export default function CloudEmpty({ userContextId, userContextSlug }: CloudEmptyProps) {
+  const { mutation, handleClickGenerate } = useButtonGenerateChunks({ userContextSlug })
+
   return (
     <section className="flex h-screen max-h-[70vh] flex-col items-center justify-center gap-3 p-4 md:min-h-[60vh] lg:max-h-[82vh]">
       <div className="text-center">
@@ -21,6 +28,10 @@ export default function CloudEmpty({ userContextId }: CloudEmptyProps) {
           Gostaria de gerar chunks para aprendizagem?
         </h3>
         <DialogGenerateChunks userContextId={userContextId} />
+
+        <Button disabled={mutation.isPending} onClick={handleClickGenerate}>
+          {mutation.isPending ? 'Gerando...' : 'Gerar chunks via IA'}
+        </Button>
       </div>
     </section>
   )

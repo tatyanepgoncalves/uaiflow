@@ -63,6 +63,8 @@ export default function ChunksCloudPractice({
     [handleViewChunkDetail]
   )
 
+
+
   return (
     <div className="relative mx-auto flex min-h-[calc(100vh-30rem)] w-full max-w-6xl flex-col justify-between p-6 lg:min-h-[calc(100vh-20rem)]">
       {/* Cabeçalho de Orientação */}
