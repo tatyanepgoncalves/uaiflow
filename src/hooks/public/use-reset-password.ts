@@ -30,7 +30,7 @@ export function useResetPassword() {
         type: 'success',
       })
 
-      router.push('/login')
+      router.push('/?auth=entrar')
     },
   })
 }

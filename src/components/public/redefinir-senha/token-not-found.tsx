@@ -20,7 +20,7 @@ export default function TokenNotFound() {
       </div>
       <Button
         className="w-full rounded-full"
-        render={<Link href="/forgot-password" />}
+        render={<Link href="/esqueci-senha" />}
         variant="default"
       >
         Solicitar novo link
