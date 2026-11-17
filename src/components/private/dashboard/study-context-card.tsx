@@ -69,7 +69,7 @@ export default function StudyContextCard({ context }: StudyContextCardProps) {
       </div>
       <Button
         className="mt-4 w-full rounded-full"
-        render={<Link href="/pratica-ativa" />}
+        render={<Link href="/central-de-aprendizado" />}
       >
         Iniciar prática
         <ArrowRight aria-hidden="true" className="size-4" />

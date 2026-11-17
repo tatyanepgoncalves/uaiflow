@@ -1,10 +1,4 @@
-import {
-  BellRing,
-  RotateCwClock,
-  SlidersHorizontal,
-  TriangleAlert,
-  User,
-} from 'lucide-react'
+import { RotateCwClock, TriangleAlert, User } from 'lucide-react'
 
 export const menuLink = [
   {
@@ -22,8 +16,6 @@ export const dropdownMenuLink = [
     icon: User,
     name: 'Perfil',
   },
-  { href: '/preferencias', icon: SlidersHorizontal, name: 'Preferências SRS' },
-  { href: '/notificacoes', icon: BellRing, name: 'Notificações' },
 ]
 
 export const tabsOptionsPerfil = [
