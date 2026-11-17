@@ -12,6 +12,7 @@ import useChunks from '../contextos/metas-aprendizagem/use-chunks'
 import useNivelCefr from '../contextos/nivel-cefr/use-nivel-cefr'
 import useTemaConteudos from '../contextos/temas-conteudos/use-tema-conteudos'
 import useLanguages from './languages/use-languages'
+import { UserContext } from '@/types/user-context'
 
 export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
@@ -48,12 +49,12 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
         type: 'error',
       })
     },
-    onSuccess: (context) => {
+    onSuccess: (context: UserContext) => {
       toast.add({
         title: 'Contexto de aprendizado criado com sucesso!',
         type: 'success',
       })
-      router.push(`/metas-desafios/${context.id}`)
+      router.push(`/metas-desafios/${context.slug}`)
     },
   })
 
@@ -76,7 +77,8 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     const isIncubationMode = activationMode === 'incubation'
 
     const payload: CreateUserContextBodyData = {
-      currentLevel, // 'A1' | 'A2' | 'B1' | 'C1' | 'C2'
+      currentLevel: levelCefrFlow.currentLevel, // 'A1' | 'A2' | 'B1' | 'C1' | 'C2'
+      goalLevel: levelCefrFlow.targetLevel, // 'A1' | 'A2' | 'B1' | 'C1' | 'C2'
       dailyGoalChunks: chunksFlow.dailyGoalChunks, // número de chunks diários
       description: contextDescription,
       interests: combinedInterests, // array de strings ou nulo
@@ -90,7 +92,8 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     activationMode,
     topicsFlow.favoriteTopics,
     hobbiesFlow.favoriteHobbies,
-    currentLevel,
+    levelCefrFlow.currentLevel,
+    levelCefrFlow.targetLevel,
     description,
     chunksFlow.dailyGoalChunks,
     languageFlow.selectedLanguage?.id,
