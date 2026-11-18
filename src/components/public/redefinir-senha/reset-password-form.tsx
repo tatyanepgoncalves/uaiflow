@@ -146,7 +146,7 @@ export function ResetPasswordForm() {
       <div className="pt-2 text-center">
         <Link
           className="inline-flex items-center gap-1.5 font-medium text-muted-foreground text-xs transition-colors hover:text-primary"
-          href="/login"
+          href="/?auth=entrar"
         >
           <ArrowLeft className="size-3.5" />
           Voltar para o login
