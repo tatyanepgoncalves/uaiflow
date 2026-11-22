@@ -2,14 +2,12 @@ import { cn } from '@/lib/utils'
 
 interface HighlightedSentenceProps {
   className?: string
-  mark?: string
   sentence: string
 }
 
 export default function HighlightedSentence({
   sentence,
   className,
-  mark,
 }: HighlightedSentenceProps) {
   const parts = sentence.split(/(\([^)]*\)|\[[^\]]*\]|\{[^}]*\})/g)
   const highlightedParts = new Map<string, number>()
@@ -33,12 +31,12 @@ export default function HighlightedSentence({
           const content = part.slice(1, -1)
 
           return (
-            <mark
-              className={cn('mx-0.5 bg-transparent', mark)}
+            <span
+              className="bg-transparent font-semibold text-zinc-800 dark:text-zinc-100"
               key={`${part}-${occurrence}`}
             >
               {content}
-            </mark>
+            </span>
           )
         }
         return part

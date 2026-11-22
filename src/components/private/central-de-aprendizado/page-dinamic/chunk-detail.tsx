@@ -7,9 +7,6 @@ interface ChunkDetailProps {
   chunkDetail: Chunks
 }
 
-const markClass =
-  'mx-1 border-b border-primary font-medium dark:border-border dark:text-zinc-300'
-
 export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
   return (
     <section className="w-full space-y-5">
@@ -32,9 +29,8 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
         <h1 className="text-balance uppercase font-bold font-heading text-3xl text-heading-primary tracking-tight md:text-5xl">
           {chunkDetail.expression}
         </h1>
-        {/* `sm:text-md` não existe no Tailwind; usamos text-base/text-lg. */}
-        <p className="text-base text-zinc-600 leading-relaxed sm:text-lg dark:text-zinc-400">
-          {chunkDetail.meaning.join(' • ')}
+        <p className="text-sm text-zinc-600 leading-relaxed italic dark:text-zinc-400">
+          {chunkDetail.meaning.join(' | ')}
         </p>
       </div>
 
@@ -45,7 +41,6 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
           <p className="text-description">
             <HighlightedSentence
               className="font-normal text-sm leading-relaxed sm:text-base dark:text-zinc-300"
-              mark={markClass}
               sentence={chunkDetail.exampleSentence}
             />
           </p>
@@ -56,7 +51,6 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
                 <li className="text-description" key={example}>
                   <HighlightedSentence
                     className="font-normal text-sm leading-relaxed sm:text-base dark:text-zinc-300"
-                    mark={markClass}
                     sentence={example}
                   />
                 </li>

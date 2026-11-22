@@ -1,34 +1,22 @@
-import { CheckCircle2, ChevronRight, RotateCcw } from 'lucide-react'
+import { CheckCircle2, RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { Sentences } from '@/types/sentences'
 import LoadingCorrection from './loading-correction'
+import { scoreTone, sectionLabel } from '@/utils/score'
 
 interface SentenceCorrectionProps {
   correction: Sentences | null
   isLoadingCorrection: boolean
-  /** Vai para o próximo chunk da fila. Omita quando não houver próximo. */
-  onNext?: () => void
   /** Volta ao formulário do mesmo chunk para tentar outra frase. */
   onRetry: () => void
 }
 
-function scoreTone(score: number) {
-  if (score >= 7) {
-    return 'bg-success/10 text-success'
-  }
-  if (score >= 5) {
-    return 'bg-primary/10 text-primary'
-  }
-  return 'bg-destructive/10 text-destructive'
-}
 
-const sectionLabel = 'font-semibold text-muted-foreground text-xs'
 
 export default function SentenceCorrection({
   isLoadingCorrection,
   correction,
-  onNext,
   onRetry,
 }: SentenceCorrectionProps) {
   const hasScore =
@@ -105,16 +93,7 @@ export default function SentenceCorrection({
               Tentar outra frase
             </Button>
 
-            {onNext ? (
-              <Button
-                className="h-11 rounded-full bg-linear-to-r from-primary to-primary-hover px-6 text-primary-foreground shadow-md hover:opacity-90"
-                onClick={onNext}
-                type="button"
-              >
-                Próximo chunk
-                <ChevronRight className="ml-1 size-4" />
-              </Button>
-            ) : null}
+          
           </div>
         </div>
       ) : (

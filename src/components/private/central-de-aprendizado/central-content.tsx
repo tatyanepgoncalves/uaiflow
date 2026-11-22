@@ -1,6 +1,7 @@
 'use client'
 
 import useCloudChunks from '@/hooks/chunks/use-cloud-chunks'
+
 import useWordCloudPractice from '@/hooks/chunks/use-word-cloud-practice'
 import useDashboard from '../dashboard/hooks/use-dashboard'
 import ChunksCloudPractice from './chunks-cloud-practice'
@@ -21,8 +22,10 @@ export default function CentralContent({ userSlug }: CentralContentProps) {
     isErrorChunksCloud,
     isLoadingChunksCloud,
     chunks,
+    chunksCloud,
     refetchChunksCloud,
   } = useCloudChunks({ userContextSlug })
+
 
   const { completedIds, handleSelect, selectedChunk, shuffledChunks } =
     useWordCloudPractice({ chunks })

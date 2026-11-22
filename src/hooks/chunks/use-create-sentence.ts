@@ -49,7 +49,7 @@ export default function useCreateSentence() {
         return false
       }
 
-      const { message } = response
+      const { message, } = response
 
       toast.add({
         description:
