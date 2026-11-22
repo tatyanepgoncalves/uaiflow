@@ -1,6 +1,6 @@
 import { toast } from "@/components/ui/toast"
 import { generateAiChunks } from "@/services/ai-service"
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 
 interface UseButtonGenerateChunksProps {
@@ -9,6 +9,7 @@ interface UseButtonGenerateChunksProps {
 
 export default function useButtonGenerateChunks({ userContextSlug }: UseButtonGenerateChunksProps) {
   const router = useRouter()
+  const queryClient = useQueryClient()
 
   const mutation = useMutation({
     mutationFn: () => generateAiChunks(userContextSlug),
@@ -28,7 +29,11 @@ export default function useButtonGenerateChunks({ userContextSlug }: UseButtonGe
       })
 
       router.refresh()
-    }
+    },
+    onSettled: () =>
+    queryClient.invalidateQueries({
+      queryKey: ['daily-chunks', userContextSlug],
+    }),
   })
 
   const handleClickGenerate = () => {

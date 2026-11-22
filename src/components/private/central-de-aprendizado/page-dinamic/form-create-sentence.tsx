@@ -1,4 +1,5 @@
 import { Sparkles } from 'lucide-react'
+import { useCallback } from 'react'
 import type { UseFormReturn } from 'react-hook-form'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
@@ -15,16 +16,31 @@ export default function FormCreateSentence({
   form,
   handleFormSubmit,
 }: FormCreateSentenceProps) {
+  const { isSubmitting, errors } = form.formState
+  const userInput = form.watch('userInput')
+  const error = errors.userInput
+
+  // Ctrl/Cmd + Enter envia sem tirar as mãos do teclado.
+  const handleKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+        event.preventDefault()
+        event.currentTarget.form?.requestSubmit()
+      }
+    },
+    []
+  )
+
   return (
-    <form
-      className="space-y-4"
-      onSubmit={handleFormSubmit}
-    >
-      <div>
-        <h2 className="font-bold font-heading text-heading-primary text-lg">
+    <form className="space-y-4" onSubmit={handleFormSubmit}>
+      <div className="space-y-1">
+        <h2
+          className="font-bold font-heading text-heading-primary text-lg"
+          id="sentence-label"
+        >
           Crie uma frase
         </h2>
-        <p className="text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-sm" id="sentence-hint">
           Use{' '}
           <strong className="text-heading-primary">
             “{chunkDetail.expression}”
@@ -35,26 +51,39 @@ export default function FormCreateSentence({
 
       <Textarea
         {...form.register('userInput')}
-        className="min-h-25 w-full bg-surface-container-lowest p-4 text-foreground text-sm focus-visible:ring-1 focus-visible:ring-ring"
+        aria-describedby={error ? 'sentence-error' : 'sentence-hint'}
+        aria-invalid={error ? true : undefined}
+        aria-labelledby="sentence-label"
+        className="min-h-28 w-full bg-surface-container-lowest p-4 text-base text-foreground focus-visible:ring-1 focus-visible:ring-ring sm:text-sm"
+        disabled={isSubmitting}
+        onKeyDown={handleKeyDown}
       />
-      {form.formState.errors.userInput ? (
-        <p className="text-destructive text-sm" role="alert">
-          {form.formState.errors.userInput.message}
+
+      {error ? (
+        <p className="text-destructive text-sm" id="sentence-error" role="alert">
+          {error.message}
         </p>
       ) : null}
 
-      <div className="flex justify-end pt-2">
+      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p className="hidden text-muted-foreground text-xs sm:block">
+          <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono">
+            Ctrl
+          </kbd>{' '}
+          +{' '}
+          <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono">
+            Enter
+          </kbd>{' '}
+          para enviar
+        </p>
+
         <Button
-          className="rounded-full bg-linear-to-r from-primary to-primary-hover px-6 text-primary-foreground shadow-md transition-all hover:opacity-90 active:scale-95"
-          disabled={
-            form.formState.isSubmitting || !form.watch('userInput')?.trim()
-          }
+          className="h-11 w-full rounded-full bg-linear-to-r from-primary to-primary-hover px-6 text-primary-foreground shadow-md transition-all hover:opacity-90 active:scale-95 disabled:opacity-50 disabled:shadow-none sm:w-auto"
+          disabled={isSubmitting || !userInput?.trim()}
           type="submit"
         >
           <Sparkles className="mr-2 size-4" />
-          {form.formState.isSubmitting
-            ? 'Avaliando com IA...'
-            : 'Submeter frase para avaliação'}
+          {isSubmitting ? 'Avaliando com IA...' : 'Enviar para avaliação'}
         </Button>
       </div>
     </form>

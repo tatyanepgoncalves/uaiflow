@@ -7,58 +7,64 @@ interface ChunkDetailProps {
   chunkDetail: Chunks
 }
 
+const markClass =
+  'mx-1 border-b border-primary font-medium dark:border-border dark:text-zinc-300'
+
 export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
   return (
-    <section className="w-full space-y-4">
+    <section className="w-full space-y-5">
       <div className="flex items-center justify-between gap-2">
         <span
           className={cn(
-            'text-[10px]',
+            'text-xs px-2 py-1 rounded-full',
             typeBadgeStyles[chunkDetail.type as keyof typeof typeBadgeStyles] ??
               typeBadgeStyles.CHUNK
           )}
         >
           {chunkDetail.type}
         </span>
-        <span className="text-muted-foreground text-[10px]">
+        <span className="text-muted-foreground text-xs">
           Nível CEFR {chunkDetail.cefrLevel}
         </span>
       </div>
 
-      <h1 className="font-bold font-heading text-3xl text-heading-primary tracking-tight md:text-4xl">
-        {chunkDetail.expression}
-      </h1>
-
-      <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-tight sm:text-md">
-        {chunkDetail.meaning.join(" • ")}
-      </p>
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-        {chunkDetail.exampleSentence ? (
-          <div className="flex w-full flex-col gap-2 rounded-2xl dark:border-white/5">
-            <p className="text-description">
-              <HighlightedSentence
-                className="font-normal text-xs dark:text-zinc-300"
-                mark="mx-1 border-b border-primary dark:border-border dark:text-zinc-300 font-medium"
-                sentence={chunkDetail.exampleSentence}
-              />
-            </p>
-            {chunkDetail.contextExamples?.length ? (
-              <ul className="space-y-2">
-                {chunkDetail.contextExamples.map((example) => (
-                  <li className="text-description" key={example}>
-                    <HighlightedSentence
-                      className="font-normal text-xs dark:text-zinc-300"
-                      mark="mx-1 border-b border-primary dark:border-border dark:text-zinc-300 font-medium"
-                      sentence={example}
-                    />
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        ) : null}
+      <div className="space-y-2">
+        <h1 className="text-balance uppercase font-bold font-heading text-3xl text-heading-primary tracking-tight md:text-5xl">
+          {chunkDetail.expression}
+        </h1>
+        {/* `sm:text-md` não existe no Tailwind; usamos text-base/text-lg. */}
+        <p className="text-base text-zinc-600 leading-relaxed sm:text-lg dark:text-zinc-400">
+          {chunkDetail.meaning.join(' • ')}
+        </p>
       </div>
+
+      {chunkDetail.exampleSentence ? (
+        <div className="space-y-3 border-border border-l-2 pl-4">
+          <h2 className="sr-only">Exemplos de uso</h2>
+
+          <p className="text-description">
+            <HighlightedSentence
+              className="font-normal text-sm leading-relaxed sm:text-base dark:text-zinc-300"
+              mark={markClass}
+              sentence={chunkDetail.exampleSentence}
+            />
+          </p>
+
+          {chunkDetail.contextExamples?.length ? (
+            <ul className="space-y-2">
+              {chunkDetail.contextExamples.map((example) => (
+                <li className="text-description" key={example}>
+                  <HighlightedSentence
+                    className="font-normal text-sm leading-relaxed sm:text-base dark:text-zinc-300"
+                    mark={markClass}
+                    sentence={example}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ) : null}
     </section>
   )
 }

@@ -1,16 +1,39 @@
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle, RotateCcw } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
-export default function CloudError() {
+interface CloudErrorProps {
+  onRetry?: () => void
+}
+
+export default function CloudError({ onRetry }: CloudErrorProps) {
   return (
-    <section className="flex h-screen max-h-[70vh] items-center justify-center p-4 md:min-h-[60vh] lg:max-h-[82vh]">
-      <div className="flex w-full max-w-md flex-col items-center justify-center gap-3 rounded-md border border-destructive/30 bg-destructive/5 p-5 text-center">
-        <AlertTriangle className="size-10 animate-pulse text-destructive" />
+    <section
+      className="flex min-h-[50dvh] w-full items-center justify-center p-4"
+      role="alert"
+    >
+      <div className="flex w-full max-w-md flex-col items-center gap-4 rounded-2xl border border-destructive/30 bg-destructive/5 p-6 text-center">
+        <AlertTriangle aria-hidden className="size-10 text-destructive" />
 
-        <p className="text-wrap text-description text-sm">
-          Não foi possível carregar seus chunks.{' '}
-          <br className="hidden min-[321px]:block" />
-          Tente novamente.
-        </p>
+        <div className="space-y-1">
+          <h2 className="font-semibold text-base text-heading-primary">
+            Não foi possível carregar seus chunks
+          </h2>
+          <p className="text-description text-sm">
+            Verifique sua conexão e tente novamente.
+          </p>
+        </div>
+
+        {onRetry ? (
+          <Button
+            className="rounded-full"
+            onClick={onRetry}
+            size="sm"
+            variant="outline"
+          >
+            <RotateCcw className="mr-2 size-4" />
+            Tentar novamente
+          </Button>
+        ) : null}
       </div>
     </section>
   )

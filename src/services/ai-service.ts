@@ -96,7 +96,7 @@ export async function autocompleteChunksAI(
   return { chunk, message, success: true }
 }
 
-export async function getChunksPractice(userContextId: string) {
+export async function getChunksPractice(userContextSlug: string) {
   try {
 
       const token = await getToken()
@@ -105,7 +105,7 @@ export async function getChunksPractice(userContextId: string) {
         throw new Error('Token não encontrado ou inválido.')
       }
     
-      const response = await api.get(`/chunks/daily/${userContextId}/practice`, {
+      const response = await api.get(`/chunks/daily/${userContextSlug}/practice`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

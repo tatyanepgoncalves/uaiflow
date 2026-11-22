@@ -9,42 +9,59 @@ import CloudError from './state/cloud-error'
 import CloudLoading from './state/cloud-loading'
 
 interface CentralContentProps {
-  userId: string
+  userSlug: string
 }
 
-export default function CentralContent({ userId }: CentralContentProps) {
-  const { selectedContext } = useDashboard(userId)
+export default function CentralContent({ userSlug }: CentralContentProps) {
+  const { selectedContext } = useDashboard(userSlug)
   const userContextId = selectedContext?.id ?? ''
-  const userContextSlug = selectedContext?.slug ?? null
-  const { isErrorChunksCloud, isLoadingChunksCloud, chunks } = useCloudChunks({
-    userContextId,
-  })
+  const userContextSlug = selectedContext?.slug ?? ''
+
+  const {
+    isErrorChunksCloud,
+    isLoadingChunksCloud,
+    chunks,
+    refetchChunksCloud,
+  } = useCloudChunks({ userContextSlug })
 
   const { completedIds, handleSelect, selectedChunk, shuffledChunks } =
     useWordCloudPractice({ chunks })
 
-  return (
-    <section className="flex h-[80vh] max-h-[90vh] w-full items-center justify-center px-6 py-4 md:px-8 lg:h-[77vh]">
-      <div className="flex w-full flex-col items-center justify-center space-y-8 max-2xl:max-w-7xl">
-        {isLoadingChunksCloud && !isErrorChunksCloud && !chunks ? (
-          <CloudLoading />
-        ) : null}
-        {isErrorChunksCloud && !chunks && !isLoadingChunksCloud ? (
-          <CloudError />
-        ) : null}
+  // Estados mutuamente exclusivos, na ordem de prioridade.
+  // (Antes, `!chunks` nunca era verdadeiro com array vazio como default,
+  // então loading e erro quase nunca apareciam.)
+  function renderContent() {
+    // Sem slug a query fica desabilitada (isLoading = false) e `chunks` é [].
+    // Sem este guard, o estado vazio aparecia antes do contexto carregar e o
+    // botão "Gerar chunks" disparava com slug vazio.
+    if (!userContextSlug || isLoadingChunksCloud) {
+      return <CloudLoading />
+    }
+    if (isErrorChunksCloud) {
+      return <CloudError onRetry={refetchChunksCloud} />
+    }
+    if (chunks.length === 0) {
+      return (
+        <CloudEmpty
+          onRetry={refetchChunksCloud}
+          userContextId={userContextId}
+          userContextSlug={userContextSlug}
+        />
+      )
+    }
+    return (
+      <ChunksCloudPractice
+        completedIds={completedIds}
+        handleSelect={handleSelect}
+        selectedChunk={selectedChunk}
+        shuffledChunks={shuffledChunks}
+      />
+    )
+  }
 
-        {!(isLoadingChunksCloud || isErrorChunksCloud) &&
-        chunks.length === 0 ? (
-          <CloudEmpty userContextSlug={userContextSlug ?? ''} userContextId={userContextId ?? ''} />
-        ) : (
-          <ChunksCloudPractice
-            completedIds={completedIds}
-            handleSelect={handleSelect}
-            selectedChunk={selectedChunk}
-            shuffledChunks={shuffledChunks}
-          />
-        )}
-      </div>
+  return (
+    <section className="mx-auto flex min-h-[70dvh] w-full max-w-6xl items-center justify-center px-4 py-6 sm:px-6 lg:px-8">
+      {renderContent()}
     </section>
   )
 }

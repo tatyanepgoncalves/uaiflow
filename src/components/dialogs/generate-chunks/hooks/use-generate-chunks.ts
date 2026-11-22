@@ -1,7 +1,7 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useFieldArray, useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { toast } from '@/components/ui/toast'
@@ -20,6 +20,8 @@ export default function useGenerateChunks({
   userContextId,
   onSuccess,
 }: UseGenerateChunksProps) {
+  const queryClient = useQueryClient()
+
   const form = useForm<
     z.input<typeof createAIChunksFormSchema>,
     CreateAIChunksFormData
@@ -59,6 +61,14 @@ export default function useGenerateChunks({
       form.reset()
       onSuccess?.()
     },
+    // Este hook só recebe `userContextId`, então `userContextSlug` não existia
+    // aqui (ReferenceError dentro do onSettled → a invalidação nunca rodava).
+    // Invalidar pelo prefixo ['daily-chunks'] casa com
+    // ['daily-chunks', <slug>] sem precisar do slug.
+    // O retorno da promise mantém `isPending` até a nuvem recarregar.
+    // onSettled (e não só onSuccess) cobre timeout com geração concluída no backend.
+    onSettled: () =>
+      queryClient.invalidateQueries({ queryKey: ['daily-chunks'] }),
   })
 
   const onSubmit = form.handleSubmit((data) => {
