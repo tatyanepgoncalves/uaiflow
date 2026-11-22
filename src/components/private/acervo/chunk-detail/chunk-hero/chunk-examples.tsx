@@ -52,7 +52,6 @@ function ContextExampleRow({
     return (
       <HighlightedSentence
         className="font-heading text-lg text-zinc-950 tracking-[0.44px] md:text-xl dark:text-zinc-100"
-        mark="dark:bg-[#3B2282]/60 bg-[#E6DEFF]/60 dark:text-zinc-50"
         sentence={example.text}
       />
     )
@@ -121,7 +120,6 @@ export default function ChunkExamples({
           ) : (
             <HighlightedSentence
               className="font-heading text-xl text-zinc-950 md:text-2xl dark:text-zinc-100"
-              mark="dark:bg-[#3B2282]/60 bg-[#E6DEFF]/60 dark:text-zinc-50"
               sentence={exampleSentence}
             />
           )}
