@@ -6,9 +6,9 @@ import useModalContext from '@/hooks/contexts/use-modal-context'
 import { getUniqueLanguageChunks } from '@/lib/get-unique-language-chunks'
 import type { UserContext } from '@/types/user-context'
 
-export default function useDashboard(userId: string) {
+export default function useDashboard(userSlug: string) {
   const { userContexts, isLoadingUserContexts, isErrorUserContexts } =
-    useContexts(userId)
+    useContexts(userSlug)
   const { selectedContextId } = useModalContext()
 
   const safeUserContexts = Array.isArray(userContexts)

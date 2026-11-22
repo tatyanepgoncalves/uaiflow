@@ -1,9 +1,8 @@
 import { api } from '@/lib/axios'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
-import type { UserContext, UserContextResponse } from '@/types/user-context'
 import { getToken } from './auth-service'
 
-export async function getUserContext(userId: string) {
+export async function getUserContext(userSlug: string) {
   const token = await getToken()
 
   if (!token) {
@@ -11,7 +10,7 @@ export async function getUserContext(userId: string) {
   }
 
   const response = await api.get(
-    `/contexts/${userId}`,
+    `/contexts/${userSlug}`,
     {
       headers: {
         Authorization: `Bearer ${token}`,

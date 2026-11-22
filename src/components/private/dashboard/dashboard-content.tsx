@@ -6,13 +6,13 @@ import useDashboard from './hooks/use-dashboard'
 import StudyHub from './study-hub'
 
 interface DashboardContentProps {
-  userId: string
+  userSlug: string
   userName: string
 }
 
 export default function DashboardContent({
-  userId,
   userName,
+  userSlug
 }: DashboardContentProps) {
   const {
     dailyGoal,
@@ -22,7 +22,7 @@ export default function DashboardContent({
     selectedActiveContexts,
     selectedContext,
     totalChunks,
-  } = useDashboard(userId)
+  } = useDashboard(userSlug)
 
   return (
     <main className="mx-auto w-full px-4 py-6 sm:px-6 md:px-8">
