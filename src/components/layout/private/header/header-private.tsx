@@ -8,7 +8,7 @@ import UserAvatar from './user-avatar'
 export default async function HeaderPrivate() {
   const user = await getUser()
 
-  const userId = user?.id ?? ''
+  const userSlug = user?.slug ?? ''
 
   return (
     <header className="flex w-full items-center justify-center bg-background-header p-4 sm:px-6 md:px-8">
@@ -20,7 +20,7 @@ export default async function HeaderPrivate() {
         </div>
 
         <div className="flex items-center gap-1">
-          <SelectLanguage userId={userId} />
+          <SelectLanguage userSlug={userSlug} />
           <MenuMobile />
           <div className="hidden md:block">
             <UserAvatar />

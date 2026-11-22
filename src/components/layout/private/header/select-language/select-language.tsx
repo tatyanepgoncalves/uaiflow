@@ -19,12 +19,12 @@ import ListLanguage from './list-language'
 import LoadingUserContexts from './loading-user-contexts'
 
 interface SelectLanguageProps {
-  userId: string
+  userSlug: string
 }
 
-export default function SelectLanguage({ userId }: SelectLanguageProps) {
+export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
   const { userContexts, isErrorUserContexts, isLoadingUserContexts } =
-    useContexts(userId)
+    useContexts(userSlug)
   const { listContexts } = useListContexts({ contexts: userContexts })
 
   const {
