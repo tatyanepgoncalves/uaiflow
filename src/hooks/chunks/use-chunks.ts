@@ -1,53 +1,49 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { getChunks } from '@/services/chunks-service'
+import { type ChunkSearchResult, getChunks } from '@/services/chunks-service'
 
-export default function useChunks(userContextId: string) {
+type ChunkType =
+  | 'COLLOCATION'
+  | 'IDIOM'
+  | 'PHRASAL VERB'
+  | 'FIXED PHRASE'
+  | 'CHUNK'
+  | ''
+
+// Referência estável: um `[]` novo a cada render dispararia o
+// useEffect([chunks]) do useListChunks sem necessidade.
+const EMPTY_CHUNKS: ChunkSearchResult[] = []
+
+export default function useChunks(userContextSlug: string) {
   const [expression, setExpression] = useState<string>('')
   const [language, setLanguage] = useState<string>('')
-  const [type, setType] = useState<
-    'COLLOCATION' | 'IDIOM' | 'PHRASAL VERB' | 'FIXED PHRASE' | 'CHUNK' | ''
-  >('')
+  const [type, setType] = useState<ChunkType>('')
 
   const {
     data: chunksResponse,
     isLoading: isLoadingChunks,
     isError: isErrorChunks,
   } = useQuery({
-    enabled: !!userContextId,
+    enabled: !!userContextSlug,
     queryFn: () =>
-      getChunks(userContextId, {
+      getChunks(userContextSlug, {
         expression: expression.trim() || undefined,
         type: type || undefined,
       }),
-    queryKey: ['chunks', userContextId, { expression, type }],
+    queryKey: ['chunks', userContextSlug, { expression, type }],
   })
 
-  function updateExpression(value: string) {
-    setExpression(value)
-  }
-
-  function updateType(
-    value:
-      | 'COLLOCATION'
-      | 'IDIOM'
-      | 'PHRASAL VERB'
-      | 'FIXED PHRASE'
-      | 'CHUNK'
-      | ''
-  ) {
-    setType(value)
-  }
-
   return {
-    chunks: chunksResponse?.chunks ?? [],
+    // Antes: `chunksResponse` podia ser undefined (carregando / query
+    // desabilitada) e `chunks.length` estourava nos consumidores.
+    chunks: chunksResponse?.chunks ?? EMPTY_CHUNKS,
     expression,
     isErrorChunks,
     isLoadingChunks,
     language,
-    setExpression: updateExpression,
+    setExpression,
     setLanguage,
-    setType: updateType,
+    setType,
     type,
   }
 }

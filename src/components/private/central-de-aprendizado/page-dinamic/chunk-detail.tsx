@@ -40,7 +40,8 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
 
           <p className="text-description">
             <HighlightedSentence
-              className="font-normal text-sm leading-relaxed sm:text-base dark:text-zinc-300"
+              className="dark:text-zinc-300 text-[#1C192A]"
+              text="text-zinc-800 dark:text-zinc-100"
               sentence={chunkDetail.exampleSentence}
             />
           </p>
@@ -50,7 +51,8 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
               {chunkDetail.contextExamples.map((example) => (
                 <li className="text-description" key={example}>
                   <HighlightedSentence
-                    className="font-normal text-sm leading-relaxed sm:text-base dark:text-zinc-300"
+                    className="dark:text-zinc-300 text-[#1C192A]"
+                    text="text-zinc-800 dark:text-zinc-100"
                     sentence={example}
                   />
                 </li>

@@ -30,7 +30,7 @@ export interface ChunkSearchResult {
 }
 
 export async function getChunks(
-  userContextId: string,
+  userContextSlug: string,
   filters?: GetChunksFilter
 ): Promise<GetChunksResponse> {
   const token = await getToken()
@@ -48,7 +48,7 @@ export async function getChunks(
     : {}
 
   const response = await api.get<GetChunksResponse>(
-    `/chunks/${userContextId}`,
+    `/chunks/${userContextSlug}`,
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -56,6 +56,8 @@ export async function getChunks(
       params: cleanedParams,
     }
   )
+
+  const { chunks, message } = response.data 
 
   return response.data
 }

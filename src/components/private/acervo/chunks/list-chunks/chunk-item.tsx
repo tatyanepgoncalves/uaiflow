@@ -6,49 +6,53 @@ import type { ChunkSearchResult } from "@/services/chunks-service"
 import HighlightedSentence from "../highlighted-sentence"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
-import useChunkInfo from "@/hooks/chunks/use-chunk-info"
 
 interface ChunkItemProps {
   chunk: ChunkSearchResult
+  
 }
 
 export default function ChunkItem({ chunk }: ChunkItemProps) {
-
-
   return (
-    <div className="w-full md:max-w-md space-y-3 border border-input p-4 rounded-md">
-      <div className="flex items-center justify-between">
-        <Badge variant="tertiary">
-          <p  className="text-[10px] tracking-[0.28px]">{chunk.type}</p>
-        </Badge>
+    <div className="w-full flex flex-col justify-between max-w-xl h-65 space-y-3 border border-input p-4 rounded-md">
+      <div className="space-y-1">
+        <div className="flex items-center justify-between">
+          <Badge variant="tertiary">
+            <p  className="text-[10px] tracking-[0.28px]">{chunk.type}</p>
+          </Badge>
 
-        
+          
 
-        <div className="flex items-center gap-1.5 text-[#6B6684] text-[11px] tracking-[0.44px] dark:text-[#8E83B3]">
-          <Clock className="w-3 h-3 shrink-0" />
-          <p>{chunk.userProgress.nextReviewAt ?? 'Sem data revisão'}</p>
+          <div className="flex items-center gap-1.5 text-[#6B6684] text-[11px] tracking-[0.44px] dark:text-[#8E83B3]">
+            <Clock className="w-3 h-3 shrink-0" />
+            <p>{chunk.userProgress.nextReviewAt ?? 'Sem data revisão'}</p>
+          </div>
+
         </div>
 
-      </div>
+        <div>
+          <div className="space-y-0.5">
+            <p className="text-[#6B6684] text-[11px] tracking-[0.44px] dark:text-[#8E83B3]">
+              {chunk.associativePhoneticMethod}
+            </p>
+            <h2 className="font-bold text-xl uppercase tracking-[-0.5px]">
+              {chunk.expression}
+            </h2>
 
-      <div className="space-y-0.5">
-        <p className="text-[#6B6684] text-[11px] tracking-[0.44px] dark:text-[#8E83B3]">
-          {chunk.associativePhoneticMethod}
-        </p>
-        <h2 className="font-bold text-xl uppercase tracking-[-0.5px]">
-          {chunk.expression}
-        </h2>
-
-        <p className="line-clamp-2 text-wrap font-light text-[#6B6684] text-xs dark:text-[#8E83B3]">
-          {chunk.meaning.join(', ')}
-        </p>
-      </div>
-      
-      <div>
-        <HighlightedSentence
+            <p className="line-clamp-2 text-wrap font-light text-[#6B6684] text-xs dark:text-[#8E83B3]">
+              {chunk.meaning.join(', ')}
+            </p>
+          </div>
           
-          sentence={chunk.exampleSentence ?? ''}
-        />
+          <div>
+            <HighlightedSentence
+              className="text-zinc-400"
+              text="text-zinc-400"
+              sentence={chunk.exampleSentence ?? ''}
+            />
+          </div>
+        </div>
+
       </div>
 
        <div className="flex items-center justify-between border-t pt-3 dark:border-border/12">

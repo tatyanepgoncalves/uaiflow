@@ -3,14 +3,14 @@ import { getUser } from "@/services/auth-service"
 
 export default async function Acervo() {
   const user = await getUser()
-  const userId = user?.id || ''
+  const userSlug = user?.slug || ''
 
-  if (!user || !userId) {
+  if (!user || !userSlug) {
     // Handle case where user is not found
     return null
   }
 
   return (
-    <ContentAcervo userId={userId} />
+    <ContentAcervo userSlug={userSlug} />
   )
 }

@@ -6,15 +6,15 @@ import ChunksPagination from "../chunks-pagination"
 import useListChunks from "@/hooks/chunks/use-list-chunks"
 
 interface ChunksProps {
-  userContextId: string
+  userContextSlug: string
 }
 
-export default function Chunks({ userContextId }: ChunksProps) {
+export default function Chunks({ userContextSlug }: ChunksProps) {
   const {
     chunks,
     isErrorChunks,
     isLoadingChunks,
-  } = useChunks(userContextId)
+  } = useChunks(userContextSlug)
   const listHooks = useListChunks({ chunks })
   
   return (
@@ -29,7 +29,7 @@ export default function Chunks({ userContextId }: ChunksProps) {
       ) : null}
 
       {!isLoadingChunks && !isErrorChunks && chunks.length > 0 ? (
-        <>
+        <div className="w-full">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 items-center justify-center w-full">
             {listHooks.currentChunks.map((chunk) => (
               <ChunkItem key={chunk.id} chunk={chunk} />
@@ -41,7 +41,7 @@ export default function Chunks({ userContextId }: ChunksProps) {
             onPageChange={listHooks.handlePageChange}
             totalPages={listHooks.totalPages}
           />
-        </>
+        </div>
       ) : null}
     </section>
   )
