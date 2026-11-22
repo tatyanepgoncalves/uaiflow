@@ -10,7 +10,7 @@ export const createUserContext = z.object({
     .nullable()
     .optional(),
   isActive: z.boolean().default(true),
-  languageId: z.string().uuid(),
+  languageSlug: z.string(),
   title: z.string(),
 })
 

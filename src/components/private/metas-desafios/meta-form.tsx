@@ -1,4 +1,4 @@
-import { AlertCircle, Plus, Target } from 'lucide-react'
+import { AlertCircle, BookOpen, LayoutDashboard, Plus, Target } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback } from 'react'
 import { Button } from '@/components/ui/button'
@@ -17,10 +17,19 @@ interface MetaFormProps {
   type: 'GOAL' | 'DIFFICULTY'
 }
 
+// Link de navegação secundária: discreto, mas com área de toque de 44px,
+// hover com fundo suave e foco visível para teclado.
+const navLinkClass = cn(
+  'inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full px-4',
+  'font-medium text-muted-foreground text-sm',
+  'transition-colors duration-200 hover:bg-surface-container hover:text-foreground',
+  'outline-none focus-visible:ring-2 focus-visible:ring-ring',
+  'sm:flex-none'
+)
+
 export default function MetaForm({
   description,
   title,
-
   type,
   handleSubmit,
   setType,
@@ -44,7 +53,7 @@ export default function MetaForm({
   )
 
   return (
-    <form className="w-full max-w-3xl space-y-4 p-4" onSubmit={handleSubmit}>
+    <form className="w-full xl:max-w-3xl space-y-4 p-4" onSubmit={handleSubmit}>
       <h2 className="font-bold font-heading text-heading-primary text-lg">
         Adicionar Novo Registro
       </h2>
@@ -100,31 +109,30 @@ export default function MetaForm({
         value={description}
       />
 
-      <div className="flex h-30 w-full flex-col md:h-11 md:flex-row md:items-center md:justify-between">
-        <Link
-          className="rounded-xl text-center font-medium text-foreground transition-all duration-300 hover:text-primary max-md:w-full"
-          href="/dashboard"
-        >
-          Dashboard
-        </Link>
-
-        <div className="flex flex-col items-center gap-4 md:h-full! md:flex-row">
-          <Link
-            className="rounded-xl text-center font-medium text-foreground transition-all duration-300 hover:text-primary max-md:w-full"
-            href="/central-de-aprendizado"
-          >
+      {/*
+        Mobile: ação principal em cima (col-reverse), links lado a lado embaixo.
+        ≥ sm: links à esquerda, ação principal à direita, mesma linha.
+      */}
+      <div className="flex flex-col-reverse gap-3 border-border/60 border-t pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <nav aria-label="Atalhos" className="flex items-center gap-1">
+          <Link className={navLinkClass} href="/dashboard">
+            <LayoutDashboard aria-hidden className="size-4" />
+            Dashboard
+          </Link>
+          <Link className={navLinkClass} href="/central-de-aprendizado">
+            <BookOpen aria-hidden className="size-4" />
             Praticar
           </Link>
+        </nav>
 
-          <Button
-            className="h-full! rounded-full bg-linear-to-r from-primary to-primary-hover p-2 px-6 text-primary-foreground shadow-md hover:opacity-90 max-sm:w-full"
-            disabled={isCreating || !description.trim()}
-            type="submit"
-          >
-            <Plus className="mr-2 size-4" />
-            {isCreating ? 'Salvando...' : 'Adicionar Registro'}
-          </Button>
-        </div>
+        <Button
+          className="h-11 w-full rounded-full bg-linear-to-r from-primary to-primary-hover px-6 text-primary-foreground shadow-md transition-all hover:opacity-90 hover:shadow-lg disabled:opacity-50 disabled:shadow-none sm:w-auto"
+          disabled={isCreating || !title.trim() || !description.trim()}
+          type="submit"
+        >
+          <Plus className="mr-2 size-4" />
+          {isCreating ? 'Salvando...' : 'Adicionar registro'}
+        </Button>
       </div>
     </form>
   )

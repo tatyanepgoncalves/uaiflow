@@ -49,12 +49,20 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
       })
     },
     onSuccess: (response: any) => {
+      const context = response?.context ?? response?.data?.context
+      const slug = context?.slug
+
       toast.add({
         title: 'Contexto de aprendizado criado com sucesso!',
-        description: `Contexto de aprendizado criado ${response?.context?.title} para o idioma ${response?.context?.language?.name}` || 'Contexto de aprendizado criado com sucesso!',
+        description: context?.title && context?.language?.name
+          ? `Contexto de aprendizado criado ${context.title} para o idioma ${context.language.name}`
+          : 'Contexto de aprendizado criado com sucesso!',
         type: 'success',
       })
-      router.push(`/metas-desafios/${response.context.slug}`)
+
+      if (slug) {
+        router.push(`/metas-desafios/${slug}`)
+      }
     },
   })
 
@@ -83,7 +91,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
       description: contextDescription,
       interests: combinedInterests, // array de strings ou nulo
       isActive: !isIncubationMode,
-      languageId: languageFlow.selectedLanguage?.id || initialLanguageSlug,
+      languageSlug: languageFlow.selectedLanguage?.slug || initialLanguageSlug,
       title: contextTitle,
     }
 

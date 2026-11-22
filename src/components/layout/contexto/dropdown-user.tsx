@@ -29,9 +29,10 @@ export default function DropdownUser() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        
         render={
           <Button
-            className="h-11 w-50"
+            className="h-11 w-fit"
             type="button"
             variant="dropdownAvatar"
           />

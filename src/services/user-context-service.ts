@@ -66,7 +66,7 @@ export async function getChunksCount(userId: string) {
 }
 
 export async function createUserContext(
-  languageId: string,
+  languageSlug: string,
   data: CreateUserContextBodyData
 ) {
   const token = await getToken()
@@ -80,8 +80,8 @@ export async function createUserContext(
       Authorization: `Bearer ${token}`,
     },
     params: {
-      languageId: languageId || data.languageId,
-    },
+      languageSlug: languageSlug || data.languageSlug
+    }
   })
 
   const { message, context} = response.data
