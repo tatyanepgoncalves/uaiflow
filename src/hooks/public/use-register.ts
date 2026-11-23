@@ -4,10 +4,8 @@ import { useForm } from 'react-hook-form'
 import type z from 'zod'
 import { toast } from '@/components/ui/toast'
 import { useAuth } from '@/context/auth-context'
-import {
-  type RegisterFormData,
-  registerSchema,
-} from '@/schemas/auth/register-schema'
+import type { RegisterFormData } from '@/schemas/auth/register-schema'
+import { registerSchema } from '@/schemas/auth/register-schema'
 import { registerUser } from '@/services/auth-service'
 
 export default function useRegister() {

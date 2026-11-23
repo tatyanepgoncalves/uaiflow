@@ -26,16 +26,16 @@ export default function Especificacao({
   title,
 }: EspecificacaoProps) {
   return (
-    <div className="flex flex-col lg:space-y-2 min-[1600px]:space-y-6">
+    <div className="flex flex-col min-[1600px]:space-y-6 lg:space-y-2">
       {/* Cabeçalho da Etapa */}
       <div className="flex items-center gap-3">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ECE5FD] dark:bg-[#551EE7]/20">
-          <span className="font-bold text-[#551EE7] text-xs dark:text-[#a388ff]">
+          <span className="text-xs font-bold text-[#551EE7] dark:text-[#a388ff]">
             1
           </span>
         </div>
         <div>
-          <h3 className="font-bold font-heading text-base text-zinc-900 sm:text-lg dark:text-zinc-100">
+          <h3 className="font-heading text-base font-bold text-zinc-900 sm:text-lg dark:text-zinc-100">
             Especificação de contexto
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">

@@ -42,12 +42,12 @@ export default function DificuldadesTab({
       {/* Cabeçalho */}
       <div className="flex items-center gap-3">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ECE5FD] dark:bg-[#551EE7]/20">
-          <span className="font-bold text-[#551EE7] text-xs dark:text-[#a388ff]">
+          <span className="text-xs font-bold text-[#551EE7] dark:text-[#a388ff]">
             3
           </span>
         </div>
         <div>
-          <h3 className="font-bold font-heading text-base text-zinc-900 sm:text-lg dark:text-zinc-100">
+          <h3 className="font-heading text-base font-bold text-zinc-900 sm:text-lg dark:text-zinc-100">
             Quais são as suas principais dificuldades ao aprender o{' '}
             <span>{selectedLanguageName}</span>?
           </h3>
@@ -72,10 +72,10 @@ export default function DificuldadesTab({
       </div>
 
       {/* Input de Nova Dificuldade Customizada */}
-      <section className="space-y-3 rounded-xl border border-zinc-200 border-dashed bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+      <section className="space-y-3 rounded-xl border border-dashed border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
         <div className="flex items-center gap-2">
           <Plus className="h-4 w-4 text-[#551EE7] dark:text-[#a388ff]" />
-          <span className="font-bold text-xs text-zinc-800 dark:text-zinc-200">
+          <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
             Adicionar Dificuldade Personalizada
           </span>
         </div>
@@ -97,7 +97,7 @@ export default function DificuldadesTab({
 
           <div className="flex items-end sm:col-span-2">
             <Button
-              className="h-10 w-full bg-[#551EE7] font-semibold text-white text-xs hover:bg-[#4412c9] dark:bg-[#551EE7] dark:hover:bg-[#6833ff]"
+              className="h-10 w-full bg-[#551EE7] text-xs font-semibold text-white hover:bg-[#4412c9] dark:bg-[#551EE7] dark:hover:bg-[#6833ff]"
               disabled={!customDifficulty.trim()}
               onClick={addCustomDifficulty}
               type="button"

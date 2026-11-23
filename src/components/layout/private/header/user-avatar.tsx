@@ -37,7 +37,7 @@ export default function UserAvatar() {
           />
         }
       >
-        <span className="hidden max-w-25 truncate font-semibold text-xs text-zinc-800 sm:inline dark:text-zinc-200">
+        <span className="hidden max-w-25 truncate text-xs font-semibold text-zinc-800 sm:inline dark:text-zinc-200">
           {user?.name}
         </span>
         <Avatar>
@@ -45,7 +45,7 @@ export default function UserAvatar() {
             alt={`Imagem de ${user?.name}`}
             src={user?.avatarUrl ?? ''}
           />
-          <AvatarFallback className="items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] font-bold text-white text-xs uppercase dark:flex">
+          <AvatarFallback className="items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] text-xs font-bold text-white uppercase dark:flex">
             {initials}
           </AvatarFallback>
         </Avatar>
@@ -57,7 +57,7 @@ export default function UserAvatar() {
       >
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-bold text-black text-sm dark:text-white">
+            <p className="text-sm font-bold text-black dark:text-white">
               {user?.name}
             </p>
             <p className="text-[11px] text-zinc-800 dark:text-zinc-400">

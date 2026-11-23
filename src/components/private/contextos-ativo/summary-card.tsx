@@ -13,16 +13,16 @@ export default function SummaryCard({
   detail: string
 }) {
   return (
-    <article className="relative min-w-0 overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm dark:border-white/10">
+    <article className="border-border bg-card relative min-w-0 overflow-hidden rounded-2xl border p-4 shadow-sm dark:border-white/10">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-muted-foreground text-sm">{label}</h2>
-        <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
+        <Icon aria-hidden="true" className="text-primary size-5 shrink-0" />
       </div>
-      <div className="mt-2 font-semibold text-foreground">{children}</div>
-      <p className="mt-1 text-muted-foreground text-sm">{detail}</p>
+      <div className="text-foreground mt-2 font-semibold">{children}</div>
+      <p className="text-muted-foreground mt-1 text-sm">{detail}</p>
       <span
         aria-hidden="true"
-        className="absolute -right-2 -bottom-5 size-14 rounded-full bg-primary/5"
+        className="bg-primary/5 absolute -right-2 -bottom-5 size-14 rounded-full"
       />
     </article>
   )

@@ -1,38 +1,34 @@
 'use client'
 
-import useChunks from "@/hooks/chunks/use-chunks"
-import ChunkItem from "./chunk-item"
-import ChunksPagination from "../chunks-pagination"
-import useListChunks from "@/hooks/chunks/use-list-chunks"
+import useChunks from '@/hooks/chunks/use-chunks'
+import useListChunks from '@/hooks/chunks/use-list-chunks'
+import ChunksPagination from '../chunks-pagination'
+import ChunkItem from './chunk-item'
 
 interface ChunksProps {
   userContextSlug: string
 }
 
 export default function Chunks({ userContextSlug }: ChunksProps) {
-  const {
-    chunks,
-    isErrorChunks,
-    isLoadingChunks,
-  } = useChunks(userContextSlug)
+  const { chunks, isErrorChunks, isLoadingChunks } = useChunks(userContextSlug)
   const listHooks = useListChunks({ chunks })
-  
+
   return (
     <section className="">
       {isLoadingChunks ? <div>Carregando chunks...</div> : null}
       {isErrorChunks ? <div>Erro ao carregar chunks.</div> : null}
 
-      {!isLoadingChunks && !isErrorChunks && chunks.length === 0 ? (
+      {!(isLoadingChunks || isErrorChunks) && chunks.length === 0 ? (
         <div>
-            <p>Nenhum chunk encontrado.</p>
+          <p>Nenhum chunk encontrado.</p>
         </div>
       ) : null}
 
-      {!isLoadingChunks && !isErrorChunks && chunks.length > 0 ? (
+      {!(isLoadingChunks || isErrorChunks) && chunks.length > 0 ? (
         <div className="w-full">
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 items-center justify-center w-full">
+          <div className="grid w-full items-center justify-center gap-4 md:grid-cols-2 lg:grid-cols-4">
             {listHooks.currentChunks.map((chunk) => (
-              <ChunkItem key={chunk.id} chunk={chunk} />
+              <ChunkItem chunk={chunk} key={chunk.id} />
             ))}
           </div>
 

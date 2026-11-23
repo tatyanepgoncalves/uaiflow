@@ -24,7 +24,7 @@ export default function ContextCard({
     [context.id, setSelectedContextId]
   )
 
-  const title = context.title
+  const { title } = context
   const accentName = context.language.accent?.name
   const flag = context.language.accent?.flag ?? context.language.code
   const interests = context.interests ?? []
@@ -32,12 +32,12 @@ export default function ContextCard({
   return (
     <article
       className={cn(
-        'relative flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm transition-shadow hover:shadow-md dark:border-white/10',
-        isSelected && 'border-primary/50 ring-1 ring-primary/20'
+        'border-border bg-card text-card-foreground relative flex min-w-0 flex-col rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md dark:border-white/10',
+        isSelected && 'border-primary/50 ring-primary/20 ring-1'
       )}
     >
       {isSelected ? (
-        <span className="absolute top-0 left-5 rounded-b-full bg-primary px-3 py-1 font-semibold text-primary-foreground text-xs shadow-sm">
+        <span className="bg-primary text-primary-foreground absolute top-0 left-5 rounded-b-full px-3 py-1 text-xs font-semibold shadow-sm">
           <Check aria-hidden="true" className="mr-1 inline size-3.5" />
           Em foco
         </span>
@@ -50,11 +50,14 @@ export default function ContextCard({
         )}
       >
         <div className="flex min-w-0 items-center gap-3">
-          <span aria-hidden="true" className="shrink-0 font-bold tracking-wider text-xl">
-            {flag ?? '🌐'}
+          <span
+            aria-hidden="true"
+            className="shrink-0 text-xl font-bold tracking-wider"
+          >
+            {flag}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-muted-foreground text-sm">
+            <p className="text-muted-foreground truncate text-sm">
               {context.language.name}
               {accentName ? ` (${accentName})` : ''}
             </p>
@@ -70,7 +73,7 @@ export default function ContextCard({
           }
           aria-pressed={isSelected}
           className={cn(
-            'shrink-0 rounded-full border px-3 py-1 font-semibold text-sm transition-colors',
+            'shrink-0 rounded-full border px-3 py-1 text-sm font-semibold transition-colors',
             isSelected
               ? 'border-primary/30 bg-primary/10 text-primary'
               : 'border-border bg-muted text-muted-foreground hover:border-primary/40 dark:border-white/10'
@@ -83,9 +86,9 @@ export default function ContextCard({
       </header>
 
       <div className="mt-4 space-y-2">
-        <h2 className="font-bold text-base leading-snug">{title}</h2>
+        <h2 className="text-base leading-snug font-bold">{title}</h2>
         {context.description ? (
-          <p className="line-clamp-4 text-muted-foreground text-sm leading-relaxed">
+          <p className="text-muted-foreground line-clamp-4 text-sm leading-relaxed">
             {context.description}
           </p>
         ) : null}
@@ -97,7 +100,7 @@ export default function ContextCard({
         <div className="mt-4 flex min-w-0 flex-wrap gap-1.5">
           {interests.map((interest) => (
             <span
-              className="wrap-break-word max-w-full rounded-md border border-primary/15 bg-primary/5 px-2 py-1 text-primary text-xs"
+              className="border-primary/15 bg-primary/5 text-primary max-w-full rounded-md border px-2 py-1 text-xs wrap-break-word"
               key={interest}
             >
               #{interest}

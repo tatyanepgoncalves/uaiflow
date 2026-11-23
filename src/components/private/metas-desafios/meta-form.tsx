@@ -1,4 +1,10 @@
-import { AlertCircle, BookOpen, LayoutDashboard, Plus, Target } from 'lucide-react'
+import {
+  AlertCircle,
+  BookOpen,
+  LayoutDashboard,
+  Plus,
+  Target,
+} from 'lucide-react'
 import Link from 'next/link'
 import { useCallback } from 'react'
 import { Button } from '@/components/ui/button'
@@ -21,9 +27,9 @@ interface MetaFormProps {
 // hover com fundo suave e foco visível para teclado.
 const navLinkClass = cn(
   'inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full px-4',
-  'font-medium text-muted-foreground text-sm',
-  'transition-colors duration-200 hover:bg-surface-container hover:text-foreground',
-  'outline-none focus-visible:ring-2 focus-visible:ring-ring',
+  'text-muted-foreground text-sm font-medium',
+  'hover:bg-surface-container hover:text-foreground transition-colors duration-200',
+  'focus-visible:ring-ring outline-none focus-visible:ring-2',
   'sm:flex-none'
 )
 
@@ -53,8 +59,8 @@ export default function MetaForm({
   )
 
   return (
-    <form className="w-full xl:max-w-3xl space-y-4 p-4" onSubmit={handleSubmit}>
-      <h2 className="font-bold font-heading text-heading-primary text-lg">
+    <form className="w-full space-y-4 p-4 xl:max-w-3xl" onSubmit={handleSubmit}>
+      <h2 className="font-heading text-heading-primary text-lg font-bold">
         Adicionar Novo Registro
       </h2>
 
@@ -88,7 +94,7 @@ export default function MetaForm({
       </div>
 
       <Input
-        className="min-w-28 border-input bg-surface-container-lowest p-4 text-sm focus-visible:ring-1 focus-visible:ring-ring"
+        className="border-input bg-surface-container-lowest focus-visible:ring-ring min-w-28 p-4 text-sm focus-visible:ring-1"
         onChange={handleTitleChange}
         placeholder={
           type === 'GOAL' ? 'Título do objetivo...' : 'Título da dificuldade...'
@@ -98,7 +104,7 @@ export default function MetaForm({
       />
 
       <Textarea
-        className="min-h-28 rounded-lg border-input bg-surface-container-lowest p-4 text-foreground text-sm focus-visible:ring-1 focus-visible:ring-ring"
+        className="border-input bg-surface-container-lowest text-foreground focus-visible:ring-ring min-h-28 rounded-lg p-4 text-sm focus-visible:ring-1"
         onChange={handleDescriptionChange}
         placeholder={
           type === 'GOAL'
@@ -113,7 +119,7 @@ export default function MetaForm({
         Mobile: ação principal em cima (col-reverse), links lado a lado embaixo.
         ≥ sm: links à esquerda, ação principal à direita, mesma linha.
       */}
-      <div className="flex flex-col-reverse gap-3 border-border/60 border-t pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-border/60 flex flex-col-reverse gap-3 border-t pt-4 sm:flex-row sm:items-center sm:justify-between">
         <nav aria-label="Atalhos" className="flex items-center gap-1">
           <Link className={navLinkClass} href="/dashboard">
             <LayoutDashboard aria-hidden className="size-4" />
@@ -126,7 +132,7 @@ export default function MetaForm({
         </nav>
 
         <Button
-          className="h-11 w-full rounded-full bg-linear-to-r from-primary to-primary-hover px-6 text-primary-foreground shadow-md transition-all hover:opacity-90 hover:shadow-lg disabled:opacity-50 disabled:shadow-none sm:w-auto"
+          className="from-primary to-primary-hover text-primary-foreground h-11 w-full rounded-full bg-linear-to-r px-6 shadow-md transition-all hover:opacity-90 hover:shadow-lg disabled:opacity-50 disabled:shadow-none sm:w-auto"
           disabled={isCreating || !title.trim() || !description.trim()}
           type="submit"
         >

@@ -2,7 +2,6 @@ export const QUEUE_KEY = 'pending_chunks_slugs'
 export const CLOUD_PATH = '/central-de-aprendizado'
 export const CHUNK_PATH = '/central-de-aprendizagem'
 
-
 export function readQueue(): string[] {
   try {
     const raw = sessionStorage.getItem(QUEUE_KEY)

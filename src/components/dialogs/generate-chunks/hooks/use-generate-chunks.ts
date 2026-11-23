@@ -5,10 +5,8 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useFieldArray, useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { toast } from '@/components/ui/toast'
-import {
-  type CreateAIChunksFormData,
-  createAIChunksFormSchema,
-} from '@/schemas/chunks-daily-schema'
+import type { CreateAIChunksFormData } from '@/schemas/chunks-daily-schema'
+import { createAIChunksFormSchema } from '@/schemas/chunks-daily-schema'
 import { createDailyChunks } from '@/services/chunks-dialy-service'
 
 interface UseGenerateChunksProps {

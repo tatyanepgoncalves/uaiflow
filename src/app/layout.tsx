@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="pt-BR" suppressHydrationWarning>
       <body
         className={cn(
-          'min-h-screen bg-background font-sans text-foreground selection:bg-primary selection:text-primary-foreground',
+          'bg-background text-foreground selection:bg-primary selection:text-primary-foreground min-h-screen font-sans',
           inter.variable,
           fraunces.variable
         )}

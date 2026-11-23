@@ -6,13 +6,13 @@ import useDashboard from './hooks/use-dashboard'
 import StudyHub from './study-hub'
 
 interface DashboardContentProps {
-  userSlug: string
   userName: string
+  userSlug: string
 }
 
 export default function DashboardContent({
   userName,
-  userSlug
+  userSlug,
 }: DashboardContentProps) {
   const {
     dailyGoal,
@@ -35,7 +35,7 @@ export default function DashboardContent({
 
         {isErrorUserContexts ? (
           <p
-            className="rounded-2xl border border-destructive/30 bg-destructive/5 p-5 text-destructive text-sm"
+            className="border-destructive/30 bg-destructive/5 text-destructive rounded-2xl border p-5 text-sm"
             role="alert"
           >
             Não foi possível carregar seu dashboard. Tente novamente em
@@ -45,7 +45,7 @@ export default function DashboardContent({
         {!isErrorUserContexts && isLoadingUserContexts && (
           <p
             aria-live="polite"
-            className="py-16 text-center text-muted-foreground text-sm"
+            className="text-muted-foreground py-16 text-center text-sm"
           >
             Carregando sua aprendizagem...
           </p>

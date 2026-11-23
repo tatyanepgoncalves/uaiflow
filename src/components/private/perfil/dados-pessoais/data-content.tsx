@@ -21,7 +21,7 @@ export default function DataContent({
           </div>
 
           <div>
-            <h2 className="font-semibold text-lg">
+            <h2 className="text-lg font-semibold">
               Informações Pessoais & Cadastro
             </h2>
             <p className="text-xs">
@@ -44,7 +44,7 @@ export default function DataContent({
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* NOME */}
         <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs text-zinc-500 uppercase tracking-[0.24px]">
+          <Label className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
             Nome
           </Label>
 
@@ -55,7 +55,7 @@ export default function DataContent({
 
         {/* EMAIL */}
         <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs text-zinc-500 uppercase tracking-[0.24px]">
+          <Label className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
             Email
           </Label>
 
@@ -66,7 +66,7 @@ export default function DataContent({
 
         {/* Profissão */}
         <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs text-zinc-500 uppercase tracking-[0.24px]">
+          <Label className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
             Profissão
           </Label>
 
@@ -77,7 +77,7 @@ export default function DataContent({
 
         {/* IDIOMA NATIVO */}
         <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs text-zinc-500 uppercase tracking-[0.24px]">
+          <Label className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
             Idioma nativo
           </Label>
 

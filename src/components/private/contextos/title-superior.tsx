@@ -25,12 +25,12 @@ export default function TitleSuperior({ value }: TitleSuperiorProps) {
         <div className="w-full space-y-1.5 lg:max-w-xl">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E6DEFF] px-2.5 py-1 text-[#551EE7] dark:border dark:border-[#6E44FF]/30 dark:bg-[#6E44FF]/20 dark:text-[#8054ff]">
             <Ear className="h-3 w-3 shrink-0" />
-            <span className="font-bold text-[10px] tracking-[0.55px] sm:text-[11px]">
+            <span className="text-[10px] font-bold tracking-[0.55px] sm:text-[11px]">
               ANCORAGEM COGNITIVA • SM-2
             </span>
           </div>
 
-          <h1 className="font-bold font-heading text-xl tracking-tight sm:text-2xl dark:text-white">
+          <h1 className="font-heading text-xl font-bold tracking-tight sm:text-2xl dark:text-white">
             Criar Novo Contexto de Aprendizagem
           </h1>
         </div>
@@ -40,13 +40,13 @@ export default function TitleSuperior({ value }: TitleSuperiorProps) {
           <TabsList className="flex h-auto w-full min-w-max items-center justify-start gap-1 border bg-white p-1 lg:w-auto lg:justify-center dark:bg-[#15102a]">
             {TABS.map((step) => (
               <TabsTrigger
-                className="group flex w-fit items-center gap-2 rounded-lg font-semibold text-xs transition-colors data-active:bg-[#E6DEFF] data-active:text-[#551EE7] sm:text-sm md:px-3 dark:bg-transparent"
+                className="group flex w-fit items-center gap-2 rounded-lg text-xs font-semibold transition-colors data-active:bg-[#E6DEFF] data-active:text-[#551EE7] sm:text-sm md:px-3 dark:bg-transparent"
                 key={step.value}
                 value={step.value}
               >
                 {/* Círculo com o Número da Etapa */}
                 <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors group-data-active:bg-[#551EE7] dark:bg-[#1f173d] dark:group-data-active:bg-white">
-                  <span className="font-bold text-[11px] text-zinc-400 group-data-active:text-white dark:group-data-active:text-[#551EE7]">
+                  <span className="text-[11px] font-bold text-zinc-400 group-data-active:text-white dark:group-data-active:text-[#551EE7]">
                     {step.id}
                   </span>
                 </div>

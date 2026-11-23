@@ -1,10 +1,10 @@
-import { type ChangeEvent, type FormEvent, useState } from 'react'
+import type { ChangeEvent, FormEvent } from 'react'
+import { useState } from 'react'
 import useAutocompleteChunk from '@/hooks/chunks/use-autocomplete-chunk'
 import useUpdateChunk from '@/hooks/chunks/use-update-chunk'
 import type { Chunks } from '@/types/chunks'
-import createChunkDraft, {
-  type MicroCollocationDraft,
-} from './create-chunk-draft'
+import type { MicroCollocationDraft } from './create-chunk-draft'
+import createChunkDraft from './create-chunk-draft'
 
 const chunkTypes = [
   'COLLOCATION',

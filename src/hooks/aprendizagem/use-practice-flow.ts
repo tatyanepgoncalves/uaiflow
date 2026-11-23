@@ -7,10 +7,8 @@ import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import useDashboard from '@/components/private/dashboard/hooks/use-dashboard'
 import { toast } from '@/components/ui/toast'
-import {
-  type CreateSentenceData,
-  createSentenceSchema,
-} from '@/schemas/sentence-schema'
+import type { CreateSentenceData } from '@/schemas/sentence-schema'
+import { createSentenceSchema } from '@/schemas/sentence-schema'
 import { getDailyChunks } from '@/services/chunks-dialy-service'
 import { createSentence } from '@/services/sentences-service'
 

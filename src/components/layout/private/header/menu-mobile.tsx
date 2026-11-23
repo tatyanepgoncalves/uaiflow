@@ -42,7 +42,7 @@ export default function MenuMobile() {
               alt={`Imagem de ${user?.name}`}
               src={user?.avatarUrl ?? ''}
             />
-            <AvatarFallback className="items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] font-bold text-white text-xs uppercase dark:flex">
+            <AvatarFallback className="items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] text-xs font-bold text-white uppercase dark:flex">
               {initials}
             </AvatarFallback>
           </Avatar>
@@ -54,7 +54,7 @@ export default function MenuMobile() {
         >
           <div className="flex flex-col gap-0.5">
             <div>
-              <p className="font-bold text-black text-sm dark:text-white">
+              <p className="text-sm font-bold text-black dark:text-white">
                 {user?.name}
               </p>
               <p className="text-[11px] text-zinc-800 dark:text-zinc-400">
@@ -77,7 +77,7 @@ export default function MenuMobile() {
               return (
                 <Link
                   className={cn(
-                    'flex items-center gap-2 px-1 py-2 text-sm duration-300 hover:border-primary hover:border-b hover:text-zinc-800 dark:hover:text-zinc-300',
+                    'hover:border-primary flex items-center gap-2 px-1 py-2 text-sm duration-300 hover:border-b hover:text-zinc-800 dark:hover:text-zinc-300',
                     isActive
                       ? 'border-primary border-b font-medium text-zinc-950 dark:text-zinc-100'
                       : 'text-zinc-600 dark:text-zinc-400'
@@ -96,7 +96,7 @@ export default function MenuMobile() {
               return (
                 <Link
                   className={cn(
-                    'flex items-center gap-2 px-1 py-2 text-sm duration-300 hover:border-primary hover:border-b hover:text-zinc-800 dark:hover:text-zinc-300',
+                    'hover:border-primary flex items-center gap-2 px-1 py-2 text-sm duration-300 hover:border-b hover:text-zinc-800 dark:hover:text-zinc-300',
                     isActive
                       ? 'border-primary border-b font-medium text-zinc-950 dark:text-zinc-100'
                       : 'text-zinc-600 dark:text-zinc-400'

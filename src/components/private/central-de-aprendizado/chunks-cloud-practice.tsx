@@ -4,9 +4,8 @@ import { useReducedMotion } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
 import { useCallback } from 'react'
 import type { ChunkPracticeItem } from '@/hooks/chunks/use-word-cloud-practice'
-import ChunkPill from './chunk-pill'
 import { QUEUE_KEY } from '@/utils/central-de-aprendizagem'
-
+import ChunkPill from './chunk-pill'
 
 interface ChunksCloudPracticeProps {
   completedIds: string[]
@@ -14,7 +13,6 @@ interface ChunksCloudPracticeProps {
   selectedChunk: ChunkPracticeItem | null
   shuffledChunks: ChunkPracticeItem[]
 }
-
 
 export default function ChunksCloudPractice({
   completedIds,
@@ -46,14 +44,14 @@ export default function ChunksCloudPractice({
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-8">
       <header className="space-y-3 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full bg-purple-100 px-3 py-1 font-semibold text-purple-700 text-xs dark:bg-purple-950/50 dark:text-purple-300">
+        <span className="inline-flex items-center gap-2 rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold text-purple-700 dark:bg-purple-950/50 dark:text-purple-300">
           <Sparkles aria-hidden className="size-3.5" />
           Ativação neuro-associativa
         </span>
-        <h1 className="text-balance font-extrabold text-3xl text-zinc-900 sm:text-4xl dark:text-white">
+        <h1 className="text-3xl font-extrabold text-balance text-zinc-900 sm:text-4xl dark:text-white">
           Nuvem de chunks diários
         </h1>
-        <p className="mx-auto max-w-xl text-pretty text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
+        <p className="mx-auto max-w-xl text-sm text-pretty text-zinc-600 sm:text-base dark:text-zinc-400">
           Escolha uma expressão para resgatá-la de memória e escrever sua
           própria frase de contexto.
         </p>

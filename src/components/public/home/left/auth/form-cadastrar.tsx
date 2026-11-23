@@ -32,7 +32,7 @@ export default function FormCadastrar() {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <h2 className="font-bold text-foreground text-xl md:text-2xl">
+        <h2 className="text-foreground text-xl font-bold md:text-2xl">
           Crie seu santuário de foco
         </h2>
         <p className="text-md text-text-tertiary">
@@ -47,7 +47,7 @@ export default function FormCadastrar() {
             Nome
           </Label>
           <div className="relative flex items-center">
-            <IdCard className="absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2 text-text-tertiary" />
+            <IdCard className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
               className="pr-4 pl-9"
               id="name"
@@ -58,7 +58,7 @@ export default function FormCadastrar() {
           </div>
 
           {form.formState.errors.name ? (
-            <p className="text-red-500 text-sm">
+            <p className="text-sm text-red-500">
               {form.formState.errors.name.message}
             </p>
           ) : null}
@@ -80,7 +80,7 @@ export default function FormCadastrar() {
           </div>
 
           {form.formState.errors.professionArea ? (
-            <p className="text-red-500 text-sm">
+            <p className="text-sm text-red-500">
               {form.formState.errors.professionArea.message}
             </p>
           ) : null}
@@ -102,7 +102,7 @@ export default function FormCadastrar() {
           </div>
 
           {form.formState.errors.nativeLanguage ? (
-            <p className="text-red-500 text-sm">
+            <p className="text-sm text-red-500">
               {form.formState.errors.nativeLanguage.message}
             </p>
           ) : null}
@@ -114,7 +114,7 @@ export default function FormCadastrar() {
             E-mail
           </Label>
           <div className="relative flex items-center">
-            <AtSign className="absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2 text-text-tertiary" />
+            <AtSign className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
               className="pr-4 pl-9"
               id="email"
@@ -125,7 +125,7 @@ export default function FormCadastrar() {
           </div>
 
           {form.formState.errors.email ? (
-            <p className="text-red-500 text-sm">
+            <p className="text-sm text-red-500">
               {form.formState.errors.email.message}
             </p>
           ) : null}
@@ -137,7 +137,7 @@ export default function FormCadastrar() {
             Senha
           </Label>
           <div className="relative flex items-center">
-            <Lock className="absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2 text-text-tertiary" />
+            <Lock className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
               className="pr-4 pl-9"
               id="password"
@@ -152,14 +152,14 @@ export default function FormCadastrar() {
               type="button"
             >
               {showPassword ? (
-                <EyeOff className="h-4 w-4 text-text-tertiary" />
+                <EyeOff className="text-text-tertiary h-4 w-4" />
               ) : (
-                <Eye className="h-4 w-4 text-text-tertiary" />
+                <Eye className="text-text-tertiary h-4 w-4" />
               )}
             </button>
           </div>
           {form.formState.errors.password ? (
-            <p className="text-red-500 text-sm">
+            <p className="text-sm text-red-500">
               {form.formState.errors.password.message}
             </p>
           ) : null}
@@ -171,7 +171,7 @@ export default function FormCadastrar() {
             Confirmar Senha
           </Label>
           <div className="relative flex items-center">
-            <Lock className="absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2 text-text-tertiary" />
+            <Lock className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
               className="pr-4 pl-9"
               id="confirmPassword"
@@ -186,14 +186,14 @@ export default function FormCadastrar() {
               type="button"
             >
               {showConfirmPassword ? (
-                <EyeOff className="h-4 w-4 text-text-tertiary" />
+                <EyeOff className="text-text-tertiary h-4 w-4" />
               ) : (
-                <Eye className="h-4 w-4 text-text-tertiary" />
+                <Eye className="text-text-tertiary h-4 w-4" />
               )}
             </button>
           </div>
           {form.formState.errors.confirmPassword ? (
-            <p className="text-red-500 text-sm">
+            <p className="text-sm text-red-500">
               {form.formState.errors.confirmPassword.message}
             </p>
           ) : null}
@@ -201,7 +201,7 @@ export default function FormCadastrar() {
 
         <button
           aria-busy={form.formState.isSubmitting}
-          className="group relative flex h-9 w-full items-center justify-center space-x-2 overflow-hidden rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 py-3 font-semibold text-md text-white shadow-[#6E44FF]/45 shadow-lg transition-all duration-300 active:scale-95 disabled:opacity-50"
+          className="group text-md relative flex h-9 w-full items-center justify-center space-x-2 overflow-hidden rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 py-3 font-semibold text-white shadow-lg shadow-[#6E44FF]/45 transition-all duration-300 active:scale-95 disabled:opacity-50"
           disabled={form.formState.isSubmitting}
           type="submit"
         >
@@ -224,7 +224,7 @@ export default function FormCadastrar() {
           </span>
         </button>
 
-        <p className="text-center text-[11px] text-text-tertiary tracking-[0.44px]">
+        <p className="text-text-tertiary text-center text-[11px] tracking-[0.44px]">
           Retome sua sequência para manter o estímulo sináptico ativo
         </p>
       </form>

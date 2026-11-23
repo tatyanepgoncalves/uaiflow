@@ -15,15 +15,15 @@ export default function MessageAlert({
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-md bg-destructive/20 text-destructive">
+        <div className="bg-destructive/20 text-destructive flex h-10 w-10 items-center justify-center rounded-md">
           <AlertTriangle className="h-6 w-6 shrink-0 animate-pulse" />
         </div>
 
         <div className="w-fit">
-          <h2 className="font-semibold text-destructive text-lg">
+          <h2 className="text-destructive text-lg font-semibold">
             Zona de Perigo — Exclusão Definitiva de Conta
           </h2>
-          <p className="text-description-secondary text-sm lg:text-md">
+          <p className="text-description-secondary lg:text-md text-sm">
             Ao confirmar a exclusão, todos os seus{' '}
             <strong>{userContext.language.totalChunks}</strong> consolidados,
             métricas de retenção SM-2 e gravações de áudio fonético serão{' '}

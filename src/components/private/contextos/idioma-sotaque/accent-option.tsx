@@ -33,7 +33,7 @@ export default function AccentOption({
     <button
       aria-pressed={isSelected}
       className={cn(
-        'group flex w-full min-w-0 items-start justify-between gap-3 rounded-xl border p-3 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#551ee7] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-[#8054ff] dark:focus-visible:ring-offset-zinc-950',
+        'group flex w-full min-w-0 items-start justify-between gap-3 rounded-xl border p-3 text-left transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#551ee7] focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 dark:focus-visible:ring-[#8054ff] dark:focus-visible:ring-offset-zinc-950',
         isSelected
           ? 'border-[#551ee7] bg-[#F7F1FF] shadow-sm dark:border-[#6e44ff] dark:bg-[#1f173d]/90'
           : 'border-[#eae6fb] bg-[#FAF9FD] hover:border-[#cfc2f5] hover:bg-[#F7F1FF]/60 dark:border-[#b892ff]/15 dark:bg-[#1b1435] dark:hover:border-[#8054ff]/40 dark:hover:bg-[#221945]'
@@ -45,7 +45,7 @@ export default function AccentOption({
       <Accordion>
         <AccordionItem value={accent.id}>
           <AccordionTrigger className="py-1">
-            <h2 className="truncate font-semibold text-sm text-zinc-800 dark:text-zinc-100">
+            <h2 className="truncate text-sm font-semibold text-zinc-800 dark:text-zinc-100">
               {accent.name}
             </h2>
           </AccordionTrigger>

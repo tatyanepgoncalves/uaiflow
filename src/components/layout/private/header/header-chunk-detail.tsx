@@ -10,7 +10,7 @@ export default function HeaderChunkDetail({ slug }: HeaderChunkDetailProps) {
   return (
     <header className="flex w-full items-center justify-center p-6 md:px-8">
       <div className="flex w-full flex-col gap-2 max-2xl:max-w-7xl sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-1 font-semibold text-sm tracking-[0.24px]">
+        <div className="flex items-center gap-1 text-sm font-semibold tracking-[0.24px]">
           <Link
             className="flex items-center gap-1 text-[#551ee7] dark:text-[#9D72FF]"
             href="/acervo"

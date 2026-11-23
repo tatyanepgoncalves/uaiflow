@@ -42,12 +42,12 @@ export default function Chunks({
       {/* Cabeçalho da Seção */}
       <div className="flex items-center gap-3">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ECE5FD] dark:bg-[#551EE7]/20">
-          <span className="font-bold text-[#551EE7] text-xs dark:text-[#a388ff]">
+          <span className="text-xs font-bold text-[#551EE7] dark:text-[#a388ff]">
             8
           </span>
         </div>
         <div>
-          <h3 className="font-bold font-heading text-base text-zinc-900 sm:text-lg dark:text-zinc-100">
+          <h3 className="font-heading text-base font-bold text-zinc-900 sm:text-lg dark:text-zinc-100">
             Qual é a sua meta diária de Chunks?
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -74,7 +74,7 @@ export default function Chunks({
 
             {/* Input Numérico Integrado */}
             <input
-              className="w-12 bg-transparent text-center font-black text-lg text-zinc-900 [appearance:textfield] focus:outline-none sm:text-xl dark:text-white [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              className="w-12 [appearance:textfield] bg-transparent text-center text-lg font-black text-zinc-900 focus:outline-none sm:text-xl dark:text-white [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               max={100}
               min={1}
               onChange={handleInputChange}
@@ -107,7 +107,7 @@ export default function Chunks({
             return (
               <button
                 className={cn(
-                  'flex-1 rounded-xl border px-3.5 py-2 text-center font-semibold text-xs transition-all sm:flex-initial',
+                  'flex-1 rounded-xl border px-3.5 py-2 text-center text-xs font-semibold transition-all sm:flex-initial',
                   isSelected
                     ? 'border-[#7A52FF]/50 bg-[#7A52FF]/15 text-[#7A52FF] shadow-xs dark:border-[#7A52FF] dark:bg-[#7A52FF]/25 dark:text-[#D4BBFF]'
                     : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800/80 dark:bg-zinc-800/70 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-200'

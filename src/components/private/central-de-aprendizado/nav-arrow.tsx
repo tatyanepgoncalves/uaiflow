@@ -1,8 +1,8 @@
 'use client'
 
-import { Button } from "@/components/ui/button"
-import { ChevronLeft, ChevronRight } from "lucide-react"
-import { useCallback } from "react"
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useCallback } from 'react'
+import { Button } from '@/components/ui/button'
 
 interface NavArrowProps {
   direction: 'prev' | 'next'
@@ -10,7 +10,11 @@ interface NavArrowProps {
   target: string | null
 }
 
-export default function NavArrow({ direction, onNavigate, target }: NavArrowProps) {
+export default function NavArrow({
+  direction,
+  onNavigate,
+  target,
+}: NavArrowProps) {
   const handleClick = useCallback(
     () => onNavigate(target),
     [onNavigate, target]
@@ -21,7 +25,7 @@ export default function NavArrow({ direction, onNavigate, target }: NavArrowProp
   return (
     <Button
       aria-label={isPrev ? 'Chunk anterior' : 'Próximo chunk'}
-      className="hidden size-12 self-center rounded-full border border-border bg-card text-heading-primary shadow-sm transition-colors hover:border-primary hover:bg-card dark:border-input disabled:opacity-30 lg:flex"
+      className="border-border bg-card text-heading-primary hover:border-primary hover:bg-card dark:border-input hidden size-12 self-center rounded-full border shadow-sm transition-colors disabled:opacity-30 lg:flex"
       disabled={!target}
       onClick={handleClick}
       size="icon"

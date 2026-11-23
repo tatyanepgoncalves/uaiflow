@@ -21,7 +21,7 @@ export default function DataSection() {
               </div>
 
               <div>
-                <h2 className="font-semibold text-lg">
+                <h2 className="text-lg font-semibold">
                   Atualização cadastrais do usuário
                 </h2>
 

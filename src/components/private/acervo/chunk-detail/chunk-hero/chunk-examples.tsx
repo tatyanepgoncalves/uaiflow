@@ -51,7 +51,7 @@ function ContextExampleRow({
   if (!isEditing) {
     return (
       <HighlightedSentence
-        className="font-heading text-lg text-zinc-950 tracking-[0.44px] md:text-xl dark:text-zinc-100"
+        className="font-heading text-lg tracking-[0.44px] text-zinc-950 md:text-xl dark:text-zinc-100"
         sentence={example.text}
       />
     )
@@ -61,7 +61,7 @@ function ContextExampleRow({
     <div className="flex w-full flex-col gap-2">
       <Textarea
         aria-label={`Exemplo de contexto ${index + 1}`}
-        className="border-zinc-100 font-heading text-md md:text-lg dark:border-white/10 dark:bg-zinc-950"
+        className="font-heading text-md border-zinc-100 md:text-lg dark:border-white/10 dark:bg-zinc-950"
         disabled={isUpdating}
         onChange={handleChange}
         value={example.text}
@@ -97,8 +97,7 @@ export default function ChunkExamples({
   }
 
   return (
-    <section className="space-y-4 border-input border-t pt-4 ">
-
+    <section className="border-input space-y-4 border-t pt-4">
       {/* Grid responsivo: 1 col (mobile), 2 col (md+) */}
       <div
         className={cn(
@@ -111,7 +110,7 @@ export default function ChunkExamples({
           {isEditing ? (
             <Textarea
               aria-label="Exemplo principal"
-              className="border-zinc-200 bg-white font-heading text-xl text-zinc-950 md:text-2xl dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100"
+              className="font-heading border-zinc-200 bg-white text-xl text-zinc-950 md:text-2xl dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-100"
               disabled={isUpdating}
               onChange={handleExampleSentenceChange}
               required

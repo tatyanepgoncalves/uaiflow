@@ -7,5 +7,5 @@ export default async function Dashboard() {
   const userSlug = user?.slug || ''
   const userName = user?.name || 'aprendiz'
 
-  return <DashboardContent  userSlug={userSlug} userName={userName} />
+  return <DashboardContent userName={userName} userSlug={userSlug} />
 }

@@ -1,6 +1,4 @@
-
-
-import { BookOpenText, MapPin, Plus, Trash2 } from 'lucide-react'
+import { Plus, Trash2 } from 'lucide-react'
 import type { ChangeEvent } from 'react'
 import { useCallback } from 'react'
 import { Button } from '@/components/ui/button'
@@ -66,7 +64,7 @@ function MicroCollocationRow({
 
   if (!isEditing) {
     return (
-      <div className="grid gap-x-4 space-y-1.5 text-sm text-zinc-700 sm:grid-cols-2 dark:text-zinc-300">
+      <div className="grid space-y-1.5 gap-x-4 text-sm text-zinc-700 sm:grid-cols-2 dark:text-zinc-300">
         <p>
           <strong className="font-semibold text-zinc-900 dark:text-zinc-50">
             Padrão:
@@ -161,10 +159,9 @@ export default function ChunkAdditionalFields({
   )
 
   return (
-    <section className="grid gap-x-6 gap-y-5 space-y-5 border-zinc-100 border-t pt-4 md:grid-cols-2 dark:border-white/5">
+    <section className="grid space-y-5 gap-x-6 gap-y-5 border-t border-zinc-100 pt-4 md:grid-cols-2 dark:border-white/5">
       {/* Âncora Visuoespacial */}
       <div className="space-y-3">
-      
         {isEditing ? (
           <Textarea
             aria-label="Âncora visuoespacial mnemônica"
@@ -175,7 +172,7 @@ export default function ChunkAdditionalFields({
             value={visuospatialAnchor}
           />
         ) : (
-          <p className="text-sm text-zinc-700 md:text-md dark:text-zinc-300">
+          <p className="md:text-md text-sm text-zinc-700 dark:text-zinc-300">
             {visuospatialAnchor || 'Nenhuma âncora visuoespacial cadastrada.'}
           </p>
         )}
@@ -183,14 +180,10 @@ export default function ChunkAdditionalFields({
 
       {/* Microcolocações */}
       <div className="space-y-3">
-
         {microCollocations.length ? (
           <ul className="space-y-3">
             {microCollocations.map((item, index) => (
-              <li
-                className="space-y-2"
-                key={item.id}
-              >
+              <li className="space-y-2" key={item.id}>
                 <MicroCollocationRow
                   index={index}
                   isEditing={isEditing}
@@ -203,7 +196,7 @@ export default function ChunkAdditionalFields({
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-zinc-700 md:text-md dark:text-zinc-300">
+          <p className="md:text-md text-sm text-zinc-700 dark:text-zinc-300">
             Nenhuma microcolocação cadastrada.
           </p>
         )}

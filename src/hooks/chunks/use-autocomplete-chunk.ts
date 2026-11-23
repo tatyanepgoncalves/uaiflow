@@ -5,10 +5,12 @@ import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { toast } from '@/components/ui/toast'
+import type {
+  AutocompleteChunksForm,
+  CreateChunkForm,
+} from '@/schemas/ia-chunks-schema'
 import {
-  type AutocompleteChunksForm,
   autocompleteChunksSchema,
-  type CreateChunkForm,
   createChunkSchema,
 } from '@/schemas/ia-chunks-schema'
 import { autocompleteChunksAI } from '@/services/ai-service'

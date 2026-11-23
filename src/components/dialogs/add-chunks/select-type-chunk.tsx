@@ -16,7 +16,7 @@ export default function SelectTypeChunk({
 }: SelectTypeChunkProps) {
   return (
     <div className="space-y-2">
-      <Label className="font-semibold text-xs text-zinc-700 dark:text-zinc-300">
+      <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
         Tipo de Estrutura
       </Label>
       <div className="flex flex-wrap items-center gap-2">
@@ -25,7 +25,7 @@ export default function SelectTypeChunk({
           return (
             <button
               className={cn(
-                'flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-semibold text-xs transition-all',
+                'flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all',
                 isSelected
                   ? 'border-[#551EE7] bg-[#551EE7] text-white shadow-xs dark:border-[#7A52FF] dark:bg-[#7A52FF]'
                   : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80'

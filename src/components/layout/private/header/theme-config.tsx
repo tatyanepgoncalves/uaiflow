@@ -43,7 +43,7 @@ export default function ThemeConfig({
         className={cn(
           'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
           theme === 'light'
-            ? 'bg-primary font-medium text-white shadow-md shadow-primary/80'
+            ? 'bg-primary shadow-primary/80 font-medium text-white shadow-md'
             : 'text-zinc-400',
           button
         )}
@@ -58,7 +58,7 @@ export default function ThemeConfig({
         className={cn(
           'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
           theme === 'dark'
-            ? 'bg-primary font-medium text-white shadow-md shadow-primary/80'
+            ? 'bg-primary shadow-primary/80 font-medium text-white shadow-md'
             : 'text-zinc-400',
           button
         )}
@@ -73,7 +73,7 @@ export default function ThemeConfig({
         className={cn(
           'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
           theme === 'system'
-            ? 'bg-primary font-medium text-white shadow-md shadow-primary/80'
+            ? 'bg-primary shadow-primary/80 font-medium text-white shadow-md'
             : 'text-zinc-400',
           button
         )}

@@ -1,5 +1,6 @@
 import { ChevronDown, RotateCcw, Search, SlidersHorizontal } from 'lucide-react'
-import { type ChangeEvent, useCallback } from 'react'
+import type { ChangeEvent } from 'react'
+import { useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -44,20 +45,20 @@ export default function FilterChunks({
   )
 
   return (
-    <details className="group rounded-2xl border border-border bg-card shadow-sm dark:border-white/10">
-      <summary className="flex cursor-pointer list-none items-center gap-2 p-4 font-medium text-sm [&::-webkit-details-marker]:hidden">
-        <SlidersHorizontal aria-hidden="true" className="size-4 text-primary" />
+    <details className="group border-border bg-card rounded-2xl border shadow-sm dark:border-white/10">
+      <summary className="flex cursor-pointer list-none items-center gap-2 p-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
+        <SlidersHorizontal aria-hidden="true" className="text-primary size-4" />
         <span>Filtros opcionais</span>
         <ChevronDown
           aria-hidden="true"
-          className="ml-auto size-4 text-muted-foreground transition-transform group-open:rotate-180"
+          className="text-muted-foreground ml-auto size-4 transition-transform group-open:rotate-180"
         />
       </summary>
-      <div className="grid gap-4 border-border border-t p-4 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.6fr)_auto] dark:border-white/10">
+      <div className="border-border grid gap-4 border-t p-4 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.6fr)_auto] dark:border-white/10">
         <div className="relative">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
           />
           <Input
             aria-label="Filtrar por expressão"

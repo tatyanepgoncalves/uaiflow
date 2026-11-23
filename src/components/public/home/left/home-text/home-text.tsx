@@ -6,7 +6,7 @@ export default function HomeText() {
     <div className="w-full max-w-181.5 space-y-6">
       <Subheader />
 
-      <div className="flex w-full items-center gap-4 rounded-full border bg-metod px-3 py-2 font-semibold text-[11px] text-text-badge uppercase leading-3.5 tracking-[0.55px] sm:max-w-100 dark:border-chart-2/12 dark:bg-muted">
+      <div className="bg-metod text-text-badge dark:border-chart-2/12 dark:bg-muted flex w-full items-center gap-4 rounded-full border px-3 py-2 text-[11px] leading-3.5 font-semibold tracking-[0.55px] uppercase sm:max-w-100">
         <BrainCog className="h-4 w-4 shrink-0" />
 
         <p className="text-wrap">
@@ -15,7 +15,7 @@ export default function HomeText() {
       </div>
 
       <div className="space-y-4">
-        <h1 className="font-bold font-heading text-2xl text-text-foreground leading-8 tracking-[-1px] sm:text-3xl md:text-[40px] md:leading-12 dark:text-white">
+        <h1 className="font-heading text-text-foreground text-2xl leading-8 font-bold tracking-[-1px] sm:text-3xl md:text-[40px] md:leading-12 dark:text-white">
           Aprenda idiomas no ritmo que o seu cérebro{' '}
           <span className="relative inline-block text-[#6E44FF] italic drop-shadow-[0_0_16px_rgba(184,146,255,0.35)] dark:bg-linear-to-r dark:from-[#B892FF] dark:to-[#FFC2E2] dark:bg-clip-text dark:text-transparent">
             realmente memoriza

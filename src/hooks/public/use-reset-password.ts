@@ -2,8 +2,8 @@ import { useMutation } from '@tanstack/react-query'
 import { AxiosError } from 'axios'
 import { useRouter } from 'next/navigation'
 import { toast } from '@/components/ui/toast'
+import type { ResetPasswordPayload } from '@/schemas/auth/reset-schema'
 import { resetPassword } from '@/services/auth-service'
-import { ResetPasswordPayload } from '@/schemas/auth/reset-schema'
 
 export function useResetPassword() {
   const router = useRouter()

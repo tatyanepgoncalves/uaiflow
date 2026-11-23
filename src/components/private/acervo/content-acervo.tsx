@@ -1,22 +1,23 @@
 'use client'
 
-import useDashboard from "../dashboard/hooks/use-dashboard"
-import useUserContextDetails from "@/hooks/contexts/use-user-context-details"
-import AcervoLoading from "./states/acervo-loading"
-import AcervoError from "./states/acervo-error"
-import AcervoHeader from "./acervo-header/acervo-header"
-import Chunks from "./chunks/list-chunks/chunks"
+import useUserContextDetails from '@/hooks/contexts/use-user-context-details'
+import useDashboard from '../dashboard/hooks/use-dashboard'
+import AcervoHeader from './acervo-header/acervo-header'
+import Chunks from './chunks/list-chunks/chunks'
+import AcervoError from './states/acervo-error'
+import AcervoLoading from './states/acervo-loading'
 
 interface ContentAcervoProps {
   userSlug: string
 }
 
-export default function ContentAcervo({  userSlug }: ContentAcervoProps) {
+export default function ContentAcervo({ userSlug }: ContentAcervoProps) {
   const { selectedContext } = useDashboard(userSlug)
   const userContextSlug = selectedContext?.slug || ''
   const userContextId = selectedContext?.id || ''
-  
-  const { isErrorUserContext, isLoadingUserContext, userContext } = useUserContextDetails(userContextSlug)
+
+  const { isErrorUserContext, isLoadingUserContext, userContext } =
+    useUserContextDetails(userContextSlug)
 
   function renderContent() {
     if (isLoadingUserContext && !userContext && !isErrorUserContext) {
@@ -27,7 +28,7 @@ export default function ContentAcervo({  userSlug }: ContentAcervoProps) {
       return <AcervoError />
     }
 
-    if (!isLoadingUserContext && !isErrorUserContext && userContext) {
+    if (!(isLoadingUserContext || isErrorUserContext) && userContext) {
       return (
         <>
           <AcervoHeader
@@ -37,15 +38,15 @@ export default function ContentAcervo({  userSlug }: ContentAcervoProps) {
             totalSentences={selectedContext?.language.totalSentences ?? 0}
             userContextId={userContextId}
           />
-          <Chunks  userContextSlug={userContextSlug} />
+          <Chunks userContextSlug={userContextSlug} />
         </>
       )
     }
   }
 
   return (
-   <main className="w-full flex flex-col items-center justify-center px-4 py-6 sm:px-6 lg:px-8 min-h-[70dvh]">
+    <main className="flex min-h-[70dvh] w-full flex-col items-center justify-center px-4 py-6 sm:px-6 lg:px-8">
       {renderContent()}
-   </main>
+    </main>
   )
 }

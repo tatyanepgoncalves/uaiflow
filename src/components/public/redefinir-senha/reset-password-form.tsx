@@ -1,6 +1,6 @@
 'use client'
 
-import { AlertCircle, ArrowLeft, Eye, EyeOff, KeyRound, Loader2 } from 'lucide-react'
+import { ArrowLeft, Eye, EyeOff, Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
@@ -9,7 +9,6 @@ import { Input } from '@/components/ui/input'
 import { useResetPassword } from '@/hooks/public/use-reset-password'
 import { resetPasswordFormSchema } from '@/schemas/auth/reset-schema'
 import TokenNotFound from './token-not-found'
-
 
 export function ResetPasswordForm() {
   const searchParams = useSearchParams()
@@ -39,7 +38,10 @@ export function ResetPasswordForm() {
     })
 
     if (!validation.success) {
-      const formattedErrors: { newPassword?: string; confirmPassword?: string } = {}
+      const formattedErrors: {
+        newPassword?: string
+        confirmPassword?: string
+      } = {}
       for (const issue of validation.error.issues) {
         const field = issue.path[0] as 'newPassword' | 'confirmPassword'
         formattedErrors[field] = issue.message
@@ -55,21 +57,22 @@ export function ResetPasswordForm() {
   }
 
   return (
-    <div className="space-y-6 p-8 w-full">
+    <div className="w-full space-y-6 p-8">
       <div className="space-y-2 text-center">
-     
-        <h1 className="font-bold font-heading text-2xl text-foreground">
+        <h1 className="font-heading text-foreground text-2xl font-bold">
           Redefinir senha
         </h1>
         <p className="text-muted-foreground text-sm">
-          Digite o e-mail cadastrado na sua conta. Vamos enviar um link seguro para você restabelecer o acesso e retomar sua rotina diária de fixação lexical sem perder seu ritmo neural.
+          Digite o e-mail cadastrado na sua conta. Vamos enviar um link seguro
+          para você restabelecer o acesso e retomar sua rotina diária de fixação
+          lexical sem perder seu ritmo neural.
         </p>
       </div>
 
       <form className="space-y-4" onSubmit={handleSubmit}>
         <div className="space-y-1.5">
           <label
-            className="font-medium text-foreground text-sm"
+            className="text-foreground text-sm font-medium"
             htmlFor="newPassword"
           >
             Nova senha
@@ -87,7 +90,7 @@ export function ResetPasswordForm() {
             />
             <button
               aria-label="Alternar visibilidade da senha"
-              className="absolute top-1/2 right-3 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2"
               onClick={() => setShowPassword((prev) => !prev)}
               type="button"
             >
@@ -99,13 +102,15 @@ export function ResetPasswordForm() {
             </button>
           </div>
           {fieldErrors.newPassword ? (
-            <p className="text-destructive text-xs">{fieldErrors.newPassword}</p>
+            <p className="text-destructive text-xs">
+              {fieldErrors.newPassword}
+            </p>
           ) : null}
         </div>
 
         <div className="space-y-1.5">
           <label
-            className="font-medium text-foreground text-sm"
+            className="text-foreground text-sm font-medium"
             htmlFor="confirmPassword"
           >
             Confirmar nova senha
@@ -145,7 +150,7 @@ export function ResetPasswordForm() {
 
       <div className="pt-2 text-center">
         <Link
-          className="inline-flex items-center gap-1.5 font-medium text-muted-foreground text-xs transition-colors hover:text-primary"
+          className="text-muted-foreground hover:text-primary inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
           href="/?auth=entrar"
         >
           <ArrowLeft className="size-3.5" />

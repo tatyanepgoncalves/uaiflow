@@ -24,16 +24,16 @@ export default function CloudEmpty({
     <section className="flex min-h-[50dvh] w-full flex-col items-center justify-center gap-6 p-4 text-center">
       <div
         aria-hidden="true"
-        className="flex size-14 items-center justify-center rounded-2xl bg-primary/10 text-primary"
+        className="bg-primary/10 text-primary flex size-14 items-center justify-center rounded-2xl"
       >
         <Sparkles className="size-6" />
       </div>
 
       <div className="max-w-md space-y-1.5">
-        <h2 className="text-balance font-bold font-heading text-heading-primary text-xl">
+        <h2 className="font-heading text-heading-primary text-xl font-bold text-balance">
           Nenhum chunk para praticar hoje
         </h2>
-        <p className="text-pretty text-muted-foreground text-sm">
+        <p className="text-muted-foreground text-sm text-pretty">
           Gere novos chunks agora ou aguarde o próximo ciclo de revisão do seu
           algoritmo SRS.
         </p>

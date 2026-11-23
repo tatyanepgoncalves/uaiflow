@@ -1,13 +1,13 @@
 'use client'
 
-import { Objectives } from "@/types/objectives"
-import { ObjectiveActions } from "./list-objectives"
-import { useCallback } from "react"
-import { Button } from "@/components/ui/button"
-import { CheckCircle2, Pencil, RotateCcw, Save, X } from "lucide-react"
-import AlertDeleteObjectives from "./alert-delete-objectives"
-import { Textarea } from "@/components/ui/textarea"
-import { cn } from "@/lib/utils"
+import { CheckCircle2, Pencil, RotateCcw, Save, X } from 'lucide-react'
+import { useCallback } from 'react'
+import { Button } from '@/components/ui/button'
+import { Textarea } from '@/components/ui/textarea'
+import { cn } from '@/lib/utils'
+import type { Objectives } from '@/types/objectives'
+import AlertDeleteObjectives from './alert-delete-objectives'
+import type { ObjectiveActions } from './list-objectives'
 
 interface ObjectiveCardProps extends ObjectiveActions {
   objective: Objectives
@@ -32,10 +32,10 @@ export default function ObjectiveCard({
   const handleCancelEdit = useCallback(() => setEditingId(null), [setEditingId])
 
   return (
-    <article className="flex flex-col gap-2 rounded-2xl border border-input p-4 shadow-xs w-full h-40 transition-shadow hover:shadow-md">
+    <article className="border-input flex h-40 w-full flex-col gap-2 rounded-2xl border p-4 shadow-xs transition-shadow hover:shadow-md">
       <div className="flex items-center justify-between gap-2">
         <time
-          className="font-mono text-muted-foreground text-xs"
+          className="text-muted-foreground font-mono text-xs"
           dateTime={objective.createdAt}
         >
           {new Date(objective.createdAt).toLocaleDateString('pt-BR')}
@@ -44,7 +44,9 @@ export default function ObjectiveCard({
         {isEditing ? null : (
           <div className="flex shrink-0 items-center gap-1">
             <Button
-              aria-label={isResolved ? 'Reativar registro' : 'Marcar como resolvido'}
+              aria-label={
+                isResolved ? 'Reativar registro' : 'Marcar como resolvido'
+              }
               disabled={isUpdating}
               onClick={() => handleToggleStatus(objective.id, objective.status)}
               size="icon-sm"
@@ -53,7 +55,7 @@ export default function ObjectiveCard({
               {isResolved ? (
                 <RotateCcw className="size-3.5" />
               ) : (
-                <CheckCircle2 className="size-3.5 text-success" />
+                <CheckCircle2 className="text-success size-3.5" />
               )}
             </Button>
             <Button
@@ -65,13 +67,17 @@ export default function ObjectiveCard({
             >
               <Pencil className="size-3.5" />
             </Button>
-            
-            <AlertDeleteObjectives isDeleting={isDeleting} handleDelete={handleDelete} objective={objective} />
+
+            <AlertDeleteObjectives
+              handleDelete={handleDelete}
+              isDeleting={isDeleting}
+              objective={objective}
+            />
           </div>
         )}
       </div>
 
-      <h4 className="wrap-break-word font-semibold text-description text-sm sm:text-base">
+      <h4 className="text-description text-sm font-semibold wrap-break-word sm:text-base">
         {objective.title}
       </h4>
 
@@ -90,7 +96,7 @@ export default function ObjectiveCard({
               size="icon-sm"
               variant="ghost"
             >
-              <Save className="size-4 text-primary" />
+              <Save className="text-primary size-4" />
             </Button>
             <Button
               aria-label="Cancelar edição"
@@ -98,14 +104,14 @@ export default function ObjectiveCard({
               size="icon-sm"
               variant="ghost"
             >
-              <X className="size-4 text-muted-foreground" />
+              <X className="text-muted-foreground size-4" />
             </Button>
           </div>
         </>
       ) : (
         <p
           className={cn(
-            'wrap-break-word line-clamp-3 overflow-hidden text-xs',
+            'line-clamp-3 overflow-hidden text-xs wrap-break-word',
             isResolved
               ? 'text-muted-foreground line-through'
               : 'text-description'

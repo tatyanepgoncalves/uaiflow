@@ -122,11 +122,11 @@ export default function GenerateAiChunksDialog({
 
       <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-2xl sm:max-w-2xl dark:border-[#ab55f7]/20 dark:bg-[#15102a] dark:text-white">
         <DialogHeader className="space-y-2">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full bg-purple-100 px-3 py-1 font-semibold text-purple-700 text-xs uppercase tracking-wider dark:bg-purple-950/50 dark:text-purple-300">
+          <div className="inline-flex w-fit items-center gap-2 rounded-full bg-purple-100 px-3 py-1 text-xs font-semibold tracking-wider text-purple-700 uppercase dark:bg-purple-950/50 dark:text-purple-300">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Inteligência Artificial Avançada</span>
           </div>
-          <DialogTitle className="font-bold text-2xl">
+          <DialogTitle className="text-2xl font-bold">
             Gerador Personalizado de Chunks
           </DialogTitle>
           <DialogDescription className="text-sm text-zinc-500 dark:text-zinc-400">
@@ -139,7 +139,7 @@ export default function GenerateAiChunksDialog({
           {/* Quantidade */}
           <div className="space-y-2">
             <label
-              className="font-medium text-sm text-zinc-700 dark:text-zinc-300"
+              className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
               htmlFor="quantity"
             >
               Quantidade de Chunks
@@ -150,17 +150,17 @@ export default function GenerateAiChunksDialog({
               min={1}
               type="number"
               {...register('quantity', { valueAsNumber: true })}
-              className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-purple-900/50 dark:bg-[#120b24] dark:text-white"
+              className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm text-zinc-900 focus:ring-2 focus:ring-purple-500 focus:outline-none dark:border-purple-900/50 dark:bg-[#120b24] dark:text-white"
             />
             {errors.quantity ? (
-              <p className="text-red-500 text-xs">{errors.quantity.message}</p>
+              <p className="text-xs text-red-500">{errors.quantity.message}</p>
             ) : null}
           </div>
 
           {/* Níveis CEFR */}
           <div className="space-y-2">
             <label
-              className="font-medium text-sm text-zinc-700 dark:text-zinc-300"
+              className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
               htmlFor="cefrLevels"
             >
               Níveis CEFR Desejados
@@ -170,7 +170,7 @@ export default function GenerateAiChunksDialog({
                 const isSelected = selectedLevels.includes(level)
                 return (
                   <button
-                    className={`rounded-xl border px-4 py-2 font-semibold text-sm transition-all ${
+                    className={`rounded-xl border px-4 py-2 text-sm font-semibold transition-all ${
                       isSelected
                         ? 'border-purple-600 bg-purple-600 text-white shadow-md shadow-purple-500/20'
                         : 'border-zinc-200 bg-zinc-100 text-zinc-700 hover:border-purple-500/50 dark:border-purple-900/30 dark:bg-[#1f163b] dark:text-zinc-300'
@@ -186,7 +186,7 @@ export default function GenerateAiChunksDialog({
               })}
             </div>
             {errors.cefrLevels ? (
-              <p className="text-red-500 text-xs">
+              <p className="text-xs text-red-500">
                 {errors.cefrLevels.message}
               </p>
             ) : null}
@@ -195,7 +195,7 @@ export default function GenerateAiChunksDialog({
           {/* Tipos de Chunks (Opcional) */}
           <div className="space-y-2">
             <label
-              className="font-medium text-sm text-zinc-700 dark:text-zinc-300"
+              className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
               htmlFor="chunkTypes"
             >
               Tipos de Chunks (Opcional)
@@ -207,7 +207,7 @@ export default function GenerateAiChunksDialog({
                 )
                 return (
                   <button
-                    className={`rounded-lg border px-3 py-1.5 font-medium text-xs transition-all ${
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all ${
                       isSelected
                         ? 'border-indigo-600 bg-indigo-600 text-white'
                         : 'border-zinc-200 bg-zinc-100 text-zinc-600 hover:border-indigo-500/50 dark:border-purple-900/30 dark:bg-[#1f163b] dark:text-zinc-400'
@@ -228,13 +228,13 @@ export default function GenerateAiChunksDialog({
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <label
-                className="font-medium text-sm text-zinc-700 dark:text-zinc-300"
+                className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
                 htmlFor="topics"
               >
                 Assuntos e Contextos
               </label>
               <Button
-                className="gap-1 rounded-xl border-purple-500/30 text-purple-600 text-xs hover:bg-purple-50 dark:text-purple-300 dark:hover:bg-purple-950/30"
+                className="gap-1 rounded-xl border-purple-500/30 text-xs text-purple-600 hover:bg-purple-50 dark:text-purple-300 dark:hover:bg-purple-950/30"
                 onClick={handleAppendTopic}
                 size="sm"
                 type="button"
@@ -254,7 +254,7 @@ export default function GenerateAiChunksDialog({
                   key={field.id}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-purple-600 text-xs dark:text-purple-400">
+                    <span className="text-xs font-semibold text-purple-600 dark:text-purple-400">
                       Tópico #{index + 1}
                     </span>
                     {fields.length > 1 && (
@@ -273,25 +273,25 @@ export default function GenerateAiChunksDialog({
                       placeholder="Ex: Negociações internacionais"
                       type="text"
                       {...register(`topics.${index}.topic` as const)}
-                      className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-purple-900/50 dark:bg-[#120b24] dark:text-white"
+                      className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 focus:ring-2 focus:ring-purple-500 focus:outline-none dark:border-purple-900/50 dark:bg-[#120b24] dark:text-white"
                     />
                     <textarea
                       placeholder="Descreva o contexto específico de uso (Ex: Reuniões de fechamento de contrato...)"
                       rows={2}
                       {...register(`topics.${index}.context` as const)}
-                      className="w-full resize-none rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-purple-500 dark:border-purple-900/50 dark:bg-[#120b24] dark:text-white"
+                      className="w-full resize-none rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 focus:ring-2 focus:ring-purple-500 focus:outline-none dark:border-purple-900/50 dark:bg-[#120b24] dark:text-white"
                     />
                   </div>
                 </motion.div>
               ))}
             </div>
             {errors.topics ? (
-              <p className="text-red-500 text-xs">{errors.topics.message}</p>
+              <p className="text-xs text-red-500">{errors.topics.message}</p>
             ) : null}
           </div>
 
           {/* Botões de Ação */}
-          <div className="flex items-center justify-end gap-3 border-zinc-200 border-t pt-4 dark:border-purple-900/30">
+          <div className="flex items-center justify-end gap-3 border-t border-zinc-200 pt-4 dark:border-purple-900/30">
             <Button
               className="rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-purple-950/30"
               onClick={handleCloseDialog}

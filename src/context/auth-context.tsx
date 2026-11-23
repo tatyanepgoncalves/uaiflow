@@ -2,9 +2,9 @@
 
 import { useRouter } from 'next/navigation'
 import { destroyCookie, setCookie } from 'nookies'
+import type { ReactNode } from 'react'
 import {
   createContext,
-  type ReactNode,
   useCallback,
   useContext,
   useEffect,

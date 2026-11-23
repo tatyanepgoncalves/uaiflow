@@ -26,7 +26,7 @@ export default function FormContent({
       {/* NOME */}
       <div className="space-y-1">
         <Label
-          className="text-xs text-zinc-500 uppercase tracking-[0.24px]"
+          className="text-xs tracking-[0.24px] text-zinc-500 uppercase"
           htmlFor="name"
         >
           Nome
@@ -38,14 +38,14 @@ export default function FormContent({
           type="text"
         />
         {errors.name ? (
-          <p className="pl-2 text-destructive text-sm">{errors.name.message}</p>
+          <p className="text-destructive pl-2 text-sm">{errors.name.message}</p>
         ) : null}
       </div>
 
       {/* EMAIL */}
       <div className="space-y-1">
         <Label
-          className="text-xs text-zinc-500 uppercase tracking-[0.24px]"
+          className="text-xs tracking-[0.24px] text-zinc-500 uppercase"
           htmlFor="email"
         >
           Email
@@ -57,7 +57,7 @@ export default function FormContent({
           type="email"
         />
         {errors.email ? (
-          <p className="pl-2 text-destructive text-sm">
+          <p className="text-destructive pl-2 text-sm">
             {errors.email.message}
           </p>
         ) : null}
@@ -66,7 +66,7 @@ export default function FormContent({
       {/* PROFISSÃO */}
       <div className="space-y-1">
         <Label
-          className="text-xs text-zinc-500 uppercase tracking-[0.24px]"
+          className="text-xs tracking-[0.24px] text-zinc-500 uppercase"
           htmlFor="professionArea"
         >
           Profissão
@@ -78,7 +78,7 @@ export default function FormContent({
           type="text"
         />
         {errors.professionArea ? (
-          <p className="pl-2 text-destructive text-sm">
+          <p className="text-destructive pl-2 text-sm">
             {errors.professionArea.message}
           </p>
         ) : null}
@@ -87,7 +87,7 @@ export default function FormContent({
       {/* IDIOMA NATIVO */}
       <div className="space-y-1">
         <Label
-          className="text-xs text-zinc-500 uppercase tracking-[0.24px]"
+          className="text-xs tracking-[0.24px] text-zinc-500 uppercase"
           htmlFor="nativeLanguage"
         >
           Idioma Nativo
@@ -99,7 +99,7 @@ export default function FormContent({
           type="text"
         />
         {errors.nativeLanguage ? (
-          <p className="pl-2 text-destructive text-sm">
+          <p className="text-destructive pl-2 text-sm">
             {errors.nativeLanguage.message}
           </p>
         ) : null}

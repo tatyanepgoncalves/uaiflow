@@ -25,7 +25,7 @@ export default function DialogDelete({
   setIsOpen,
   user,
 }: DialogDeleteProps) {
-  const firstName = user?.name?.trim().toLowerCase().split(/\s+/)[0]
+  const firstName = user?.name?.trim().toLowerCase().split(/\s+/u)[0]
   return (
     <Dialog onOpenChange={setIsOpen} open={isOpen}>
       <DialogContent className="space-y-6 sm:max-w-md">

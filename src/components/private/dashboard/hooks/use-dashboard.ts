@@ -37,7 +37,7 @@ export default function useDashboard(userSlug: string) {
     for (const { language } of selectedActiveContexts) {
       const existingLanguage = languagesById.get(language.id)
       languagesById.set(language.id, {
-        flag: language.accent.flag || language.code,
+        flag: language.accent?.flag || language.code,
         id: language.id,
         name: language.name,
         totalChunks: Math.max(

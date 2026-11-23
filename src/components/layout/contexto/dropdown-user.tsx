@@ -29,7 +29,6 @@ export default function DropdownUser() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        
         render={
           <Button
             className="h-11 w-fit"
@@ -44,11 +43,11 @@ export default function DropdownUser() {
             src={user?.avatarUrl ?? ''}
           />
 
-          <AvatarFallback className="flex items-center justify-center bg-[#551EE7] font-bold text-white text-xs uppercase dark:hidden">
+          <AvatarFallback className="flex items-center justify-center bg-[#551EE7] text-xs font-bold text-white uppercase dark:hidden">
             {initials}
           </AvatarFallback>
 
-          <AvatarFallback className="hidden items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] font-bold text-white text-xs uppercase dark:flex">
+          <AvatarFallback className="hidden items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] text-xs font-bold text-white uppercase dark:flex">
             {initials}
           </AvatarFallback>
         </Avatar>
@@ -65,17 +64,17 @@ export default function DropdownUser() {
               src={user?.avatarUrl ?? ''}
             />
 
-            <AvatarFallback className="flex items-center justify-center bg-[#551EE7] font-bold text-white text-xs uppercase dark:hidden">
+            <AvatarFallback className="flex items-center justify-center bg-[#551EE7] text-xs font-bold text-white uppercase dark:hidden">
               {initials}
             </AvatarFallback>
 
-            <AvatarFallback className="hidden items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] font-bold text-white text-xs uppercase dark:flex">
+            <AvatarFallback className="hidden items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] text-xs font-bold text-white uppercase dark:flex">
               {initials}
             </AvatarFallback>
           </Avatar>
 
           <div>
-            <p className="truncate font-semibold text-xs text-zinc-900 dark:text-zinc-100">
+            <p className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
               {user?.name}
             </p>
             <p className="text-xs text-zinc-500">{user?.email}</p>

@@ -1,11 +1,11 @@
 'use client'
 
 import { ArrowRight, AtSign, Eye, EyeOff, Loader2, Lock } from 'lucide-react'
+import Link from 'next/link'
 import { useCallback, useState } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import useLogin from '@/hooks/public/use-login'
-import Link from 'next/link'
 
 export default function FormEntrar() {
   const { form, onSubmit } = useLogin()
@@ -18,7 +18,7 @@ export default function FormEntrar() {
   return (
     <div className="space-y-4">
       <div className="space-y-2">
-        <h2 className="font-bold text-foreground text-xl md:text-2xl">
+        <h2 className="text-foreground text-xl font-bold md:text-2xl">
           Bem-vindo de volta ao Flow
         </h2>
         <p className="text-md text-text-tertiary">
@@ -34,7 +34,7 @@ export default function FormEntrar() {
             E-mail
           </Label>
           <div className="relative flex items-center">
-            <AtSign className="absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2 text-text-tertiary" />
+            <AtSign className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
               className="pr-4 pl-9"
               id="email"
@@ -45,7 +45,7 @@ export default function FormEntrar() {
           </div>
 
           {form.formState.errors.email ? (
-            <p className="text-red-500 text-sm">
+            <p className="text-sm text-red-500">
               {form.formState.errors.email.message}
             </p>
           ) : null}
@@ -56,9 +56,9 @@ export default function FormEntrar() {
           <Label className="tracking-[0.24px]" htmlFor="password">
             Senha
           </Label>
-          <div className='flex flex-col gap-1'>
+          <div className="flex flex-col gap-1">
             <div className="relative flex items-center">
-              <Lock className="absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2 text-text-tertiary" />
+              <Lock className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
               <Input
                 className="pr-4 pl-9"
                 id="password"
@@ -73,19 +73,22 @@ export default function FormEntrar() {
                 type="button"
               >
                 {showPassword ? (
-                  <EyeOff className="h-4 w-4 text-text-tertiary" />
+                  <EyeOff className="text-text-tertiary h-4 w-4" />
                 ) : (
-                  <Eye className="h-4 w-4 text-text-tertiary" />
+                  <Eye className="text-text-tertiary h-4 w-4" />
                 )}
               </button>
             </div>
 
-            <Link href="/esqueci-senha" className="text-xs text-zinc-600 hover:underline text-right dark:text-zinc-400">
+            <Link
+              className="text-right text-xs text-zinc-600 hover:underline dark:text-zinc-400"
+              href="/esqueci-senha"
+            >
               Esqueceu sua senha?
             </Link>
           </div>
           {form.formState.errors.password ? (
-            <p className="text-red-500 text-sm">
+            <p className="text-sm text-red-500">
               {form.formState.errors.password.message}
             </p>
           ) : null}
@@ -93,7 +96,7 @@ export default function FormEntrar() {
 
         <button
           aria-busy={form.formState.isSubmitting}
-          className="group relative flex h-9 w-full items-center justify-center space-x-2 overflow-hidden rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 py-3 font-semibold text-md text-white shadow-[#6E44FF]/45 shadow-lg transition-all duration-300 active:scale-95 disabled:opacity-50"
+          className="group text-md relative flex h-9 w-full items-center justify-center space-x-2 overflow-hidden rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 py-3 font-semibold text-white shadow-lg shadow-[#6E44FF]/45 transition-all duration-300 active:scale-95 disabled:opacity-50"
           disabled={form.formState.isSubmitting}
           type="submit"
         >
@@ -118,7 +121,7 @@ export default function FormEntrar() {
           </span>
         </button>
 
-        <p className="text-center text-[11px] text-text-tertiary tracking-[0.44px]">
+        <p className="text-text-tertiary text-center text-[11px] tracking-[0.44px]">
           Retome sua sequência para manter o estímulo sináptico ativo
         </p>
       </form>

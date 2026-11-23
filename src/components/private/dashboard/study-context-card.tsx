@@ -9,10 +9,11 @@ interface StudyContextCardProps {
 }
 
 export default function StudyContextCard({ context }: StudyContextCardProps) {
-  const languageFlag = context.language.accent.flag || context.language.code
+  const languageFlag = context.language.accent?.flag || context.language.code
+  const interests = context.interests ?? []
 
   return (
-    <article className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md dark:border-white/10">
+    <article className="border-border bg-card relative flex min-w-0 flex-col overflow-hidden rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md dark:border-white/10">
       <span
         aria-hidden="true"
         className={cn(
@@ -22,42 +23,42 @@ export default function StudyContextCard({ context }: StudyContextCardProps) {
       />
 
       <div className="flex items-start justify-between gap-3 pt-1">
-        <span className="rounded-full bg-primary/10 px-2.5 py-1 font-semibold text-primary text-xs">
+        <span className="bg-primary/10 text-primary rounded-full px-2.5 py-1 text-xs font-semibold">
           {languageFlag} {context.language.name}
         </span>
-        <span className="rounded-md bg-muted px-2 py-1 font-semibold text-muted-foreground text-xs">
+        <span className="bg-muted text-muted-foreground rounded-md px-2 py-1 text-xs font-semibold">
           {context.currentLevel}
         </span>
       </div>
 
-      <h3 className="mt-4 font-bold font-heading text-foreground text-xl leading-snug">
-        {context.title || context.name}
+      <h3 className="font-heading text-foreground mt-4 text-xl leading-snug font-bold">
+        {context.title}
       </h3>
       {context.description ? (
-        <p className="mt-2 line-clamp-3 text-muted-foreground text-sm leading-relaxed">
+        <p className="text-muted-foreground mt-2 line-clamp-3 text-sm leading-relaxed">
           {context.description}
         </p>
       ) : null}
 
-      {context.interests.length > 0 && (
+      {interests.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {context.interests.slice(0, 3).map((interest: string) => (
+          {interests.slice(0, 3).map((interest: string) => (
             <span
-              className="rounded-md border border-primary/15 bg-primary/5 px-2 py-1 text-primary text-xs"
+              className="border-primary/15 bg-primary/5 text-primary rounded-md border px-2 py-1 text-xs"
               key={interest}
             >
               {interest}
             </span>
           ))}
-          {context.interests.length > 3 && (
-            <span className="px-1 py-1 text-muted-foreground text-xs">
-              +{context.interests.length - 3}
+          {interests.length > 3 && (
+            <span className="text-muted-foreground px-1 py-1 text-xs">
+              +{interests.length - 3}
             </span>
           )}
         </div>
       )}
 
-      <div className="mt-auto flex items-center justify-between gap-3 pt-5 text-muted-foreground text-sm">
+      <div className="text-muted-foreground mt-auto flex items-center justify-between gap-3 pt-5 text-sm">
         <span className="inline-flex items-center gap-1.5">
           <Layers3 aria-hidden="true" className="size-4" />
           {context.language.totalChunks.toLocaleString('pt-BR')} chunks

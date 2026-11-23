@@ -66,7 +66,7 @@ export default function SotaqueFoco({
 
     if (isErrorAccents) {
       return (
-        <p className="py-2 text-red-600 text-xs" role="alert">
+        <p className="py-2 text-xs text-red-600" role="alert">
           Não foi possível carregar os sotaques deste idioma.
         </p>
       )
@@ -100,12 +100,12 @@ export default function SotaqueFoco({
     <div className="space-y-4">
       <div className="flex items-center gap-3">
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#ECE5FD] dark:bg-[#551EE7]/20">
-          <span className="font-bold text-[#551EE7] text-xs dark:text-[#a388ff]">
+          <span className="text-xs font-bold text-[#551EE7] dark:text-[#a388ff]">
             2
           </span>
         </div>
         <div>
-          <h3 className="font-bold font-heading text-base text-zinc-900 sm:text-lg dark:text-zinc-100">
+          <h3 className="font-heading text-base font-bold text-zinc-900 sm:text-lg dark:text-zinc-100">
             Variante de Sotaque -{' '}
             <span className="text-primary">{selectedLanguageName}</span>
           </h3>
@@ -120,10 +120,10 @@ export default function SotaqueFoco({
       {renderAccents()}
 
       {/* Input com Idioma pré-preenchido + Input para Novo Sotaque */}
-      <section className="space-y-3 rounded-xl border border-zinc-200 border-dashed bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+      <section className="space-y-3 rounded-xl border border-dashed border-zinc-200 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
         <div className="flex items-center gap-2">
           <Plus className="h-4 w-4 text-[#551EE7] dark:text-[#a388ff]" />
-          <span className="font-bold text-xs text-zinc-800 dark:text-zinc-200">
+          <span className="text-xs font-bold text-zinc-800 dark:text-zinc-200">
             Adicionar Novo Sotaque Personalizado
           </span>
         </div>
@@ -145,7 +145,7 @@ export default function SotaqueFoco({
 
           <div className="flex items-end sm:col-span-2">
             <Button
-              className="h-10 w-full bg-[#551EE7] font-semibold text-white text-xs hover:bg-[#4412c9] dark:bg-[#551EE7] dark:hover:bg-[#6833ff]"
+              className="h-10 w-full bg-[#551EE7] text-xs font-semibold text-white hover:bg-[#4412c9] dark:bg-[#551EE7] dark:hover:bg-[#6833ff]"
               disabled={!customAccentName.trim() || isCreatingAccent}
               onClick={addCustomAccent}
               type="button"

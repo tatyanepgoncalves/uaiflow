@@ -1,6 +1,6 @@
 export default function LoadingObjectives() {
   return (
-    <div className="py-12 text-center text-muted-foreground">
+    <div className="text-muted-foreground py-12 text-center">
       Carregando objetivos...
     </div>
   )

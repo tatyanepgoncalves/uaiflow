@@ -17,11 +17,11 @@ Receita equilibrada (minimalista + lúdico + imersivo + vibrante):
 
 ### Paleta de cores de base
 
- --color: #6E44FF;
- --color: #B892FF;
- --color: #FFC2E2;
- --color: #FF90B3;
- --color: #EF7A85;
+--color: #6E44FF;
+--color: #B892FF;
+--color: #FFC2E2;
+--color: #FF90B3;
+--color: #EF7A85;
 
 ## 3. Temas
 
@@ -70,4 +70,4 @@ Paleta padrão:
 
 ---
 
-*Design system consolidado a partir do briefing do produto — base para a implementação.*
+_Design system consolidado a partir do briefing do produto — base para a implementação._

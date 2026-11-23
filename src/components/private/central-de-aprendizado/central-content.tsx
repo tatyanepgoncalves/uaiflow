@@ -26,7 +26,6 @@ export default function CentralContent({ userSlug }: CentralContentProps) {
     refetchChunksCloud,
   } = useCloudChunks({ userContextSlug })
 
-
   const { completedIds, handleSelect, selectedChunk, shuffledChunks } =
     useWordCloudPractice({ chunks })
 

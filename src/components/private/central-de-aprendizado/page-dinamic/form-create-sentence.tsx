@@ -35,7 +35,7 @@ export default function FormCreateSentence({
     <form className="space-y-4" onSubmit={handleFormSubmit}>
       <div className="space-y-1">
         <h2
-          className="font-bold font-heading text-heading-primary text-lg"
+          className="font-heading text-heading-primary text-lg font-bold"
           id="sentence-label"
         >
           Crie uma frase
@@ -54,31 +54,35 @@ export default function FormCreateSentence({
         aria-describedby={error ? 'sentence-error' : 'sentence-hint'}
         aria-invalid={error ? true : undefined}
         aria-labelledby="sentence-label"
-        className="min-h-28 w-full bg-surface-container-lowest p-4 text-base text-foreground focus-visible:ring-1 focus-visible:ring-ring sm:text-sm"
+        className="bg-surface-container-lowest text-foreground focus-visible:ring-ring min-h-28 w-full p-4 text-base focus-visible:ring-1 sm:text-sm"
         disabled={isSubmitting}
         onKeyDown={handleKeyDown}
       />
 
       {error ? (
-        <p className="text-destructive text-sm" id="sentence-error" role="alert">
+        <p
+          className="text-destructive text-sm"
+          id="sentence-error"
+          role="alert"
+        >
           {error.message}
         </p>
       ) : null}
 
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="hidden text-muted-foreground text-xs sm:block">
-          <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono">
+        <p className="text-muted-foreground hidden text-xs sm:block">
+          <kbd className="border-border bg-muted rounded border px-1.5 py-0.5 font-mono">
             Ctrl
           </kbd>{' '}
           +{' '}
-          <kbd className="rounded border border-border bg-muted px-1.5 py-0.5 font-mono">
+          <kbd className="border-border bg-muted rounded border px-1.5 py-0.5 font-mono">
             Enter
           </kbd>{' '}
           para enviar
         </p>
 
         <Button
-          className="h-11 w-full rounded-full bg-linear-to-r from-primary to-primary-hover px-6 text-primary-foreground shadow-md transition-all hover:opacity-90 active:scale-95 disabled:opacity-50 disabled:shadow-none sm:w-auto"
+          className="from-primary to-primary-hover text-primary-foreground h-11 w-full rounded-full bg-linear-to-r px-6 shadow-md transition-all hover:opacity-90 active:scale-95 disabled:opacity-50 disabled:shadow-none sm:w-auto"
           disabled={isSubmitting || !userInput?.trim()}
           type="submit"
         >

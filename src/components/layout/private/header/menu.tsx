@@ -16,9 +16,9 @@ export default function Menu() {
         return (
           <Link
             className={cn(
-              'w-fit truncate rounded-full px-2 py-1 text-center text-xs transition-all duration-300 hover:bg-muted hover:text-primary-hover md:text-sm',
+              'hover:bg-muted hover:text-primary-hover w-fit truncate rounded-full px-2 py-1 text-center text-xs transition-all duration-300 md:text-sm',
               isActive
-                ? 'bg-muted text-primary-hover dark:border dark:border-nav-link-active/40 dark:bg-nav-link-active/25 dark:text-white dark:shadow-md dark:shadow-nav-link-active/35'
+                ? 'bg-muted text-primary-hover dark:border-nav-link-active/40 dark:bg-nav-link-active/25 dark:shadow-nav-link-active/35 dark:border dark:text-white dark:shadow-md'
                 : 'text-description dark:text-text-tertiary'
             )}
             href={link.href}

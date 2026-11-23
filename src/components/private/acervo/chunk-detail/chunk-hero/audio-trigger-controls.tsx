@@ -38,9 +38,9 @@ export default function AudioTriggerControls({
       {/* Botão Velocidade Normal (1.0x) */}
       <Button
         className={cn(
-          'h-9 rounded-full px-4 font-semibold text-xs transition-all duration-200',
+          'h-9 rounded-full px-4 text-xs font-semibold transition-all duration-200',
           isPlaying === 1.0
-            ? 'bg-[#7A52FF] text-white shadow-[#7A52FF]/30 shadow-md hover:bg-[#6833FF]'
+            ? 'bg-[#7A52FF] text-white shadow-md shadow-[#7A52FF]/30 hover:bg-[#6833FF]'
             : 'text-zinc-700 hover:bg-zinc-200 dark:text-[#B892FF] dark:hover:bg-zinc-800'
         )}
         onClick={handlePlayNormal}
@@ -58,9 +58,9 @@ export default function AudioTriggerControls({
       {/* Botão Velocidade Lenta (0.75x) */}
       <Button
         className={cn(
-          'h-9 rounded-full px-4 font-semibold text-xs transition-all duration-200',
+          'h-9 rounded-full px-4 text-xs font-semibold transition-all duration-200',
           isPlaying === 0.75
-            ? 'bg-[#7A52FF] text-white shadow-[#7A52FF]/30 shadow-md hover:bg-[#6833FF]'
+            ? 'bg-[#7A52FF] text-white shadow-md shadow-[#7A52FF]/30 hover:bg-[#6833FF]'
             : 'text-zinc-700 hover:bg-zinc-200 dark:text-[#B892FF]/70 dark:hover:bg-zinc-800'
         )}
         onClick={handlePlaySlow}

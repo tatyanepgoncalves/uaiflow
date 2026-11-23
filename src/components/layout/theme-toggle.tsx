@@ -35,11 +35,11 @@ export function ThemeToggle() {
     <div className="w-full space-y-2">
       <div className="flex items-center justify-between">
         <span className="text-xs text-zinc-500 uppercase">Aparência</span>
-        <span className="font-medium text-[#B892FF] text-xs capitalize">
+        <span className="text-xs font-medium text-[#B892FF] capitalize">
           {currentThemeLabel}
         </span>
       </div>
-      <div className="flex h-10 items-center justify-between rounded-md border dark:border-border/12">
+      <div className="dark:border-border/12 flex h-10 items-center justify-between rounded-md border">
         <button
           className={cn(
             'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',

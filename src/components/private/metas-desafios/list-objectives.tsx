@@ -1,14 +1,10 @@
-import {
-  AlertCircle,
-  Target,
-} from 'lucide-react'
-import {  useMemo } from 'react'
+import { AlertCircle, Target } from 'lucide-react'
+import { useMemo } from 'react'
 
 import { cn } from '@/lib/utils'
 import type { Objectives } from '@/types/objectives'
 import EmptyObjectives from './estado/empty-objectives'
 import ObjectiveCard from './objectives-card'
-
 
 type ObjectiveType = 'GOAL' | 'DIFFICULTY'
 
@@ -52,8 +48,6 @@ const COLUMNS = [
   tone: string
 }>
 
-
-
 export default function ListObjectives({
   objectives,
   ...actions
@@ -87,12 +81,12 @@ export default function ListObjectives({
               >
                 <Icon className="size-4" />
               </span>
-              <h4 className="font-bold font-heading text-heading-primary text-base">
+              <h4 className="font-heading text-heading-primary text-base font-bold">
                 {label}
               </h4>
               <span
                 className={cn(
-                  'rounded-full px-2 py-0.5 font-semibold text-xs',
+                  'rounded-full px-2 py-0.5 text-xs font-semibold',
                   tone
                 )}
               >

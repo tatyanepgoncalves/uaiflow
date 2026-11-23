@@ -54,7 +54,7 @@ export default function FormContent({
       >
         {/* Nova Senha */}
         <div className="space-y-1.5">
-          <Label className="font-semibold text-xs text-zinc-700 dark:text-zinc-300">
+          <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
             Nova Senha
           </Label>
           <div className="relative">
@@ -78,13 +78,13 @@ export default function FormContent({
             </button>
           </div>
           {errors.password?.message ? (
-            <p className="text-red-500 text-xs">{errors.password.message}</p>
+            <p className="text-xs text-red-500">{errors.password.message}</p>
           ) : null}
         </div>
 
         {/* Confirmar Nova Senha */}
         <div className="space-y-1.5">
-          <Label className="font-semibold text-xs text-zinc-700 dark:text-zinc-300">
+          <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
             Confirmar Nova Senha
           </Label>
           <div className="relative">
@@ -108,7 +108,7 @@ export default function FormContent({
             </button>
           </div>
           {errors.confirmPassword?.message ? (
-            <p className="text-red-500 text-xs">
+            <p className="text-xs text-red-500">
               {errors.confirmPassword.message}
             </p>
           ) : null}
@@ -118,11 +118,11 @@ export default function FormContent({
       {/* 3. PAINEL DE FORÇA DA SENHA (4 BARRAS) */}
       <div className="space-y-4 rounded-2xl border border-purple-100 bg-[#F9F8FE] p-4 sm:p-5 dark:border-white/5 dark:bg-[#140e29]">
         <div className="flex items-center justify-between">
-          <span className="font-medium text-xs text-zinc-500 dark:text-zinc-400">
+          <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
             Força da nova senha:
           </span>
           <div
-            className={`flex items-center gap-1.5 font-semibold text-xs ${passedCriteriaCount === 4 ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-500 dark:text-zinc-400'}`}
+            className={`flex items-center gap-1.5 text-xs font-semibold ${passedCriteriaCount === 4 ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-500 dark:text-zinc-400'}`}
           >
             {passedCriteriaCount === 4 ? (
               <CheckCircle2 className="h-4 w-4" />
@@ -187,7 +187,7 @@ export default function FormContent({
         </Button>
 
         <Button
-          className="h-11 rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 font-semibold text-white text-xs shadow-[#6E44FF]/30 shadow-lg transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+          className="h-11 rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 text-xs font-semibold text-white shadow-lg shadow-[#6E44FF]/30 transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
           disabled={isSubmitting}
           form="password-form"
           type="submit"

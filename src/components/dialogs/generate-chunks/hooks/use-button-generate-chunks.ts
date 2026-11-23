@@ -1,39 +1,42 @@
-import { toast } from "@/components/ui/toast"
-import { generateAiChunks } from "@/services/ai-service"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useRouter } from "next/navigation"
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useRouter } from 'next/navigation'
+import { toast } from '@/components/ui/toast'
+import { generateAiChunks } from '@/services/ai-service'
 
 interface UseButtonGenerateChunksProps {
   userContextSlug: string
 }
 
-export default function useButtonGenerateChunks({ userContextSlug }: UseButtonGenerateChunksProps) {
+export default function useButtonGenerateChunks({
+  userContextSlug,
+}: UseButtonGenerateChunksProps) {
   const router = useRouter()
   const queryClient = useQueryClient()
 
   const mutation = useMutation({
     mutationFn: () => generateAiChunks(userContextSlug),
     onError: (error) => {
-      console.error("Error generating AI chunks:", error)
+      console.error('Error generating AI chunks:', error)
       toast.add({
-        description: error.message || 'Erro ao gerar chunks com IA. Tente novamente.',
-        title: 'Error ao gerar chunks', 
-        type: 'error'
+        description:
+          error.message || 'Erro ao gerar chunks com IA. Tente novamente.',
+        title: 'Error ao gerar chunks',
+        type: 'error',
       })
     },
     onSuccess: (response) => {
       toast.add({
         description: 'Chunks gerados com sucesso!',
         title: 'Sucesso',
-        type: 'success'
+        type: 'success',
       })
 
       router.refresh()
     },
     onSettled: () =>
-    queryClient.invalidateQueries({
-      queryKey: ['daily-chunks', userContextSlug],
-    }),
+      queryClient.invalidateQueries({
+        queryKey: ['daily-chunks', userContextSlug],
+      }),
   })
 
   const handleClickGenerate = () => {
@@ -41,6 +44,7 @@ export default function useButtonGenerateChunks({ userContextSlug }: UseButtonGe
   }
 
   return {
-    mutation, handleClickGenerate
+    mutation,
+    handleClickGenerate,
   }
 }

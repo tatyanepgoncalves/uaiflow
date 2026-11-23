@@ -61,13 +61,13 @@ export default function ListLanguage({
 
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-xs text-zinc-900 tracking-[0.24px] dark:text-zinc-50">
+                    <h3 className="text-xs font-bold tracking-[0.24px] text-zinc-900 dark:text-zinc-50">
                       {context.language.name} {context.language.accent?.flag}
                     </h3>
 
                     <div
                       className={cn(
-                        'rounded bg-zinc-200 px-1.5 py-0.5 font-bold text-[10px] text-zinc-700 tracking-[0.44px] dark:bg-[#241A45] dark:text-[#A59CB8]',
+                        'rounded bg-zinc-200 px-1.5 py-0.5 text-[10px] font-bold tracking-[0.44px] text-zinc-700 dark:bg-[#241A45] dark:text-[#A59CB8]',
                         isSelected &&
                           'bg-[#7A52FF] text-white dark:bg-[#7A52FF] dark:text-[#D4BBFF]'
                       )}
@@ -76,7 +76,7 @@ export default function ListLanguage({
                     </div>
                   </div>
 
-                  <p className="font-semibold text-[11px] text-zinc-500 tracking-[0.44px] dark:text-[#CABEFF]">
+                  <p className="text-[11px] font-semibold tracking-[0.44px] text-zinc-500 dark:text-[#CABEFF]">
                     {context.language.totalChunks > 0 ? (
                       <span>
                         {context.language.totalChunks}{' '}

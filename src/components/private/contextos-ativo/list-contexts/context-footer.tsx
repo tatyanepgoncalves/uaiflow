@@ -1,4 +1,4 @@
-import { ArrowRight, CirclePlay } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import type { UserContext } from '@/types/user-context'
@@ -7,7 +7,7 @@ export default function ContextFooter({ context }: { context: UserContext }) {
   if (!context.isActive) {
     return (
       <footer className="mt-auto pt-5">
-        <span className="inline-flex rounded-full border border-primary/20 bg-primary/5 px-3 py-1 font-medium text-primary text-xs">
+        <span className="border-primary/20 bg-primary/5 text-primary inline-flex rounded-full border px-3 py-1 text-xs font-medium">
           Aguardando ativação
         </span>
       </footer>
@@ -23,9 +23,8 @@ export default function ContextFooter({ context }: { context: UserContext }) {
         Praticar agora
         <ArrowRight aria-hidden="true" className="size-4" />
       </Button>
-      <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-border px-3 font-medium text-muted-foreground text-sm dark:border-white/10">
-        <CirclePlay aria-hidden="true" className="size-4" />
-        {context.language.totalChunks}
+      <span className="border-border text-muted-foreground inline-flex shrink-0 items-center gap-1 rounded-md border px-3 text-sm font-medium dark:border-white/10">
+        {context.language.totalChunks} Chunks
       </span>
     </footer>
   )

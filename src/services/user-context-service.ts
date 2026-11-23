@@ -9,14 +9,11 @@ export async function getUserContext(userSlug: string) {
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const response = await api.get(
-    `/contexts/${userSlug}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  )
+  const response = await api.get(`/contexts/${userSlug}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
 
   const result = response.data?.contexts || response.data
 
@@ -26,22 +23,20 @@ export async function getUserContext(userSlug: string) {
 export async function getUserContextBySlugDetails(slug: string) {
   try {
     const token = await getToken()
-  
+
     if (!token) {
       throw new Error('Token não encontrado ou inválido.')
     }
-  
+
     const response = await api.get(`/context/${slug}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
     })
-  
-    const result = response.data?.context || response.data
-  
-  
-    return result
 
+    const result = response.data?.context || response.data
+
+    return result
   } catch (error) {
     throw new Error('Erro ao carregar detalhes do contexto.')
   }
@@ -80,11 +75,11 @@ export async function createUserContext(
       Authorization: `Bearer ${token}`,
     },
     params: {
-      languageSlug: languageSlug || data.languageSlug
-    }
+      languageSlug: languageSlug || data.languageSlug,
+    },
   })
 
-  const { message, context} = response.data
+  const { message, context } = response.data
 
   return { message, context }
 }

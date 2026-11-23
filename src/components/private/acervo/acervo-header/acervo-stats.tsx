@@ -25,7 +25,7 @@ export default function AcervoStats({
       {values.map((item) => (
         <Card className="w-full md:w-30 lg:w-50" key={item.label}>
           <CardHeader className="flex items-center justify-between">
-            <CardDescription className="text-[#6b6684] text-[11px] tracking-[0.44px] dark:text-[#8e83b3]">
+            <CardDescription className="text-[11px] tracking-[0.44px] text-[#6b6684] dark:text-[#8e83b3]">
               {item.label}
             </CardDescription>
 
@@ -33,7 +33,7 @@ export default function AcervoStats({
           </CardHeader>
 
           <CardContent>
-            <CardTitle className="font-bold text-xl">{item.value}</CardTitle>
+            <CardTitle className="text-xl font-bold">{item.value}</CardTitle>
           </CardContent>
         </Card>
       ))}

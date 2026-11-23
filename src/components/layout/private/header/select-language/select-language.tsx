@@ -87,13 +87,13 @@ export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
           />
         }
       >
-        <span className="font-medium text-xs text-zinc-700 dark:text-zinc-400">
+        <span className="text-xs font-medium text-zinc-700 dark:text-zinc-400">
           {currentContext?.language?.code || ''}
         </span>
-        <span className="font-semibold text-xs text-zinc-900 tracking-[0.24px] dark:text-white">
+        <span className="text-xs font-semibold tracking-[0.24px] text-zinc-900 dark:text-white">
           {currentContext?.language?.name || ''}
         </span>
-        <div className="hidden items-center justify-center rounded-sm border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-1.5 py-0.5 font-bold text-[#7A52FF] text-[11px] tracking-[0.44px] md:flex dark:text-[#CBB1FB]">
+        <div className="hidden items-center justify-center rounded-sm border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-1.5 py-0.5 text-[11px] font-bold tracking-[0.44px] text-[#7A52FF] md:flex dark:text-[#CBB1FB]">
           {currentContext?.goalLevel || ''}
         </div>
         <ChevronDown
@@ -111,17 +111,17 @@ export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
         {/* Cabeçalho */}
         <div className="px-1">
           <div className="flex items-center justify-between">
-            <h3 className="font-sans font-semibold text-xs text-zinc-900 tracking-[0.24px] dark:text-white">
+            <h3 className="font-sans text-xs font-semibold tracking-[0.24px] text-zinc-900 dark:text-white">
               Meus idiomas
             </h3>
-            <div className="flex items-center justify-center rounded-full border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-2 py-0.5 font-bold text-[#7A52FF] text-[10px] tracking-[0.44px] dark:text-[#CBB1FB]">
+            <div className="flex items-center justify-center rounded-full border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-2 py-0.5 text-[10px] font-bold tracking-[0.44px] text-[#7A52FF] dark:text-[#CBB1FB]">
               {listContexts.filter((ctx) => ctx.isActive === true).length}{' '}
               {listContexts.filter((ctx) => ctx.isActive === true).length === 1
                 ? 'ativo'
                 : 'ativos'}
             </div>
           </div>
-          <p className="font-semibold text-[11px] text-zinc-500 tracking-[0.44px] dark:text-[#CABEFF]">
+          <p className="text-[11px] font-semibold tracking-[0.44px] text-zinc-500 dark:text-[#CABEFF]">
             Progresso e trilhas isoladas
           </p>
         </div>
@@ -151,7 +151,7 @@ export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
           <div className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-500/20 text-[#7A52FF] dark:text-[#B892FF]">
             <Plus className="h-4 w-4 shrink-0" />
           </div>
-          <span className="font-semibold text-[#7A52FF] text-xs tracking-[0.24px] dark:text-[#B892FF]">
+          <span className="text-xs font-semibold tracking-[0.24px] text-[#7A52FF] dark:text-[#B892FF]">
             Adicionar ou Incubiar Novo Idioma
           </span>
         </Link>

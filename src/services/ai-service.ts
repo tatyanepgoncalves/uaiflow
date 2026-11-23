@@ -8,22 +8,22 @@ import { getToken } from './auth-service'
 
 export async function generateAiChunks(userContextSlug: string) {
   try {
-
     const token = await getToken()
-  
+
     if (!token) {
       throw new Error('Token não encontrado ou inválido.')
     }
-  
+
     const response = await api.post(
-      `/chunks/ai/generate/${userContextSlug}`,{},
+      `/chunks/ai/generate/${userContextSlug}`,
+      {},
       {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       }
     )
-  
+
     return response.data.chunks
   } catch (error) {
     console.log('Error ao gerar chunks via IA: ', (error as Error).message)
@@ -98,26 +98,28 @@ export async function autocompleteChunksAI(
 
 export async function getChunksPractice(userContextSlug: string) {
   try {
+    const token = await getToken()
 
-      const token = await getToken()
-    
-      if (!token) {
-        throw new Error('Token não encontrado ou inválido.')
-      }
-    
-      const response = await api.get(`/chunks/daily/${userContextSlug}/practice`, {
+    if (!token) {
+      throw new Error('Token não encontrado ou inválido.')
+    }
+
+    const response = await api.get(
+      `/chunks/daily/${userContextSlug}/practice`,
+      {
         headers: {
           Authorization: `Bearer ${token}`,
         },
-      })
-    
-      const { chunks, message } = response.data
-    
-      return {
-        chunks,
-        message,
-        success: true,
       }
+    )
+
+    const { chunks, message } = response.data
+
+    return {
+      chunks,
+      message,
+      success: true,
+    }
   } catch (error) {
     console.log('Error: ', (error as Error).message)
     throw new Error('Error ao buscar os chunks de prática.')

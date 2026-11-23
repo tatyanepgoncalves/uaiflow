@@ -1,6 +1,6 @@
 export default function ErrorObjectives() {
   return (
-    <div className="py-12 text-center text-destructive">
+    <div className="text-destructive py-12 text-center">
       Erro ao carregar objetivos.
     </div>
   )

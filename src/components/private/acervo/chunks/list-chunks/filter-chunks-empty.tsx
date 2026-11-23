@@ -8,10 +8,10 @@ interface FilterChunksProps {
 export default function FilterChunksEmpty({ clearFilters }: FilterChunksProps) {
   return (
     <div className="flex min-h-64 flex-col items-center justify-center gap-3 p-8 text-center">
-      <SearchX aria-hidden="true" className="size-10 text-muted-foreground" />
+      <SearchX aria-hidden="true" className="text-muted-foreground size-10" />
       <div className="space-y-1">
-        <h2 className="font-semibold text-lg">Nenhum resultado encontrado</h2>
-        <p className="max-w-md text-muted-foreground text-sm">
+        <h2 className="text-lg font-semibold">Nenhum resultado encontrado</h2>
+        <p className="text-muted-foreground max-w-md text-sm">
           Tente alterar os filtros ou limpe-os para ver todos os chunks.
         </p>
       </div>

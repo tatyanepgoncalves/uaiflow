@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { type ChunkSearchResult, getChunks } from '@/services/chunks-service'
+import type { ChunkSearchResult } from '@/services/chunks-service'
+import { getChunks } from '@/services/chunks-service'
 
 type ChunkType =
   | 'COLLOCATION'

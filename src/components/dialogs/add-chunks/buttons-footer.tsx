@@ -22,7 +22,7 @@ export default function ButtonsFooter({ setIsOpen }: ButtonsFooterProps) {
       </Button>
 
       <Button
-        className="h-11 rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 font-semibold text-white text-xs shadow-[#6E44FF]/30 shadow-md transition-all hover:opacity-90 active:scale-95 sm:text-sm"
+        className="h-11 rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 text-xs font-semibold text-white shadow-md shadow-[#6E44FF]/30 transition-all hover:opacity-90 active:scale-95 sm:text-sm"
         form="add-chunk-form"
         type="submit"
       >

@@ -20,17 +20,17 @@ export default function DashboardSidebar({
 }: DashboardSidebarProps) {
   return (
     <aside aria-label="Resumo da aprendizagem" className="space-y-4">
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm dark:border-white/10">
+      <section className="border-border bg-card rounded-2xl border p-5 shadow-sm dark:border-white/10">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-semibold text-muted-foreground text-xs tracking-wide">
+          <p className="text-muted-foreground text-xs font-semibold tracking-wide">
             SEU ACERVO ATIVO
           </p>
-          <BookOpen aria-hidden="true" className="size-4 text-primary" />
+          <BookOpen aria-hidden="true" className="text-primary size-4" />
         </div>
-        <h2 className="mt-3 font-bold font-heading text-2xl text-foreground">
+        <h2 className="font-heading text-foreground mt-3 text-2xl font-bold">
           {totalChunks.toLocaleString('pt-BR')} chunks
         </h2>
-        <p className="mt-1 text-muted-foreground text-sm">
+        <p className="text-muted-foreground mt-1 text-sm">
           {selectedContext
             ? `Disponíveis em ${selectedContext.language.name}.`
             : 'Selecione um contexto para ver seu acervo.'}
@@ -47,21 +47,21 @@ export default function DashboardSidebar({
               return (
                 <li key={language.id}>
                   <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
-                    <span className="flex min-w-0 items-center gap-2 text-foreground">
+                    <span className="text-foreground flex min-w-0 items-center gap-2">
                       <span aria-hidden="true">{language.flag}</span>
                       <span className="truncate">{language.name}</span>
                     </span>
-                    <span className="shrink-0 text-muted-foreground">
+                    <span className="text-muted-foreground shrink-0">
                       {language.totalChunks.toLocaleString('pt-BR')}
                     </span>
                   </div>
                   <div
                     aria-label={`${language.name}: ${share}% do acervo`}
-                    className="h-2 overflow-hidden rounded-full bg-muted"
+                    className="bg-muted h-2 overflow-hidden rounded-full"
                     role="img"
                   >
                     <div
-                      className="h-full rounded-full bg-primary transition-[width]"
+                      className="bg-primary h-full rounded-full transition-[width]"
                       style={{ width: `${share}%` }}
                     />
                   </div>
@@ -70,31 +70,31 @@ export default function DashboardSidebar({
             })}
           </ul>
         ) : (
-          <p className="mt-4 text-muted-foreground text-sm">
+          <p className="text-muted-foreground mt-4 text-sm">
             Ative um contexto para acompanhar seus chunks por idioma.
           </p>
         )}
       </section>
 
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm dark:border-white/10">
+      <section className="border-border bg-card rounded-2xl border p-5 shadow-sm dark:border-white/10">
         <div className="flex items-center justify-between gap-3">
-          <p className="font-semibold text-muted-foreground text-xs tracking-wide">
+          <p className="text-muted-foreground text-xs font-semibold tracking-wide">
             CONTEXTO SELECIONADO
           </p>
-          <span className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary text-xs">
+          <span className="bg-primary/10 text-primary rounded-full px-2.5 py-1 text-xs font-medium">
             {selectedContext?.currentLevel ?? '—'}
           </span>
         </div>
         {selectedContext ? (
           <>
-            <h2 className="mt-3 font-bold font-heading text-foreground text-xl">
-              {selectedContext.title || selectedContext.name}
+            <h2 className="font-heading text-foreground mt-3 text-xl font-bold">
+              {selectedContext.title || selectedContext.title}
             </h2>
-            <p className="mt-1 text-muted-foreground text-sm">
-              {selectedContext.language.accent.flag}{' '}
+            <p className="text-muted-foreground mt-1 text-sm">
+              {selectedContext.language.accent?.flag}{' '}
               {selectedContext.language.name}
             </p>
-            <p className="mt-2 text-muted-foreground text-sm">
+            <p className="text-muted-foreground mt-2 text-sm">
               Objetivo: {selectedContext.goalLevel}
               {selectedContext.isActive
                 ? ` · Meta de ${selectedContext.dailyGoalChunks} ${
@@ -103,7 +103,7 @@ export default function DashboardSidebar({
                 : ' · Em incubação'}
             </p>
             <Link
-              className="mt-4 inline-flex items-center gap-1 font-semibold text-primary text-sm hover:text-primary-hover"
+              className="text-primary hover:text-primary-hover mt-4 inline-flex items-center gap-1 text-sm font-semibold"
               href="/contextos"
             >
               Ver contexto
@@ -111,27 +111,27 @@ export default function DashboardSidebar({
             </Link>
           </>
         ) : (
-          <p className="mt-3 text-muted-foreground text-sm">
+          <p className="text-muted-foreground mt-3 text-sm">
             Selecione um contexto no cabeçalho para ver os detalhes dele aqui.
           </p>
         )}
       </section>
 
-      <section className="rounded-2xl border border-primary/15 bg-primary/5 p-5 dark:bg-primary/10">
+      <section className="border-primary/15 bg-primary/5 dark:bg-primary/10 rounded-2xl border p-5">
         <div className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <span className="bg-primary/10 text-primary flex size-8 items-center justify-center rounded-full">
             <Sparkles aria-hidden="true" className="size-4" />
           </span>
-          <h2 className="font-bold font-heading text-foreground text-lg">
+          <h2 className="font-heading text-foreground text-lg font-bold">
             Dica de aprendizagem
           </h2>
         </div>
-        <p className="mt-3 text-foreground/80 text-sm leading-relaxed">
+        <p className="text-foreground/80 mt-3 text-sm leading-relaxed">
           Pratique com frases ligadas à sua rotina. Voltar ao mesmo tema em
           diferentes situações ajuda a construir um vocabulário mais útil.
         </p>
-        <p className="mt-3 flex items-center gap-1.5 border-primary/10 border-t pt-3 text-muted-foreground text-xs">
-          <Lightbulb aria-hidden="true" className="size-3.5 text-primary" />
+        <p className="border-primary/10 text-muted-foreground mt-3 flex items-center gap-1.5 border-t pt-3 text-xs">
+          <Lightbulb aria-hidden="true" className="text-primary size-3.5" />
           Escolha um contexto e comece por uma expressão.
         </p>
       </section>

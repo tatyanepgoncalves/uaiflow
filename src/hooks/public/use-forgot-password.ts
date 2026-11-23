@@ -4,9 +4,9 @@ import { AxiosError } from 'axios'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from '@/components/ui/toast'
+import type { ForgotPasswordFormData } from '@/schemas/auth/forgot-password-schema'
+import { forgotPasswordFormSchema } from '@/schemas/auth/forgot-password-schema'
 import { forgotPassword } from '@/services/auth-service'
-import { ForgotPasswordFormData, forgotPasswordFormSchema } from '@/schemas/auth/forgot-password-schema'
-
 
 export function useForgotPassword() {
   const [emailSent, setEmailSent] = useState(false)

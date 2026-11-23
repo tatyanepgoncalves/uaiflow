@@ -21,8 +21,8 @@ export interface Chunks {
   type: string
   updatedAt: string | null
   usageContext: string | null
-  visuospatialAnchor: string | null
   userProgress: UserProgress
+  visuospatialAnchor: string | null
 }
 
 export interface UserProgress {

@@ -13,7 +13,7 @@ export default function DialogHeaderChunk() {
       </div>
 
       <div className="space-y-0.5">
-        <DialogTitle className="font-bold font-serif text-lg text-zinc-900 tracking-tight dark:text-white">
+        <DialogTitle className="font-serif text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
           Novo Chunk de Aprendizagem
         </DialogTitle>
         <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">

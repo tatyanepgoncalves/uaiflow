@@ -3,11 +3,8 @@ import type React from 'react'
 import { useCallback, useState } from 'react'
 import { toast } from '@/components/ui/toast'
 import { generateCode } from '@/lib/generates-slug'
-import {
-  createLanguage,
-  getLanguage,
-  type LanguageItem,
-} from '@/services/languages-service'
+import type { LanguageItem } from '@/services/languages-service'
+import { createLanguage, getLanguage } from '@/services/languages-service'
 
 export default function useLanguages() {
   const queryClient = useQueryClient()

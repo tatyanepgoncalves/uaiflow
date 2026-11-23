@@ -18,7 +18,12 @@ export function useGenerateAiChunks({
   const router = useRouter()
 
   const mutation = useMutation({
-    mutationFn: ({ userContextId: contextId }: { topic: string[]; userContextId: string }) => {
+    mutationFn: ({
+      userContextId: contextId,
+    }: {
+      topic: string[]
+      userContextId: string
+    }) => {
       if (!contextId) {
         throw new Error('Contexto de aprendizado não encontrado.')
       }

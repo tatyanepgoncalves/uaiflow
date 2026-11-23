@@ -1,13 +1,13 @@
 'use client'
 
-import { ChunkPracticeItem } from "@/hooks/chunks/use-word-cloud-practice"
-import { levelBadgeStyles } from "@/lib/level-badge-styles-cefr"
-import { cn } from "@/lib/utils"
-import { CHUNK_PATH } from "@/utils/central-de-aprendizagem"
-import { motion } from "framer-motion"
-import { Check } from "lucide-react"
-import Link from "next/link"
-import { useCallback } from "react"
+import { motion } from 'framer-motion'
+import { Check } from 'lucide-react'
+import Link from 'next/link'
+import { useCallback } from 'react'
+import type { ChunkPracticeItem } from '@/hooks/chunks/use-word-cloud-practice'
+import { levelBadgeStyles } from '@/lib/level-badge-styles-cefr'
+import { cn } from '@/lib/utils'
+import { CHUNK_PATH } from '@/utils/central-de-aprendizagem'
 
 interface ChunkPillProps {
   chunk: ChunkPracticeItem
@@ -31,7 +31,7 @@ export default function ChunkPill({
   const levelStyle = levelBadgeStyles[chunk.cefrLevel] || levelBadgeStyles.A1
   const pillClass = cn(
     levelStyle,
-    'inline-flex items-center gap-2 rounded-2xl border px-4 py-2 font-medium text-sm sm:text-base'
+    'inline-flex items-center gap-2 rounded-2xl border px-4 py-2 text-sm font-medium sm:text-base'
   )
 
   return (
@@ -61,9 +61,9 @@ export default function ChunkPill({
         <Link
           className={cn(
             pillClass,
-            'transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/10',
-            'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary',
-            isSelected && 'shadow-lg ring-2 ring-primary'
+            'hover:shadow-primary/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg',
+            'focus-visible:ring-primary focus-visible:ring-1 focus-visible:outline-none',
+            isSelected && 'ring-primary shadow-lg ring-2'
           )}
           href={`${CHUNK_PATH}/${encodeURIComponent(chunk.slug)}`}
           onClick={handleClick}

@@ -8,10 +8,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import {
-  type AutocompleteChunksForm,
-  createChunkSchema,
-} from '@/schemas/ia-chunks-schema'
+import type { AutocompleteChunksForm } from '@/schemas/ia-chunks-schema'
+import { createChunkSchema } from '@/schemas/ia-chunks-schema'
 import { cefrLevel } from '@/types/chunks'
 
 interface ChunkExpressionLevelProps {
@@ -55,7 +53,7 @@ export default function ChunkExpressionLevel({
   return (
     <div className="my-10 grid grid-cols-1 gap-3 sm:grid-cols-12">
       <div className="space-y-1.5 sm:col-span-7">
-        <Label className="font-semibold text-xs text-zinc-700 dark:text-zinc-300">
+        <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
           Expressão / Chunk Alvo *
         </Label>
         <Input
@@ -73,7 +71,7 @@ export default function ChunkExpressionLevel({
       </div>
 
       <div className="min-w-0 space-y-1.5 sm:col-span-5">
-        <Label className="font-semibold text-xs text-zinc-700 dark:text-zinc-300">
+        <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
           Nível CEFR Estimado
         </Label>
         <Select onValueChange={handleLevelChange} value={cefrLevelValue}>

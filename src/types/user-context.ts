@@ -1,5 +1,3 @@
-
-
 export interface UserContextDetail {
   createdAt: string
   currentLevel: string

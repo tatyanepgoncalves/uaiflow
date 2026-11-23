@@ -49,14 +49,11 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
   const isBusy = isUpdating || isGenerating
 
   return (
-    <form
-      className="flex flex-col gap-6"
-      onSubmit={handleSubmit}
-    >
+    <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
       {/* Cabeçalho do Card */}
-      <header className="flex items-center justify-between gap-4 pb-5 ">
-        <div className="flex w-fit items-center gap-2 rounded-full bg-zinc-100 px-3 py-1 font-semibold text-zinc-700 tracking-[0.44px] dark:border dark:border-white/5 dark:bg-zinc-900 dark:text-zinc-200">
-          <p className="font-black text-2xl text-[#7A52FF] dark:text-[#A855F7]">
+      <header className="flex items-center justify-between gap-4 pb-5">
+        <div className="flex w-fit items-center gap-2 rounded-full bg-zinc-100 px-3 py-1 font-semibold tracking-[0.44px] text-zinc-700 dark:border dark:border-white/5 dark:bg-zinc-900 dark:text-zinc-200">
+          <p className="text-2xl font-black text-[#7A52FF] dark:text-[#A855F7]">
             {chunk.language.code}
           </p>
           <p className="text-xs">
@@ -114,14 +111,14 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
         {isEditing ? (
           <Input
             aria-label="Expressão Alvo"
-            className="mb-2 h-14 w-full rounded-md border border-zinc-200 bg-zinc-50 px-3 font-bold text-4xl text-zinc-950 tracking-[-1px] outline-none focus-visible:ring-2 focus-visible:ring-[#7A52FF] md:h-16 lg:h-20 dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-50"
+            className="mb-2 h-14 w-full rounded-md border border-zinc-200 bg-zinc-50 px-3 text-4xl font-bold tracking-[-1px] text-zinc-950 outline-none focus-visible:ring-2 focus-visible:ring-[#7A52FF] md:h-16 lg:h-20 dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-50"
             disabled={isBusy}
             onChange={handleExpressionChange}
             required
             value={draft.expression}
           />
         ) : (
-          <h1 className="font-bold text-4xl text-zinc-950 tracking-[-1px] md:text-5xl lg:text-6xl dark:text-zinc-50">
+          <h1 className="text-4xl font-bold tracking-[-1px] text-zinc-950 md:text-5xl lg:text-6xl dark:text-zinc-50">
             {chunk.expression}
           </h1>
         )}
@@ -158,11 +155,11 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
             </>
           ) : (
             <>
-              <p className="text-xs text-zinc-600 tracking-[0.4px] dark:text-zinc-300">
+              <p className="text-xs tracking-[0.4px] text-zinc-600 dark:text-zinc-300">
                 {chunk.associativePhoneticMethod}
               </p>
               <div className="w-fit rounded-full bg-[#f7f1ff] px-2.5 py-0.5 dark:border dark:border-white/5 dark:bg-zinc-900">
-                <p className="font-semibold text-[#551EE7] text-[11px] leading-3.5 tracking-[0.44px] dark:text-[#c4b5fd]">
+                <p className="text-[11px] leading-3.5 font-semibold tracking-[0.44px] text-[#551EE7] dark:text-[#c4b5fd]">
                   {chunk.isSeparable ? 'Separável' : 'Inseparável'}
                 </p>
               </div>

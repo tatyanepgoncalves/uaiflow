@@ -2,10 +2,8 @@
 
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from '@/components/ui/toast'
-import {
-  type UpdateChunkBySlugInput,
-  updateChunkBySlugSchema,
-} from '@/schemas/chunks/update-chunk-by-slug-schema'
+import type { UpdateChunkBySlugInput } from '@/schemas/chunks/update-chunk-by-slug-schema'
+import { updateChunkBySlugSchema } from '@/schemas/chunks/update-chunk-by-slug-schema'
 import { updateChunkBySlug } from '@/services/chunks-service'
 
 export default function useUpdateChunk(slug: string) {

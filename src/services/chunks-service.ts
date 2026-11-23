@@ -4,7 +4,6 @@ import type { UpdateChunkBySlugInput } from '@/schemas/chunks/update-chunk-by-sl
 import type { Chunks } from '@/types/chunks'
 import { getToken } from './auth-service'
 
-
 export interface GetChunksResponse {
   chunks: ChunkSearchResult[]
   message: string
@@ -57,15 +56,13 @@ export async function getChunks(
     }
   )
 
-  const { chunks, message } = response.data 
+  const { chunks, message } = response.data
 
   return response.data
 }
 
 type ChunkDetailPayload = Chunks | { chunk: Chunks }
-type ChunkDetailResponse =
-  | ChunkDetailPayload
-  | { data: ChunkDetailPayload }
+type ChunkDetailResponse = ChunkDetailPayload | { data: ChunkDetailPayload }
 
 export async function getChunkBySlug(slug: string): Promise<Chunks> {
   const token = await getToken()

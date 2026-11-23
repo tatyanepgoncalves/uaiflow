@@ -19,7 +19,7 @@ export default function BannerAutocomplete({
           <Sparkles className="h-4 w-4" />
         </div>
         <div>
-          <h4 className="font-bold font-heading text-xs text-zinc-900 dark:text-white">
+          <h4 className="font-heading text-xs font-bold text-zinc-900 dark:text-white">
             Autocompletar com IA
           </h4>
           <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
@@ -29,7 +29,7 @@ export default function BannerAutocomplete({
       </div>
 
       <Button
-        className="h-9 rounded-xl bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-4 font-semibold text-white text-xs shadow-[#6E44FF]/25 shadow-md hover:opacity-90 active:scale-95 disabled:opacity-50"
+        className="h-9 rounded-xl bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-4 text-xs font-semibold text-white shadow-md shadow-[#6E44FF]/25 hover:opacity-90 active:scale-95 disabled:opacity-50"
         disabled={isGenerating}
         onClick={handleAiAutocomplete}
         type="button"

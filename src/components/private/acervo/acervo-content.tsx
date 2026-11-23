@@ -21,7 +21,7 @@ export default function AcervoContent({ userId }: AcervoContentProps) {
   if (isLoadingUserContext || !selectedContext?.slug) {
     return null
   }
-  
+
   console.log('Selecionado: ', selectedContext)
   console.log('SLUG: ', userContextSlug)
   console.log('Chunks: ', userContext?.chunks)

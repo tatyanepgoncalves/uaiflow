@@ -11,7 +11,7 @@ export default async function HeaderPrivate() {
   const userSlug = user?.slug ?? ''
 
   return (
-    <header className="flex w-full items-center justify-center bg-background-header p-4 sm:px-6 md:px-8">
+    <header className="bg-background-header flex w-full items-center justify-center p-4 sm:px-6 md:px-8">
       <div className="flex w-full items-center justify-between">
         <div className="flex items-center gap-1">
           <Logo />

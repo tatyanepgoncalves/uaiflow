@@ -5,10 +5,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from '@/components/ui/toast'
 import { getPasswordCriteria } from '@/lib/get-password-criteria'
-import {
-  type UpdateUserPasswordFormData,
-  updateUserPasswordSchema,
-} from '@/schemas/users/update-user-schema'
+import type { UpdateUserPasswordFormData } from '@/schemas/users/update-user-schema'
+import { updateUserPasswordSchema } from '@/schemas/users/update-user-schema'
 import { getUser } from '@/services/auth-service'
 import { updateUserPassword } from '@/services/user-service'
 

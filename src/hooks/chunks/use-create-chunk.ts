@@ -2,10 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { toast } from '@/components/ui/toast'
-import {
-  type CreateChunkForm,
-  createChunkSchema,
-} from '@/schemas/ia-chunks-schema'
+import type { CreateChunkForm } from '@/schemas/ia-chunks-schema'
+import { createChunkSchema } from '@/schemas/ia-chunks-schema'
 import { createChunk } from '@/services/ai-service'
 
 export default function useCreateChunk(

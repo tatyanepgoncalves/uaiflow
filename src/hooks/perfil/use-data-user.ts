@@ -4,10 +4,8 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from '@/components/ui/toast'
-import {
-  type UpdateUserFormData,
-  updateUserSchema,
-} from '@/schemas/users/update-user-schema'
+import type { UpdateUserFormData } from '@/schemas/users/update-user-schema'
+import { updateUserSchema } from '@/schemas/users/update-user-schema'
 import { getUser } from '@/services/auth-service'
 import { updateUser } from '@/services/user-service'
 

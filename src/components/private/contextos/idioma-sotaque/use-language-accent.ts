@@ -2,11 +2,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useState } from 'react'
 import { toast } from '@/components/ui/toast'
 import { generateCode } from '@/lib/generates-slug'
-import {
-  type AccentItem,
-  createAccent,
-  getAccentsByLanguage,
-} from '@/services/accent-service'
+import type { AccentItem } from '@/services/accent-service'
+import { createAccent, getAccentsByLanguage } from '@/services/accent-service'
 
 export default function useLanguageAccent(selectedLanguageId: string) {
   const queryClient = useQueryClient()

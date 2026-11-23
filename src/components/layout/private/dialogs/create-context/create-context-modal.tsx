@@ -27,7 +27,7 @@ export default function CreateContextModal({
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent className="w-full border-zinc-700/60 bg-zinc-900 text-white shadow-2xl sm:max-w-4xl">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2 font-bold text-lg text-white">
+          <DialogTitle className="flex items-center gap-2 text-lg font-bold text-white">
             <Plus className="h-5 w-5 text-emerald-400" />
             Adicionar Novo Idioma / Contexto
           </DialogTitle>

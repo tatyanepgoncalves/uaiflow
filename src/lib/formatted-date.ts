@@ -3,7 +3,7 @@ export const getFormattedDate = (dateStr: string) => {
     return ''
   }
 
-  const date = /^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)
+  const date = /^\d{2}\/\d{2}\/\d{4}$/u.test(dateStr)
     ? (() => {
         const [day, month, year] = dateStr.split('/').map(Number)
         const parsedDate = new Date(year, month - 1, day)

@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod'
 
 export const forgotPasswordFormSchema = z.object({
   email: z.string().email('Digite um endereço de e-mail válido.'),

@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
-import { type ChangeEvent, useCallback, useState } from 'react'
+import type { ChangeEvent } from 'react'
+import { useCallback, useState } from 'react'
 import { toast } from '@/components/ui/toast'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
 import { createUserContext } from '@/services/user-context-service'
@@ -54,9 +55,10 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
 
       toast.add({
         title: 'Contexto de aprendizado criado com sucesso!',
-        description: context?.title && context?.language?.name
-          ? `Contexto de aprendizado criado ${context.title} para o idioma ${context.language.name}`
-          : 'Contexto de aprendizado criado com sucesso!',
+        description:
+          context?.title && context?.language?.name
+            ? `Contexto de aprendizado criado ${context.title} para o idioma ${context.language.name}`
+            : 'Contexto de aprendizado criado com sucesso!',
         type: 'success',
       })
 

@@ -23,13 +23,13 @@ export default function AcervoHeader({
         <div className="w-full space-y-4 md:w-fit">
           <div className="flex w-fit items-center gap-1 rounded-full bg-[#ebdcff] px-3 py-1 text-[#260059] dark:border dark:border-[#6E44FF]/30 dark:bg-[#241747] dark:text-[#cabeff] dark:shadow-md">
             <NotebookPen className="size-3 shrink-0 dark:text-[#6e44ff]" />
-            <p className="font-semibold text-[10px] uppercase tracking-[0.55px]">
+            <p className="text-[10px] font-semibold tracking-[0.55px] uppercase">
               Repositório neuro-otimizado
             </p>
           </div>
 
           <div>
-            <h1 className="font-bold text-2xl tracking-[-0.6px]">
+            <h1 className="text-2xl font-bold tracking-[-0.6px]">
               Seu Acervo de Expressões & Frases
             </h1>
             <p className="text-sm">

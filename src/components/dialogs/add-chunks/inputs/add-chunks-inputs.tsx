@@ -1,4 +1,5 @@
-import { type ChangeEvent, useCallback } from 'react'
+import type { ChangeEvent } from 'react'
+import { useCallback } from 'react'
 import type { MicroCollocationDraft } from '../types'
 import { FormField } from './form-field'
 

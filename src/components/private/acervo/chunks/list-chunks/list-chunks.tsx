@@ -30,17 +30,10 @@ export default function ListChunks({ userContextId }: ListChunksProps) {
     type,
   } = useChunks(userContextId)
   const chunks = chunksResponse
-  const {
-    currentPage,
-    currentChunks,
-    handlePageChange,
-    totalPages,
-  } = useListChunks({ chunks })
+  const { currentPage, currentChunks, handlePageChange, totalPages } =
+    useListChunks({ chunks })
   const isEmpty =
-    !!userContextId &&
-    !isErrorChunks &&
-    !isLoadingChunks &&
-    chunks.length === 0
+    !!userContextId && !isErrorChunks && !isLoadingChunks && chunks.length === 0
   const hasActiveFilters = Boolean(expression.trim() || type)
 
   // console.log('Chunks:', chunks)
@@ -77,46 +70,44 @@ export default function ListChunks({ userContextId }: ListChunksProps) {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <Badge variant="tertiary">
-                    <p className="text-[10px] capitalize tracking-[0.28px]">
+                    <p className="text-[10px] tracking-[0.28px] capitalize">
                       {chunk.type}
                     </p>
                   </Badge>
 
-                  <div className="flex items-center gap-1.5 text-[#6B6684] text-[11px] tracking-[0.44px] dark:text-[#8E83B3]">
+                  <div className="flex items-center gap-1.5 text-[11px] tracking-[0.44px] text-[#6B6684] dark:text-[#8E83B3]">
                     <Clock className="h-3 w-3 shrink-0" />
                     <p>data de revisão</p>
                   </div>
                 </div>
 
                 <div className="space-y-0.5">
-                  <p className="text-[#6B6684] text-[11px] tracking-[0.44px] dark:text-[#8E83B3]">
+                  <p className="text-[11px] tracking-[0.44px] text-[#6B6684] dark:text-[#8E83B3]">
                     {chunk.associativePhoneticMethod}
                   </p>
-                  <h2 className="font-bold text-xl uppercase tracking-[-0.5px]">
+                  <h2 className="text-xl font-bold tracking-[-0.5px] uppercase">
                     {chunk.expression}
                   </h2>
 
-                  <p className="line-clamp-2 text-wrap font-light text-[#6B6684] text-xs dark:text-[#8E83B3]">
+                  <p className="line-clamp-2 text-xs font-light text-wrap text-[#6B6684] dark:text-[#8E83B3]">
                     {chunk.meaning.join(', ')}
                   </p>
                 </div>
 
                 <div>
-                  <HighlightedSentence
-                    sentence={chunk.exampleSentence ?? ''}
-                  />
+                  <HighlightedSentence sentence={chunk.exampleSentence ?? ''} />
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t pt-3 dark:border-border/12">
+              <div className="dark:border-border/12 flex items-center justify-between border-t pt-3">
                 <div className="flex w-fit items-center gap-1.5 rounded-full bg-[#F1EBFF] px-3 py-1 text-[#551EE7] dark:border dark:border-[#B892FF]/20 dark:bg-[#22183E] dark:text-[#CABEFF]">
                   <Volume2 className="h-3 w-3 shrink-0" strokeWidth={2.5} />
-                  <p className="font-semibold text-xs">Ouvir</p>
+                  <p className="text-xs font-semibold">Ouvir</p>
                 </div>
 
                 <div className="flex items-center gap-1">
                   <Button
-                    className="px-2 font-semibold text-xs tracking-[0.24px] dark:text-[#CFC7EA]"
+                    className="px-2 text-xs font-semibold tracking-[0.24px] dark:text-[#CFC7EA]"
                     render={<Link href={`/acervo/${chunk.slug}`} />}
                     variant="link"
                   >

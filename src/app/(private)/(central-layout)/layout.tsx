@@ -1,4 +1,3 @@
-
 import HeaderPrivate from '@/components/layout/private/header/header-private'
 
 interface PrivateLayoutProps {

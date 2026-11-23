@@ -3,10 +3,8 @@ import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { toast } from '@/components/ui/toast'
-import {
-  type CreateAIChunksForm,
-  createAiChunksSchema,
-} from '@/schemas/ia-chunks-schema'
+import type { CreateAIChunksForm } from '@/schemas/ia-chunks-schema'
+import { createAiChunksSchema } from '@/schemas/ia-chunks-schema'
 import { createChunksAI } from '@/services/ai-service'
 
 export default function useAddChunks(languageId: string) {

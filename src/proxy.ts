@@ -1,4 +1,5 @@
-import { type NextRequest, NextResponse, type ProxyConfig } from 'next/server'
+import type { NextRequest, ProxyConfig } from 'next/server'
+import { NextResponse } from 'next/server'
 import { COOKIE_NAME } from './lib/axios'
 
 // MAPEAMENTO DIÂMICO DE ROTAS PÚBLICAS

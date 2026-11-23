@@ -1,12 +1,12 @@
 'use client'
 
 import { useParams } from 'next/navigation'
-import ChunkProduction from '@/components/private/acervo/chunk-detail/chunk-production/chunk-production'
 import ChunkInformation from '@/components/private/acervo/chunk-detail/chunk-hero/chunk-information'
+import ChunkProduction from '@/components/private/acervo/chunk-detail/chunk-production/chunk-production'
 import ChunkError from '@/components/private/acervo/chunk-detail/estado/chunk-error'
 import ChunkLoading from '@/components/private/acervo/chunk-detail/estado/chunk-loading'
-import useChunkDetail from '@/hooks/chunks/use-chunk-detail'
 import { Separator } from '@/components/ui/separator'
+import useChunkDetail from '@/hooks/chunks/use-chunk-detail'
 
 export default function ChunkDetail() {
   const { slug } = useParams<{ slug: string }>()

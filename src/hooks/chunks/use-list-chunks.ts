@@ -1,5 +1,5 @@
+import { useEffect, useState } from 'react'
 import type { ChunkSearchResult } from '@/services/chunks-service'
-import { useEffect, useState } from "react"
 
 interface UseListChunksProps {
   chunks: ChunkSearchResult[]

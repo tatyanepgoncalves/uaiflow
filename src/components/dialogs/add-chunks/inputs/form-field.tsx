@@ -38,7 +38,7 @@ export function FormField({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between">
-        <Label className="font-semibold text-xs text-zinc-700 dark:text-zinc-300">
+        <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
           {label}
         </Label>
         {hint ? (

@@ -3,7 +3,8 @@ import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { toast } from '@/components/ui/toast'
 import { useAuth } from '@/context/auth-context'
-import { type LoginFormData, loginSchema } from '@/schemas/auth/login-schema'
+import type { LoginFormData } from '@/schemas/auth/login-schema'
+import { loginSchema } from '@/schemas/auth/login-schema'
 import { getUser, loginUser } from '@/services/auth-service'
 
 export default function useLogin() {

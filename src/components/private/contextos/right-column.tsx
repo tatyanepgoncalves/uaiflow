@@ -27,17 +27,17 @@ export default function RightColumn({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4 shrink-0 text-[#551ee7] dark:text-[#6e44ff]" />
-            <h2 className="font-semibold text-[#1c192a] text-base sm:text-lg dark:text-zinc-100">
+            <h2 className="text-base font-semibold text-[#1c192a] sm:text-lg dark:text-zinc-100">
               Ritmo Sináptico & Daily Flow
             </h2>
           </div>
 
           <div className="w-fit rounded-full bg-[#edbcff]/60 px-2.5 py-0.5 text-[#552f97] dark:border dark:border-[#6e44ff] dark:bg-[#6e44ff]/20 dark:text-[#b79cff]">
-            <p className="font-bold text-[10px]">Calibração</p>
+            <p className="text-[10px] font-bold">Calibração</p>
           </div>
         </div>
 
-        <p className="text-[#6b6684] text-xs leading-relaxed sm:text-sm">
+        <p className="text-xs leading-relaxed text-[#6b6684] sm:text-sm">
           Defina como estes novos chunks influenciam o algoritmo de repetição
           espaçada SM-2.
         </p>
@@ -54,7 +54,7 @@ export default function RightColumn({
           className={cn(
             'group relative flex w-full cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-left transition-all duration-200',
             activationMode === 'incubation'
-              ? 'border-[#551ee7] bg-[#f7f1ff] shadow-indigo-500/10 shadow-md dark:border-[#6e44ff] dark:bg-[#1f173d]/90'
+              ? 'border-[#551ee7] bg-[#f7f1ff] shadow-md shadow-indigo-500/10 dark:border-[#6e44ff] dark:bg-[#1f173d]/90'
               : 'border-[#eae6f8] bg-[#faf9fd] hover:border-[#d8d2f0] hover:bg-[#f0eefd] dark:border-[#b892ff]/15 dark:bg-[#1b1435] dark:hover:bg-[#221945]'
           )}
           htmlFor="r1"
@@ -62,14 +62,14 @@ export default function RightColumn({
           <RadioGroupItem className="mt-0.5" id="r1" value="incubation" />
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="cursor-pointer font-bold text-[#1C192A] text-xs sm:text-sm dark:text-zinc-100">
+              <span className="cursor-pointer text-xs font-bold text-[#1C192A] sm:text-sm dark:text-zinc-100">
                 Modo Incubação
               </span>
-              <div className="rounded-full bg-[#e6deff] px-2 py-0.5 font-bold text-[#1c0062] text-[9px] uppercase dark:bg-primary-hover dark:text-destructive-foreground">
+              <div className="dark:bg-primary-hover dark:text-destructive-foreground rounded-full bg-[#e6deff] px-2 py-0.5 text-[9px] font-bold text-[#1c0062] uppercase">
                 Recomendado
               </div>
             </div>
-            <p className="text-[#484456] text-[11px] leading-snug dark:text-zinc-400">
+            <p className="text-[11px] leading-snug text-[#484456] dark:text-zinc-400">
               Os chunks ficam no acervo sem sobrecarregar sua fila de hoje até
               que você decida ativá-los.
             </p>
@@ -81,17 +81,17 @@ export default function RightColumn({
           className={cn(
             'group relative flex w-full cursor-pointer items-start gap-3 rounded-xl border p-3.5 text-left transition-all duration-200',
             activationMode === 'active'
-              ? 'border-[#551ee7] bg-[#f7f1ff] shadow-indigo-500/10 shadow-md dark:border-[#6e44ff] dark:bg-[#1f173d]/90'
+              ? 'border-[#551ee7] bg-[#f7f1ff] shadow-md shadow-indigo-500/10 dark:border-[#6e44ff] dark:bg-[#1f173d]/90'
               : 'border-[#eae6f8] bg-[#faf9fd] hover:border-[#d8d2f0] hover:bg-[#f0eefd] dark:border-[#b892ff]/15 dark:bg-[#1b1435] dark:hover:bg-[#221945]'
           )}
           htmlFor="r2"
         >
           <RadioGroupItem className="mt-0.5" id="r2" value="active" />
           <div className="space-y-1">
-            <span className="cursor-pointer font-bold text-[#1C192A] text-xs sm:text-sm dark:text-zinc-100">
+            <span className="cursor-pointer text-xs font-bold text-[#1C192A] sm:text-sm dark:text-zinc-100">
               Ativar Imediatamente
             </span>
-            <p className="text-[#484456] text-[11px] leading-snug dark:text-zinc-400">
+            <p className="text-[11px] leading-snug text-[#484456] dark:text-zinc-400">
               Aloca 30% da sua cota matinal a este contexto a partir de amanhã.
             </p>
           </div>

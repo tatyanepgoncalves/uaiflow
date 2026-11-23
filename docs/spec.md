@@ -86,4 +86,4 @@
 
 ---
 
-*Especificação consolidada a partir do briefing do produto — base para a implementação.*
+_Especificação consolidada a partir do briefing do produto — base para a implementação._

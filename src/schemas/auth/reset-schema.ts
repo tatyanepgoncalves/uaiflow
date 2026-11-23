@@ -17,6 +17,6 @@ export const resetPasswordFormSchema = z
 export type ResetPasswordFormValues = z.infer<typeof resetPasswordFormSchema>
 
 export interface ResetPasswordPayload {
-  token: string
   newPassword: string
+  token: string
 }

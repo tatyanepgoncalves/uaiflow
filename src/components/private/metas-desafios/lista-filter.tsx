@@ -1,10 +1,11 @@
 'use client'
 
+import type { Objectives } from '@/types/objectives'
 import EmptyObjectives from './estado/empty-objectives'
 import ErrorObjectives from './estado/error-objectives'
 import LoadingObjectives from './estado/loading-objectives'
-import ListObjectives, { type ObjectiveActions } from './list-objectives'
-import type { Objectives } from '@/types/objectives'
+import type { ObjectiveActions } from './list-objectives'
+import ListObjectives from './list-objectives'
 
 interface ListaFilterProps extends ObjectiveActions {
   isErrorObjectives: boolean
@@ -23,10 +24,10 @@ export default function ListaFilter({
   return (
     <section
       aria-labelledby="registros-title"
-      className="min-w-0 space-y-4 rounded-md border p-4 dark:border-border/25"
+      className="dark:border-border/25 min-w-0 space-y-4 rounded-md border p-4"
     >
       <h3
-        className="font-bold font-heading text-heading-primary text-xl"
+        className="font-heading text-heading-primary text-xl font-bold"
         id="registros-title"
       >
         Registros

@@ -13,8 +13,12 @@ interface useContextosSectionProps {
 export default function useContextosSection({
   userSlug,
 }: useContextosSectionProps) {
-  const { userContexts, isLoadingUserContexts, isErrorUserContexts, refetchUserContexts } =
-    useContexts(userSlug)
+  const {
+    userContexts,
+    isLoadingUserContexts,
+    isErrorUserContexts,
+    refetchUserContexts,
+  } = useContexts(userSlug)
   const { listContexts, isActive, setIsActive, setNameLanguage, nameLanguage } =
     useListContexts({
       contexts: userContexts,
@@ -90,6 +94,6 @@ export default function useContextosSection({
     sortBy,
     totalChunks,
     userContexts,
-    refetchUserContexts
+    refetchUserContexts,
   }
 }

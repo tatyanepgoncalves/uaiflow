@@ -26,7 +26,7 @@ export default function Metods() {
 
         return (
           <div
-            className="flex h-60 w-full flex-col justify-between gap-2 rounded-xl p-4 sm:max-w-100 dark:border dark:border-border/12"
+            className="dark:border-border/12 flex h-60 w-full flex-col justify-between gap-2 rounded-xl p-4 sm:max-w-100 dark:border"
             key={item.title}
           >
             {/* ÍCONE */}
@@ -41,10 +41,10 @@ export default function Metods() {
 
             {/* TÍTULO & DESCRIÇÃO */}
             <div className="space-y-1.75">
-              <h3 className="font-semibold text-lg text-text-foreground">
+              <h3 className="text-text-foreground text-lg font-semibold">
                 {item.title}
               </h3>
-              <p className="text-text-tertiary text-xs leading-5 md:text-sm lg:text-md">
+              <p className="text-text-tertiary lg:text-md text-xs leading-5 md:text-sm">
                 {item.description}
               </p>
             </div>
@@ -69,7 +69,7 @@ export default function Metods() {
                 />
               )}
 
-              <p className="font-medium text-[11px] leading-3.5">
+              <p className="text-[11px] leading-3.5 font-medium">
                 {item.info.text}
               </p>
             </div>
