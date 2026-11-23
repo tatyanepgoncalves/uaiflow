@@ -23,8 +23,11 @@ export default function ContextCard({
     () => setSelectedContextId(context.id),
     [context.id, setSelectedContextId]
   )
-  const title = context.title || context.name
-  const accentName = context.language.accent.name
+
+  const title = context.title
+  const accentName = context.language.accent?.name
+  const flag = context.language.accent?.flag ?? context.language.code
+  const interests = context.interests ?? []
 
   return (
     <article
@@ -47,8 +50,8 @@ export default function ContextCard({
         )}
       >
         <div className="flex min-w-0 items-center gap-3">
-          <span aria-hidden="true" className="shrink-0 text-xl">
-            {context.language.accent.flag}
+          <span aria-hidden="true" className="shrink-0 font-bold tracking-wider text-xl">
+            {flag ?? '🌐'}
           </span>
           <div className="min-w-0">
             <p className="truncate text-muted-foreground text-sm">
@@ -90,9 +93,9 @@ export default function ContextCard({
 
       <ContextDetails context={context} />
 
-      {context.interests.length > 0 && (
+      {interests.length > 0 && (
         <div className="mt-4 flex min-w-0 flex-wrap gap-1.5">
-          {context.interests.map((interest) => (
+          {interests.map((interest) => (
             <span
               className="wrap-break-word max-w-full rounded-md border border-primary/15 bg-primary/5 px-2 py-1 text-primary text-xs"
               key={interest}

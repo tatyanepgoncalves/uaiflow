@@ -7,12 +7,20 @@ import FiltersContexts from './filters-contexts'
 import useContextosSection from './hooks/use-contextos-section'
 import ListContexts from './list-contexts/list-contexts'
 import SummaryCard from './summary-card'
+import ContextsEmpty from './estado/contexts-empty'
+import ContextsLoading from './estado/contexts-loading'
+import ContextsError from './estado/contexts-error'
+import ContextosHeader from './contextos-header'
+import ContextUserSlug from './estado/context-user-slug'
+import { cn } from '@/lib/utils'
+import ListContextsSection from './list-contexts-section'
 
 interface ContextosSectionProps {
+  userSlug: string
   userId: string
 }
 
-export default function ContextosSection({ userId }: ContextosSectionProps) {
+export default function ContextosSection({ userSlug, userId }: ContextosSectionProps) {
   const {
     effectiveSelectedContextId,
     filteredContexts,
@@ -29,119 +37,110 @@ export default function ContextosSection({ userId }: ContextosSectionProps) {
     setSelectedContextId,
     totalChunks,
     activeContexts,
-  } = useContextosSection({ userId })
+    refetchUserContexts
+  } = useContextosSection({ userSlug })
 
-  if (isErrorUserContexts) {
-    return (
-      <p className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-destructive text-sm">
-        Não foi possível carregar seus contextos. Tente novamente em instantes.
-      </p>
-    )
-  }
+  function renderContent() {
+    if (!userSlug) {
+      return (
+        <ContextUserSlug onRetry={refetchUserContexts} />
+      )
+    }
+  
+    if (isErrorUserContexts) {
+      return (
+        <ContextsError onRetry={refetchUserContexts} />
+      )
+    }
+    
+    // Carregando contextos
+    if (isLoadingUserContexts) {
+      return (
+        <ContextsLoading />
+      )
+    }
+    
+    // Sem contextos criado
+    if (!isLoadingUserContexts && listContexts.length === 0) {
+      return (
+        <ContextsEmpty hasNoContexts={hasNoContexts} />
+      )
+    }
 
-  return (
-    <div className="w-full space-y-5">
-      <section
-        aria-label="Resumo dos contextos"
-        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
-      >
-        <SummaryCard
-          detail={`${activeContexts.length} ativos · ${listContexts.length - activeContexts.length} incubados`}
-          icon={BookOpen}
-          label="Total de Contextos"
-        >
-          {listContexts.length}{' '}
-          {listContexts.length === 1 ? 'contexto' : 'contextos'}
-        </SummaryCard>
-        <SummaryCard
-          detail={`${linkedLanguageCount} idiomas vinculados`}
-          icon={Layers3}
-          label="Chunks Vinculados"
-        >
-          {totalChunks.toLocaleString('pt-BR')} chunks
-        </SummaryCard>
-        <SummaryCard
-          detail={`${activeContexts.length} contextos em aprendizagem ativa`}
-          icon={ShieldCheck}
-          label="Trilhas Ativas"
-        >
-          {activeContexts.length} ativos
-        </SummaryCard>
-        <SummaryCard
-          detail={
-            primaryContext
-              ? `Objetivo ${primaryContext.goalLevel}`
-              : 'Crie um contexto para começar'
-          }
-          icon={Waypoints}
-          label="Idioma em Foco"
-        >
-          {primaryContext?.language.name ?? 'Nenhum idioma'}
-        </SummaryCard>
-      </section>
+    // Busca de filtro vazia
+    if (!isLoadingUserContexts && filteredContexts.length === 0) {
+      return (
+        <ContextsEmpty hasNoContexts={hasNoContexts} />
+      )
+    }
 
-      <FiltersContexts
-        isActive={isActive}
-        searchTerm={nameLanguage}
-        setIsActive={setIsActive}
-        setSearchTerm={setNameLanguage}
-      />
-
-      {isLoadingUserContexts ? (
-        <p className="py-12 text-center text-muted-foreground text-sm">
-          Carregando seus contextos...
-        </p>
-      ) : null}
-      {!isLoadingUserContexts && filteredContexts.length > 0 && (
-        <ListContexts
-          filteredContexts={filteredContexts}
-          selectedContextId={effectiveSelectedContextId}
-          setSelectedContextId={setSelectedContextId}
-        />
-      )}
-      {!isLoadingUserContexts && filteredContexts.length === 0 && (
-        <section className="flex min-h-72 flex-col items-center justify-center rounded-2xl border border-primary/30 border-dashed bg-card px-6 py-10 text-center">
-          <BookOpen aria-hidden="true" className="mb-4 size-8 text-primary" />
-          <h2 className="font-semibold text-foreground">
-            {hasNoContexts
-              ? 'Descubra ou crie um contexto'
-              : 'Nenhum contexto encontrado'}
-          </h2>
-          <p className="mt-2 max-w-lg text-muted-foreground text-sm">
-            {hasNoContexts
-              ? 'Adicione um recorte de estudo por idioma, tema ou situação para organizar sua aprendizagem.'
-              : 'Altere a busca ou os filtros para encontrar outros contextos.'}
-          </p>
-          {hasNoContexts ? (
-            <Button
-              className="mt-5 rounded-full"
-              render={<Link href="/contexto" />}
+    if (listContexts || filteredContexts.length > 0) {
+      return (
+        <div className='w-full space-y-5'>
+          <ContextosHeader />
+          <section
+            aria-label="Resumo dos contextos"
+            className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+          >
+            <SummaryCard
+              detail={`${activeContexts.length} ativos · ${listContexts.length - activeContexts.length} incubados`}
+              icon={BookOpen}
+              label="Total de Contextos"
             >
-              Criar meu primeiro contexto
-            </Button>
-          ) : null}
-        </section>
-      )}
+              {listContexts.length}{' '}
+              {listContexts.length === 1 ? 'contexto' : 'contextos'}
+            </SummaryCard>
+            <SummaryCard
+              detail={`${linkedLanguageCount} idiomas vinculados`}
+              icon={Layers3}
+              label="Chunks Vinculados"
+            >
+              {totalChunks.toLocaleString('pt-BR')} chunks
+            </SummaryCard>
+            <SummaryCard
+              detail={`${activeContexts.length} contextos em aprendizagem ativa`}
+              icon={ShieldCheck}
+              label="Trilhas Ativas"
+            >
+              {activeContexts.length} ativos
+            </SummaryCard>
+            <SummaryCard
+              detail={
+                primaryContext
+                  ? `Objetivo ${primaryContext.goalLevel}`
+                  : 'Crie um contexto para começar'
+              }
+              icon={Waypoints}
+              label="Idioma em Foco"
+            >
+              {primaryContext?.language.name ?? 'Nenhum idioma'}
+            </SummaryCard>
+          </section>
 
-      <aside className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-white/10">
-        <div className="flex items-start gap-4">
-          <div className="hidden size-11 shrink-0 items-center justify-center rounded-xl border border-primary/20 bg-primary/5 text-primary sm:flex">
-            <Waypoints aria-hidden="true" className="size-5" />
-          </div>
-          <div>
-            <h2 className="font-semibold text-foreground">
-              Princípio de Encoding Specificity
-              <span className="ml-2 inline-flex rounded-md border border-primary/20 bg-primary/5 px-2 py-0.5 font-medium text-primary text-xs">
-                Neurociência Aplicada
-              </span>
-            </h2>
-            <p className="mt-1 max-w-4xl text-muted-foreground text-sm leading-relaxed">
-              Organizar vocabulário por contexto ajuda a praticar palavras e
-              expressões nas situações em que serão utilizadas no dia a dia.
-            </p>
+           <div className="w-full space-y-5">
+            <FiltersContexts
+              isActive={isActive}
+              searchTerm={nameLanguage}
+              setIsActive={setIsActive}
+              setSearchTerm={setNameLanguage}
+            />
+            
+            <ListContexts
+              filteredContexts={filteredContexts}
+              selectedContextId={effectiveSelectedContextId}
+              setSelectedContextId={setSelectedContextId}
+            />
           </div>
         </div>
-      </aside>
-    </div>
+      )
+    }
+
+  }
+
+
+  return (
+   <div  className={cn("flex-col flex min-h-[70dvh] w-full  items-center px-4 py-6 sm:px-6 lg:px-8", !listContexts && "justify-center") }>
+    {renderContent()}
+   </div>
   )
 }

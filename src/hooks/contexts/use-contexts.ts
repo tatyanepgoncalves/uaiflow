@@ -7,6 +7,7 @@ export default function useContexts(userSlug: string) {
     data: userContexts = [],
     isLoading: isLoadingUserContexts,
     isError: isErrorUserContexts,
+    refetch: refetchUserContexts
   } = useQuery<UserContext[]>({
     enabled: !!userSlug,
     queryFn: () => getUserContext(userSlug),
@@ -17,5 +18,6 @@ export default function useContexts(userSlug: string) {
     isErrorUserContexts,
     isLoadingUserContexts,
     userContexts,
+    refetchUserContexts
   }
 }

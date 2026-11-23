@@ -7,14 +7,14 @@ import { getUniqueLanguageChunks } from '@/lib/get-unique-language-chunks'
 export type ContextSort = 'updated' | 'name' | 'chunks'
 
 interface useContextosSectionProps {
-  userId: string
+  userSlug: string
 }
 
 export default function useContextosSection({
-  userId,
+  userSlug,
 }: useContextosSectionProps) {
-  const { userContexts, isLoadingUserContexts, isErrorUserContexts } =
-    useContexts(userId)
+  const { userContexts, isLoadingUserContexts, isErrorUserContexts, refetchUserContexts } =
+    useContexts(userSlug)
   const { listContexts, isActive, setIsActive, setNameLanguage, nameLanguage } =
     useListContexts({
       contexts: userContexts,
@@ -33,12 +33,11 @@ export default function useContextosSection({
     const search = nameLanguage.trim().toLocaleLowerCase('pt-BR')
     const filtered = listContexts.filter((context) => {
       const searchableFields = [
-        context.name,
         context.title,
         context.description,
         context.language.name,
         context.language.accent?.name,
-        ...context.interests,
+        ...(context.interests ?? []),
       ]
       const matchesSearch =
         !search ||
@@ -53,7 +52,7 @@ export default function useContextosSection({
 
     return filtered.sort((first, second) => {
       if (sortBy === 'name') {
-        return first.name.localeCompare(second.name, 'pt-BR')
+        return first.title.localeCompare(second.title, 'pt-BR')
       }
       if (sortBy === 'chunks') {
         return second.language.totalChunks - first.language.totalChunks
@@ -91,5 +90,6 @@ export default function useContextosSection({
     sortBy,
     totalChunks,
     userContexts,
+    refetchUserContexts
   }
 }

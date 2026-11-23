@@ -5,18 +5,12 @@ export default function ContextosHeader() {
   return (
     <section className="flex w-full flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
       <div className="w-full space-y-3 lg:max-w-180">
-        <nav
-          aria-label="Navegação estrutural"
-          className="flex items-center gap-2 text-muted-foreground text-sm"
-        >
-          <span>Aprendizagem</span>
-          <span aria-hidden="true">›</span>
-          <span className="font-medium text-foreground">Meus Contextos</span>
-        </nav>
+       
         <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 font-semibold text-primary text-xs tracking-wide dark:bg-primary/10">
           <Brain aria-hidden="true" className="size-4" />
-          ISOLAMENTO SINÁPTICO <span aria-hidden="true">•</span> RETENÇÃO CEFR
+          Isolamento Sináptico <span aria-hidden="true">•</span> Retenção CEFR
         </div>
+        
         <div className="space-y-1">
           <h1 className="font-bold text-foreground text-lg sm:text-xl">
             Contextos de Aprendizagem & Trilhas Ativas
