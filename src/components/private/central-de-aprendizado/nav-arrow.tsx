@@ -21,7 +21,7 @@ export default function NavArrow({ direction, onNavigate, target }: NavArrowProp
   return (
     <Button
       aria-label={isPrev ? 'Chunk anterior' : 'Próximo chunk'}
-      className="hidden size-12 self-center rounded-full border border-border bg-card text-heading-primary shadow-sm transition-colors hover:border-primary hover:bg-card disabled:opacity-30 lg:flex"
+      className="hidden size-12 self-center rounded-full border border-border bg-card text-heading-primary shadow-sm transition-colors hover:border-primary hover:bg-card dark:border-input disabled:opacity-30 lg:flex"
       disabled={!target}
       onClick={handleClick}
       size="icon"

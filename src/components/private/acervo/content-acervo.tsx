@@ -19,7 +19,7 @@ export default function ContentAcervo({  userSlug }: ContentAcervoProps) {
   const { isErrorUserContext, isLoadingUserContext, userContext } = useUserContextDetails(userContextSlug)
 
   function renderContent() {
-    if (isLoadingUserContext && !userContext) {
+    if (isLoadingUserContext && !userContext && !isErrorUserContext) {
       return <AcervoLoading />
     }
 
@@ -44,7 +44,7 @@ export default function ContentAcervo({  userSlug }: ContentAcervoProps) {
   }
 
   return (
-   <main className="w-full flex flex-col items-center justify-center px-4 py-6 sm:px-6 lg:px-8 max-w-7xl min-h-[70dvh]">
+   <main className="w-full flex flex-col items-center justify-center px-4 py-6 sm:px-6 lg:px-8 min-h-[70dvh]">
       {renderContent()}
    </main>
   )

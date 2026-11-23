@@ -2,11 +2,6 @@
 
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import {
-  type FormEvent,
-  useCallback,
-  useEffect,
-} from 'react'
 import type { UseFormReturn } from 'react-hook-form'
 import ChunkDetail from '@/components/private/central-de-aprendizado/page-dinamic/chunk-detail'
 import FormCreateSentence from '@/components/private/central-de-aprendizado/page-dinamic/form-create-sentence'
