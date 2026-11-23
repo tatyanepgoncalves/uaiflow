@@ -38,7 +38,7 @@ export async function getUserContextBySlugDetails(slug: string) {
 
     return result
   } catch (error) {
-    throw new Error('Erro ao carregar detalhes do contexto.')
+    throw new Error('Erro ao carregar detalhes do contexto.', { cause: error })
   }
 }
 
@@ -82,4 +82,20 @@ export async function createUserContext(
   const { message, context } = response.data
 
   return { message, context }
+}
+
+export async function deleteUserContext(slug: string) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.delete(`/context/${slug}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  return response.data
 }

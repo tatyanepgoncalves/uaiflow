@@ -116,7 +116,7 @@ export function useUserObjectives({ userContextSlug }: UseUserObjectivesProps) {
     setType,
 
     type,
-
+    setStatus,
     updateObjective: updateMutation.mutateAsync,
   }
 }

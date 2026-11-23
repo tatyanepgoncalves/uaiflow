@@ -1,6 +1,7 @@
 'use client'
 
-import { Check } from 'lucide-react'
+import { Check, EllipsisVertical } from 'lucide-react'
+import Link from 'next/link'
 import { useCallback } from 'react'
 import { cn } from '@/lib/utils'
 import type { UserContext } from '@/types/user-context'
@@ -65,24 +66,30 @@ export default function ContextCard({
           </div>
         </div>
 
-        <button
-          aria-label={
-            isSelected
-              ? `Contexto selecionado: ${title}`
-              : `Selecionar contexto: ${title}`
-          }
-          aria-pressed={isSelected}
-          className={cn(
-            'shrink-0 rounded-full border px-3 py-1 text-sm font-semibold transition-colors',
-            isSelected
-              ? 'border-primary/30 bg-primary/10 text-primary'
-              : 'border-border bg-muted text-muted-foreground hover:border-primary/40 dark:border-white/10'
-          )}
-          onClick={selectContext}
-          type="button"
-        >
-          {context.goalLevel}
-        </button>
+        <div className="flex items-center justify-center gap-2">
+          <button
+            aria-label={
+              isSelected
+                ? `Contexto selecionado: ${title}`
+                : `Selecionar contexto: ${title}`
+            }
+            aria-pressed={isSelected}
+            className={cn(
+              'shrink-0 rounded-full border px-3 py-1 text-sm font-semibold transition-colors',
+              isSelected
+                ? 'border-primary/30 bg-primary/10 text-primary'
+                : 'border-border bg-muted text-muted-foreground hover:border-primary/40 dark:border-white/10'
+            )}
+            onClick={selectContext}
+            type="button"
+          >
+            {context.goalLevel}
+          </button>
+
+          <Link href={`/contextos/${context.slug}`}>
+            <EllipsisVertical className="text-muted-foreground size-3 shrink-0" />
+          </Link>
+        </div>
       </header>
 
       <div className="mt-4 space-y-2">
