@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import type { ChunkSearchResult } from '@/services/chunks-service'
 import { getChunks } from '@/services/chunks-service'
+import type { Chunks } from '@/types/chunks'
 
 type ChunkType =
   | 'COLLOCATION'
@@ -13,7 +13,7 @@ type ChunkType =
 
 // Referência estável: um `[]` novo a cada render dispararia o
 // useEffect([chunks]) do useListChunks sem necessidade.
-const EMPTY_CHUNKS: ChunkSearchResult[] = []
+const EMPTY_CHUNKS: Chunks[] = []
 
 export default function useChunks(userContextSlug: string) {
   const [expression, setExpression] = useState<string>('')

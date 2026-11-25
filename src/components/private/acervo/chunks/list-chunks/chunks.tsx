@@ -11,7 +11,7 @@ interface ChunksProps {
 
 export default function Chunks({ userContextSlug }: ChunksProps) {
   const { chunks, isErrorChunks, isLoadingChunks } = useChunks(userContextSlug)
-  const listHooks = useListChunks({ chunks })
+  const listHooks = useListChunks({ chunks, chunksByPage: 8 })
 
   return (
     <section className="">

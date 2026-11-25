@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
 import { Textarea } from '@/components/ui/textarea'
-import type { Accent } from '@/types/types'
+import type { Accent } from '@/lib/types'
 import ButtonTabs from '../button-tabs'
 import AccentOption from './accent-option'
 

@@ -1,8 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import type { LucideIcon } from 'lucide-react'
 import { Loader2, Plus, Sparkles, Trash2 } from 'lucide-react'
-import { useCallback, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -12,110 +12,50 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import useGenerateChunks from './hooks/use-generate-chunks'
+import { CEFR_LEVELS, CHUNK_TYPES } from '@/lib/types'
+import { cn } from '@/lib/utils'
+import useButtonGenerateChunks from './hooks/use-button-generate-chunks'
 
 interface GenerateAiChunksDialogProps {
+  className?: string
+  Icon?: LucideIcon
+  text?: string
   triggerButton?: React.ReactNode
   userContextId: string
 }
 
-const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const
-const CHUNK_TYPES = [
-  { label: 'Collocation', value: 'COLLOCATION' },
-  { label: 'Idiom', value: 'IDIOM' },
-  { label: 'Phrasal Verb', value: 'PHRASAL VERB' },
-  { label: 'Fixed Phrase', value: 'FIXED PHRASE' },
-  { label: 'Chunk Geral', value: 'CHUNK' },
-] as const
-
 export default function GenerateAiChunksDialog({
   userContextId,
   triggerButton,
+  className,
+  text,
+  Icon,
 }: GenerateAiChunksDialogProps) {
-  const [isOpen, setIsOpen] = useState(false)
-  const { form, fields, append, remove, onSubmit, isGenerating } =
-    useGenerateChunks({
-      onSuccess: () => setIsOpen(false),
-      userContextId,
-    })
-
-  const {
-    register,
-    watch,
-    getValues,
-    setValue,
-    formState: { errors },
-  } = form
-  const selectedLevels = watch('cefrLevels') || []
-  const selectedTypes = watch('type') || []
-
-  const toggleCefrLevel = useCallback(
-    (event: React.MouseEvent<HTMLButtonElement>) => {
-      const level = event.currentTarget.dataset
-        .level as (typeof CEFR_LEVELS)[number]
-      const currentLevels = getValues('cefrLevels') || []
-      if (currentLevels.includes(level)) {
-        if (currentLevels.length > 1) {
-          setValue(
-            'cefrLevels',
-            currentLevels.filter((item) => item !== level)
-          )
-        }
-      } else {
-        setValue('cefrLevels', [...currentLevels, level])
-      }
-    },
-    [getValues, setValue]
-  )
-
-  const toggleChunkType = useCallback(
-    (event: React.MouseEvent<HTMLButtonElement>) => {
-      const type = event.currentTarget.dataset
-        .type as (typeof CHUNK_TYPES)[number]['value']
-      const currentTypes = getValues('type') || []
-      if (currentTypes.includes(type)) {
-        setValue(
-          'type',
-          currentTypes.filter((item) => item !== type)
-        )
-      } else {
-        setValue('type', [...currentTypes, type])
-      }
-    },
-    [getValues, setValue]
-  )
-
-  const handleAppendTopic = useCallback(() => {
-    append({ context: '', topic: '' })
-  }, [append])
-
-  const handleRemoveTopic = useCallback(
-    (index: number) => () => {
-      remove(index)
-    },
-    [remove]
-  )
-
-  const handleCloseDialog = useCallback(() => {
-    setIsOpen(false)
-  }, [])
+  const dialog = useButtonGenerateChunks({ userContextId })
 
   // const handle
 
   return (
-    <Dialog onOpenChange={setIsOpen} open={isOpen}>
+    <Dialog onOpenChange={dialog.setIsOpen} open={dialog.isOpen}>
       <DialogTrigger
         render={
           <Button
-            className="gap-2 rounded-xl bg-purple-600 text-white hover:bg-purple-700"
+            className={cn(
+              'gap-2 rounded-xl bg-purple-600 text-white hover:bg-purple-700',
+              className
+            )}
             variant="default"
           />
         }
       >
         {triggerButton || (
           <>
-            <Sparkles className="h-4 w-4" />
-            <span>Gerar Chunks com IA</span>
+            {Icon ? (
+              <Icon className="size-4 shrink-0" />
+            ) : (
+              <Sparkles className="size-4 shrink-0" />
+            )}
+            <span>{text || 'Gerar Chunks com IA'}</span>
           </>
         )}
       </DialogTrigger>
@@ -135,7 +75,7 @@ export default function GenerateAiChunksDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <form className="space-y-6 pt-4" onSubmit={onSubmit}>
+        <form className="space-y-6 pt-4" onSubmit={dialog.onSubmit}>
           {/* Quantidade */}
           <div className="space-y-2">
             <label
@@ -149,11 +89,13 @@ export default function GenerateAiChunksDialog({
               max={30}
               min={1}
               type="number"
-              {...register('quantity', { valueAsNumber: true })}
+              {...dialog.register('quantity', { valueAsNumber: true })}
               className="w-full rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm text-zinc-900 focus:ring-2 focus:ring-purple-500 focus:outline-none dark:border-purple-900/50 dark:bg-[#120b24] dark:text-white"
             />
-            {errors.quantity ? (
-              <p className="text-xs text-red-500">{errors.quantity.message}</p>
+            {dialog.errors.quantity ? (
+              <p className="text-xs text-red-500">
+                {dialog.errors.quantity.message}
+              </p>
             ) : null}
           </div>
 
@@ -167,7 +109,7 @@ export default function GenerateAiChunksDialog({
             </label>
             <div className="flex flex-wrap gap-2">
               {CEFR_LEVELS.map((level) => {
-                const isSelected = selectedLevels.includes(level)
+                const isSelected = dialog.selectedLevels.includes(level)
                 return (
                   <button
                     className={`rounded-xl border px-4 py-2 text-sm font-semibold transition-all ${
@@ -177,7 +119,7 @@ export default function GenerateAiChunksDialog({
                     }`}
                     data-level={level}
                     key={level}
-                    onClick={toggleCefrLevel}
+                    onClick={dialog.toggleCefrLevel}
                     type="button"
                   >
                     {level}
@@ -185,9 +127,9 @@ export default function GenerateAiChunksDialog({
                 )
               })}
             </div>
-            {errors.cefrLevels ? (
+            {dialog.errors.cefrLevels ? (
               <p className="text-xs text-red-500">
-                {errors.cefrLevels.message}
+                {dialog.errors.cefrLevels.message}
               </p>
             ) : null}
           </div>
@@ -202,7 +144,7 @@ export default function GenerateAiChunksDialog({
             </label>
             <div className="flex flex-wrap gap-2">
               {CHUNK_TYPES.map((t) => {
-                const isSelected = selectedTypes.some(
+                const isSelected = dialog.selectedTypes.some(
                   (type) => type === t.value
                 )
                 return (
@@ -214,7 +156,7 @@ export default function GenerateAiChunksDialog({
                     }`}
                     data-type={t.value}
                     key={t.value}
-                    onClick={toggleChunkType}
+                    onClick={dialog.toggleChunkType}
                     type="button"
                   >
                     {t.label}
@@ -235,7 +177,7 @@ export default function GenerateAiChunksDialog({
               </label>
               <Button
                 className="gap-1 rounded-xl border-purple-500/30 text-xs text-purple-600 hover:bg-purple-50 dark:text-purple-300 dark:hover:bg-purple-950/30"
-                onClick={handleAppendTopic}
+                onClick={dialog.handleAppendTopic}
                 size="sm"
                 type="button"
                 variant="outline"
@@ -246,7 +188,7 @@ export default function GenerateAiChunksDialog({
             </div>
 
             <div className="max-h-60 space-y-3 overflow-y-auto pr-1">
-              {fields.map((field, index) => (
+              {dialog.fields.map((field, index) => (
                 <motion.div
                   animate={{ opacity: 1, y: 0 }}
                   className="group relative space-y-3 rounded-2xl border border-zinc-200 bg-zinc-50/50 p-4 dark:border-purple-900/30 dark:bg-[#1a1235]/60"
@@ -257,10 +199,10 @@ export default function GenerateAiChunksDialog({
                     <span className="text-xs font-semibold text-purple-600 dark:text-purple-400">
                       Tópico #{index + 1}
                     </span>
-                    {fields.length > 1 && (
+                    {dialog.fields.length > 1 && (
                       <button
                         className="text-zinc-400 transition-colors hover:text-red-500"
-                        onClick={handleRemoveTopic(index)}
+                        onClick={dialog.handleRemoveTopic(index)}
                         type="button"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -272,21 +214,23 @@ export default function GenerateAiChunksDialog({
                     <input
                       placeholder="Ex: Negociações internacionais"
                       type="text"
-                      {...register(`topics.${index}.topic` as const)}
+                      {...dialog.register(`topics.${index}.topic` as const)}
                       className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 focus:ring-2 focus:ring-purple-500 focus:outline-none dark:border-purple-900/50 dark:bg-[#120b24] dark:text-white"
                     />
                     <textarea
                       placeholder="Descreva o contexto específico de uso (Ex: Reuniões de fechamento de contrato...)"
                       rows={2}
-                      {...register(`topics.${index}.context` as const)}
+                      {...dialog.register(`topics.${index}.context` as const)}
                       className="w-full resize-none rounded-xl border border-zinc-300 bg-white px-3.5 py-2 text-sm text-zinc-900 focus:ring-2 focus:ring-purple-500 focus:outline-none dark:border-purple-900/50 dark:bg-[#120b24] dark:text-white"
                     />
                   </div>
                 </motion.div>
               ))}
             </div>
-            {errors.topics ? (
-              <p className="text-xs text-red-500">{errors.topics.message}</p>
+            {dialog.errors.topics ? (
+              <p className="text-xs text-red-500">
+                {dialog.errors.topics.message}
+              </p>
             ) : null}
           </div>
 
@@ -294,7 +238,7 @@ export default function GenerateAiChunksDialog({
           <div className="flex items-center justify-end gap-3 border-t border-zinc-200 pt-4 dark:border-purple-900/30">
             <Button
               className="rounded-xl text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-purple-950/30"
-              onClick={handleCloseDialog}
+              onClick={dialog.handleCloseDialog}
               type="button"
               variant="ghost"
             >
@@ -302,10 +246,10 @@ export default function GenerateAiChunksDialog({
             </Button>
             <Button
               className="gap-2 rounded-xl bg-purple-600 px-6 text-white hover:bg-purple-700"
-              disabled={isGenerating}
+              disabled={dialog.isGenerating}
               type="submit"
             >
-              {isGenerating ? (
+              {dialog.isGenerating ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
                   <span>Gerando com IA...</span>

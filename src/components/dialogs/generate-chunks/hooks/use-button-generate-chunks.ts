@@ -1,50 +1,100 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useRouter } from 'next/navigation'
-import { toast } from '@/components/ui/toast'
-import { generateAiChunks } from '@/services/ai-service'
+import { useCallback, useState } from 'react'
+import type { CEFR_LEVELS, CHUNK_TYPES } from '@/lib/types'
+import useGenerateChunks from './use-generate-chunks'
 
 interface UseButtonGenerateChunksProps {
-  userContextSlug: string
+  userContextId: string
 }
 
 export default function useButtonGenerateChunks({
-  userContextSlug,
+  userContextId,
 }: UseButtonGenerateChunksProps) {
-  const router = useRouter()
-  const queryClient = useQueryClient()
+  const [isOpen, setIsOpen] = useState(false)
+  const { form, fields, append, remove, onSubmit, isGenerating } =
+    useGenerateChunks({
+      onSuccess: () => setIsOpen(false),
+      userContextId,
+    })
 
-  const mutation = useMutation({
-    mutationFn: () => generateAiChunks(userContextSlug),
-    onError: (error) => {
-      console.error('Error generating AI chunks:', error)
-      toast.add({
-        description:
-          error.message || 'Erro ao gerar chunks com IA. Tente novamente.',
-        title: 'Error ao gerar chunks',
-        type: 'error',
-      })
+  const {
+    register,
+    watch,
+    getValues,
+    setValue,
+    formState: { errors },
+  } = form
+  const selectedLevels = watch('cefrLevels') || []
+  const selectedTypes = watch('type') || []
+
+  const toggleCefrLevel = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      const level = event.currentTarget.dataset
+        .level as (typeof CEFR_LEVELS)[number]
+      const currentLevels = getValues('cefrLevels') || []
+      if (currentLevels.includes(level)) {
+        if (currentLevels.length > 1) {
+          setValue(
+            'cefrLevels',
+            currentLevels.filter((item) => item !== level)
+          )
+        }
+      } else {
+        setValue('cefrLevels', [...currentLevels, level])
+      }
     },
-    onSuccess: (response) => {
-      toast.add({
-        description: 'Chunks gerados com sucesso!',
-        title: 'Sucesso',
-        type: 'success',
-      })
+    [getValues, setValue]
+  )
 
-      router.refresh()
+  const toggleChunkType = useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      const type = event.currentTarget.dataset
+        .type as (typeof CHUNK_TYPES)[number]['value']
+      const currentTypes = getValues('type') || []
+      if (currentTypes.includes(type)) {
+        setValue(
+          'type',
+          currentTypes.filter((item) => item !== type)
+        )
+      } else {
+        setValue('type', [...currentTypes, type])
+      }
     },
-    onSettled: () =>
-      queryClient.invalidateQueries({
-        queryKey: ['daily-chunks', userContextSlug],
-      }),
-  })
+    [getValues, setValue]
+  )
 
-  const handleClickGenerate = () => {
-    mutation.mutate()
-  }
+  const handleAppendTopic = useCallback(() => {
+    append({ context: '', topic: '' })
+  }, [append])
+
+  const handleRemoveTopic = useCallback(
+    (index: number) => () => {
+      remove(index)
+    },
+    [remove]
+  )
+
+  const handleCloseDialog = useCallback(() => {
+    setIsOpen(false)
+  }, [])
 
   return {
-    mutation,
-    handleClickGenerate,
+    errors,
+    isOpen,
+    fields,
+    append,
+    remove,
+    onSubmit,
+    isGenerating,
+    register,
+    getValues,
+    setValue,
+    selectedLevels,
+    selectedTypes,
+    toggleCefrLevel,
+    toggleChunkType,
+    handleAppendTopic,
+    handleRemoveTopic,
+    handleCloseDialog,
+    setIsOpen,
   }
 }

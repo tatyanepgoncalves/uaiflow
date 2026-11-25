@@ -15,12 +15,17 @@ export default function useUserContextDetails(slug: string) {
     data: userContext,
     isLoading: isLoadingUserContext,
     isError: isErrorUserContext,
-    refetch: refetchUserContext,
   } = useQuery({
     enabled: !!slug,
     queryFn: () => getUserContextBySlugDetails(slug),
     queryKey: ['user-context', slug],
   })
+
+  const refetchUserContext = () =>
+    queryClient.refetchQueries({
+      exact: true,
+      queryKey: ['user-context', slug],
+    })
 
   // Exclui contexto pelo slug
   const deleteMutation = useMutation({

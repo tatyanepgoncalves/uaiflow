@@ -7,7 +7,9 @@ import ParamsError from '@/components/estado/params-error'
 import useUserContextDetails from '@/hooks/contexts/use-user-context-details'
 import { cn } from '@/lib/utils'
 import useContextosSection from '../contextos-ativo/hooks/use-contextos-section'
-import ContextoDetailHeader from './contexto-detail-header'
+import ContextChunks from './context-chunks'
+import { ContextBreadcrumb } from './header/context-breadcrumb'
+import { ContextHero } from './header/context-hero'
 
 interface ContextContentProps {
   userSlug: string
@@ -52,10 +54,15 @@ export default function ContextContent({ userSlug }: ContextContentProps) {
 
     if (userContext) {
       return (
-        <section>
-          <ContextoDetailHeader contexto={userContext} isActive={isActive} />
-          <div>Main</div>
-        </section>
+        <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:space-y-8 lg:px-8 2xl:max-w-full">
+          <ContextBreadcrumb title={userContext.title} />
+          <ContextHero context={userContext} isActive={isActive} />
+
+          <ContextChunks
+            chunksByToday={userContext.language.totalChunksToReview}
+            userContextSlug={userContextSlug}
+          />
+        </main>
       )
     }
   }

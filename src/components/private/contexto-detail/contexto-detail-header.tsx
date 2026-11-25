@@ -1,10 +1,8 @@
 'use client'
-
-import { ArrowLeft } from 'lucide-react'
-import Link from 'next/link'
 import ContextDetailDropdown from '@/components/dropdown/context-detail-dropdown'
 import useUserContextDetails from '@/hooks/contexts/use-user-context-details'
 import type { UserContext } from '@/types/user-context'
+import { ContextBreadcrumb } from './header/context-breadcrumb'
 
 interface ContextoDetailHeaderProps {
   contexto: UserContext
@@ -18,37 +16,25 @@ export default function ContextoDetailHeader({
   const { handleDelete, isDeleting } = useUserContextDetails(contexto.slug)
 
   return (
-    <header>
-      <Link
-        className="text-muted-foreground flex items-center text-sm tracking-wide"
-        href="/contextos"
-      >
-        <ArrowLeft className="size-5 shrink-0" />
-        <p>
-          {' '}
-          / contextos /{' '}
-          <span className="font-semibold text-[#1a162b] dark:text-[#fdf8ff]">
-            {contexto.title}
-          </span>
-        </p>
-      </Link>
+    <header className="space-y-3">
+      <ContextBreadcrumb title={contexto.title} />
 
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex w-fit items-center gap-2 rounded-full bg-[#f1ebff] px-3 py-1 text-[#1a162b] dark:bg-[#241b47] dark:text-[#d0c8e4]">
+            <div className="flex w-fit items-center gap-2 rounded-full bg-[#f1ebff] px-3 py-1 text-xs text-[#1a162b] dark:bg-[#241b47] dark:text-[#d0c8e4]">
               <strong>{contexto.language.code}</strong>
               <p>{contexto.language.name} </p>
               {contexto.language.accent?.name ? (
                 <span>({contexto.language.accent?.name})</span>
               ) : null}
             </div>
-            <span className="rounded-full bg-[#e8dcff] px-3 py-1 font-bold text-[#551ee7] dark:bg-[#7a52ff]/15 dark:text-[#7a52ff]">
+            <span className="rounded-full bg-[#e8dcff] px-3 py-1 text-xs font-bold text-[#551ee7] dark:bg-[#7a52ff]/15 dark:text-[#7a52ff]">
               CEFR {contexto.currentLevel}
             </span>
 
             {isActive ?? (
-              <div className="flex w-fit items-center gap-2 bg-[#10b981]/15 px-3 py-1 dark:bg-[#34d399]/15">
+              <div className="flex w-fit items-center gap-2 rounded-full bg-[#10b981]/15 px-3 py-1 dark:bg-[#34d399]/15">
                 <div className="size-2 animate-pulse rounded-full bg-[#10b981] dark:bg-[#34d399]" />
                 <p className="text-sm font-semibold tracking-[0.44px] text-[#10b981] dark:text-[#34d399]">
                   Ativo

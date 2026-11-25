@@ -7,8 +7,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion'
+import type { Accent } from '@/lib/types'
 import { cn } from '@/lib/utils'
-import type { Accent } from '@/types/types'
 
 interface AccentOptionProps {
   accent: Accent

@@ -53,6 +53,7 @@ export interface UserContextLanguage {
   id: string
   name: string
   totalChunks: number
+  totalChunksToReview: number
   totalSentences: number
 }
 

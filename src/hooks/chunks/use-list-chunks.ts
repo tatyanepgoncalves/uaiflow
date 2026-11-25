@@ -3,11 +3,15 @@ import type { ChunkSearchResult } from '@/services/chunks-service'
 
 interface UseListChunksProps {
   chunks: ChunkSearchResult[]
+  chunksByPage: number
 }
 
-export default function useListChunks({ chunks }: UseListChunksProps) {
+export default function useListChunks({
+  chunks,
+  chunksByPage,
+}: UseListChunksProps) {
   const [currentPage, setCurrentPage] = useState(1)
-  const chunksPerPage = 8
+  const chunksPerPage = chunksByPage
   const totalChunks = chunks.length
   const totalPages = Math.ceil(totalChunks / chunksPerPage)
 
