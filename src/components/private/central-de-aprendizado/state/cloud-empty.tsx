@@ -1,20 +1,20 @@
 'use client'
 
 import { RotateCcw, Sparkles } from 'lucide-react'
-import DialogGenerateChunks from '@/components/dialogs/generate-chunks/dialog-generate-chunks'
-import useButtonGenerateChunks from '@/components/dialogs/generate-chunks/hooks/use-button-generate-chunks'
+import AddChunks from '@/components/dialogs/add-chunks/add-chunks'
 import { Button } from '@/components/ui/button'
+import useButtonGenerateChunks from '@/hooks/chunks/use-button-generate-chunks'
 
 interface CloudEmptyProps {
+  languageId: string
   onRetry: () => void
-  userContextId: string
   userContextSlug: string
 }
 
 export default function CloudEmpty({
   onRetry,
-  userContextId,
   userContextSlug,
+  languageId,
 }: CloudEmptyProps) {
   const { mutation, handleClickGenerate } = useButtonGenerateChunks({
     userContextSlug,
@@ -40,8 +40,11 @@ export default function CloudEmpty({
       </div>
 
       <div className="flex w-full max-w-sm flex-col items-stretch gap-2 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
-        {userContextId ? (
-          <DialogGenerateChunks userContextId={userContextId} />
+        {userContextSlug ? (
+          <AddChunks
+            languageId={languageId}
+            userContextSlug={userContextSlug}
+          />
         ) : null}
 
         <Button

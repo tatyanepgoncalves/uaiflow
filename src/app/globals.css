@@ -66,6 +66,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-select-hover: var(--primary-select-hover);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -140,6 +141,7 @@
   --description: #484456;
   /* Primária da marca — violeta elétrico */
   --primary: #6e44ff;
+  --primary-select-hover: #d1c5f6;
   --primary-hover: #551ee7;
   --primary-foreground: #ffffff;
   /* Secundária — lavanda suave */
@@ -227,6 +229,7 @@
   --tab-active: #221c3e;
   /* Primária mais clara para contraste em fundo escuro */
   --primary: #9d7bff;
+  --primary-select-hover: #6e44ff;
   --primary-hover: #b79cff;
   --primary-foreground: #1c0062;
   --secondary: #2c2740;

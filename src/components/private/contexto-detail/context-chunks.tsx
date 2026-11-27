@@ -1,6 +1,7 @@
 'use client'
 
 import { SearchX } from 'lucide-react'
+import type { ComponentProps } from 'react'
 import { Button } from '@/components/ui/button'
 import useChunks from '@/hooks/chunks/use-chunks'
 import useListChunks from '@/hooks/chunks/use-list-chunks'
@@ -61,7 +62,7 @@ export default function ContextChunks({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {listHooks.currentChunks.map((chunk) => (
               <ChunkCard
-                chunk={chunk}
+                chunk={chunk as ComponentProps<typeof ChunkCard>['chunk']}
                 key={chunk.id}
                 speechLocale={chunk.expression}
               />

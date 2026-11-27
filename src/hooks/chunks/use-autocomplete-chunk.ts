@@ -112,7 +112,7 @@ function normalizeAutocompleteChunk(
 }
 
 export default function useAutocompleteChunk(
-  languageId: string,
+  userContextSlug: string,
   setters: Partial<useAutocompleteChunkProps>
 ) {
   const form = useForm<
@@ -121,9 +121,9 @@ export default function useAutocompleteChunk(
     AutocompleteChunksForm
   >({
     defaultValues: {
-      cefrLevelTarget: 'A2',
+      cefrLevelValue: 'A2',
       expression: '',
-      type: 'PHRASAL VERB',
+      type: 'COLLOCATION',
     },
     resolver: zodResolver(autocompleteChunksSchema),
   })
@@ -131,7 +131,7 @@ export default function useAutocompleteChunk(
   // Mutação para chamar o serviço de IA
   const autocompleteMutation = useMutation({
     mutationFn: async (data: AutocompleteChunksForm) =>
-      await autocompleteChunksAI(languageId, data),
+      await autocompleteChunksAI(userContextSlug, data),
     onError: (error: Error) => {
       toast.add({
         description: error.message || 'Tente novamente em instantes.',

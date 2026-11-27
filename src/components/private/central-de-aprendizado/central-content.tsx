@@ -15,14 +15,13 @@ interface CentralContentProps {
 
 export default function CentralContent({ userSlug }: CentralContentProps) {
   const { selectedContext } = useDashboard(userSlug)
-  const userContextId = selectedContext?.id ?? ''
   const userContextSlug = selectedContext?.slug ?? ''
+  const languageId = selectedContext?.language.id ?? ''
 
   const {
     isErrorChunksCloud,
     isLoadingChunksCloud,
     chunks,
-    chunksCloud,
     refetchChunksCloud,
   } = useCloudChunks({ userContextSlug })
 
@@ -45,8 +44,8 @@ export default function CentralContent({ userSlug }: CentralContentProps) {
     if (chunks.length === 0) {
       return (
         <CloudEmpty
+          languageId={languageId}
           onRetry={refetchChunksCloud}
-          userContextId={userContextId}
           userContextSlug={userContextSlug}
         />
       )

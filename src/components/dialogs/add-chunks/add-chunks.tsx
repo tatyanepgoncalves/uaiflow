@@ -14,17 +14,17 @@ import useAddChunk from './use-add-chunk'
 
 interface AddChunksProps {
   languageId: string
-  userContextId: string
+  userContextSlug: string
 }
 
 export default function AddChunks({
   languageId,
-  userContextId,
+  userContextSlug,
 }: AddChunksProps) {
   const chunk = useAddChunk({
     languageId,
 
-    userContextId,
+    userContextSlug,
   })
 
   return (
@@ -42,7 +42,10 @@ export default function AddChunks({
         <form
           className="w-full space-y-4 pt-2"
           id="add-chunk-form"
-          onSubmit={chunk.createChunkForm.handleSubmit(chunk.onSubmit)}
+          onSubmit={chunk.createChunkForm.handleSubmit(
+            chunk.onSubmit,
+            chunk.handleInvalidSubmit
+          )}
         >
           <SelectTypeChunk
             error={chunk.createChunkForm.formState.errors.type?.message}

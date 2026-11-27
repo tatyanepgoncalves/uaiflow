@@ -28,15 +28,19 @@ export function ChunkCard({ chunk, speechLocale }: ChunkCardProps) {
 
   const typeMeta = CHUNK_TYPE_META[chunk.type]
 
+  const today = new Date()
+
+  const alert = chunk.userProgress.nextReviewAt <= today
+
   return (
     <Surface
       as="article"
       className={cn(
         'relative flex flex-col gap-4 overflow-hidden p-4 lg:flex-row lg:items-start lg:justify-between',
-        chunk.userProgress.nextReviewAt && 'border-warning/40 bg-warning/5'
+        alert && 'border-warning/40 bg-warning/5'
       )}
     >
-      {chunk.userProgress.nextReviewAt ? (
+      {alert ? (
         <span
           aria-hidden="true"
           className="bg-warning absolute inset-y-0 left-0 w-1"
@@ -46,7 +50,9 @@ export function ChunkCard({ chunk, speechLocale }: ChunkCardProps) {
       <div className="w-full min-w-0 flex-1 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <Pill
-            className={cn(typeBadgeStyles[chunk.type])}
+            className={cn(
+              typeBadgeStyles[chunk.type as keyof typeof typeBadgeStyles]
+            )}
             tone={typeMeta.tone}
           >
             {typeMeta.label}
@@ -54,7 +60,7 @@ export function ChunkCard({ chunk, speechLocale }: ChunkCardProps) {
           <span className="text-muted-foreground font-mono text-xs">
             {chunk.associativePhoneticMethod}
           </span>
-          {chunk.userProgress.nextReviewAt ? (
+          {alert ? (
             <Pill tone="warning">
               <Clock aria-hidden="true" className="size-3" />
               Na Fila de Hoje

@@ -31,7 +31,7 @@ export default function ListChunks({ userContextId }: ListChunksProps) {
   } = useChunks(userContextId)
   const chunks = chunksResponse
   const { currentPage, currentChunks, handlePageChange, totalPages } =
-    useListChunks({ chunks })
+    useListChunks({ chunks, chunksByPage: chunks.length })
   const isEmpty =
     !!userContextId && !isErrorChunks && !isLoadingChunks && chunks.length === 0
   const hasActiveFilters = Boolean(expression.trim() || type)

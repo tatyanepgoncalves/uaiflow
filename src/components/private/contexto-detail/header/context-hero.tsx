@@ -1,6 +1,6 @@
-import { Lightbulb, Plus, Zap } from 'lucide-react'
+import { Lightbulb, Zap } from 'lucide-react'
 import Link from 'next/link'
-import GenerateAiChunksDialog from '@/components/dialogs/generate-chunks/dialog-generate-chunks'
+import AddChunks from '@/components/dialogs/add-chunks/add-chunks'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { UserContext } from '@/types/user-context'
@@ -83,12 +83,11 @@ export function ContextHero({ context, isActive }: ContextHeroProps) {
             Treinar Chunks ({context.language.totalChunksToReview} hoje)
           </Link>
           {/* Ajuste a rota de criação conforme o seu app. */}
-          <GenerateAiChunksDialog
-            className={cn(buttonVariants({ variant: 'outline' }), 'px-4')}
-            Icon={Plus}
-            text="Gerar Chunks"
-            userContextId={context.id}
+          <AddChunks
+            languageId={context.language.id}
+            userContextSlug={context.slug}
           />
+
           <ContextActionsMenu slug={context.slug} title={context.title} />
         </div>
       </div>

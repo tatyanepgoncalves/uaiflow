@@ -27,7 +27,9 @@ export async function generateAiChunks(userContextSlug: string) {
     return response.data.chunks
   } catch (error) {
     console.log('Error ao gerar chunks via IA: ', (error as Error).message)
-    throw new Error('Error ao gerar chunks via IA.')
+    throw new Error('Error ao gerar chunks via IA.', {
+      cause: error,
+    })
   }
 }
 
@@ -74,7 +76,7 @@ export async function createChunk(
 }
 
 export async function autocompleteChunksAI(
-  languageId: string,
+  userContextSlug: string,
   data: AutocompleteChunksForm
 ) {
   const token = await getToken()
@@ -83,15 +85,17 @@ export async function autocompleteChunksAI(
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const response = await api.post(`chunks/autocomplete/${languageId}`, data, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  })
+  const response = await api.post(
+    `/chunks/autocomplete/${userContextSlug}`,
+    data,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
 
   const { chunk, message } = response.data
-
-  console.log('Autocomplete chunks: ', response.data)
 
   return { chunk, message, success: true }
 }
@@ -121,8 +125,9 @@ export async function getChunksPractice(userContextSlug: string) {
       success: true,
     }
   } catch (error) {
-    console.log('Error: ', (error as Error).message)
-    throw new Error('Error ao buscar os chunks de prática.')
+    throw new Error('Error ao buscar os chunks de prática.', {
+      cause: error,
+    })
   }
 }
 

@@ -7,12 +7,12 @@ import type { MicroCollocationDraft } from './types'
 
 interface UseAddChunkProps {
   languageId: string
-  userContextId: string
+  userContextSlug: string
 }
 
 export default function useAddChunk({
   languageId,
-  userContextId,
+  userContextSlug,
 }: UseAddChunkProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [selectedType, setSelectedType] =
@@ -35,7 +35,7 @@ export default function useAddChunk({
   const [contextExamples, setContextExamples] = useState<string[]>([])
 
   const { form: createChunkForm, onSubmit } = useCreateChunk(
-    userContextId,
+    userContextSlug,
     languageId,
     () => {
       setIsOpen(false)
@@ -47,7 +47,7 @@ export default function useAddChunk({
     form: formAutocomplete,
     onGenerate: onGenerateAutocomplete,
     isGenerating,
-  } = useAutocompleteChunk(languageId, {
+  } = useAutocompleteChunk(userContextSlug, {
     setAssociativePhoneticMethod: (value) => {
       setAssociativePhoneticMethod(value)
       createChunkForm.setValue('associativePhoneticMethod', value)
@@ -113,12 +113,12 @@ export default function useAddChunk({
   const resetCreateChunkForm = createChunkForm.reset
   const resetAutocompleteForm = formAutocomplete.reset
   const resetState = useRef({
-    contextKey: `${languageId}:${userContextId}`,
+    contextKey: `${languageId}:${userContextSlug}`,
     version: resetVersion,
   })
 
   useEffect(() => {
-    const contextKey = `${languageId}:${userContextId}`
+    const contextKey = `${languageId}:${userContextSlug}`
     if (
       resetState.current.contextKey === contextKey &&
       resetState.current.version === resetVersion
@@ -161,7 +161,7 @@ export default function useAddChunk({
       visuospatialAnchor: null,
     })
     resetAutocompleteForm({
-      cefrLevelTarget: 'A2',
+      cefrLevelValue: 'A2',
       expression: '',
       type: 'COLLOCATION',
     })
@@ -170,7 +170,7 @@ export default function useAddChunk({
     resetAutocompleteForm,
     resetCreateChunkForm,
     resetVersion,
-    userContextId,
+    userContextSlug,
   ])
 
   const handleAiAutocomplete = formAutocomplete.handleSubmit(
@@ -200,10 +200,10 @@ export default function useAddChunk({
   }
 
   const handleCefrLevelChange = (
-    value: NonNullable<AutocompleteChunksForm['cefrLevelTarget']>
+    value: NonNullable<AutocompleteChunksForm['cefrLevelValue']>
   ) => {
     setCefrLevelValue(value)
-    formAutocomplete.setValue('cefrLevelTarget', value)
+    formAutocomplete.setValue('cefrLevelValue', value)
     createChunkForm.setValue('cefrLevel', value)
   }
 
@@ -276,10 +276,16 @@ export default function useAddChunk({
   }
 
   const handleContextExamplesChange = (value: string[]) => {
+    // estado mantém as linhas cruas (permite Enter no textarea);
+    // o form só recebe as linhas preenchidas
     setContextExamples(value)
-    createChunkForm.setValue('contextExamples', value, {
-      shouldValidate: true,
-    })
+    createChunkForm.setValue(
+      'contextExamples',
+      value.filter((line) => line.trim() !== ''),
+      {
+        shouldValidate: true,
+      }
+    )
   }
 
   const handleInvalidSubmit = (

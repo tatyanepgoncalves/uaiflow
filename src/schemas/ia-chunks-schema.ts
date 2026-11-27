@@ -19,7 +19,7 @@ export const microCollocationSchema = z.object({
 export type MicroCollocationForm = z.infer<typeof microCollocationSchema>
 
 export const createAiChunksSchema = z.object({
-  cefrLevelTarget: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']).optional(),
+  cefrLevelValue: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']).optional(),
   expression: z.string().optional(),
   type: z
     .enum(['COLLOCATION', 'IDIOM', 'PHRASAL VERB', 'FIXED PHRASE'])
@@ -30,7 +30,7 @@ export const createAiChunksSchema = z.object({
 export type CreateAIChunksForm = z.infer<typeof createAiChunksSchema>
 
 export const autocompleteChunksSchema = z.object({
-  cefrLevelTarget: z
+  cefrLevelValue: z
     .enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
     .default('A2')
     .optional(),

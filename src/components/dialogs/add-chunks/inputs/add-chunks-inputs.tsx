@@ -104,8 +104,7 @@ export default function AddChunksInputs({
   const handleContextExamplesChange = (
     event: ChangeEvent<HTMLTextAreaElement>
   ) => {
-    const lines = event.target.value.split('\n').filter((v): v is string => !!v)
-    setContextExamples(lines)
+    setContextExamples(event.target.value.split('\n'))
   }
 
   return (
