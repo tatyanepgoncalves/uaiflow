@@ -72,10 +72,7 @@ export default function ChunkPracticePage() {
           </Link>
 
           {hasQueue ? (
-            <span
-              aria-label={`Chunk ${currentIndex + 1} de ${slugsQueue.length}`}
-              className="text-muted-foreground font-mono text-xs"
-            >
+            <span className="text-muted-foreground font-mono text-xs">
               {currentIndex + 1} / {slugsQueue.length}
             </span>
           ) : null}

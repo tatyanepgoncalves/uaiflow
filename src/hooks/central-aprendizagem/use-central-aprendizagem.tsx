@@ -22,13 +22,13 @@ export default function useCentralAprendizagem() {
   // Fila de slugs gravada pela nuvem (ChunksCloudPractice).
   useEffect(() => {
     setSlugsQueue(readQueue())
-  }, [slug])
+  }, [])
 
   // Ao trocar de chunk, limpa a correção e o formulário.
   useEffect(() => {
     setCorrection(null)
     form.reset()
-  }, [slug, form])
+  }, [form.reset, slug])
 
   const currentIndex = slugsQueue.indexOf(slug)
   const hasQueue = currentIndex !== -1 && slugsQueue.length > 1
