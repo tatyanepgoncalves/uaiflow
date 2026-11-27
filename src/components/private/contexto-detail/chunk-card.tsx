@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useCallback } from 'react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { CHUNK_TYPE_META } from '@/lib/context-detail/chunk-meta'
+import { parseReviewDate } from '@/lib/formatted-date'
 import { typeBadgeStyles } from '@/lib/level-badge-styles-cefr'
 import { cn } from '@/lib/utils'
 import type { Chunks } from '@/types/chunks'
@@ -28,9 +29,27 @@ export function ChunkCard({ chunk, speechLocale }: ChunkCardProps) {
 
   const typeMeta = CHUNK_TYPE_META[chunk.type]
 
-  const today = new Date()
+  const endToday = new Date()
+  endToday.setHours(23, 59, 59, 999)
 
-  const alert = chunk.userProgress.nextReviewAt <= today
+  const rawNextReviewAt = chunk.userProgress.nextReviewAt ?? null
+  const nextReviewAt = parseReviewDate(rawNextReviewAt)
+
+  // Entra na fila de hoje se: nunca foi estudado (null), está atrasado
+  // ou a revisão vence até o fim de hoje.
+  const isNeverStudied = nextReviewAt === null
+  const isDueOrOverdue = nextReviewAt !== null && nextReviewAt <= endToday
+
+  const alert = isNeverStudied || isDueOrOverdue
+
+  let reviewStatus: string
+  if (isNeverStudied) {
+    reviewStatus = 'Ainda não estudado'
+  } else if (isDueOrOverdue) {
+    reviewStatus = 'Revisão pendente'
+  } else {
+    reviewStatus = `Próx. revisão: ${chunk.userProgress.nextReviewAt}`
+  }
 
   return (
     <Surface
@@ -99,20 +118,16 @@ export function ChunkCard({ chunk, speechLocale }: ChunkCardProps) {
 
       <div className="border-border flex items-center justify-between gap-4 border-t pt-4 lg:min-w-48 lg:flex-col lg:items-end lg:justify-start lg:border-t-0 lg:pt-0">
         <div className="space-y-1 text-xs lg:text-right">
-          <p className="text-muted-foreground">
-            {chunk.userProgress.nextReviewAt
-              ? `Expira ${chunk.userProgress.nextReviewAt}`
-              : `Próx. revisão: ${chunk.userProgress.nextReviewAt ?? 'não estudo ainda'}`}
-          </p>
+          <p className="text-muted-foreground">{reviewStatus}</p>
         </div>
 
-        {chunk.userProgress.nextReviewAt ? (
+        {alert ? (
           <Link
             className={cn(buttonVariants({ size: 'sm' }), 'rounded-full')}
             href={`/central-de-aprendizagem/${chunk.slug}`}
           >
             <Zap aria-hidden="true" />
-            Revisar Agora
+            {isNeverStudied ? 'Estudar Agora' : 'Revisar Agora'}
           </Link>
         ) : (
           <Link

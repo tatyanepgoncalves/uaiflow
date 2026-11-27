@@ -59,7 +59,7 @@ export default function ContextChunks({
 
       {filteredChunks.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {listHooks.currentChunks.map((chunk) => (
               <ChunkCard
                 chunk={chunk as ComponentProps<typeof ChunkCard>['chunk']}
