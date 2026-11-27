@@ -107,13 +107,13 @@ export function ChunkCard({ chunk, speechLocale }: ChunkCardProps) {
           {formattedMeaning}
         </p>
 
-        <blockquote className="border-primary/40 bg-muted/50 w-full rounded-r-lg border-l-2 py-2.5 pr-3 pl-4 text-sm italic">
+        <div className="text-xs italic md:text-sm">
           <HighlightedSentence
             className="text-[#1C192A] dark:text-zinc-300"
             sentence={`"${chunk.exampleSentence}"`}
             text="text-zinc-800 dark:text-zinc-100"
           />
-        </blockquote>
+        </div>
       </div>
 
       <div className="border-border flex items-center justify-between gap-4 border-t pt-4 lg:min-w-48 lg:flex-col lg:items-end lg:justify-start lg:border-t-0 lg:pt-0">
@@ -133,7 +133,7 @@ export function ChunkCard({ chunk, speechLocale }: ChunkCardProps) {
           <Link
             className={cn(
               buttonVariants({ size: 'sm', variant: 'secondary' }),
-              'rounded-full'
+              'rounded-full tracking-wide text-white'
             )}
             href={`/acervo/${chunk.slug}`}
           >

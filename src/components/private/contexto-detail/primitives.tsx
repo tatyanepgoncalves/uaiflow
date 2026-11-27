@@ -16,7 +16,7 @@ export function Surface({
   return (
     <Component
       className={cn(
-        'border-input bg-card rounded-2xl border shadow-sm',
+        'border-input bg-card rounded-md border shadow-sm',
         className
       )}
       {...props}

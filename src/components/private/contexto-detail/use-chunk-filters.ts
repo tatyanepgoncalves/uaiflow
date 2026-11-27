@@ -2,6 +2,7 @@
 
 import { useCallback, useDeferredValue, useMemo, useState } from 'react'
 import type { ChunkFilter } from '@/lib/context-detail/chunk-meta'
+import { parseReviewDate } from '@/lib/formatted-date'
 
 // Busca sem acento e sem diferenciar maiúsculas.
 const normalize = (value: string) =>
@@ -22,12 +23,17 @@ interface FilterableChunk {
   userProgress?: { nextReviewAt: string | null } | null
 }
 
-function matchesFilter(chunk: FilterableChunk, filter: ChunkFilter) {
+function matchesFilter(
+  chunk: FilterableChunk,
+  filter: ChunkFilter,
+  endOfToday: Date
+) {
   if (filter === 'all') {
     return true
   }
   if (filter === 'today') {
-    return Boolean(chunk.userProgress?.nextReviewAt)
+    const nextReviewAt = parseReviewDate(chunk.userProgress?.nextReviewAt)
+    return nextReviewAt === null || nextReviewAt <= endOfToday
   }
   return chunk.type === filter
 }
@@ -57,9 +63,13 @@ export function useChunkFilters<T extends FilterableChunk>(chunks: T[]) {
 
   const filteredChunks = useMemo(() => {
     const normalizedQuery = normalize(deferredQuery.trim())
+    const endOfToday = new Date()
+    endOfToday.setHours(23, 59, 59, 999)
+
     return chunks.filter(
       (chunk) =>
-        matchesFilter(chunk, filter) && matchesQuery(chunk, normalizedQuery)
+        matchesFilter(chunk, filter, endOfToday) &&
+        matchesQuery(chunk, normalizedQuery)
     )
   }, [chunks, filter, deferredQuery])
 
