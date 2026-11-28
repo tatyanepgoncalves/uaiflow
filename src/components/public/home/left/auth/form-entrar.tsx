@@ -87,7 +87,6 @@ export default function FormEntrar() {
       <Button
         aria-busy={form.formState.isSubmitting}
         className="h-10 w-full min-w-0"
-        // className="group text-md bg-primary-400 shadow-primary-500/45 relative flex h-10 w-full items-center justify-center space-x-2 overflow-hidden rounded-full px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 active:scale-95 disabled:opacity-50"
         disabled={form.formState.isSubmitting}
         type="submit"
       >
@@ -103,8 +102,6 @@ export default function FormEntrar() {
               <ArrowRight className="h-4 w-4" />
             </>
           )}
-
-          {/*  */}
         </span>
       </Button>
 

@@ -9,7 +9,9 @@ import {
   Loader2,
   Lock,
 } from 'lucide-react'
+import Link from 'next/link'
 import { useCallback, useState } from 'react'
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import useRegister from '@/hooks/public/use-register'
@@ -30,107 +32,98 @@ export default function FormCadastrar() {
   }, [])
 
   return (
-    <div className="space-y-4">
+    <form className="w-full space-y-4" onSubmit={handleSubmit}>
+      {/* Name */}
       <div className="space-y-2">
-        <h2 className="text-foreground text-xl font-bold md:text-2xl">
-          Crie seu santuário de foco
-        </h2>
-        <p className="text-md text-text-tertiary">
-          Inicie sua jornada neurocognitiva gratuita. Leva apenas 30 segundos.
-        </p>
+        <Label className="tracking-[0.24px]" htmlFor="name">
+          Nome
+        </Label>
+        <div className="relative flex items-center">
+          <IdCard className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
+          <Input
+            className="pr-4 pl-9"
+            id="name"
+            placeholder="Seu nome"
+            type="text"
+            {...form.register('name')}
+          />
+        </div>
+
+        {form.formState.errors.name ? (
+          <p className="text-sm text-red-500">
+            {form.formState.errors.name.message}
+          </p>
+        ) : null}
       </div>
 
-      <form className="space-y-4" onSubmit={handleSubmit}>
-        {/* Name */}
-        <div className="space-y-2">
-          <Label className="tracking-[0.24px]" htmlFor="name">
-            Nome
-          </Label>
-          <div className="relative flex items-center">
-            <IdCard className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
-            <Input
-              className="pr-4 pl-9"
-              id="name"
-              placeholder="Seu nome"
-              type="text"
-              {...form.register('name')}
-            />
-          </div>
-
-          {form.formState.errors.name ? (
-            <p className="text-sm text-red-500">
-              {form.formState.errors.name.message}
-            </p>
-          ) : null}
+      {/* Área de Atuação */}
+      <div className="space-y-2">
+        <Label className="tracking-[0.24px]" htmlFor="professionArea">
+          Área de Atuação
+        </Label>
+        <div className="relative flex items-center">
+          <Input
+            className="pr-4"
+            id="professionArea"
+            placeholder="Ex: Desenvolvimento, Design..."
+            type="text"
+            {...form.register('professionArea')}
+          />
         </div>
 
-        {/* Área de Atuação */}
-        <div className="space-y-2">
-          <Label className="tracking-[0.24px]" htmlFor="professionArea">
-            Área de Atuação
-          </Label>
-          <div className="relative flex items-center">
-            <Input
-              className="pr-4"
-              id="professionArea"
-              placeholder="Ex: Desenvolvimento, Design..."
-              type="text"
-              {...form.register('professionArea')}
-            />
-          </div>
+        {form.formState.errors.professionArea ? (
+          <p className="text-sm text-red-500">
+            {form.formState.errors.professionArea.message}
+          </p>
+        ) : null}
+      </div>
 
-          {form.formState.errors.professionArea ? (
-            <p className="text-sm text-red-500">
-              {form.formState.errors.professionArea.message}
-            </p>
-          ) : null}
+      {/* Idioma nativo */}
+      <div className="space-y-2">
+        <Label className="tracking-[0.24px]" htmlFor="nativeLanguage">
+          Idioma nativo
+        </Label>
+        <div className="relative flex items-center">
+          <Input
+            className="pr-4"
+            id="nativeLanguage"
+            placeholder="Português, Inglês..."
+            type="text"
+            {...form.register('nativeLanguage')}
+          />
         </div>
 
-        {/* Idioma nativo */}
-        <div className="space-y-2">
-          <Label className="tracking-[0.24px]" htmlFor="nativeLanguage">
-            Idioma nativo
-          </Label>
-          <div className="relative flex items-center">
-            <Input
-              className="pr-4"
-              id="nativeLanguage"
-              placeholder="Português, Inglês..."
-              type="text"
-              {...form.register('nativeLanguage')}
-            />
-          </div>
+        {form.formState.errors.nativeLanguage ? (
+          <p className="text-sm text-red-500">
+            {form.formState.errors.nativeLanguage.message}
+          </p>
+        ) : null}
+      </div>
 
-          {form.formState.errors.nativeLanguage ? (
-            <p className="text-sm text-red-500">
-              {form.formState.errors.nativeLanguage.message}
-            </p>
-          ) : null}
+      {/* E-mail */}
+      <div className="space-y-2">
+        <Label className="tracking-[0.24px]" htmlFor="email">
+          E-mail
+        </Label>
+        <div className="relative flex items-center">
+          <AtSign className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
+          <Input
+            className="pr-4 pl-9"
+            id="email"
+            placeholder="voce@exemplo.com"
+            type="email"
+            {...form.register('email')}
+          />
         </div>
 
-        {/* E-mail */}
-        <div className="space-y-2">
-          <Label className="tracking-[0.24px]" htmlFor="email">
-            E-mail
-          </Label>
-          <div className="relative flex items-center">
-            <AtSign className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
-            <Input
-              className="pr-4 pl-9"
-              id="email"
-              placeholder="voce@exemplo.com"
-              type="email"
-              {...form.register('email')}
-            />
-          </div>
+        {form.formState.errors.email ? (
+          <p className="text-sm text-red-500">
+            {form.formState.errors.email.message}
+          </p>
+        ) : null}
+      </div>
 
-          {form.formState.errors.email ? (
-            <p className="text-sm text-red-500">
-              {form.formState.errors.email.message}
-            </p>
-          ) : null}
-        </div>
-
+      <div className="grid grid-cols-2 gap-4">
         {/* Senha */}
         <div className="space-y-2">
           <Label className="tracking-[0.24px]" htmlFor="password">
@@ -141,7 +134,6 @@ export default function FormCadastrar() {
             <Input
               className="pr-4 pl-9"
               id="password"
-              placeholder="••••••••••••"
               type={showPassword ? 'text' : 'password'}
               {...form.register('password')}
             />
@@ -175,7 +167,6 @@ export default function FormCadastrar() {
             <Input
               className="pr-4 pl-9"
               id="confirmPassword"
-              placeholder="••••••••••••"
               type={showConfirmPassword ? 'text' : 'password'}
               {...form.register('confirmPassword')}
             />
@@ -198,36 +189,36 @@ export default function FormCadastrar() {
             </p>
           ) : null}
         </div>
+      </div>
 
-        <button
-          aria-busy={form.formState.isSubmitting}
-          className="group text-md relative flex h-9 w-full items-center justify-center space-x-2 overflow-hidden rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 py-3 font-semibold text-white shadow-lg shadow-[#6E44FF]/45 transition-all duration-300 active:scale-95 disabled:opacity-50"
-          disabled={form.formState.isSubmitting}
-          type="submit"
-        >
-          {/* Camada de hover sólida que aparece suavemente */}
-          <span className="pointer-events-none absolute inset-0 bg-[#6E44FF] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <Button
+        aria-busy={form.formState.isSubmitting}
+        className="h-10 w-full"
+        disabled={form.formState.isSubmitting}
+        type="submit"
+      >
+        {/* Conteúdo do Botão (fica acima do overlay por causa do relative) */}
+        <span className="relative z-10 flex items-center space-x-2 tracking-[0.14px]">
+          {form.formState.isSubmitting ? (
+            <>
+              <p>Cadastrando...</p>
+              <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
+            </>
+          ) : (
+            <>
+              <span>Cadastrar no UAIFlow</span>
+              <ArrowRight className="h-4 w-4" />
+            </>
+          )}
+        </span>
+      </Button>
 
-          {/* Conteúdo do Botão (fica acima do overlay por causa do relative) */}
-          <span className="relative z-10 flex items-center space-x-2 tracking-[0.14px]">
-            {form.formState.isSubmitting ? (
-              <>
-                <p>Cadastrando...</p>
-                <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
-              </>
-            ) : (
-              <>
-                <span>Cadastrar no UAIFlow</span>
-                <ArrowRight className="h-4 w-4" />
-              </>
-            )}
-          </span>
-        </button>
-
-        <p className="text-text-tertiary text-center text-[11px] tracking-[0.44px]">
-          Retome sua sequência para manter o estímulo sináptico ativo
-        </p>
-      </form>
-    </div>
+      <p className="text-center text-[11px] tracking-[0.44px] text-neutral-500">
+        Já tem conta?{' '}
+        <Link className="font-semibold hover:underline" href="/">
+          Entrar
+        </Link>
+      </p>
+    </form>
   )
 }
