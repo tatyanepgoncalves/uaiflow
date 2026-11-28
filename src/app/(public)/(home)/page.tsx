@@ -1,12 +1,22 @@
-import SectionLeft from '@/components/public/home/left/section-left'
-import SectionRight from '@/components/public/home/section-right'
+import Image from 'next/image'
+import Logo from '@/assets/logo.png'
+import FormEntrar from '@/components/public/home/left/auth/form-entrar'
 
 export default function Home() {
   return (
-    <section className="flex w-full items-center justify-center p-4 min-[1601px]:h-screen min-[1601px]:max-h-213 sm:px-6 md:px-8">
-      <div className="flex w-full flex-col items-center justify-center gap-10 max-[1600px]:max-w-350 md:justify-between lg:flex-row">
-        <SectionLeft />
-        <SectionRight />
+    <section className="flex min-h-screen w-full items-center justify-center">
+      <div className="flex w-full max-w-md flex-col items-center justify-center gap-6 text-center">
+        <Image alt="Logo" src={Logo} />
+        <div>
+          <h1 className="text-2xl font-bold tracking-[-0.24px] text-neutral-700">
+            Bem-vindo de volta!
+          </h1>
+          <p className="text-neutral-600">
+            Continue sua jornada com chunks diários
+          </p>
+        </div>
+
+        <FormEntrar />
       </div>
     </section>
   )

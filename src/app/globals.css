@@ -32,8 +32,8 @@
   --color-background-header: var(--background-header);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-heading: var(--font-heading);
+  --font-mono: var(--font-sans);
+  --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -118,25 +118,104 @@
   --color-heading-primary: var(--heading-primary);
   --color-description-primary: var(--description-primary);
   --color-description-secondary: var(--description-secondary);
+
+  --color-primary-1000: var(--primary-1000);
+  --color-primary-950: var(--primary-950);
+  --color-primary-900: var(--primary-900);
+
+  --color-text: var(--text);
+
+  /* PRIMARY */
+  --color-primary-100: var(--primary-100);
+  --color-primary-200: var(--primary-200);
+  --color-primary-300: var(--primary-300);
+  --color-primary-400: var(--primary-400);
+  --color-primary-500: var(--primary-500);
+  --color-primary-600: var(--primary-600);
+  --color-primary-700: var(--primary-700);
+  --color-primary-800: var(--primary-800);
+  /* SECONDARY */
+  --color-secondary-100: var(--secondary-100);
+  --color-secondary-200: var(--secondary-200);
+  --color-secondary-300: var(--secondary-300);
+  --color-secondary-400: var(--secondary-400);
+  --color-secondary-500: var(--secondary-500);
+  --color-secondary-600: var(--secondary-600);
+  --color-secondary-700: var(--secondary-700);
+  /* TERTIARY */
+  --color-tertiary-100: var(--tertiary-100);
+  --color-tertiary-200: var(--tertiary-200);
+  --color-tertiary-300: var(--tertiary-300);
+  --color-tertiary-400: var(--tertiary-400);
+  --color-tertiary-500: var(--tertiary-500);
+  --color-tertiary-600: var(--tertiary-600);
+  --color-tertiary-700: var(--tertiary-700);
+  /* NEUTRAL */
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-700: var(--neutral-700);
 }
 
 :root {
+  --primary-100: #f3eeff;
+  --primary-200: #e4dfff;
+  --primary-300: #c6c0ff;
+  --primary-400: #3d348b;
+  --primary-500: #5b53aa;
+  --primary-600: #433a91;
+  --primary-700: #2c2179;
+  --primary-800: #150066;
+
+  --secondary-100: #f2efff;
+  --secondary-200: #e1dfff;
+  --secondary-300: #c1c1ff;
+  --secondary-400: #7678ed;
+  --secondary-500: #4e50c3;
+  --secondary-600: #3635aa;
+  --secondary-700: #1c1794;
+
+  --tertiary-100: #ffefd5;
+  --tertiary-200: #ffdea1;
+  --tertiary-300: #fcbc0c;
+  --tertiary-400: #f7b801;
+  --tertiary-500: #daa200;
+  --tertiary-600: #b98900;
+  --tertiary-700: #997000;
+
+  --neutral-100: #f1f0f8;
+  --neutral-200: #e2e2e9;
+  --neutral-300: #c6c6cd;
+  --neutral-400: #f8f7ff;
+  --neutral-500: #5d5e65;
+  --neutral-600: #45464d;
+  --neutral-700: #2f3036;
+
   --heading-primary: #1c192a;
   --description-primary: #484456;
   --description-secondary: #8c3354;
 
+  --primary-900: #3d348b;
+  --primary-950: #342c79;
+  --primary-1000: #2e266d;
+
+  ---text: #d8d7f8;
+
   /* Superfícies e texto */
-  --background: #faf9fd;
+  --background: #f1f0f8;
   --background-header: #fff;
-  --foreground: #1c192a;
-  --text-foreground: #1c192a;
+  --foreground: #2f3036;
+  --text-foreground: #2f3036;
   --text-tertiary: #6b6684;
   --tab-active: #fff;
 
   --card: #ffffff;
-  --card-foreground: #1c192a;
+  --card-foreground: #2f3036;
   --popover: #ffffff;
-  --popover-foreground: #1c192a;
+  --popover-foreground: #2f3036;
   --text-badge: #260059;
   --description: #484456;
   /* Primária da marca — violeta elétrico */
@@ -151,7 +230,7 @@
   --muted: #f1ebff;
   --muted-foreground: #6b6684;
   --accent: #f7f1ff;
-  --accent-foreground: #1c192a;
+  --accent-foreground: #2f3036;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: #eae6f8;
@@ -188,18 +267,13 @@
   --gradient-brand-hover: linear-gradient(135deg, #551ee7 0%, #6e44ff 100%);
   /* Sidebar */
   --sidebar: #faf9fd;
-  --sidebar-foreground: #1c192a;
+  --sidebar-foreground: #2f3036;
   --sidebar-primary: #6e44ff;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #f7f1ff;
-  --sidebar-accent-foreground: #1c192a;
+  --sidebar-accent-foreground: #2f3036;
   --sidebar-border: #eae6f8;
   --sidebar-ring: #6e44ff;
-  /* Tipografia e raio padrão */
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    "Courier New", monospace;
-  --radius: 0.5rem;
 
   /* FOOTER PRIVATE */
   --footer: #fff;
@@ -209,13 +283,46 @@
 }
 
 .dark {
+  --primary-100: #f3eeff;
+  --primary-200: #e4dfff;
+  --primary-300: #c6c0ff;
+  --primary-400: #3d348b;
+  --primary-500: #5b53aa;
+  --primary-600: #433a91;
+  --primary-700: #2c2179;
+  --primary-800: #150066;
+
+  --secondary-100: #f2efff;
+  --secondary-200: #e1dfff;
+  --secondary-300: #c1c1ff;
+  --secondary-400: #7678ed;
+  --secondary-500: #4e50c3;
+  --secondary-600: #3635aa;
+  --secondary-700: #1c1794;
+
+  --tertiary-100: #ffefd5;
+  --tertiary-200: #ffdea1;
+  --tertiary-300: #fcbc0c;
+  --tertiary-400: #f7b801;
+  --tertiary-500: #daa200;
+  --tertiary-600: #b98900;
+  --tertiary-700: #997000;
+
+  --neutral-100: #f1f0f8;
+  --neutral-200: #e2e2e9;
+  --neutral-300: #c6c6cd;
+  --neutral-400: #f8f7ff;
+  --neutral-500: #5d5e65;
+  --neutral-600: #45464d;
+  --neutral-700: #2f3036;
+
   --heading-primary: #fff;
   --description-primary: #9e96bd;
   --description-secondary: #e6dff7;
 
   --shadow-avatar: inset 0px 2px 4px rgba(0, 0, 0, 0.05);
   /* Superfícies e texto — violeta profundo */
-  --background: #16121f;
+  --background: #1a1b21;
   --background-header: #090713;
   --foreground: #f4eeff;
   --text-foreground: #f3edfe;

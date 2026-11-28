@@ -30,7 +30,8 @@ const buttonVariants = cva(
         back: 'h-10 rounded-2xl border border-zinc-700 bg-zinc-800 px-6 text-xs font-bold text-zinc-200 hover:bg-zinc-700',
         chunkSecondary:
           'rounded-full border border-[#ece5fd] bg-white px-4 text-[#6b6684] dark:border-[#B892FF]/15 dark:bg-[#181130] dark:text-white',
-        default: 'bg-primary text-primary-foreground hover:bg-primary-hover',
+        default:
+          'bg-secondary-500 text-primary-foreground hover:bg-secondary-600',
         destructive:
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 dark:hover:bg-destructive/30',
         dropdownAvatar: 'rounded-full py-2 pr-3 pl-2',
