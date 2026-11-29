@@ -31,21 +31,17 @@ export default function UserAvatar() {
       <DropdownMenuTrigger
         render={
           <Button
-            className="h-10 px-3 py-2"
+            className="size-10 rounded-full bg-transparent px-3 py-2"
             type="button"
-            variant="dropdownAvatar"
           />
         }
       >
-        <span className="hidden max-w-25 truncate text-xs font-semibold text-zinc-800 sm:inline dark:text-zinc-200">
-          {user?.name}
-        </span>
         <Avatar>
           <AvatarImage
             alt={`Imagem de ${user?.name}`}
             src={user?.avatarUrl ?? ''}
           />
-          <AvatarFallback className="items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] text-xs font-bold text-white uppercase dark:flex">
+          <AvatarFallback className="items-center justify-center bg-linear-to-tr from-[#433A91] to-[#3635AA] text-xs font-bold text-white uppercase">
             {initials}
           </AvatarFallback>
         </Avatar>
@@ -55,35 +51,17 @@ export default function UserAvatar() {
         className="flex w-full flex-col justify-between gap-4 rounded-md border-[#A855F7]/20 p-5 sm:w-125"
         side="bottom"
       >
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm font-bold text-black dark:text-white">
-              {user?.name}
-            </p>
-            <p className="text-[11px] text-zinc-800 dark:text-zinc-400">
-              {user?.email}
-            </p>
-          </div>
-
-          <div className="mt-1 flex items-center gap-1.5 text-[10px] text-emerald-800 dark:text-emerald-400">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-800 dark:bg-emerald-400" />
-            <span>Banco de chunks individual</span>
-          </div>
-        </div>
-
-        <DropdownMenuSeparator />
-
         <nav className="flex flex-col gap-2">
           {dropdownMenuLink.map((link) => {
             const Icon = link.icon
 
             return (
               <Link
-                className="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-200"
+                className="flex items-center gap-2 text-sm text-neutral-700 dark:text-neutral-200"
                 href={link.href}
                 key={link.href}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="size-4 shrink-0" />
                 <p>{link.name}</p>
               </Link>
             )
@@ -93,8 +71,6 @@ export default function UserAvatar() {
         <DropdownMenuSeparator />
 
         <ThemeToggle />
-
-        <DropdownMenuSeparator />
 
         <LogoutButton />
       </DropdownMenuContent>

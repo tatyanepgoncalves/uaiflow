@@ -34,7 +34,6 @@ const buttonVariants = cva(
           'bg-secondary-500 text-primary-foreground hover:bg-secondary-600',
         destructive:
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 dark:hover:bg-destructive/30',
-        dropdownAvatar: 'rounded-full py-2 pr-3 pl-2',
         ghost:
           'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
         hero: 'bg-gradient-brand text-primary-foreground shadow-primary/25 hover:bg-gradient-brand-hover flex items-center justify-center gap-2 rounded-xl px-8 py-4 text-sm font-black shadow-xl transition sm:w-auto sm:text-base',
