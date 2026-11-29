@@ -196,6 +196,7 @@ export default function FormCadastrar() {
         className="h-10 w-full"
         disabled={form.formState.isSubmitting}
         type="submit"
+        variant="auth"
       >
         {/* Conteúdo do Botão (fica acima do overlay por causa do relative) */}
         <span className="relative z-10 flex items-center space-x-2 tracking-[0.14px]">

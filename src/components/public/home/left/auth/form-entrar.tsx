@@ -23,7 +23,7 @@ export default function FormEntrar() {
         <Label className="tracking-[0.24px]" htmlFor="email">
           E-mail
         </Label>
-        <div className="bg-primary-100 border-primary-200 relative flex items-center rounded-md border">
+        <div className="relative flex items-center rounded-md">
           <AtSign className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
           <Input
             className="pr-4 pl-9"
@@ -43,11 +43,20 @@ export default function FormEntrar() {
 
       {/* Senha */}
       <div className="space-y-2">
-        <Label className="tracking-[0.24px]" htmlFor="password">
-          Senha
-        </Label>
+        <div className="flex items-center justify-between">
+          <Label className="tracking-[0.24px]" htmlFor="password">
+            Senha
+          </Label>
+
+          <Link
+            className="text-right text-xs text-neutral-600 hover:underline dark:text-neutral-400"
+            href="/esqueci-senha"
+          >
+            Esqueceu sua senha?
+          </Link>
+        </div>
         <div className="flex flex-col gap-1">
-          <div className="bg-primary-100 border-primary-200 relative flex items-center rounded-md border">
+          <div className="relative flex items-center rounded-md">
             <Lock className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
               className="pr-4 pl-9"
@@ -69,13 +78,6 @@ export default function FormEntrar() {
               )}
             </button>
           </div>
-
-          <Link
-            className="text-right text-xs text-zinc-600 hover:underline dark:text-zinc-400"
-            href="/esqueci-senha"
-          >
-            Esqueceu sua senha?
-          </Link>
         </div>
         {form.formState.errors.password ? (
           <p className="text-sm text-red-500">
@@ -89,6 +91,7 @@ export default function FormEntrar() {
         className="h-10 w-full min-w-0"
         disabled={form.formState.isSubmitting}
         type="submit"
+        variant="auth"
       >
         <span className="relative z-10 flex items-center space-x-2 tracking-[0.14px]">
           {form.formState.isSubmitting ? (
@@ -105,7 +108,7 @@ export default function FormEntrar() {
         </span>
       </Button>
 
-      <p className="text-center text-[11px] tracking-[0.44px] text-neutral-500">
+      <p className="text-center text-[11px] tracking-[0.44px] text-neutral-400">
         Não tem uma conta?{' '}
         <Link className="font-semibold hover:underline" href="/cadastrar">
           Cadastrar-se
