@@ -53,10 +53,11 @@ function TabsList({
     <TabsPrimitive.List
       className={cn(
         tabsListVariants({ variant }),
-        'border-border/12py-4.5 flex w-full items-center justify-center rounded-lg border dark:border-[#EAE6F8]/5',
+        'border-border/12 flex w-full items-center justify-center gap-2 rounded-xl border py-5',
         perfil
-          ? 'bg-white dark:border-[#EAE6F8]/5 dark:bg-[#140D27]'
-          : 'bg-muted',
+          ? ''
+          : // ? 'bg-white dark:border-[#EAE6F8]/5 dark:bg-[#140D27]'
+            'bg-white dark:border-zinc-700 dark:bg-zinc-900',
         className
       )}
       data-slot="tabs-list"

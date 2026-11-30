@@ -23,7 +23,7 @@ export default function TitleSuperior({ value }: TitleSuperiorProps) {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         {/* Bloco de Título e Badge */}
         <div className="w-full space-y-1.5 lg:max-w-xl">
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E6DEFF] px-2.5 py-1 text-[#551EE7] dark:border dark:border-[#6E44FF]/30 dark:bg-[#6E44FF]/20 dark:text-[#8054ff]">
+          <div className="dark:text-primary-100 dark:bg-primary-600 dark:border-primary-500 bg-primary-200 border-primary-400 text-primary inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1">
             <Ear className="h-3 w-3 shrink-0" />
             <span className="text-[10px] font-bold tracking-[0.55px] sm:text-[11px]">
               ANCORAGEM COGNITIVA • SM-2
@@ -37,16 +37,18 @@ export default function TitleSuperior({ value }: TitleSuperiorProps) {
 
         {/* Lista de Abas/Etapas com Rolagem Suave no Mobile */}
         <div className="w-full pb-1 lg:w-auto lg:pb-0">
-          <TabsList className="flex h-auto w-full min-w-max items-center justify-start gap-1 border bg-white p-1 lg:w-auto lg:justify-center dark:bg-[#15102a]">
+          <TabsList
+          // className="flex h-auto w-full min-w-max items-center justify-start gap-1 border bg-white p-1 lg:w-auto lg:justify-center dark:bg-[#15102a]"
+          >
             {TABS.map((step) => (
               <TabsTrigger
-                className="group flex w-fit items-center gap-2 rounded-lg text-xs font-semibold transition-colors data-active:bg-[#E6DEFF] data-active:text-[#551EE7] sm:text-sm md:px-3 dark:bg-transparent"
+                className="group data-active:text-primary flex w-fit items-center gap-2 rounded-lg text-xs font-semibold transition-colors data-active:bg-[#E6DEFF] sm:text-sm md:px-3 dark:bg-transparent"
                 key={step.value}
                 value={step.value}
               >
                 {/* Círculo com o Número da Etapa */}
-                <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors group-data-active:bg-[#551EE7] dark:bg-[#1f173d] dark:group-data-active:bg-white">
-                  <span className="text-[11px] font-bold text-zinc-400 group-data-active:text-white dark:group-data-active:text-[#551EE7]">
+                <div className="group-data-active:bg-primary flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-colors dark:bg-[#1f173d] dark:group-data-active:bg-white">
+                  <span className="dark:group-data-active:text-primary text-[11px] font-bold text-zinc-400 group-data-active:text-white">
                     {step.id}
                   </span>
                 </div>
