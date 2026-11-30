@@ -54,42 +54,6 @@ export default function FormCadastrar() {
         ) : null}
       </div>
 
-      {/* Área de Atuação */}
-      <div className="group/field space-y-2">
-        <Label htmlFor="professionArea">Área de Atuação</Label>
-        <Input
-          className="pr-4"
-          id="professionArea"
-          placeholder="Ex: Desenvolvimento, Design..."
-          type="text"
-          {...form.register('professionArea')}
-        />
-
-        {form.formState.errors.professionArea ? (
-          <p className="text-sm text-red-500">
-            {form.formState.errors.professionArea.message}
-          </p>
-        ) : null}
-      </div>
-
-      {/* Idioma nativo */}
-      <div className="group/field space-y-2">
-        <Label htmlFor="nativeLanguage">Idioma nativo</Label>
-        <Input
-          className="pr-4"
-          id="nativeLanguage"
-          placeholder="Português, Inglês..."
-          type="text"
-          {...form.register('nativeLanguage')}
-        />
-
-        {form.formState.errors.nativeLanguage ? (
-          <p className="text-sm text-red-500">
-            {form.formState.errors.nativeLanguage.message}
-          </p>
-        ) : null}
-      </div>
-
       {/* E-mail */}
       <div className="group/field space-y-2">
         <Label htmlFor="email">E-mail</Label>
@@ -109,6 +73,44 @@ export default function FormCadastrar() {
             {form.formState.errors.email.message}
           </p>
         ) : null}
+      </div>
+
+      <div className="grid grid-cols-2 gap-4">
+        {/* Área de Atuação */}
+        <div className="group/field space-y-2">
+          <Label htmlFor="professionArea">Área de Atuação</Label>
+          <Input
+            className="pr-4"
+            id="professionArea"
+            placeholder="Ex: Desenvolvimento, Design..."
+            type="text"
+            {...form.register('professionArea')}
+          />
+
+          {form.formState.errors.professionArea ? (
+            <p className="text-sm text-red-500">
+              {form.formState.errors.professionArea.message}
+            </p>
+          ) : null}
+        </div>
+
+        {/* Idioma nativo */}
+        <div className="group/field space-y-2">
+          <Label htmlFor="nativeLanguage">Idioma nativo</Label>
+          <Input
+            className="pr-4"
+            id="nativeLanguage"
+            placeholder="Português, Inglês..."
+            type="text"
+            {...form.register('nativeLanguage')}
+          />
+
+          {form.formState.errors.nativeLanguage ? (
+            <p className="text-sm text-red-500">
+              {form.formState.errors.nativeLanguage.message}
+            </p>
+          ) : null}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

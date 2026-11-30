@@ -21,7 +21,7 @@ export default function AuthShell({
         <div className="bg-tertiary-500/10 dark:bg-tertiary-600/15 absolute -right-24 -bottom-24 size-64 rounded-full blur-[110px] md:size-96" />
       </div>
 
-      <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-6">
+      <div className="relative z-10 flex w-full max-w-125 flex-col items-center gap-6">
         <div className="motion-safe:animate-fade-up relative">
           <div
             aria-hidden
