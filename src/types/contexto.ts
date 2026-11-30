@@ -1,6 +1,6 @@
 export const TABS = [
   { id: 1, label: 'Idioma & Nível', value: 'idioma-nivel' },
-  { id: 2, label: 'Cenário', value: 'cenário' },
+  { id: 2, label: 'Cenário', value: 'cenario' },
   { id: 3, label: 'CEFR', value: 'cefr' },
   { id: 4, label: 'Ritmo', value: 'ritmo' },
 ] as const
