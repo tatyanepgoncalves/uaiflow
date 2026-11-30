@@ -29,13 +29,7 @@ export default function DropdownUser() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={
-          <Button
-            className="h-11 w-fit"
-            type="button"
-            variant="dropdownAvatar"
-          />
-        }
+        render={<Button className="h-11 w-fit" type="button" variant="ghost" />}
       >
         <Avatar>
           <AvatarImage
@@ -43,11 +37,11 @@ export default function DropdownUser() {
             src={user?.avatarUrl ?? ''}
           />
 
-          <AvatarFallback className="flex items-center justify-center bg-[#551EE7] text-xs font-bold text-white uppercase dark:hidden">
+          {/* <AvatarFallback className="flex items-center justify-center bg-[#551EE7] text-xs font-bold text-white uppercase dark:hidden">
             {initials}
-          </AvatarFallback>
+          </AvatarFallback> */}
 
-          <AvatarFallback className="hidden items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] text-xs font-bold text-white uppercase dark:flex">
+          <AvatarFallback className="bg-primary border-secondary-400 items-center justify-center border text-xs font-bold text-white uppercase">
             {initials}
           </AvatarFallback>
         </Avatar>
@@ -56,7 +50,7 @@ export default function DropdownUser() {
           {user?.name}
         </p>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-full space-y-4 rounded-md border-[#A855F7]/20 p-5 sm:w-[288px]">
+      <DropdownMenuContent className="w-full space-y-2 rounded-md border-[#A855F7]/20 p-5 sm:w-[288px]">
         <div className="flex items-center gap-2">
           <Avatar>
             <AvatarImage
@@ -81,7 +75,7 @@ export default function DropdownUser() {
           </div>
         </div>
 
-        <Separator className="bg-[#EAE6F8]" />
+        <Separator />
 
         {dropdownMenuLink.map((link) => {
           const Icon = link.icon
@@ -92,16 +86,18 @@ export default function DropdownUser() {
               href={link.href}
               key={link.name}
             >
-              <Icon className="h-4 w-4 shrink-0 text-[#7A52FF] dark:text-[#B892FF]" />
-              <p className="text-[#484456] dark:text-[#d0c8e4]">{link.name}</p>
+              <Icon className="text-primary dark:text-primary-500 size-4 shrink-0" />
+              <p className="text-zinc-900 dark:text-zinc-300">{link.name}</p>
             </Link>
           )
         })}
 
-        <Separator className="bg-[#EAE6F8]" />
+        <Separator />
+
         <ThemeToggle />
 
-        <Separator className="bg-[#EAE6F8]" />
+        <Separator />
+
         <LogoutButton />
       </DropdownMenuContent>
     </DropdownMenu>
