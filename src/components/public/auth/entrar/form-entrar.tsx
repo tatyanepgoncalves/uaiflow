@@ -19,10 +19,8 @@ export default function FormEntrar() {
   return (
     <form className="w-full space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
       {/* E-mail */}
-      <div className="space-y-2">
-        <Label className="tracking-[0.24px]" htmlFor="email">
-          E-mail
-        </Label>
+      <div className="group/field space-y-2">
+        <Label htmlFor="email">E-mail</Label>
         <div className="relative flex items-center rounded-md">
           <AtSign className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
           <Input
@@ -42,11 +40,9 @@ export default function FormEntrar() {
       </div>
 
       {/* Senha */}
-      <div className="space-y-2">
+      <div className="group/field space-y-2">
         <div className="flex items-center justify-between">
-          <Label className="tracking-[0.24px]" htmlFor="password">
-            Senha
-          </Label>
+          <Label htmlFor="password">Senha</Label>
 
           <Link
             className="text-right text-xs text-neutral-600 hover:underline dark:text-neutral-400"
@@ -88,7 +84,7 @@ export default function FormEntrar() {
 
       <Button
         aria-busy={form.formState.isSubmitting}
-        className="h-10 w-full min-w-0"
+        className="group h-10 w-full min-w-0"
         disabled={form.formState.isSubmitting}
         type="submit"
         variant="auth"
@@ -102,7 +98,7 @@ export default function FormEntrar() {
           ) : (
             <>
               <span>Entrar no UAIFlow</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </>
           )}
         </span>

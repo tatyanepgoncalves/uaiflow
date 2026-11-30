@@ -1,44 +1,13 @@
-import Image from 'next/image'
-import Logo from '@/assets/logo.png'
-import FormEntrar from '@/components/public/home/left/auth/form-entrar'
+import AuthShell from '@/components/public/auth/auth-sheel'
+import FormEntrar from '@/components/public/auth/entrar/form-entrar'
 
 export default function Home() {
   return (
-    <section className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden p-4">
-      {/* Luz ambiente */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="bg-primary-500/25 dark:bg-primary-600/25 absolute -top-32 left-1/2 size-80 -translate-x-1/2 rounded-full blur-[120px] md:size-112" />
-        <div className="bg-tertiary-500/10 dark:bg-tertiary-600/15 absolute -right-24 -bottom-24 size-64 rounded-full blur-[110px] md:size-96" />
-      </div>
-
-      <div className="relative z-10 flex w-full max-w-md flex-col items-center gap-6">
-        {/* Logo com brilho atrás */}
-        <div className="motion-safe:animate-fade-up relative">
-          <div
-            aria-hidden
-            className="bg-secondary-600/40 absolute inset-2 rounded-2xl blur-2xl"
-          />
-          <Image alt="UAIFlow" className="relative" priority src={Logo} />
-        </div>
-
-        <div className="motion-safe:animate-fade-up text-center [--delay:80ms]">
-          <h1 className="text-2xl font-bold tracking-[-0.24px] text-neutral-700 dark:text-neutral-100">
-            Bem-vindo de volta!
-          </h1>
-          <p className="text-neutral-600 dark:text-neutral-300">
-            Continue sua jornada com chunks diários
-          </p>
-        </div>
-
-        {/* Card de vidro */}
-        <div className="shadow-primary-900/5 motion-safe:animate-fade-up relative w-full rounded-xl border border-black/5 bg-white/70 p-5 shadow-xl backdrop-blur-xl [--delay:160ms] sm:p-6 dark:border-white/10 dark:bg-white/4 dark:shadow-black/30">
-          <div
-            aria-hidden
-            className="via-primary-400/50 absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent to-transparent dark:via-white/30"
-          />
-          <FormEntrar />
-        </div>
-      </div>
-    </section>
+    <AuthShell
+      description="Continue sua jornada com chunks diários"
+      title="Bem-vindo de volta!"
+    >
+      <FormEntrar />
+    </AuthShell>
   )
 }

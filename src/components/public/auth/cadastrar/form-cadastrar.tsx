@@ -34,10 +34,8 @@ export default function FormCadastrar() {
   return (
     <form className="w-full space-y-4" onSubmit={handleSubmit}>
       {/* Name */}
-      <div className="space-y-2">
-        <Label className="tracking-[0.24px]" htmlFor="name">
-          Nome
-        </Label>
+      <div className="group/field space-y-2">
+        <Label htmlFor="name">Nome</Label>
         <div className="relative flex items-center">
           <IdCard className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
           <Input
@@ -57,19 +55,15 @@ export default function FormCadastrar() {
       </div>
 
       {/* Área de Atuação */}
-      <div className="space-y-2">
-        <Label className="tracking-[0.24px]" htmlFor="professionArea">
-          Área de Atuação
-        </Label>
-        <div className="relative flex items-center">
-          <Input
-            className="pr-4"
-            id="professionArea"
-            placeholder="Ex: Desenvolvimento, Design..."
-            type="text"
-            {...form.register('professionArea')}
-          />
-        </div>
+      <div className="group/field space-y-2">
+        <Label htmlFor="professionArea">Área de Atuação</Label>
+        <Input
+          className="pr-4"
+          id="professionArea"
+          placeholder="Ex: Desenvolvimento, Design..."
+          type="text"
+          {...form.register('professionArea')}
+        />
 
         {form.formState.errors.professionArea ? (
           <p className="text-sm text-red-500">
@@ -79,19 +73,15 @@ export default function FormCadastrar() {
       </div>
 
       {/* Idioma nativo */}
-      <div className="space-y-2">
-        <Label className="tracking-[0.24px]" htmlFor="nativeLanguage">
-          Idioma nativo
-        </Label>
-        <div className="relative flex items-center">
-          <Input
-            className="pr-4"
-            id="nativeLanguage"
-            placeholder="Português, Inglês..."
-            type="text"
-            {...form.register('nativeLanguage')}
-          />
-        </div>
+      <div className="group/field space-y-2">
+        <Label htmlFor="nativeLanguage">Idioma nativo</Label>
+        <Input
+          className="pr-4"
+          id="nativeLanguage"
+          placeholder="Português, Inglês..."
+          type="text"
+          {...form.register('nativeLanguage')}
+        />
 
         {form.formState.errors.nativeLanguage ? (
           <p className="text-sm text-red-500">
@@ -101,10 +91,8 @@ export default function FormCadastrar() {
       </div>
 
       {/* E-mail */}
-      <div className="space-y-2">
-        <Label className="tracking-[0.24px]" htmlFor="email">
-          E-mail
-        </Label>
+      <div className="group/field space-y-2">
+        <Label htmlFor="email">E-mail</Label>
         <div className="relative flex items-center">
           <AtSign className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
           <Input
@@ -123,22 +111,21 @@ export default function FormCadastrar() {
         ) : null}
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {/* Senha */}
-        <div className="space-y-2">
-          <Label className="tracking-[0.24px]" htmlFor="password">
-            Senha
-          </Label>
+        <div className="group/field space-y-2">
+          <Label htmlFor="password">Senha</Label>
           <div className="relative flex items-center">
             <Lock className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
-              className="pr-4 pl-9"
+              className="pr-10 pl-9"
               id="password"
               type={showPassword ? 'text' : 'password'}
               {...form.register('password')}
             />
 
             <button
+              aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
               className="absolute right-3.5"
               onClick={handleTogglePassword}
               type="button"
@@ -158,20 +145,21 @@ export default function FormCadastrar() {
         </div>
 
         {/* Confirmar Senha */}
-        <div className="space-y-2">
-          <Label className="tracking-[0.24px]" htmlFor="confirmPassword">
-            Confirmar Senha
-          </Label>
+        <div className="group/field space-y-2">
+          <Label htmlFor="confirmPassword">Confirmar Senha</Label>
           <div className="relative flex items-center">
             <Lock className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
-              className="pr-4 pl-9"
+              className="pr-10 pl-9"
               id="confirmPassword"
               type={showConfirmPassword ? 'text' : 'password'}
               {...form.register('confirmPassword')}
             />
 
             <button
+              aria-label={
+                showConfirmPassword ? 'Ocultar senha' : 'Mostrar senha'
+              }
               className="absolute right-3.5"
               onClick={handleToggleConfirmPassword}
               type="button"
@@ -193,22 +181,21 @@ export default function FormCadastrar() {
 
       <Button
         aria-busy={form.formState.isSubmitting}
-        className="h-10 w-full"
+        className="group h-10 w-full"
         disabled={form.formState.isSubmitting}
         type="submit"
         variant="auth"
       >
-        {/* Conteúdo do Botão (fica acima do overlay por causa do relative) */}
         <span className="relative z-10 flex items-center space-x-2 tracking-[0.14px]">
           {form.formState.isSubmitting ? (
             <>
-              <p>Cadastrando...</p>
+              <span>Cadastrando...</span>
               <Loader2 className="h-4 w-4 shrink-0 animate-spin" />
             </>
           ) : (
             <>
               <span>Cadastrar no UAIFlow</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </>
           )}
         </span>
@@ -216,7 +203,10 @@ export default function FormCadastrar() {
 
       <p className="text-center text-[11px] tracking-[0.44px] text-neutral-500">
         Já tem conta?{' '}
-        <Link className="font-semibold hover:underline" href="/">
+        <Link
+          className="font-semibold underline-offset-4 hover:underline"
+          href="/"
+        >
           Entrar
         </Link>
       </p>

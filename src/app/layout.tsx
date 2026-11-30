@@ -1,16 +1,14 @@
 import type { Metadata } from 'next'
-import { Fraunces, Inter } from 'next/font/google'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import { Toaster } from '@/components/ui/toast'
 import { cn } from '@/lib/utils'
 import Providers from '@/providers/providers'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
-
-const fraunces = Fraunces({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-heading',
-  weight: ['200', '300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-sans',
+  weight: ['200', '300', '400', '500', '600', '700', '800'],
 })
 
 export const metadata: Metadata = {
@@ -22,11 +20,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={cn(
-          'bg-background text-foreground selection:bg-primary selection:text-primary-foreground min-h-screen font-sans',
-          inter.variable,
-          fraunces.variable
-        )}
+        className={cn('bg-background font-sans', plusJakartaSans.variable)}
         suppressHydrationWarning
       >
         <Toaster />
