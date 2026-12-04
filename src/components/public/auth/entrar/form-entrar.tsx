@@ -22,9 +22,9 @@ export default function FormEntrar() {
       <div className="group/field space-y-2">
         <Label htmlFor="email">E-mail</Label>
         <div className="relative flex items-center rounded-md">
-          <AtSign className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
+          <AtSign className="text-text-tertiary pointer-events-none absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
           <Input
-            className="pr-4 pl-9"
+            className="pr-4 pl-10"
             id="email"
             placeholder="voce@exemplo.com"
             type="email"
@@ -53,9 +53,9 @@ export default function FormEntrar() {
         </div>
         <div className="flex flex-col gap-1">
           <div className="relative flex items-center rounded-md">
-            <Lock className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
+            <Lock className="text-text-tertiary pointer-events-none absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
-              className="pr-4 pl-9"
+              className="pr-10 pl-10"
               id="password"
               placeholder="••••••••••••"
               type={showPassword ? 'text' : 'password'}
@@ -63,14 +63,15 @@ export default function FormEntrar() {
             />
 
             <button
-              className="absolute right-3.5"
+              aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+              className="absolute top-1/2 right-2 z-10 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-neutral-500 hover:text-neutral-700 dark:text-neutral-300 dark:hover:text-neutral-100"
               onClick={handleTogglePassword}
               type="button"
             >
               {showPassword ? (
-                <EyeOff className="text-text-tertiary h-4 w-4" />
+                <EyeOff className="size-4 shrink-0" />
               ) : (
-                <Eye className="text-text-tertiary h-4 w-4" />
+                <Eye className="size-4 shrink-0" />
               )}
             </button>
           </div>

@@ -39,7 +39,7 @@ export default function FormCadastrar() {
         <div className="relative flex items-center">
           <IdCard className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
           <Input
-            className="pr-4 pl-9"
+            className="pr-4 pl-10"
             id="name"
             placeholder="Seu nome"
             type="text"
@@ -60,7 +60,7 @@ export default function FormCadastrar() {
         <div className="relative flex items-center">
           <AtSign className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
           <Input
-            className="pr-4 pl-9"
+            className="pr-4 pl-10"
             id="email"
             placeholder="voce@exemplo.com"
             type="email"
@@ -117,10 +117,10 @@ export default function FormCadastrar() {
         {/* Senha */}
         <div className="group/field space-y-2">
           <Label htmlFor="password">Senha</Label>
-          <div className="relative flex items-center">
+          <div className="relative flex items-center justify-between">
             <Lock className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
-              className="pr-10 pl-9"
+              className="pr-10 pl-10"
               id="password"
               type={showPassword ? 'text' : 'password'}
               {...form.register('password')}
@@ -128,7 +128,7 @@ export default function FormCadastrar() {
 
             <button
               aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-              className="absolute right-3.5"
+              className="absolute top-1/2 right-2 z-10 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-neutral-500 hover:text-neutral-700 dark:text-neutral-300 dark:hover:text-neutral-100"
               onClick={handleTogglePassword}
               type="button"
             >
@@ -152,7 +152,7 @@ export default function FormCadastrar() {
           <div className="relative flex items-center">
             <Lock className="text-text-tertiary absolute top-1/2 left-3 h-4 w-4 shrink-0 -translate-y-1/2" />
             <Input
-              className="pr-10 pl-9"
+              className="pr-10 pl-10"
               id="confirmPassword"
               type={showConfirmPassword ? 'text' : 'password'}
               {...form.register('confirmPassword')}
@@ -162,7 +162,7 @@ export default function FormCadastrar() {
               aria-label={
                 showConfirmPassword ? 'Ocultar senha' : 'Mostrar senha'
               }
-              className="absolute right-3.5"
+              className="absolute top-1/2 right-2 z-10 inline-flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-neutral-500 hover:text-neutral-700 dark:text-neutral-300 dark:hover:text-neutral-100"
               onClick={handleToggleConfirmPassword}
               type="button"
             >

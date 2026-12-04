@@ -14,7 +14,7 @@ export default function AuthShell({
   children,
 }: AuthShellProps) {
   return (
-    <section className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden px-4 py-8">
+    <section className="relative max-w-xl flex min-h-dvh w-full items-center justify-center overflow-hidden px-4 py-8">
       {/* Luz ambiente */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="bg-primary-500/25 dark:bg-primary-600/25 absolute -top-32 left-1/2 size-80 -translate-x-1/2 rounded-full blur-[120px] md:size-112" />
