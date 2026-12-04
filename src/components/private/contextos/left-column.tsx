@@ -7,6 +7,7 @@ import DefinicaoContent from './definicao/definicao-content'
 import type { UserContextFlow } from './hooks/use-user-context'
 import LanguageSection from './idioma/language-section'
 import InteressesContent from './interesses/interesses-content'
+import RitmoSection from './ritmo/ritmo-section'
 
 interface LeftColumnProps {
   flow: UserContextFlow
@@ -47,11 +48,11 @@ export default function LeftColumn({ flow }: LeftColumnProps) {
       <TabsContent value="ritmo">
         <ContextShell
           description="Defina como estes novos chunks influenciam o algoritmo de repetição espaçada SM-2."
-          id={4}
-          step={4}
+          id={5}
+          step={5}
           title="Ritmo Sináptico & Daily Flow"
         >
-          Ritmo
+          <RitmoSection flow={flow} />
         </ContextShell>
       </TabsContent>
     </section>

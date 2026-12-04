@@ -6,7 +6,7 @@ import { toast } from '@/components/ui/toast'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
-import useChunks from '../metas-aprendizagem/use-chunks'
+import useChunks from './use-chunks'
 // Sub-hooks de cada aba
 import useHobbiesInteresses from './use-hobbies-interests'
 import useLanguageAccent from './use-language-accent'

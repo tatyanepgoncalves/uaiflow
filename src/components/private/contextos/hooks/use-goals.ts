@@ -1,4 +1,3 @@
-// use-difficulties-chunks.ts
 import type React from 'react'
 import { useCallback, useState } from 'react'
 import { PRESET_GOALS } from '../data'
