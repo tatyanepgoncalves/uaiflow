@@ -12,6 +12,7 @@ import type { UserContextFlow } from '../use-user-context'
 import CustomAccentForm from './custom-accent-form'
 import CustomLanguageForm from './custom-language-form'
 import DialectList from './dialect-list'
+import Disclosure from './discloure'
 
 interface LanguageSectionProps {
   flow: UserContextFlow
@@ -48,9 +49,12 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
   }
 
   return (
-    <section className="grid gap-4 md:grid-cols-2">
+    <section className="grid gap-10 md:grid-cols-12">
       {/* Idioma */}
-      <div className="border-border dark:shadow-primary-950/40 dark:border-outline-variant/40 space-y-6 rounded-xl border p-6 md:p-8">
+      <div
+        className="space-y-6 md:col-span-7"
+        // className="border-border dark:shadow-primary-950/40 dark:border-outline-variant/40  rounded-xl border p-6 md:p-8"
+      >
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <Label htmlFor="language">Idioma Principal / Idioma Alvo</Label>
@@ -99,11 +103,18 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
           )}
         </div>
 
-        <CustomLanguageForm languageFlow={languageFlow} />
+        <Disclosure title="Adicionar novo idioma personalizado">
+          <CustomLanguageForm languageFlow={languageFlow} />
+        </Disclosure>
       </div>
 
+      {/* <div className="md:col-span-1" /> */}
+
       {/* Sotaques do idioma selecionado */}
-      <div className="border-border dark:shadow-primary-950/40 dark:border-outline-variant/40 space-y-6 rounded-xl border p-6 md:p-8">
+      <div
+        className="space-y-6 md:col-span-5"
+        // className="border-border dark:shadow-primary-950/40 dark:border-outline-variant/40 space-y-6 rounded-xl border p-6 md:p-8"
+      >
         <h3 className="text-heading-primary font-semibold">
           Sotaque / Dialeto
           {selectedLanguage ? (
@@ -138,10 +149,11 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
         )}
 
         {selectedLanguage ? (
-          <CustomAccentForm
-            accentFlow={accentFlow}
-            languageName={selectedLanguage.name}
-          />
+          <Disclosure
+            title={`Adicionar novo sotaque em ${selectedLanguage.name}`}
+          >
+            <CustomAccentForm accentFlow={accentFlow} />
+          </Disclosure>
         ) : null}
 
         {selectedLanguage &&

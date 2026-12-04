@@ -7,12 +7,10 @@ import type { UserContextFlow } from '../use-user-context'
 
 interface CustomAccentFormProps {
   accentFlow: UserContextFlow['accentFlow']
-  languageName: string
 }
 
 export default function CustomAccentForm({
   accentFlow,
-  languageName,
 }: CustomAccentFormProps) {
   const {
     addCustomAccent,
@@ -32,14 +30,7 @@ export default function CustomAccentForm({
     customAccentDescription.trim()
 
   return (
-    <section className="border-border dark:border-outline-variant/40 space-y-3 border-t border-dashed py-4">
-      <div className="flex items-center gap-2">
-        <Plus className="text-primary-700 dark:text-secondary-400 size-4" />
-        <span className="text-heading-primary text-xs font-bold">
-          Adicionar Novo Sotaque em {languageName}
-        </span>
-      </div>
-
+    <section>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
         <div className="space-y-1 sm:col-span-8">
           <Label
@@ -57,7 +48,7 @@ export default function CustomAccentForm({
           />
         </div>
 
-        <div className="space-y-1 sm:col-span-4">
+        <div className="space-y-1 sm:col-span-2">
           <Label
             className="text-description-primary text-[11px]"
             htmlFor="custom-accent-flag"
@@ -72,6 +63,24 @@ export default function CustomAccentForm({
             placeholder="Ex: GB"
             value={customAccentFlag}
           />
+        </div>
+
+        <div className="flex items-end sm:col-span-2">
+          <Button
+            className="h-10 w-full rounded-md text-white"
+            disabled={!canSubmit || isCreatingAccent}
+            onClick={addCustomAccent}
+            type="button"
+          >
+            {isCreatingAccent ? (
+              'Adicionando...'
+            ) : (
+              <>
+                <Plus />
+                <p>sotaque</p>
+              </>
+            )}
+          </Button>
         </div>
       </div>
 
@@ -90,15 +99,6 @@ export default function CustomAccentForm({
           value={customAccentDescription}
         />
       </div>
-
-      <Button
-        className="h-10 w-full rounded-md text-white"
-        disabled={!canSubmit || isCreatingAccent}
-        onClick={addCustomAccent}
-        type="button"
-      >
-        {isCreatingAccent ? 'Adicionando...' : 'Adicionar sotaque'}
-      </Button>
     </section>
   )
 }
