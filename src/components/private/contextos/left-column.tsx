@@ -2,7 +2,8 @@
 
 import { TabsContent } from '@/components/ui/tabs'
 import ContextShell from './context-shell'
-import LanguageContent from './idioma/language-content'
+import DefinicaoContent from './definicao/definicao-content'
+import LanguageSection from './idioma/language-section'
 import type { UserContextFlow } from './use-user-context'
 
 interface LeftColumnProps {
@@ -12,14 +13,15 @@ interface LeftColumnProps {
 export default function LeftColumn({ flow }: LeftColumnProps) {
   return (
     <section>
+      <TabsContent value="contexto">
+        <ContextShell id={1} step={1} title="Contexto">
+          <DefinicaoContent flow={flow} />
+        </ContextShell>
+      </TabsContent>
       {/* IDIOMAS E NIVEL */}
       <TabsContent value="idioma-nivel">
-        <ContextShell
-          id={1}
-          step={1}
-          title={'Idioma Alvo & Diagnóstico de Nível'}
-        >
-          <LanguageContent />
+        <ContextShell id={2} step={2} title={'Idioma & Sotaque Alvo'}>
+          <LanguageSection flow={flow} />
         </ContextShell>
       </TabsContent>
       {/* CENÁRIO */}

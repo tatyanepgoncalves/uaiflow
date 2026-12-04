@@ -7,16 +7,16 @@ import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-u
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
 // Sub-hooks de cada aba
-import useHobbiesInteresses from '../contextos/hobbies-interesses/use-hobbies-interests'
-import useLanguageAccent from '../contextos/idioma-sotaque/use-language-accent'
-import useChunks from '../contextos/metas-aprendizagem/use-chunks'
-import useNivelCefr from '../contextos/nivel-cefr/use-nivel-cefr'
-import useTemaConteudos from '../contextos/temas-conteudos/use-tema-conteudos'
+import useHobbiesInteresses from './hobbies-interesses/use-hobbies-interests'
+import useLanguageAccent from './idioma-sotaque/use-language-accent'
 import useLanguages from './languages/use-languages'
+import useChunks from './metas-aprendizagem/use-chunks'
+import useNivelCefr from './nivel-cefr/use-nivel-cefr'
+import useTemaConteudos from './temas-conteudos/use-tema-conteudos'
 
 export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState('especificacao')
+  const [activeTab, setActiveTab] = useState('contexto')
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [currentLevel, setCurrentLevel] = useState<
@@ -106,9 +106,8 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     levelCefrFlow.targetLevel,
     description,
     chunksFlow.dailyGoalChunks,
-    languageFlow.selectedLanguage?.id,
+    languageFlow.selectedLanguage?.slug,
     initialLanguageSlug,
-    router,
     submitContextMutation,
     title,
   ])
