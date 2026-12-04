@@ -41,7 +41,7 @@ export default function ContextShell({
         </div>
 
         <span className="bg-tertiary-100 text-tertiary-700 border-tertiary-300 dark:bg-tertiary-950/40 dark:text-tertiary-400 dark:border-tertiary-500/40 shrink-0 rounded-full border px-3 py-1 text-xs font-semibold whitespace-nowrap">
-          Passo {step} de 4
+          Passo {step} de 5
         </span>
       </header>
 

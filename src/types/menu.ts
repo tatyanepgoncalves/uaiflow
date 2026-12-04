@@ -1,4 +1,10 @@
-import { RotateCwClock, TriangleAlert, User } from 'lucide-react'
+import {
+  FileText,
+  FolderOpen,
+  RotateCwClock,
+  TriangleAlert,
+  User,
+} from 'lucide-react'
 
 export const menuLink = [
   {
@@ -15,6 +21,16 @@ export const dropdownMenuLink = [
     href: '/perfil',
     icon: User,
     name: 'Perfil',
+  },
+  {
+    href: '/acervo',
+    icon: FileText,
+    name: 'Acervo',
+  },
+  {
+    href: '/contextos',
+    icon: FolderOpen,
+    name: 'Contextos',
   },
 ]
 

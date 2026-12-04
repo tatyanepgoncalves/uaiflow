@@ -1,4 +1,4 @@
-import type { UserContextFlow } from '../use-user-context'
+import type { UserContextFlow } from '../hooks/use-user-context'
 import InteressesGrupo from './interesses-grupo'
 
 interface InteressesContentProps {

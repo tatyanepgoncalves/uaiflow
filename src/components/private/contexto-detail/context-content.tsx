@@ -57,8 +57,12 @@ export default function ContextContent({ userSlug }: ContextContentProps) {
     if (userContext) {
       return (
         <main className="mx-auto w-full max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:space-y-8 lg:px-8 2xl:max-w-full">
-          <ContextBreadcrumb title={userContext.title} />
-          <ContextHero context={userContext} isActive={isActive} />
+          <ContextBreadcrumb
+            context={userContext}
+            isActive={isActive}
+            title={userContext.title}
+          />
+          <ContextHero context={userContext} />
 
           <ContextChunks
             chunksByToday={userContext.language.totalChunksToReview}

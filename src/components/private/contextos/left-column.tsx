@@ -3,9 +3,9 @@
 import { TabsContent } from '@/components/ui/tabs'
 import ContextShell from './context-shell'
 import DefinicaoContent from './definicao/definicao-content'
+import type { UserContextFlow } from './hooks/use-user-context'
 import LanguageSection from './idioma/language-section'
 import InteressesContent from './interesses/interesses-content'
-import type { UserContextFlow } from './use-user-context'
 
 interface LeftColumnProps {
   flow: UserContextFlow

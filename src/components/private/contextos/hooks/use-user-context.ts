@@ -6,13 +6,13 @@ import { toast } from '@/components/ui/toast'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
+import useChunks from '../metas-aprendizagem/use-chunks'
+import useNivelCefr from '../nivel-cefr/use-nivel-cefr'
 // Sub-hooks de cada aba
-import useHobbiesInteresses from './hobbies-interesses/use-hobbies-interests'
-import useLanguageAccent from './idioma-sotaque/use-language-accent'
-import useLanguages from './languages/use-languages'
-import useChunks from './metas-aprendizagem/use-chunks'
-import useNivelCefr from './nivel-cefr/use-nivel-cefr'
-import useTemaConteudos from './temas-conteudos/use-tema-conteudos'
+import useHobbiesInteresses from './use-hobbies-interests'
+import useLanguageAccent from './use-language-accent'
+import useLanguages from './use-languages'
+import useTemaConteudos from './use-tema-conteudos'
 
 export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
