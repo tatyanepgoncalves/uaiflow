@@ -27,7 +27,7 @@ export default function Header() {
   }
 
   return (
-    <header className="flex w-full items-center justify-center p-4 sm:px-6 lg:px-8">
+    <header className="flex w-full items-center justify-center p-4 sm:p-6 lg:p-8">
       <div className="flex w-full items-center justify-between">
         {isContext ? (
           <div className="flex items-center gap-2">

@@ -1,4 +1,5 @@
 import Header from '@/components/layout/contexto/header'
+import { UserContextFlowProvider } from '@/components/private/contextos/user-context-flow-provider'
 
 interface ContextLayoutProps {
   children: React.ReactNode
@@ -6,9 +7,11 @@ interface ContextLayoutProps {
 
 export default function ContextLayout({ children }: ContextLayoutProps) {
   return (
-    <section>
-      <Header />
-      <main>{children}</main>
-    </section>
+    <UserContextFlowProvider>
+      <section>
+        <Header />
+        <main>{children}</main>
+      </section>
+    </UserContextFlowProvider>
   )
 }
