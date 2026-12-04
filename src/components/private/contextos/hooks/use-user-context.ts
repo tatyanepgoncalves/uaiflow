@@ -7,11 +7,11 @@ import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-u
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
 import useChunks from '../metas-aprendizagem/use-chunks'
-import useNivelCefr from '../nivel-cefr/use-nivel-cefr'
 // Sub-hooks de cada aba
 import useHobbiesInteresses from './use-hobbies-interests'
 import useLanguageAccent from './use-language-accent'
 import useLanguages from './use-languages'
+import useNivelCefr from './use-nivel-cefr'
 import useTemaConteudos from './use-tema-conteudos'
 
 export default function useUserContext(initialLanguageSlug = 'ingles') {

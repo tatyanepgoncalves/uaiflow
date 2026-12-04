@@ -1,6 +1,7 @@
 'use client'
 
 import { TabsContent } from '@/components/ui/tabs'
+import CEFRSection from './cefr/cefr-section'
 import ContextShell from './context-shell'
 import DefinicaoContent from './definicao/definicao-content'
 import type { UserContextFlow } from './hooks/use-user-context'
@@ -35,11 +36,11 @@ export default function LeftColumn({ flow }: LeftColumnProps) {
       <TabsContent value="cefr">
         <ContextShell
           description="Defina a distância sináptica entre o patamar de partida e o objetivo funcional pretendido."
-          id={3}
-          step={3}
+          id={4}
+          step={4}
           title="Parâmetros Linguísticos & Matriz CEFR"
         >
-          CEFR
+          <CEFRSection flow={flow} />
         </ContextShell>
       </TabsContent>
       {/* RITMO */}
