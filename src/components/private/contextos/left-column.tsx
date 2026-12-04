@@ -4,6 +4,7 @@ import { TabsContent } from '@/components/ui/tabs'
 import ContextShell from './context-shell'
 import DefinicaoContent from './definicao/definicao-content'
 import LanguageSection from './idioma/language-section'
+import InteressesContent from './interesses/interesses-content'
 import type { UserContextFlow } from './use-user-context'
 
 interface LeftColumnProps {
@@ -27,7 +28,7 @@ export default function LeftColumn({ flow }: LeftColumnProps) {
       {/* CENÁRIO */}
       <TabsContent value="cenario">
         <ContextShell id={2} step={2} title="Cenário & Objetivo Comunicativo">
-          Cenário
+          <InteressesContent flow={flow} />
         </ContextShell>
       </TabsContent>
       {/* CEFR */}
