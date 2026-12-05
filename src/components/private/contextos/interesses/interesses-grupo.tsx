@@ -1,5 +1,5 @@
 import { CircleCheck } from 'lucide-react'
-import type { ChangeEvent, KeyboardEvent } from 'react'
+import type { ChangeEvent, KeyboardEvent, MouseEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -37,18 +37,25 @@ export default function InteressesGrupo({
   selected,
   title,
 }: InteressesGrupoProps) {
+  function handleChipClick(event: MouseEvent<HTMLButtonElement>) {
+    onToggle(event.currentTarget.value)
+  }
+
   return (
-    <div className="flex h-110 flex-col justify-between p-4 transition-[height] duration-300 has-[[open]]:h-120 md:p-5">
+    <div className="flex h-80 flex-col justify-between transition-[height] duration-300 has-[[open]]:h-120 md:p-5">
       <div className="space-y-4">
-        <div className="space-y-1">
-          <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-10">
+          <div className="space-y-1">
             <h3 className="text-heading-primary font-semibold">{title}</h3>
-            <span className="bg-tertiary-100 text-tertiary-700 border-tertiary-300 dark:bg-tertiary-950/40 dark:text-tertiary-400 dark:border-tertiary-500/40 shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold">
+            <p className="text-description-primary text-sm">{description}</p>
+          </div>
+
+          <div className="bg-tertiary-100 text-tertiary-700 border-tertiary-300 dark:bg-tertiary-950/40 dark:text-tertiary-400 dark:border-tertiary-500/40 shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold">
+            <span>
               {selected.length}{' '}
               {selected.length === 1 ? 'selecionado' : 'selecionados'}
             </span>
           </div>
-          <p className="text-description-primary text-sm">{description}</p>
         </div>
 
         {/* Chips */}
@@ -66,8 +73,9 @@ export default function InteressesGrupo({
                     : 'bg-card border-border text-description-primary hover:border-primary-300 hover:bg-surface-container-low dark:border-outline-variant/40 dark:hover:border-secondary-400/60'
                 )}
                 key={item}
-                onClick={() => onToggle(item)}
+                onClick={handleChipClick}
                 type="button"
+                value={item}
               >
                 {isSelected ? (
                   <CircleCheck

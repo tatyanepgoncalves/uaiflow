@@ -1,4 +1,3 @@
-import { Ear } from 'lucide-react'
 import { Progress } from '@/components/ui/progress'
 import { TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { TABS } from '@/types/contexto'
@@ -16,17 +15,10 @@ export default function TitleSuperior({ value }: TitleSuperiorProps) {
       : (1 / TABS.length) * 100
 
   return (
-    <section className="flex w-full flex-col gap-4 sm:gap-5">
+    <section className="flex w-full flex-col gap-4">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        {/* Badge + título */}
+        {/* Título */}
         <div className="w-full space-y-2 lg:max-w-xl">
-          <div className="bg-primary-100 border-primary-300 text-primary-700 dark:bg-secondary-600/50 dark:border-secondary-400 dark:text-secondary-100 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1">
-            <Ear className="size-3 shrink-0" />
-            <span className="text-[10px] font-bold tracking-[0.55px] sm:text-[11px]">
-              ANCORAGEM COGNITIVA • SM-2
-            </span>
-          </div>
-
           <h1 className="font-heading text-heading-primary text-2xl font-bold tracking-tight sm:text-3xl">
             Criar Novo Contexto de Aprendizagem
           </h1>

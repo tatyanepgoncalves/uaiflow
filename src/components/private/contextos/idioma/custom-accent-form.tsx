@@ -31,8 +31,8 @@ export default function CustomAccentForm({
 
   return (
     <section>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-        <div className="space-y-1 sm:col-span-8">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
+        <div className="space-y-2 sm:col-span-6">
           <Label
             className="text-description-primary text-[11px]"
             htmlFor="custom-accent-name"
@@ -48,7 +48,7 @@ export default function CustomAccentForm({
           />
         </div>
 
-        <div className="space-y-1 sm:col-span-2">
+        <div className="space-y-2 sm:col-span-3">
           <Label
             className="text-description-primary text-[11px]"
             htmlFor="custom-accent-flag"
@@ -60,12 +60,12 @@ export default function CustomAccentForm({
             id="custom-accent-flag"
             onChange={handleCustomAccentFlagChange}
             onKeyDown={handleKeyDownAccent}
-            placeholder="Ex: GB"
+            placeholder="GB"
             value={customAccentFlag}
           />
         </div>
 
-        <div className="flex items-end sm:col-span-2">
+        <div className="flex items-end sm:col-span-3">
           <Button
             className="h-10 w-full rounded-md text-white"
             disabled={!canSubmit || isCreatingAccent}
@@ -84,7 +84,7 @@ export default function CustomAccentForm({
         </div>
       </div>
 
-      <div className="space-y-1">
+      <div className="space-y-2">
         <Label
           className="text-description-primary text-[11px]"
           htmlFor="custom-accent-description"

@@ -6,8 +6,8 @@ import { toast } from '@/components/ui/toast'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
-import useChunks from './use-chunks'
 // Sub-hooks de cada aba
+import useChunks from './use-chunks'
 import useHobbiesInteresses from './use-hobbies-interests'
 import useLanguageAccent from './use-language-accent'
 import useLanguages from './use-languages'
@@ -49,9 +49,23 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
         type: 'error',
       })
     },
+    // biome-ignore lint/suspicious/noExplicitAny: formato da resposta varia
     onSuccess: (response: any) => {
       const context = response?.context ?? response?.data?.context
       const slug = context?.slug
+
+      if (!slug) {
+        // Ajuda a descobrir o formato real que o backend devolve
+        console.error('Resposta sem slug do contexto:', response)
+
+        toast.add({
+          description:
+            'O contexto foi criado, mas não recebemos seu identificador para abrir as metas.',
+          title: 'Não foi possível abrir as metas',
+          type: 'error',
+        })
+        return
+      }
 
       toast.add({
         title: 'Contexto de aprendizado criado com sucesso!',
@@ -62,9 +76,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
         type: 'success',
       })
 
-      if (slug) {
-        router.push(`/metas-desafios/${slug}`)
-      }
+      router.push(`/metas/${encodeURIComponent(slug)}`)
     },
   })
 

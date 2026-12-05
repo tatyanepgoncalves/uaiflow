@@ -10,7 +10,7 @@ export default function Contexto() {
 
   return (
     <section className="flex w-full items-center justify-center p-4 md:px-6 lg:px-8">
-      <div className="min-3xl:max-w-full flex w-full max-w-7xl items-center">
+      <div className="flex w-full max-w-7xl items-center 2xl:max-w-full">
         <Tabs
           className="w-full space-y-4"
           onValueChange={flow.setActiveTab}

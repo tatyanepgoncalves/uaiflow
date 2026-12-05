@@ -1,12 +1,6 @@
 'use client'
 
-import HobbiesInteresses from '@/components/private/contextos/hobbies-interesses/hobbies-interesses'
-import SotaqueFoco from '@/components/private/contextos/idioma-sotaque/idioma-sotaque'
-import Languages from '@/components/private/contextos/languages/languages'
-import MetasAprendizagem from '@/components/private/contextos/metas-aprendizagem/metas-aprendizagem'
-import NivelCefr from '@/components/private/contextos/nivel-cefr/nivel-cefr'
-import TemasConteudos from '@/components/private/contextos/temas-conteudos/temas-conteudos'
-import useUserContext from '@/components/private/contextos/use-user-context'
+import useUserContext from '@/components/private/contextos/hooks/use-user-context'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
 export default function TabContext() {

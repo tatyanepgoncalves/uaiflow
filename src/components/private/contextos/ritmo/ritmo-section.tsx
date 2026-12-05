@@ -76,9 +76,9 @@ export default function RitmoSection({ flow }: RitmoSectionProps) {
   }
 
   return (
-    <section className="grid items-start gap-10 md:grid-cols-2">
+    <section className="grid gap-4 xl:grid-cols-12">
       {/* Meta diária */}
-      <div className="flex flex-col items-center justify-center space-y-4 p-4 md:p-5">
+      <div className="flex flex-col items-center justify-center gap-4 xl:col-span-6">
         <div className="w-full space-y-1">
           <h3 className="text-heading-primary font-semibold">
             Meta diária de Chunks
@@ -131,9 +131,9 @@ export default function RitmoSection({ flow }: RitmoSectionProps) {
         </div>
 
         {/* Atalhos */}
-        <div className="w-full space-y-2">
+        <div className="w-full space-y-3">
           <span className="text-description-primary text-xs">Atalhos</span>
-          <div className="flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             {GOAL_PRESETS.map((preset) => {
               const isSelected = dailyGoalChunks === preset
 
@@ -160,7 +160,7 @@ export default function RitmoSection({ flow }: RitmoSectionProps) {
       </div>
 
       {/* Modo de ativação */}
-      <div className="space-y-4 p-4 md:p-5">
+      <div className="space-y-4 xl:col-span-6">
         <div className="space-y-1">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-heading-primary font-semibold">

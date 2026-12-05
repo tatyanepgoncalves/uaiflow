@@ -62,7 +62,7 @@ export default function LevelPicker({
 
       <div
         aria-labelledby={`${id}-title`}
-        className="grid grid-cols-3 gap-2 sm:grid-cols-6 md:grid-cols-3 xl:grid-cols-6"
+        className="grid grid-cols-3 gap-2 sm:grid-cols-6"
         role="radiogroup"
       >
         {levels.map((item) => (

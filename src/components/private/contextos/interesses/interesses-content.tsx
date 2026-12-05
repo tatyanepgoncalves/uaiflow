@@ -9,7 +9,7 @@ export default function InteressesContent({ flow }: InteressesContentProps) {
   const { hobbiesFlow, topicsFlow } = flow
 
   return (
-    <section className="grid items-start gap-10 md:grid-cols-2">
+    <section className="grid items-start gap-6 xl:grid-cols-2 xl:gap-10">
       <InteressesGrupo
         addTitle="Adicionar Novo Tema"
         customLabel="Tema"

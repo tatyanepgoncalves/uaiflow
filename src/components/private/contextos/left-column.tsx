@@ -17,19 +17,29 @@ export default function LeftColumn({ flow }: LeftColumnProps) {
   return (
     <section>
       <TabsContent value="contexto">
-        <ContextShell id={1} step={1} title="Contexto">
+        <ContextShell flow={flow} id={1} step={1} title="Contexto">
           <DefinicaoContent flow={flow} />
         </ContextShell>
       </TabsContent>
       {/* IDIOMAS E NIVEL */}
       <TabsContent value="idioma-nivel">
-        <ContextShell id={2} step={2} title={'Idioma & Sotaque Alvo'}>
+        <ContextShell
+          flow={flow}
+          id={3}
+          step={3}
+          title={'Idioma & Sotaque Alvo'}
+        >
           <LanguageSection flow={flow} />
         </ContextShell>
       </TabsContent>
       {/* CENÁRIO */}
       <TabsContent value="cenario">
-        <ContextShell id={2} step={2} title="Cenário & Objetivo Comunicativo">
+        <ContextShell
+          flow={flow}
+          id={2}
+          step={2}
+          title="Cenário & Objetivo Comunicativo"
+        >
           <InteressesContent flow={flow} />
         </ContextShell>
       </TabsContent>
@@ -37,6 +47,7 @@ export default function LeftColumn({ flow }: LeftColumnProps) {
       <TabsContent value="cefr">
         <ContextShell
           description="Defina a distância sináptica entre o patamar de partida e o objetivo funcional pretendido."
+          flow={flow}
           id={4}
           step={4}
           title="Parâmetros Linguísticos & Matriz CEFR"
@@ -48,6 +59,7 @@ export default function LeftColumn({ flow }: LeftColumnProps) {
       <TabsContent value="ritmo">
         <ContextShell
           description="Defina como estes novos chunks influenciam o algoritmo de repetição espaçada SM-2."
+          flow={flow}
           id={5}
           step={5}
           title="Ritmo Sináptico & Daily Flow"

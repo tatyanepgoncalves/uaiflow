@@ -49,12 +49,9 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
   }
 
   return (
-    <section className="grid gap-10 md:grid-cols-12">
+    <section className="grid gap-6 xl:grid-cols-12 xl:gap-10">
       {/* Idioma */}
-      <div
-        className="space-y-6 md:col-span-7"
-        // className="border-border dark:shadow-primary-950/40 dark:border-outline-variant/40  rounded-xl border p-6 md:p-8"
-      >
+      <div className="space-y-6 xl:col-span-6">
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <Label htmlFor="language">Idioma Principal / Idioma Alvo</Label>
@@ -111,10 +108,7 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
       {/* <div className="md:col-span-1" /> */}
 
       {/* Sotaques do idioma selecionado */}
-      <div
-        className="space-y-6 md:col-span-5"
-        // className="border-border dark:shadow-primary-950/40 dark:border-outline-variant/40 space-y-6 rounded-xl border p-6 md:p-8"
-      >
+      <div className="space-y-6 xl:col-span-6">
         <h3 className="text-heading-primary font-semibold">
           Sotaque / Dialeto
           {selectedLanguage ? (

@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -8,22 +8,29 @@ interface ButtonTabsProps {
   handleNextTab?: () => void
   isLastTab: boolean
   isNextDisabled: boolean
+  isSubmitting?: boolean
+  submitLabel?: string
 }
 
 export default function ButtonTabs({
+  className,
   handleBackTab,
   handleNextTab,
-  isNextDisabled,
-  className,
   isLastTab,
+  isNextDisabled,
+  isSubmitting = false,
+  submitLabel = 'Finalizar',
 }: ButtonTabsProps) {
   return (
-    <div className={cn('flex items-center justify-between pt-2', className)}>
+    <div
+      className={cn('flex items-center justify-between gap-3 pt-2', className)}
+    >
       {handleBackTab ? (
         <Button
-          className="border-input bg-card text-foreground hover:bg-accent hover:text-accent-foreground h-10 px-7 py-4 text-sm font-bold"
+          className="text-description-primary hover:bg-surface-container hover:text-heading-primary h-11 rounded-full px-6"
           onClick={handleBackTab}
           type="button"
+          variant="ghost"
         >
           Voltar
         </Button>
@@ -32,13 +39,23 @@ export default function ButtonTabs({
       )}
 
       <Button
-        className="h-10 rounded-xl bg-[#551EE7] px-6 text-xs font-bold text-white shadow-lg shadow-[#551EE7]/20 transition-all hover:bg-[#4412c9] sm:text-sm dark:text-white"
-        disabled={isNextDisabled}
+        aria-busy={isSubmitting}
+        className="text-primary-foreground h-11 rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover) disabled:opacity-50"
+        disabled={isNextDisabled || isSubmitting}
         onClick={handleNextTab}
         type="button"
       >
-        <span>{isLastTab ? 'Finalizar' : 'Avançar'}</span>
-        <ChevronRight className="ml-1 h-4 w-4" />
+        {isSubmitting ? (
+          <>
+            Criando contexto...
+            <Loader2 aria-hidden="true" className="ml-1 size-4 animate-spin" />
+          </>
+        ) : (
+          <>
+            {isLastTab ? submitLabel : 'Avançar'}
+            <ChevronRight aria-hidden="true" className="ml-1 size-4" />
+          </>
+        )}
       </Button>
     </div>
   )

@@ -16,7 +16,7 @@ export default function CEFRSection({ flow }: CEFRSectionProps) {
     currentIndex >= 0 && targetIndex >= 0 && targetIndex < currentIndex
 
   return (
-    <section className="grid items-start gap-4 md:grid-cols-2">
+    <section className="grid items-start gap-4 xl:grid-cols-2">
       <LevelPicker
         description="Onde você está hoje no idioma."
         id="cefr-current"
@@ -39,7 +39,7 @@ export default function CEFRSection({ flow }: CEFRSectionProps) {
 
       {isTargetBelowCurrent ? (
         <p
-          className="text-warning-foreground dark:text-warning text-sm md:col-span-2"
+          className="text-warning-foreground dark:text-warning text-sm xl:col-span-2"
           role="alert"
         >
           O nível objetivo está abaixo do nível atual. Confira se é isso mesmo
