@@ -1,7 +1,21 @@
-export default function ErrorObjectives() {
+import { Button } from '@/components/ui/button'
+
+interface ErrorObjectivesProps {
+  onRetry: () => void
+}
+
+export default function ErrorObjectives({ onRetry }: ErrorObjectivesProps) {
   return (
-    <div className="text-destructive py-12 text-center">
-      Erro ao carregar objetivos.
+    <div
+      className="flex flex-col items-center gap-3 py-16 text-center"
+      role="alert"
+    >
+      <p className="text-destructive text-sm font-medium">
+        Não foi possível carregar os registros.
+      </p>
+      <Button onClick={onRetry} size="sm" variant="ghost">
+        Tentar novamente
+      </Button>
     </div>
   )
 }

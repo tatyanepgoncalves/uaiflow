@@ -1,6 +1,7 @@
 'use client'
 
 import { useParams } from 'next/navigation'
+import LoadingObjectives from '@/components/private/metas-desafios/estado/loading-objectives'
 import NotUserContextSelected from '@/components/private/metas-desafios/estado/not-user-context-selected'
 import ListaFilter from '@/components/private/metas-desafios/lista-filter'
 import MetaForm from '@/components/private/metas-desafios/meta-form'
@@ -8,26 +9,30 @@ import MetaHeader from '@/components/private/metas-desafios/meta-header'
 import useObjectives from '@/components/private/metas-desafios/use-objectives'
 import useUserContextDetails from '@/hooks/contexts/use-user-context-details'
 
-export default function MetasDesafios() {
+export default function MetasPage() {
   const { slug } = useParams<{ slug: string }>()
-  const { userContext } = useUserContextDetails(slug)
+
+  const { isLoadingUserContext, userContext } = useUserContextDetails(slug)
 
   const userContextSlug = userContext?.slug ?? ''
   const objectives = useObjectives({ userContextSlug })
+
+  if (isLoadingUserContext) {
+    return (
+      <main className="mx-auto w-full max-w-7xl p-4 sm:px-6 lg:px-8 lg:py-8">
+        <LoadingObjectives />
+      </main>
+    )
+  }
 
   if (!userContextSlug) {
     return <NotUserContextSelected />
   }
 
   return (
-    <main className="mx-auto w-full max-w-screen-2xl p-4 sm:px-6 lg:px-8 lg:py-6">
-      {/*
-        < xl : tudo empilhado (header → form → colunas)
-        ≥ xl : form fixo à esquerda + colunas Metas/Dificuldades à direita,
-               aproveitando a largura para não alongar a página.
-      */}
-      <div className="flex flex-col gap-6 xl:grid xl:grid-cols-[minmax(22rem,46rem)_minmax(0,1fr)] xl:items-start xl:gap-8">
-        <aside className="flex flex-col gap-4 xl:sticky xl:top-6">
+    <main className="mx-auto w-full max-w-7xl p-4 sm:px-6 lg:px-8 lg:py-8 2xl:max-w-full">
+      <div className="flex flex-col gap-8 xl:grid xl:grid-cols-[40rem_minmax(0,1fr)] xl:items-start xl:gap-10">
+        <aside className="flex flex-col gap-6 xl:sticky xl:top-6">
           <MetaHeader selectedContext={userContext ?? null} />
 
           <MetaForm
@@ -54,6 +59,7 @@ export default function MetasDesafios() {
           isLoadingObjectives={objectives.isLoadingObjectives}
           isUpdating={objectives.isUpdating}
           objectives={objectives.objectives}
+          onRetry={objectives.refetchObjectives}
           setEditingDescription={objectives.setEditingDescription}
           setEditingId={objectives.setEditingId}
         />

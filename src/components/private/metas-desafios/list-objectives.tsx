@@ -1,6 +1,5 @@
 import { AlertCircle, Target } from 'lucide-react'
 import { useMemo } from 'react'
-
 import { cn } from '@/lib/utils'
 import type { Objectives } from '@/types/objectives'
 import EmptyObjectives from './estado/empty-objectives'
@@ -31,7 +30,7 @@ const COLUMNS = [
     label: 'Metas',
     emptyText: 'Nenhuma meta cadastrada.',
     icon: Target,
-    tone: 'bg-primary/10 text-primary',
+    tone: 'bg-primary-100 text-primary-700 dark:bg-secondary-600/40 dark:text-secondary-200',
   },
   {
     type: 'DIFFICULTY',
@@ -52,7 +51,6 @@ export default function ListObjectives({
   objectives,
   ...actions
 }: ListObjectivesProps) {
-  // Uma única requisição; a separação por tipo é feita no cliente.
   const grouped = useMemo(
     () => ({
       GOAL: objectives.filter((o) => o.type === 'GOAL'),
@@ -62,50 +60,41 @@ export default function ListObjectives({
   )
 
   return (
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
       {COLUMNS.map(({ type, label, emptyText, icon: Icon, tone }) => {
         const items = grouped[type]
 
         return (
           <section
             aria-label={label}
-            className="flex min-w-0 flex-col gap-3"
+            className="flex min-w-0 flex-col gap-4"
             key={type}
           >
-            <header className="flex items-center gap-2">
+            <header className="flex items-center gap-3">
               <span
                 className={cn(
-                  'flex size-8 items-center justify-center rounded-xl',
+                  'flex size-8 items-center justify-center rounded-lg',
                   tone
                 )}
               >
-                <Icon className="size-4" />
+                <Icon aria-hidden="true" className="size-4" />
               </span>
-              <h4 className="font-heading text-heading-primary text-base font-bold">
+              <h3 className="font-heading text-heading-primary text-base font-bold">
                 {label}
-              </h4>
-              <span
-                className={cn(
-                  'rounded-full px-2 py-0.5 text-xs font-semibold',
-                  tone
-                )}
-              >
-                {items.length}
-              </span>
+              </h3>
+              <span className="text-text-tertiary text-sm">{items.length}</span>
             </header>
 
             {items.length === 0 ? (
-              <EmptyObjectives text={emptyText} />
+              <EmptyObjectives compact text={emptyText} />
             ) : (
-              <div className="grid gap-3">
+              <ul className="space-y-3">
                 {items.map((objective) => (
-                  <ObjectiveCard
-                    key={objective.id}
-                    objective={objective}
-                    {...actions}
-                  />
+                  <li key={objective.id}>
+                    <ObjectiveCard objective={objective} {...actions} />
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
           </section>
         )

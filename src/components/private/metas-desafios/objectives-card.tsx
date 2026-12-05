@@ -1,7 +1,7 @@
 'use client'
 
-import { CheckCircle2, Pencil, RotateCcw, Save, X } from 'lucide-react'
-import { useCallback } from 'react'
+import { CheckCircle2, Pencil, RotateCcw } from 'lucide-react'
+import type { ChangeEvent, KeyboardEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
@@ -29,43 +29,68 @@ export default function ObjectiveCard({
   const isEditing = editingId === objective.id
   const isResolved = objective.status === 'RESOLVED'
 
-  const handleCancelEdit = useCallback(() => setEditingId(null), [setEditingId])
+  function handleToggle() {
+    handleToggleStatus(objective.id, objective.status)
+  }
+
+  function handleEdit() {
+    handleStartEdit(objective)
+  }
+
+  function handleSave() {
+    handleSaveEdit(objective.id)
+  }
+
+  function handleCancel() {
+    setEditingId(null)
+  }
+
+  function handleChange(e: ChangeEvent<HTMLTextAreaElement>) {
+    setEditingDescription(e.target.value)
+  }
+
+  function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key === 'Escape') {
+      handleCancel()
+    }
+  }
 
   return (
-    <article className="border-input flex h-40 w-full flex-col gap-2 rounded-2xl border p-4 shadow-xs transition-shadow hover:shadow-md">
+    <article className="bg-card space-y-2 rounded-xl p-4">
       <div className="flex items-center justify-between gap-2">
         <time
-          className="text-muted-foreground font-mono text-xs"
+          className="text-text-tertiary text-xs"
           dateTime={objective.createdAt}
         >
           {new Date(objective.createdAt).toLocaleDateString('pt-BR')}
         </time>
 
         {isEditing ? null : (
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="-mr-1 flex shrink-0 items-center gap-0.5">
             <Button
               aria-label={
                 isResolved ? 'Reativar registro' : 'Marcar como resolvido'
               }
               disabled={isUpdating}
-              onClick={() => handleToggleStatus(objective.id, objective.status)}
+              onClick={handleToggle}
               size="icon-sm"
               variant="ghost"
             >
               {isResolved ? (
-                <RotateCcw className="size-3.5" />
+                <RotateCcw className="text-description-primary size-4" />
               ) : (
-                <CheckCircle2 className="text-success size-3.5" />
+                <CheckCircle2 className="text-success size-4" />
               )}
             </Button>
+
             <Button
               aria-label="Editar descrição"
-              className="text-muted-foreground hover:text-heading-primary"
-              onClick={() => handleStartEdit(objective)}
+              className="text-description-primary hover:text-heading-primary"
+              onClick={handleEdit}
               size="icon-sm"
               variant="ghost"
             >
-              <Pencil className="size-3.5" />
+              <Pencil className="size-4" />
             </Button>
 
             <AlertDeleteObjectives
@@ -77,46 +102,46 @@ export default function ObjectiveCard({
         )}
       </div>
 
-      <h4 className="text-description text-sm font-semibold wrap-break-word sm:text-base">
+      <h4
+        className={cn(
+          'text-sm font-semibold wrap-break-word sm:text-base',
+          isResolved ? 'text-text-tertiary' : 'text-heading-primary'
+        )}
+      >
         {objective.title}
       </h4>
 
       {isEditing ? (
-        <>
+        <div className="space-y-3">
           <Textarea
-            className="min-h-20"
-            onChange={(e) => setEditingDescription(e.target.value)}
+            aria-label="Descrição"
+            className="bg-surface-container min-h-24 border-transparent text-sm"
+            onChange={handleChange}
+            onKeyDown={handleKeyDown}
             value={editingDescription}
           />
-          <div className="flex justify-end gap-1">
-            <Button
-              aria-label="Salvar alterações"
-              disabled={isUpdating}
-              onClick={() => handleSaveEdit(objective.id)}
-              size="icon-sm"
-              variant="ghost"
-            >
-              <Save className="text-primary size-4" />
+          <div className="flex justify-end gap-2">
+            <Button onClick={handleCancel} size="sm" variant="ghost">
+              Cancelar
             </Button>
             <Button
-              aria-label="Cancelar edição"
-              onClick={handleCancelEdit}
-              size="icon-sm"
-              variant="ghost"
+              className="text-primary-foreground bg-(image:--gradient-brand) hover:bg-(image:--gradient-brand-hover)"
+              disabled={isUpdating || !editingDescription.trim()}
+              onClick={handleSave}
+              size="sm"
             >
-              <X className="text-muted-foreground size-4" />
+              Salvar
             </Button>
           </div>
-        </>
+        </div>
       ) : (
         <p
           className={cn(
-            'line-clamp-3 overflow-hidden text-xs wrap-break-word',
+            'text-sm leading-relaxed wrap-break-word',
             isResolved
-              ? 'text-muted-foreground line-through'
-              : 'text-description'
+              ? 'text-text-tertiary line-through'
+              : 'text-description-primary'
           )}
-          title={objective.description}
         >
           {objective.description}
         </p>

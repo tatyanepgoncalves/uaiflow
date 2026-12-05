@@ -28,6 +28,7 @@ export default function useObjectives({ userContextSlug }: UseObjectivesProps) {
     isDeleting,
     isUpdating,
     updateObjective,
+    refetchObjectives,
   } = useUserObjectives({ userContextSlug })
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -73,12 +74,11 @@ export default function useObjectives({ userContextSlug }: UseObjectivesProps) {
   }
 
   const handleDelete = async (id: string) => {
-    if (confirm('Tem certeza que deseja remover este registro?')) {
-      await deleteObjective(id)
-    }
+    await deleteObjective(id)
   }
 
   return {
+    refetchObjectives,
     description,
     editingDescription,
     editingId,
