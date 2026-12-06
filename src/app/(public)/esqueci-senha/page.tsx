@@ -1,49 +1,54 @@
 'use client'
 
-import { ChevronRight } from 'lucide-react'
-import Link from 'next/link'
-import FormPassword from '@/components/public/redefinir-senha/form-password'
-import HeaderPassword from '@/components/public/redefinir-senha/header-password'
-import SentEmail from '@/components/public/redefinir-senha/sent-email'
+import EmailSent from '@/components/public/auth/recovery/email-sent'
+import ForgotPasswordForm from '@/components/public/auth/recovery/forgot-password-form'
+import RecoveryShell from '@/components/public/auth/recovery/recovery-shell'
 import { useForgotPassword } from '@/hooks/public/use-forgot-password'
-import { cn } from '@/lib/utils'
 
 export default function EsqueciSenha() {
   const { emailSent, form, isPending, onSubmit, resetSentState } =
     useForgotPassword()
 
-  return (
-    <section className="flex min-h-screen w-full items-center justify-center">
-      <div
-        className={cn(
-          'flex h-screen w-full max-w-md flex-col gap-8 p-4',
-          emailSent ? 'gap-60' : 'justify-between'
-        )}
+  if (emailSent) {
+    return (
+      <RecoveryShell
+        description="Confira sua caixa de entrada e siga as instruções para criar uma nova senha."
+        helpContent="Verifique também a pasta de spam. Se o e-mail não chegar em alguns minutos, tente novamente."
+        helpTitle="Não recebeu o e-mail?"
+        title="Verifique sua caixa de entrada"
       >
-        <HeaderPassword />
+        <EmailSent
+          email={form.getValues('email')}
+          onTryAnotherEmail={resetSentState}
+        />
+      </RecoveryShell>
+    )
+  }
 
-        {emailSent ? (
-          <SentEmail form={form} resetSentState={resetSentState} />
-        ) : (
-          <FormPassword form={form} isPending={isPending} onSubmit={onSubmit} />
-        )}
-
-        <div
-          className={cn(
-            'w-full flex-col items-center justify-center gap-2 text-center',
-            emailSent ? 'hidden' : 'flex'
-          )}
-        >
-          <p className="text-basse text-neutral-700">Lembrou sua senha?</p>
-          <Link
-            className="text-primary-700 flex items-center gap-2 text-sm font-medium"
-            href="/"
+  return (
+    <RecoveryShell
+      description="Não se preocupe! Digite o e-mail cadastrado na sua conta UAIFlow e enviaremos as instruções para criar uma nova senha."
+      helpContent={
+        <>
+          Verifique sua pasta de spam ou contate nossa equipe de suporte pelo
+          canal{' '}
+          <a
+            className="text-primary-800 dark:text-primary-300 underline underline-offset-4"
+            href="mailto:tatygoncalves715@gmail.com"
           >
-            <p>Voltar para o Login</p>
-            <ChevronRight className="size-4 shrink-0" />
-          </Link>
-        </div>
-      </div>
-    </section>
+            tatygoncalves715@gmail.com
+          </a>
+          .
+        </>
+      }
+      helpTitle="Problemas com o e-mail?"
+      title="Recuperar senha"
+    >
+      <ForgotPasswordForm
+        form={form}
+        isPending={isPending}
+        onSubmit={onSubmit}
+      />
+    </RecoveryShell>
   )
 }

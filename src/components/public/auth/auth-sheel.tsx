@@ -14,7 +14,8 @@ export default function AuthShell({
   children,
 }: AuthShellProps) {
   return (
-    <section className="relative max-w-xl flex min-h-dvh w-full items-center justify-center overflow-hidden px-4 py-8">
+    // min-h-dvh 
+    <section className="relative max-w-xl h-fit flex w-full items-center justify-center overflow-hidden p-8">
       {/* Luz ambiente */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="bg-primary-500/25 dark:bg-primary-600/25 absolute -top-32 left-1/2 size-80 -translate-x-1/2 rounded-full blur-[120px] md:size-112" />
@@ -39,7 +40,10 @@ export default function AuthShell({
           </p>
         </div>
 
-        <div className="shadow-primary-900/5 motion-safe:animate-fade-up relative w-full rounded-xl border border-black/5 bg-white/70 p-5 shadow-xl backdrop-blur-xl [--delay:160ms] sm:p-6 dark:border-white/10 dark:bg-white/4 dark:shadow-black/30">
+        <div 
+        className='w-full'
+          // className="shadow-primary-900/5 motion-safe:animate-fade-up relative w-full rounded-xl border border-black/5 bg-white/70 p-5 shadow-xl backdrop-blur-xl [--delay:160ms] sm:p-6 dark:border-white/10 dark:bg-white/4 dark:shadow-black/30"
+        >
           <div
             aria-hidden
             className="via-primary-400/50 absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent to-transparent dark:via-white/30"
