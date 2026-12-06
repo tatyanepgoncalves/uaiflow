@@ -1,41 +1,45 @@
 'use client'
 
 import useCloudChunks from '@/hooks/chunks/use-cloud-chunks'
-
 import useWordCloudPractice from '@/hooks/chunks/use-word-cloud-practice'
 import useDashboard from '../dashboard/hooks/use-dashboard'
 import ChunksCloudPractice from './chunks-cloud-practice'
 import CloudEmpty from './state/cloud-empty'
 import CloudError from './state/cloud-error'
 import CloudLoading from './state/cloud-loading'
+import CloudNoContext from './state/cloud-no-context'
+
+// import CloudNoContext from './state/cloud-no-context'
 
 interface CentralContentProps {
   userSlug: string
 }
 
 export default function CentralContent({ userSlug }: CentralContentProps) {
-  const { selectedContext } = useDashboard(userSlug)
+  const { isLoadingUserContexts, selectedContext } = useDashboard(userSlug)
   const userContextSlug = selectedContext?.slug ?? ''
   const languageId = selectedContext?.language.id ?? ''
 
   const {
+    chunks,
     isErrorChunksCloud,
     isLoadingChunksCloud,
-    chunks,
     refetchChunksCloud,
   } = useCloudChunks({ userContextSlug })
 
   const { completedIds, handleSelect, selectedChunk, shuffledChunks } =
     useWordCloudPractice({ chunks })
 
-  // Estados mutuamente exclusivos, na ordem de prioridade.
-  // (Antes, `!chunks` nunca era verdadeiro com array vazio como default,
-  // então loading e erro quase nunca apareciam.)
+  // Estados mutuamente exclusivos, em ordem de prioridade.
   function renderContent() {
-    // Sem slug a query fica desabilitada (isLoading = false) e `chunks` é [].
-    // Sem este guard, o estado vazio aparecia antes do contexto carregar e o
-    // botão "Gerar chunks" disparava com slug vazio.
-    if (!userContextSlug || isLoadingChunksCloud) {
+    if (isLoadingUserContexts) {
+      return <CloudLoading />
+    }
+    // Sem contexto, a query fica desabilitada: não adianta esperar.
+    if (!userContextSlug) {
+      return <CloudNoContext />
+    }
+    if (isLoadingChunksCloud) {
       return <CloudLoading />
     }
     if (isErrorChunksCloud) {
@@ -61,7 +65,7 @@ export default function CentralContent({ userSlug }: CentralContentProps) {
   }
 
   return (
-    <section className="mx-auto flex min-h-[70dvh] w-full max-w-6xl items-center justify-center px-4 py-6 sm:px-6 lg:px-8">
+    <section className="mx-auto flex min-h-[70dvh] w-full max-w-6xl items-center justify-center p-4 sm:px-6 lg:px-8">
       {renderContent()}
     </section>
   )

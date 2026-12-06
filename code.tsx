@@ -1,9 +1,7 @@
 'use client'
 
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react'
-import Link from 'next/link'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { UseFormReturn } from 'react-hook-form'
-import ThemeConfig from '@/components/layout/private/header/theme-config'
 import NavArrow from '@/components/private/central-de-aprendizado/nav-arrow'
 import ChunkDetail from '@/components/private/central-de-aprendizado/page-dinamic/chunk-detail'
 import FormCreateSentence from '@/components/private/central-de-aprendizado/page-dinamic/form-create-sentence'
@@ -14,7 +12,6 @@ import ChunkLoading from '@/components/private/central-de-aprendizado/state/chun
 import { Button } from '@/components/ui/button'
 import useCentralAprendizagem from '@/hooks/central-aprendizagem/use-central-aprendizagem'
 import { cn } from '@/lib/utils'
-import { CLOUD_PATH } from '@/utils/central-de-aprendizagem'
 
 export default function ChunkPracticePage() {
   const {
@@ -46,7 +43,7 @@ export default function ChunkPracticePage() {
   return (
     <div
       className={cn(
-        'mx-auto grid min-h-[calc(100dvh-8rem)] w-full max-w-6xl grid-cols-1 items-center gap-4 px-4 py-6 sm:px-6',
+        '2x:max-w-full mx-auto grid min-h-[calc(100dvh-8rem)] w-full max-w-7xl grid-cols-1 items-center gap-4 border px-4 py-6 sm:px-6',
         hasQueue
           ? 'lg:grid-cols-[3rem_minmax(0,1fr)_3rem] lg:gap-8'
           : 'lg:grid-cols-1'
@@ -60,28 +57,7 @@ export default function ChunkPracticePage() {
         />
       ) : null}
 
-      <main className="mx-auto w-full max-w-3xl space-y-6">
-        {/* Barra superior: contexto e saída sempre visíveis */}
-        <div className="flex items-center justify-between gap-3">
-          <Link
-            className="text-muted-foreground hover:text-heading-primary focus-visible:ring-ring inline-flex items-center gap-1.5 rounded-full py-1 text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none"
-            href={CLOUD_PATH}
-          >
-            <ArrowLeft aria-hidden className="size-4" />
-            Voltar à nuvem
-          </Link>
-
-          {hasQueue ? (
-            <span className="text-muted-foreground font-mono text-xs">
-              {currentIndex + 1} / {slugsQueue.length}
-            </span>
-          ) : null}
-
-          <div className="w-fit max-w-50">
-            <ThemeConfig button="rounded-full w-7 h-7" text="sr-only" />
-          </div>
-        </div>
-
+      <main className="flex w-full max-w-3xl flex-col items-center justify-center space-y-4 2xl:max-w-full">
         {correction ? (
           <div className="animate-fade-in">
             <SentenceCorrection

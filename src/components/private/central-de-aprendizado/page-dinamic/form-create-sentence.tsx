@@ -20,7 +20,7 @@ export default function FormCreateSentence({
   const userInput = form.watch('userInput')
   const error = errors.userInput
 
-  // Ctrl/Cmd + Enter envia sem tirar as mãos do teclado.
+  // Ctrl/Cmd + Enter envia sem tirar as mãos do teclado
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
       if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
@@ -40,9 +40,9 @@ export default function FormCreateSentence({
         >
           Crie uma frase
         </h2>
-        <p className="text-muted-foreground text-sm" id="sentence-hint">
+        <p className="text-description-primary text-sm" id="sentence-hint">
           Use{' '}
-          <strong className="text-heading-primary">
+          <strong className="text-heading-primary font-semibold">
             “{chunkDetail.expression}”
           </strong>{' '}
           em uma frase natural e autoral.
@@ -54,7 +54,7 @@ export default function FormCreateSentence({
         aria-describedby={error ? 'sentence-error' : 'sentence-hint'}
         aria-invalid={error ? true : undefined}
         aria-labelledby="sentence-label"
-        className="bg-surface-container-lowest text-foreground focus-visible:ring-ring min-h-28 w-full p-4 text-base focus-visible:ring-1 sm:text-sm"
+        className="bg-surface-container min-h-28 w-full border-transparent p-4 text-base focus-visible:ring-2 sm:text-sm"
         disabled={isSubmitting}
         onKeyDown={handleKeyDown}
       />
@@ -70,23 +70,23 @@ export default function FormCreateSentence({
       ) : null}
 
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-muted-foreground hidden text-xs sm:block">
-          <kbd className="border-border bg-muted rounded border px-1.5 py-0.5 font-mono">
+        <p className="text-text-tertiary hidden text-xs sm:block">
+          <kbd className="bg-surface-container rounded px-1.5 py-0.5 font-mono">
             Ctrl
           </kbd>{' '}
           +{' '}
-          <kbd className="border-border bg-muted rounded border px-1.5 py-0.5 font-mono">
+          <kbd className="bg-surface-container rounded px-1.5 py-0.5 font-mono">
             Enter
           </kbd>{' '}
           para enviar
         </p>
 
         <Button
-          className="from-primary to-primary-hover text-primary-foreground h-11 w-full rounded-full bg-linear-to-r px-6 shadow-md transition-all hover:opacity-90 active:scale-95 disabled:opacity-50 disabled:shadow-none sm:w-auto"
+          className="text-primary-foreground h-11 w-full rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover) disabled:opacity-50 sm:w-auto"
           disabled={isSubmitting || !userInput?.trim()}
           type="submit"
         >
-          <Sparkles className="mr-2 size-4" />
+          <Sparkles aria-hidden="true" className="mr-2 size-4" />
           {isSubmitting ? 'Avaliando com IA...' : 'Enviar para avaliação'}
         </Button>
       </div>

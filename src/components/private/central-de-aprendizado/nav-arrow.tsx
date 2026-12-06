@@ -25,14 +25,14 @@ export default function NavArrow({
   return (
     <Button
       aria-label={isPrev ? 'Chunk anterior' : 'Próximo chunk'}
-      className="border-border bg-card text-heading-primary hover:border-primary hover:bg-card dark:border-input hidden size-12 self-center rounded-full border shadow-sm transition-colors disabled:opacity-30 lg:flex"
+      className="bg-card text-heading-primary hover:bg-surface-container hidden size-12 self-center rounded-full disabled:opacity-30 lg:flex"
       disabled={!target}
       onClick={handleClick}
       size="icon"
       title={isPrev ? 'Chunk anterior (←)' : 'Próximo chunk (→)'}
-      variant="outline"
+      variant="ghost"
     >
-      <Icon className="size-6" />
+      <Icon aria-hidden="true" className="size-6" />
     </Button>
   )
 }

@@ -18,11 +18,11 @@ export default function CloudLoading() {
       className="flex min-h-[50dvh] w-full flex-col items-center justify-center gap-6 p-4"
       role="status"
     >
-      <p className="text-description text-sm">
+      <p className="text-description-primary text-sm">
         Carregando seus chunks de hoje...
       </p>
 
-      {/* Reserva o formato da nuvem para evitar "salto" de layout ao carregar */}
+      {/* Reserva o formato da nuvem para evitar salto de layout */}
       <div
         aria-hidden="true"
         className="flex max-w-2xl flex-wrap justify-center gap-3"
@@ -30,7 +30,7 @@ export default function CloudLoading() {
         {SKELETONS.map(({ id, width }) => (
           <span
             className={cn(
-              'bg-muted h-10 animate-pulse rounded-2xl motion-reduce:animate-none',
+              'bg-surface-container-high h-10 animate-pulse rounded-full motion-reduce:animate-none',
               width
             )}
             key={id}

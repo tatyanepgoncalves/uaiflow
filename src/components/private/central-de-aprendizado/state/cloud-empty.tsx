@@ -12,9 +12,9 @@ interface CloudEmptyProps {
 }
 
 export default function CloudEmpty({
+  languageId,
   onRetry,
   userContextSlug,
-  languageId,
 }: CloudEmptyProps) {
   const { mutation, handleClickGenerate } = useButtonGenerateChunks({
     userContextSlug,
@@ -22,46 +22,36 @@ export default function CloudEmpty({
 
   return (
     <section className="flex min-h-[50dvh] w-full flex-col items-center justify-center gap-6 p-4 text-center">
-      <div
+      <span
         aria-hidden="true"
-        className="bg-primary/10 text-primary flex size-14 items-center justify-center rounded-2xl"
+        className="bg-primary-100 text-primary-700 dark:bg-secondary-600/40 dark:text-secondary-200 flex size-14 items-center justify-center rounded-2xl"
       >
         <Sparkles className="size-6" />
-      </div>
+      </span>
 
       <div className="max-w-md space-y-1.5">
         <h2 className="font-heading text-heading-primary text-xl font-bold text-balance">
           Nenhum chunk para praticar hoje
         </h2>
-        <p className="text-muted-foreground text-sm text-pretty">
+        <p className="text-description-primary text-sm text-pretty">
           Gere novos chunks agora ou aguarde o próximo ciclo de revisão do seu
           algoritmo SRS.
         </p>
       </div>
 
-      <div className="flex w-full max-w-sm flex-col items-stretch gap-2 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
-        {userContextSlug ? (
-          <AddChunks
-            languageId={languageId}
-            userContextSlug={userContextSlug}
-          />
-        ) : null}
-
+      <div className="flex w-full max-w-sm flex-col gap-2 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
         <Button
-          className="rounded-full"
-          disabled={mutation.isPending || !userContextSlug}
+          className="text-primary-foreground h-11 rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover)"
+          disabled={mutation.isPending}
           onClick={handleClickGenerate}
         >
           {mutation.isPending ? 'Gerando...' : 'Gerar chunks com IA'}
         </Button>
 
-        <Button
-          className="rounded-full"
-          onClick={onRetry}
-          size="sm"
-          variant="outline"
-        >
-          <RotateCcw className="mr-2 size-4" />
+        <AddChunks languageId={languageId} userContextSlug={userContextSlug} />
+
+        <Button className="h-11 rounded-full" onClick={onRetry} variant="ghost">
+          <RotateCcw aria-hidden="true" className="mr-2 size-4" />
           Atualizar
         </Button>
       </div>
