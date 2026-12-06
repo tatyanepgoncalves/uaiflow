@@ -1,6 +1,8 @@
 import { ChevronRight, LayoutDashboard } from 'lucide-react'
 import Link from 'next/link'
 import ThemeConfig from '@/components/layout/private/header/theme-config'
+import type { UserContext } from '@/types/user-context'
+import { Pill } from '../primitives'
 
 const separator = (
   <li aria-hidden="true" role="presentation">
@@ -8,7 +10,17 @@ const separator = (
   </li>
 )
 
-export function ContextBreadcrumb({ title }: { title: string }) {
+interface ContextBreadcrumbProps {
+  context: UserContext
+  isActive: boolean | null
+  title: string
+}
+
+export function ContextBreadcrumb({
+  context,
+  title,
+  isActive,
+}: ContextBreadcrumbProps) {
   return (
     <header className="flex items-center justify-between">
       <nav aria-label="Navegação estrutural">
@@ -38,8 +50,41 @@ export function ContextBreadcrumb({ title }: { title: string }) {
         </ol>
       </nav>
 
+      <div>
+        <ul
+          aria-label="Resumo do contexto"
+          className="flex flex-wrap items-center gap-2"
+        >
+          <li>
+            <Pill className="text-foreground">
+              <span className="border-input rounded-sm border px-1 font-mono text-[10px]">
+                {context.language.accent?.flag}
+              </span>
+              {context.language.name}
+            </Pill>
+          </li>
+          <li>
+            <Pill className="font-semibold" tone="primary">
+              {context.currentLevel}
+            </Pill>
+          </li>
+
+          {isActive ?? (
+            <li>
+              <Pill tone="success">
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 rounded-full bg-current"
+                />
+                Ativo
+              </Pill>
+            </li>
+          )}
+        </ul>
+      </div>
+
       <div className="w-full max-w-30">
-        <ThemeConfig className="w-full" text="sr-only" />
+        <ThemeConfig className="w-full" compact />
       </div>
     </header>
   )
