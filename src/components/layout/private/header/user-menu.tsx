@@ -14,7 +14,7 @@ import { useAuth } from '@/context/auth-context'
 import { cn } from '@/lib/utils'
 import { dropdownMenuLink, menuLink } from '@/types/menu'
 import LogoutButton from '../../buttons/logout-button'
-import ThemeConfig from './theme-config'
+import { ThemeConfig } from '../../theme/theme-config'
 
 function getInitials(name?: string) {
   const initials = (name ?? '')
@@ -126,7 +126,9 @@ export default function UserMenu() {
           </ul>
         </nav>
 
-        <ThemeConfig />
+        <div className="p-3">
+          <ThemeConfig />
+        </div>
 
         <LogoutButton />
       </DropdownMenuContent>
