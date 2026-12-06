@@ -3,7 +3,6 @@
 import { useMemo } from 'react'
 import useContexts from '@/hooks/contexts/use-contexts'
 import useModalContext from '@/hooks/contexts/use-modal-context'
-import { getUniqueLanguageChunks } from '@/lib/get-unique-language-chunks'
 import type { UserContext } from '@/types/user-context'
 
 export default function useDashboard(userSlug: string) {
@@ -11,61 +10,35 @@ export default function useDashboard(userSlug: string) {
     useContexts(userSlug)
   const { selectedContextId } = useModalContext()
 
-  const safeUserContexts = Array.isArray(userContexts)
-    ? (userContexts as UserContext[])
-    : []
-
-  const selectedContext = useMemo<UserContext | undefined>(
-    () =>
-      safeUserContexts.find((context) => context.id === selectedContextId) ??
-      safeUserContexts.find((context) => context.isActive) ??
-      safeUserContexts[0],
-    [safeUserContexts, selectedContextId]
-  )
-
-  const selectedActiveContexts = useMemo(
-    () => (selectedContext?.isActive ? [selectedContext] : []),
-    [selectedContext]
-  )
-
-  const languages = useMemo(() => {
-    const languagesById = new Map<
-      string,
-      { flag: string; id: string; name: string; totalChunks: number }
-    >()
-
-    for (const { language } of selectedActiveContexts) {
-      const existingLanguage = languagesById.get(language.id)
-      languagesById.set(language.id, {
-        flag: language.accent?.flag || language.code,
-        id: language.id,
-        name: language.name,
-        totalChunks: Math.max(
-          existingLanguage?.totalChunks ?? 0,
-          language.totalChunks
-        ),
-      })
+  const selectedContext = useMemo<UserContext | undefined>(() => {
+    if (!Array.isArray(userContexts)) {
+      return
     }
+    const list = userContexts as UserContext[]
 
-    return [...languagesById.values()].sort(
-      (first, second) => second.totalChunks - first.totalChunks
+    return (
+      list.find((context) => context.id === selectedContextId) ??
+      list.find((context) => context.isActive) ??
+      list[0]
     )
-  }, [selectedActiveContexts])
+  }, [userContexts, selectedContextId])
 
-  const dailyGoal = selectedActiveContexts.reduce(
-    (total, context) => total + context.dailyGoalChunks,
-    0
-  )
-  const totalChunks = getUniqueLanguageChunks(selectedActiveContexts)
+  const language = selectedContext?.language
+
+  const stats = {
+    chunksToReview: language?.totalChunksToReview ?? 0,
+    // Contexto incubado não tem meta ativa
+    dailyGoal: selectedContext?.isActive ? selectedContext.dailyGoalChunks : 0,
+    totalChunks: language?.totalChunks ?? 0,
+    totalSentences: language?.totalSentences ?? 0,
+  }
 
   return {
-    dailyGoal,
     isErrorUserContexts,
     isLoadingUserContexts,
-    languages,
-    selectedActiveContexts,
     selectedContext,
-    selectedContextId,
-    totalChunks,
+    stats,
   }
 }
+
+export type DashboardStats = ReturnType<typeof useDashboard>['stats']

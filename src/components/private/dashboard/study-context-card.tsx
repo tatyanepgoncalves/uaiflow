@@ -1,7 +1,6 @@
-import { ArrowRight, Layers3 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
 import type { UserContext } from '@/types/user-context'
 
 interface StudyContextCardProps {
@@ -9,72 +8,70 @@ interface StudyContextCardProps {
 }
 
 export default function StudyContextCard({ context }: StudyContextCardProps) {
-  const languageFlag = context.language.accent?.flag || context.language.code
+  const { language } = context
+  const flag = language.flag ?? language.accent?.flag ?? language.code
   const interests = context.interests ?? []
 
   return (
-    <article className="border-border bg-card relative flex min-w-0 flex-col overflow-hidden rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md dark:border-white/10">
-      <span
-        aria-hidden="true"
-        className={cn(
-          'absolute inset-x-0 top-0 h-1',
-          context.dailyGoalChunks > 0 ? 'bg-primary' : 'bg-muted-foreground/30'
+    <article className="bg-card space-y-5 rounded-2xl p-5 md:p-6">
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="bg-primary-100 text-primary-700 dark:bg-secondary-600/40 dark:text-secondary-200 rounded-full px-3 py-1 text-xs font-semibold">
+          {flag} {language.name}
+        </span>
+        <span className="bg-surface-container text-description-primary rounded-full px-3 py-1 text-xs font-semibold">
+          {context.currentLevel} → {context.goalLevel}
+        </span>
+        {context.isActive ? null : (
+          <span className="bg-warning/15 text-warning-foreground dark:text-warning rounded-full px-3 py-1 text-xs font-semibold">
+            Em incubação
+          </span>
         )}
-      />
-
-      <div className="flex items-start justify-between gap-3 pt-1">
-        <span className="bg-primary/10 text-primary rounded-full px-2.5 py-1 text-xs font-semibold">
-          {languageFlag} {context.language.name}
-        </span>
-        <span className="bg-muted text-muted-foreground rounded-md px-2 py-1 text-xs font-semibold">
-          {context.currentLevel}
-        </span>
       </div>
 
-      <h3 className="font-heading text-foreground mt-4 text-xl leading-snug font-bold">
-        {context.title}
-      </h3>
-      {context.description ? (
-        <p className="text-muted-foreground mt-2 line-clamp-3 text-sm leading-relaxed">
-          {context.description}
-        </p>
-      ) : null}
+      <div className="space-y-2">
+        <h3 className="font-heading text-heading-primary text-xl leading-snug font-bold">
+          {context.title}
+        </h3>
+        {context.description ? (
+          <p className="text-description-primary text-sm leading-relaxed">
+            {context.description}
+          </p>
+        ) : null}
+      </div>
 
-      {interests.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {interests.slice(0, 3).map((interest: string) => (
-            <span
-              className="border-primary/15 bg-primary/5 text-primary rounded-md border px-2 py-1 text-xs"
+      {interests.length > 0 ? (
+        <ul aria-label="Interesses" className="flex flex-wrap gap-1.5">
+          {interests.map((interest) => (
+            <li
+              className="bg-surface-container-low text-description-primary rounded-full px-3 py-1 text-xs"
               key={interest}
             >
               {interest}
-            </span>
+            </li>
           ))}
-          {interests.length > 3 && (
-            <span className="text-muted-foreground px-1 py-1 text-xs">
-              +{interests.length - 3}
-            </span>
-          )}
-        </div>
-      )}
+        </ul>
+      ) : null}
 
-      <div className="text-muted-foreground mt-auto flex items-center justify-between gap-3 pt-5 text-sm">
-        <span className="inline-flex items-center gap-1.5">
-          <Layers3 aria-hidden="true" className="size-4" />
-          {context.language.totalChunks.toLocaleString('pt-BR')} chunks
-        </span>
-        <span>
-          Meta: {context.dailyGoalChunks}{' '}
-          {context.dailyGoalChunks === 1 ? 'chunk/dia' : 'chunks/dia'}
-        </span>
-      </div>
-      <Button
-        className="mt-4 w-full rounded-full"
-        render={<Link href="/central-de-aprendizado" />}
-      >
-        Iniciar prática
-        <ArrowRight aria-hidden="true" className="size-4" />
-      </Button>
+      {context.isActive ? (
+        <Button
+          className="text-primary-foreground h-11 w-full rounded-full bg-(image:--gradient-brand) hover:bg-(image:--gradient-brand-hover) sm:w-auto sm:px-6"
+          render={<Link href="/central-de-aprendizado" />}
+        >
+          Iniciar prática
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </Button>
+      ) : (
+        <p className="text-description-primary text-sm">
+          Ative este contexto em{' '}
+          <Link
+            className="text-primary-700 dark:text-secondary-300 font-semibold underline-offset-4 hover:underline"
+            href="/contextos"
+          >
+            Meus contextos
+          </Link>{' '}
+          para começar a praticar e acompanhar a meta diária.
+        </p>
+      )}
     </article>
   )
 }
