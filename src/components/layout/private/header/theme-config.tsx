@@ -2,88 +2,81 @@
 
 import { Monitor, Moon, Sun } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useCallback, useEffect, useState } from 'react'
+import type { MouseEvent } from 'react'
+import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 
+const OPTIONS = [
+  { value: 'light', label: 'Claro', icon: Sun },
+  { value: 'dark', label: 'Escuro', icon: Moon },
+  { value: 'system', label: 'Sistema', icon: Monitor },
+] as const
+
 interface ThemeConfigProps {
-  button?: string
   className?: string
-  text?: string
+  /** Só ícones, para áreas estreitas como o header de detalhe. */
+  compact?: boolean
 }
 
 export default function ThemeConfig({
   className,
-  button,
-  text,
+  compact = false,
 }: ThemeConfigProps) {
   const { theme, setTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
-  // Evita erros de hidratação renderizando apenas após montar no cliente
+  // Evita erro de hidratação: o tema só é conhecido no cliente
   useEffect(() => {
     setMounted(true)
   }, [])
 
-  const setLightTheme = useCallback(() => setTheme('light'), [setTheme])
-  const setDarkTheme = useCallback(() => setTheme('dark'), [setTheme])
-  const setSystemTheme = useCallback(() => setTheme('system'), [setTheme])
+  function handleSelect(event: MouseEvent<HTMLButtonElement>) {
+    setTheme(event.currentTarget.value)
+  }
 
   if (!mounted) {
-    return <div className="h-9 w-9" /> // Placeholder neutro
+    return (
+      <div
+        aria-hidden="true"
+        className={cn(
+          'bg-surface-container h-10 rounded-xl',
+          compact ? 'w-28' : 'w-full',
+          className
+        )}
+      />
+    )
   }
 
   return (
     <div
+      aria-label="Tema"
       className={cn(
-        'flex w-full items-center justify-between gap-2',
+        'bg-surface-container flex items-center gap-1 rounded-xl p-1',
+        compact ? 'w-fit' : 'w-full',
         className
       )}
+      role="group"
     >
-      <button
-        className={cn(
-          'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
-          theme === 'light'
-            ? 'bg-primary shadow-primary/80 font-medium text-white shadow-md'
-            : 'text-zinc-400',
-          button
-        )}
-        onClick={setLightTheme}
-        title="Modo Claro"
-        type="button"
-      >
-        <Sun className="h-4 w-4 shrink-0" />
-        <p className={cn(text)}>Claro</p>
-      </button>
-      <button
-        className={cn(
-          'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
-          theme === 'dark'
-            ? 'bg-primary shadow-primary/80 font-medium text-white shadow-md'
-            : 'text-zinc-400',
-          button
-        )}
-        onClick={setDarkTheme}
-        title="Modo Escuro"
-        type="button"
-      >
-        <Moon className="h-4 w-4 shrink-0" />
-        <p className={cn(text)}>Escuro</p>
-      </button>
-      <button
-        className={cn(
-          'flex h-10 w-full items-center justify-center gap-2 rounded-md p-2',
-          theme === 'system'
-            ? 'bg-primary shadow-primary/80 font-medium text-white shadow-md'
-            : 'text-zinc-400',
-          button
-        )}
-        onClick={setSystemTheme}
-        title="Seguir o Sistema"
-        type="button"
-      >
-        <Monitor className="h-4 w-4 shrink-0" />
-        <p className={cn(text)}>Sistema</p>
-      </button>
+      {OPTIONS.map(({ value, label, icon: Icon }) => (
+        <button
+          aria-pressed={theme === value}
+          className={cn(
+            'focus-visible:ring-ring flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors outline-none focus-visible:ring-2',
+            compact ? 'size-8' : 'h-9 flex-1 px-3',
+            theme === value
+              ? 'bg-primary-100 text-primary-800 dark:bg-secondary-600/40 dark:text-secondary-100'
+              : 'text-description-primary hover:text-heading-primary'
+          )}
+          key={value}
+          onClick={handleSelect}
+          title={label}
+          type="button"
+          value={value}
+        >
+          <Icon aria-hidden="true" className="size-4 shrink-0" />
+          <span className={compact ? 'sr-only' : undefined}>{label}</span>
+        </button>
+      ))}
     </div>
   )
 }

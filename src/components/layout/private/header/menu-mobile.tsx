@@ -34,7 +34,10 @@ export default function MenuMobile() {
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
-            <Button className="h-10 w-10 border-0" variant="dropdownAvatar" />
+            <Button
+              className="h-10 w-10 border-0"
+              //  variant="dropdownAvatar"
+            />
           }
         >
           <Avatar>

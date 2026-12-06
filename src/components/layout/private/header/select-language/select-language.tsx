@@ -41,6 +41,9 @@ export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
     listContexts.find((item) => item.id === selectedContextId) ||
     listContexts.find((item) => item.isActive) ||
     listContexts[0]
+  const activeContextsCount = listContexts.filter(
+    (context) => context.isActive
+  ).length
 
   useEffect(() => {
     if (isLoadingUserContexts || isErrorUserContexts) {
@@ -80,25 +83,23 @@ export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
         render={
           <Button
             aria-expanded={open}
-            className="flex h-10 items-center gap-2"
+            className="border-border bg-card text-foreground hover:border-primary/30 hover:bg-muted aria-expanded:border-primary/40 aria-expanded:bg-muted dark:border-outline-variant/40 dark:bg-surface-container-low dark:hover:bg-surface-container dark:aria-expanded:bg-surface-container h-10 gap-2 rounded-xl border px-3 shadow-sm transition-colors"
             role="combobox"
             type="button"
-            variant="popoverContext"
+            variant="popover"
           />
         }
       >
-        <span className="text-xs font-medium text-zinc-700 dark:text-zinc-400">
+        <span className="text-xs font-extrabold tracking-tight text-neutral-600 dark:text-neutral-100">
           {currentContext?.language?.code || ''}
         </span>
-        <span className="text-xs font-semibold tracking-[0.24px] text-zinc-900 dark:text-white">
+        <span className="text-xs tracking-[0.24px] text-neutral-700 dark:text-white">
           {currentContext?.language?.name || ''}
         </span>
-        <div className="hidden items-center justify-center rounded-sm border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-1.5 py-0.5 text-[11px] font-bold tracking-[0.44px] text-[#7A52FF] md:flex dark:text-[#CBB1FB]">
-          {currentContext?.goalLevel || ''}
-        </div>
+
         <ChevronDown
           className={cn(
-            'h-3.5 w-3.5 text-zinc-400 transition-transform duration-200',
+            'text-muted-foreground h-3.5 w-3.5 transition-transform duration-200',
             open ? 'rotate-180' : ''
           )}
         />
@@ -106,27 +107,25 @@ export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
 
       <PopoverContent
         align="end"
-        className="z-50 w-70 rounded-2xl border border-zinc-200 bg-white p-3 text-zinc-900 shadow-2xl backdrop-blur-2xl md:w-80 dark:border-[#ab55f7]/20 dark:bg-[#15102a] dark:text-white"
+        className="border-border/80 bg-popover text-popover-foreground dark:border-outline-variant/40 max-h-[min(28rem,var(--available-height))] w-70 overflow-hidden rounded-2xl p-3 shadow-xl shadow-black/10 md:w-80 dark:shadow-black/40"
       >
         {/* Cabeçalho */}
         <div className="px-1">
           <div className="flex items-center justify-between">
-            <h3 className="font-sans text-xs font-semibold tracking-[0.24px] text-zinc-900 dark:text-white">
+            <h3 className="text-heading-primary font-sans text-xs font-semibold tracking-[0.24px]">
               Meus idiomas
             </h3>
-            <div className="flex items-center justify-center rounded-full border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-2 py-0.5 text-[10px] font-bold tracking-[0.44px] text-[#7A52FF] dark:text-[#CBB1FB]">
-              {listContexts.filter((ctx) => ctx.isActive === true).length}{' '}
-              {listContexts.filter((ctx) => ctx.isActive === true).length === 1
-                ? 'ativo'
-                : 'ativos'}
+            <div className="border-primary/20 bg-primary/10 text-primary-700 dark:border-secondary-400/25 dark:bg-secondary-400/10 dark:text-secondary-200 flex items-center justify-center rounded-full border px-2 py-0.5 text-[10px] font-bold tracking-[0.44px]">
+              {activeContextsCount}{' '}
+              {activeContextsCount === 1 ? 'ativo' : 'ativos'}
             </div>
           </div>
-          <p className="text-[11px] font-semibold tracking-[0.44px] text-zinc-500 dark:text-[#CABEFF]">
+          <p className="text-muted-foreground text-[11px] font-medium tracking-[0.2px]">
             Progresso e trilhas isoladas
           </p>
         </div>
 
-        <Separator className="my-2 bg-zinc-200 dark:bg-white/10" />
+        <Separator className="bg-border dark:bg-outline-variant/30 my-2" />
 
         {/* Input de Pesquisa integrado */}
         <InputSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
@@ -141,17 +140,17 @@ export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
           />
         </div>
 
-        <Separator className="my-1 bg-zinc-200 dark:bg-white/10" />
+        <Separator className="bg-border dark:bg-outline-variant/30 my-1" />
 
         {/* Ação de Adicionar / Incubadora */}
         <Link
-          className="flex items-center gap-2.5 rounded-xl p-2 transition-colors hover:bg-zinc-100 dark:hover:bg-white/5"
+          className="focus-visible:ring-ring hover:bg-muted dark:hover:bg-surface-container-high flex items-center gap-2.5 rounded-xl p-2 transition-colors outline-none focus-visible:ring-2"
           href="/contexto"
         >
-          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-500/20 text-[#7A52FF] dark:text-[#B892FF]">
+          <div className="bg-primary/10 text-primary-700 dark:bg-secondary-400/10 dark:text-secondary-300 flex size-7 items-center justify-center rounded-full">
             <Plus className="h-4 w-4 shrink-0" />
           </div>
-          <span className="text-xs font-semibold tracking-[0.24px] text-[#7A52FF] dark:text-[#B892FF]">
+          <span className="text-primary-700 dark:text-secondary-300 text-xs font-semibold tracking-[0.24px]">
             Adicionar ou Incubiar Novo Idioma
           </span>
         </Link>

@@ -1,5 +1,9 @@
 export default function LoadingUserContexts() {
   return (
-    <div className="h-10 w-36 animate-pulse rounded-xl border border-zinc-800 bg-zinc-900/50" />
+    <div
+      aria-label="Carregando idiomas"
+      className="border-border bg-surface-container-low dark:border-outline-variant/40 dark:bg-surface-container-lowest h-10 w-36 rounded-xl border motion-safe:animate-pulse"
+      role="status"
+    />
   )
 }
