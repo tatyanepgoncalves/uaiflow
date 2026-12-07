@@ -2,17 +2,20 @@
 
 import { useParams } from 'next/navigation'
 import useUserContextDetails from '@/hooks/contexts/use-user-context-details'
-import Chunks from '../acervo/chunks/list-chunks/chunks'
 import CefrProgress from '../dashboard/cefr-progress'
 import StatCard from '../dashboard/stat-card'
+import { useUserObjectives } from '../metas-desafios/use-user-objectives'
 import ContextDetailHeader from './context-detail-header'
 import ContextDetailInfo from './context-detail-info'
+import ContextDetailTabs from './context-detail-tabs'
 
 export default function ContextDetailContent() {
   const { slug } = useParams<{ slug: string }>()
 
   const { isErrorUserContext, isLoadingUserContext, userContext } =
     useUserContextDetails(slug)
+
+  const objectivesFlow = useUserObjectives({ userContextSlug: slug })
 
   if (isLoadingUserContext || !userContext) {
     return <p>Carregando...</p>
@@ -80,18 +83,16 @@ export default function ContextDetailContent() {
         <ContextDetailInfo accent={accent} context={userContext} />
       </div>
 
-      <section aria-labelledby="context-chunks-title" className="space-y-5">
-        <h2
-          className="font-heading text-heading-primary text-xl font-bold"
-          id="context-chunks-title"
-        >
-          Chunks deste contexto
-        </h2>
-        <Chunks
-          languageId={userContext.language.id}
-          userContextSlug={userContext.slug}
-        />
-      </section>
+      <ContextDetailTabs
+        chunksCount={language.totalChunks}
+        isError={objectivesFlow.isErrorObjectives}
+        isLoading={objectivesFlow.isLoadingObjectives}
+        languageId={userContext.language.id}
+        objectives={objectivesFlow.objectives}
+        objectivesCount={objectivesFlow.objectives.length}
+        onRetry={objectivesFlow.refetchObjectives}
+        userContextSlug={userContext.slug}
+      />
     </main>
   )
 }

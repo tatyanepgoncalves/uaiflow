@@ -237,18 +237,6 @@
   --tertiary-900: #650031;
   --tertiary-950: #3f001c;
 
-  --neutral: #0f0f1a;
-  --neutral-100: #f2efff;
-  --neutral-200: #e3e0f1;
-  --neutral-300: #c7c5d5;
-  --neutral-400: #aca9b9;
-  --neutral-500: #918f9e;
-  --neutral-600: #777684;
-  --neutral-700: #5e5d6b;
-  --neutral-800: #464552;
-  --neutral-900: #302f3b;
-  --neutral-950: #1b1a26;
-
   --heading-primary: #1c192a;
   --description-primary: #484456;
   --description-secondary: #8c3354;
@@ -256,7 +244,7 @@
   ---text: #d8d7f8;
 
   /* Superfícies e texto */
-  --background: #f1f0f8;
+  --background: #fafafa;
   --background-header: #fff;
   --foreground: #2f3036;
   --text-foreground: #2f3036;
@@ -368,25 +356,13 @@
   --tertiary-900: #650031;
   --tertiary-950: #3f001c;
 
-  --neutral: #0f0f1a;
-  --neutral-100: #f2efff;
-  --neutral-200: #e3e0f1;
-  --neutral-300: #c7c5d5;
-  --neutral-400: #aca9b9;
-  --neutral-500: #918f9e;
-  --neutral-600: #777684;
-  --neutral-700: #5e5d6b;
-  --neutral-800: #464552;
-  --neutral-900: #302f3b;
-  --neutral-950: #1b1a26;
-
   --heading-primary: #fff;
   --description-primary: #9e96bd;
   --description-secondary: #e6dff7;
 
   --shadow-avatar: inset 0px 2px 4px rgba(0, 0, 0, 0.05);
   /* Superfícies e texto — violeta profundo */
-  --background: #0f0b1f;
+  --background: oklch(14.1% 0.005 285.823);
   --background-header: #090713;
   --foreground: #f4eeff;
   --text-foreground: #f3edfe;
