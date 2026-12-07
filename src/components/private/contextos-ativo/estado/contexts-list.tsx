@@ -13,7 +13,7 @@ interface ContextsListProps {
   linkedLanguageCount: number
   listContexts: UserContext[]
   nameLanguage: string
-  primaryContext: UserContext
+  primaryContext?: UserContext
   setIsActive: (active: boolean | null) => void
   setNameLanguage: (nameLanguage: string) => void
   setSelectedContextId: (contextId: string | null) => void
@@ -23,60 +23,68 @@ interface ContextsListProps {
 export default function ContextsList({
   activeContexts,
   effectiveSelectedContextId,
+  filteredContexts,
   isActive,
   linkedLanguageCount,
+  listContexts,
   nameLanguage,
   primaryContext,
   setIsActive,
   setNameLanguage,
   setSelectedContextId,
   totalChunks,
-  listContexts,
-  filteredContexts,
 }: ContextsListProps) {
+  const total = listContexts.length
+  const active = activeContexts.length
+
+  function handleClear() {
+    setNameLanguage('')
+    setIsActive(null)
+  }
+
   return (
-    <div className="w-full space-y-5">
+    <div className="space-y-8">
       <ContextosHeader />
-      <section
+
+      <dl
         aria-label="Resumo dos contextos"
-        className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >
         <SummaryCard
-          detail={`${activeContexts.length} ativos · ${listContexts.length - activeContexts.length} incubados`}
+          detail={`${active} ativos • ${total - active} incubados`}
           icon={BookOpen}
-          label="Total de Contextos"
+          label="Total de contextos"
         >
-          {listContexts.length}{' '}
-          {listContexts.length === 1 ? 'contexto' : 'contextos'}
+          {total} {total === 1 ? 'contexto' : 'contextos'}
         </SummaryCard>
         <SummaryCard
-          detail={`${linkedLanguageCount} idiomas vinculados`}
+          detail={`${linkedLanguageCount} ${linkedLanguageCount === 1 ? 'idioma vinculado' : 'idiomas vinculados'}`}
           icon={Layers3}
-          label="Chunks Vinculados"
+          label="Chunks vinculados"
         >
           {totalChunks.toLocaleString('pt-BR')} chunks
         </SummaryCard>
         <SummaryCard
-          detail={`${activeContexts.length} contextos em aprendizagem ativa`}
+          detail={`${active} em aprendizagem ativa`}
           icon={ShieldCheck}
-          label="Trilhas Ativas"
+          label="Trilhas ativas"
         >
-          {activeContexts.length} ativos
+          {active} {active === 1 ? 'ativa' : 'ativas'}
         </SummaryCard>
         <SummaryCard
           detail={
             primaryContext
               ? `Objetivo ${primaryContext.goalLevel}`
-              : 'Crie um contexto para começar'
+              : 'Ative um contexto para definir o foco'
           }
           icon={Waypoints}
-          label="Idioma em Foco"
+          label="Idioma em foco"
         >
-          {primaryContext.language.name}
+          {primaryContext?.language.name ?? '—'}
         </SummaryCard>
-      </section>
+      </dl>
 
-      <div className="w-full space-y-5">
+      <section aria-label="Seus contextos" className="space-y-5">
         <FiltersContexts
           isActive={isActive}
           searchTerm={nameLanguage}
@@ -84,12 +92,30 @@ export default function ContextsList({
           setSearchTerm={setNameLanguage}
         />
 
-        <ListContexts
-          filteredContexts={filteredContexts}
-          selectedContextId={effectiveSelectedContextId}
-          setSelectedContextId={setSelectedContextId}
-        />
-      </div>
+        {filteredContexts.length === 0 ? (
+          <div className="flex min-h-[30dvh] flex-col items-center justify-center gap-3 text-center">
+            <p className="text-heading-primary font-semibold">
+              Nenhum contexto encontrado
+            </p>
+            <p className="text-description-primary text-sm">
+              Ajuste a busca ou limpe os filtros.
+            </p>
+            <button
+              className="text-primary-700 dark:text-secondary-300 hover:bg-surface-container focus-visible:ring-ring rounded-full px-4 py-2 text-sm font-semibold outline-none focus-visible:ring-2"
+              onClick={handleClear}
+              type="button"
+            >
+              Limpar filtros
+            </button>
+          </div>
+        ) : (
+          <ListContexts
+            filteredContexts={filteredContexts}
+            selectedContextId={effectiveSelectedContextId}
+            setSelectedContextId={setSelectedContextId}
+          />
+        )}
+      </section>
     </div>
   )
 }

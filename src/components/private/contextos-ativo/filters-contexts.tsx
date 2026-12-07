@@ -1,6 +1,6 @@
 import { RotateCcw, Search, Tag } from 'lucide-react'
 import type { ChangeEvent } from 'react'
-import { useCallback, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -11,11 +11,35 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 
+type StatusFilter = 'all' | 'active' | 'incubating'
+
+const STATUS_LABEL: Record<StatusFilter, string> = {
+  all: 'Todos',
+  active: 'Ativos',
+  incubating: 'Incubados',
+}
+
+const STATUS_TO_VALUE: Record<StatusFilter, boolean | null> = {
+  all: null,
+  active: true,
+  incubating: false,
+}
+
 interface FiltersContextsProps {
   isActive: boolean | null
   searchTerm: string
   setIsActive: (isActive: boolean | null) => void
   setSearchTerm: (searchTerm: string) => void
+}
+
+function toFilter(isActive: boolean | null): StatusFilter {
+  if (isActive === true) {
+    return 'active'
+  }
+  if (isActive === false) {
+    return 'incubating'
+  }
+  return 'all'
 }
 
 export default function FiltersContexts({
@@ -25,17 +49,12 @@ export default function FiltersContexts({
   setSearchTerm,
 }: FiltersContextsProps) {
   const searchInputRef = useRef<HTMLInputElement>(null)
+  const status = toFilter(isActive)
+  const hasFilters = Boolean(searchTerm.trim()) || isActive !== null
 
-  const handleSearchChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => setSearchTerm(event.target.value),
-    [setSearchTerm]
-  )
-  const handleClearFilters = useCallback(() => {
-    setSearchTerm('')
-    setIsActive(null)
-  }, [setIsActive, setSearchTerm])
+  // Ctrl/Cmd + K foca a busca
   useEffect(() => {
-    const focusSearch = (event: KeyboardEvent) => {
+    function focusSearch(event: KeyboardEvent) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         searchInputRef.current?.focus()
@@ -45,80 +64,77 @@ export default function FiltersContexts({
     window.addEventListener('keydown', focusSearch)
     return () => window.removeEventListener('keydown', focusSearch)
   }, [])
-  const handleActiveChange = useCallback(
-    (value: string | null) => {
-      if (value === 'Todos') {
-        setIsActive(null)
-        return
-      }
-      if (value === 'Ativos') {
-        setIsActive(true)
-        return
-      }
-      if (value === 'Incubados') {
-        setIsActive(false)
-      }
-    },
-    [setIsActive]
-  )
-  let activeFilterValue = 'Todos'
-  if (isActive === true) {
-    activeFilterValue = 'Ativos'
+
+  function handleSearchChange(event: ChangeEvent<HTMLInputElement>) {
+    setSearchTerm(event.target.value)
   }
-  if (isActive === false) {
-    activeFilterValue = 'Incubados'
+
+  function handleStatusChange(value: string | null) {
+    if (value && value in STATUS_TO_VALUE) {
+      setIsActive(STATUS_TO_VALUE[value as StatusFilter])
+    }
+  }
+
+  function handleClear() {
+    setSearchTerm('')
+    setIsActive(null)
   }
 
   return (
-    <div className="border-border bg-card grid w-full gap-3 rounded-2xl border p-3 shadow-sm sm:p-4 lg:grid-cols-[minmax(0,2fr)_minmax(12rem,1fr)_auto] dark:border-white/10">
-      <div className="relative flex min-w-0 items-center">
+    <search className="grid gap-3 sm:grid-cols-12">
+      <div className="relative sm:col-span-6">
         <Search
           aria-hidden="true"
-          className="text-muted-foreground pointer-events-none absolute left-3 size-4"
+          className="text-description-primary pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2"
         />
         <Input
           aria-label="Buscar contexto"
-          className="border-border bg-background hover:bg-accent/50 h-11 w-full rounded-xl pr-3 pl-10 transition-colors dark:border-white/10"
+          className="bg-card h-11 border-transparent pr-16 pl-10"
           onChange={handleSearchChange}
           placeholder="Buscar por tema, idioma ou gatilho..."
           ref={searchInputRef}
-          type="text"
+          type="search"
           value={searchTerm}
         />
-        <kbd className="border-border bg-muted text-muted-foreground pointer-events-none absolute right-3 hidden rounded border px-1.5 py-0.5 text-xs sm:inline">
-          Ctrl K
-        </kbd>
+        {searchTerm ? null : (
+          <kbd className="bg-surface-container text-text-tertiary pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded px-1.5 py-0.5 text-xs sm:inline">
+            Ctrl K
+          </kbd>
+        )}
       </div>
-      <div className="relative flex min-w-0 items-center">
+
+      <div className="relative w-full sm:col-span-4">
         <Tag
           aria-hidden="true"
-          className="text-foreground pointer-events-none absolute left-3 z-10 size-4"
+          className="text-description-primary pointer-events-none absolute top-1/2 left-3.5 z-10 size-4 -translate-y-1/2"
         />
-        <Select onValueChange={handleActiveChange} value={activeFilterValue}>
+        <Select onValueChange={handleStatusChange} value={status}>
           <SelectTrigger
             aria-label="Filtrar por status"
-            className="border-border bg-background h-11! w-full max-w-none rounded-xl pr-3 pl-10 dark:border-white/10"
+            className="bg-card h-11! w-full max-w-180 border-transparent pl-10"
           >
-            <SelectValue placeholder="Todos" />
+            <SelectValue>{STATUS_LABEL[status]}</SelectValue>
           </SelectTrigger>
-
           <SelectContent>
-            <SelectItem value="Todos">Todos</SelectItem>
-            <SelectItem value="Ativos">Ativos</SelectItem>
-            <SelectItem value="Incubados">Incubados</SelectItem>
+            {(Object.keys(STATUS_LABEL) as StatusFilter[]).map((key) => (
+              <SelectItem key={key} value={key}>
+                {STATUS_LABEL[key]}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>
+
       <Button
-        className="h-11 rounded-xl"
-        disabled={!searchTerm.trim() && isActive === null}
-        onClick={handleClearFilters}
+        className="h-11 w-full rounded-md sm:col-span-2"
+        disabled={!hasFilters}
+        onClick={handleClear}
         type="button"
-        variant="outline"
+        variant="ghost"
       >
-        <RotateCcw aria-hidden="true" />
-        Limpar filtros
+        <RotateCcw aria-hidden="true" className="mr-2 size-4" />
+        Limpar
       </Button>
-    </div>
+    </search>
   )
 }

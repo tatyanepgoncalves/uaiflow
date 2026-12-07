@@ -1,6 +1,5 @@
 'use client'
 
-import { cn } from '@/lib/utils'
 import ContextUserSlug from './estado/context-user-slug'
 import ContextsEmpty from './estado/contexts-empty'
 import ContextsError from './estado/contexts-error'
@@ -14,6 +13,7 @@ interface ContextosSectionProps {
 
 export default function ContextosSection({ userSlug }: ContextosSectionProps) {
   const {
+    activeContexts,
     effectiveSelectedContextId,
     filteredContexts,
     hasNoContexts,
@@ -24,66 +24,48 @@ export default function ContextosSection({ userSlug }: ContextosSectionProps) {
     listContexts,
     nameLanguage,
     primaryContext,
+    refetchUserContexts,
     setIsActive,
     setNameLanguage,
     setSelectedContextId,
     totalChunks,
-    activeContexts,
-    refetchUserContexts,
   } = useContextosSection({ userSlug })
 
   function renderContent() {
     if (!userSlug) {
       return <ContextUserSlug onRetry={refetchUserContexts} />
     }
-
     if (isErrorUserContexts) {
       return <ContextsError onRetry={refetchUserContexts} />
     }
-
-    // Carregando contextos
     if (isLoadingUserContexts) {
       return <ContextsLoading />
     }
-
-    // Sem contextos criado
-    if (!isLoadingUserContexts && listContexts.length === 0) {
+    if (listContexts.length === 0) {
       return <ContextsEmpty hasNoContexts={hasNoContexts} />
     }
 
-    // Busca de filtro vazia
-    if (!isLoadingUserContexts && filteredContexts.length === 0) {
-      return <ContextsEmpty hasNoContexts={hasNoContexts} />
-    }
-
-    if (listContexts.length > 0 || filteredContexts.length > 0) {
-      return (
-        <ContextsList
-          activeContexts={activeContexts}
-          effectiveSelectedContextId={effectiveSelectedContextId}
-          filteredContexts={filteredContexts}
-          isActive={isActive}
-          linkedLanguageCount={linkedLanguageCount}
-          listContexts={listContexts}
-          nameLanguage={nameLanguage}
-          primaryContext={primaryContext}
-          setIsActive={setIsActive}
-          setNameLanguage={setNameLanguage}
-          setSelectedContextId={setSelectedContextId}
-          totalChunks={totalChunks}
-        />
-      )
-    }
+    return (
+      <ContextsList
+        activeContexts={activeContexts}
+        effectiveSelectedContextId={effectiveSelectedContextId}
+        filteredContexts={filteredContexts}
+        isActive={isActive}
+        linkedLanguageCount={linkedLanguageCount}
+        listContexts={listContexts}
+        nameLanguage={nameLanguage}
+        primaryContext={primaryContext}
+        setIsActive={setIsActive}
+        setNameLanguage={setNameLanguage}
+        setSelectedContextId={setSelectedContextId}
+        totalChunks={totalChunks}
+      />
+    )
   }
 
   return (
-    <div
-      className={cn(
-        'flex min-h-[70dvh] w-full flex-col items-center px-4 py-6 sm:px-6 lg:px-8',
-        listContexts.length > 0 ? '' : 'justify-center'
-      )}
-    >
+    <main className="mx-auto w-full max-w-7xl p-4 sm:px-6 lg:max-w-full lg:px-8 lg:py-8">
       {renderContent()}
-    </div>
+    </main>
   )
 }

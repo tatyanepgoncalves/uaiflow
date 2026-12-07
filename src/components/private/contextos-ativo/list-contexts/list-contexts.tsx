@@ -13,15 +13,16 @@ export default function ListContexts({
   setSelectedContextId,
 }: ListContextsProps) {
   return (
-    <div className="grid w-full grid-cols-1 items-stretch gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
       {filteredContexts.map((context) => (
-        <ContextCard
-          context={context}
-          isSelected={context.id === selectedContextId}
-          key={context.id}
-          setSelectedContextId={setSelectedContextId}
-        />
+        <li key={context.id}>
+          <ContextCard
+            context={context}
+            isSelected={context.id === selectedContextId}
+            setSelectedContextId={setSelectedContextId}
+          />
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }

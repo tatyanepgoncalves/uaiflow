@@ -1,29 +1,31 @@
-import type { BookOpen } from 'lucide-react'
-import type React from 'react'
+import type { LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
+
+interface SummaryCardProps {
+  children: ReactNode
+  detail: string
+  icon: LucideIcon
+  label: string
+}
 
 export default function SummaryCard({
-  icon: Icon,
-  label,
   children,
   detail,
-}: {
-  icon: typeof BookOpen
-  label: string
-  children: React.ReactNode
-  detail: string
-}) {
+  icon: Icon,
+  label,
+}: SummaryCardProps) {
   return (
-    <article className="border-border bg-card relative min-w-0 overflow-hidden rounded-2xl border p-4 shadow-sm dark:border-white/10">
+    <div className="bg-card min-w-0 space-y-3 rounded-lg p-5">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-muted-foreground text-sm">{label}</h2>
-        <Icon aria-hidden="true" className="text-primary size-5 shrink-0" />
+        <dt className="text-description-primary text-sm">{label}</dt>
+        <span className="bg-primary-100 text-primary-700 dark:bg-primary-600/40 dark:text-primary-200 flex size-8 shrink-0 items-center justify-center rounded-lg">
+          <Icon aria-hidden="true" className="size-4" />
+        </span>
       </div>
-      <div className="text-foreground mt-2 font-semibold">{children}</div>
-      <p className="text-muted-foreground mt-1 text-sm">{detail}</p>
-      <span
-        aria-hidden="true"
-        className="bg-primary/5 absolute -right-2 -bottom-5 size-14 rounded-full"
-      />
-    </article>
+      <dd className="text-heading-primary truncate text-xl font-bold">
+        {children}
+      </dd>
+      <p className="text-text-tertiary text-xs">{detail}</p>
+    </div>
   )
 }

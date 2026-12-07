@@ -1,8 +1,8 @@
 'use client'
 
-import { Check, EllipsisVertical } from 'lucide-react'
+import { Check } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback } from 'react'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { UserContext } from '@/types/user-context'
 import ContextDetails from './context-details'
@@ -20,103 +20,95 @@ export default function ContextCard({
   isSelected,
   setSelectedContextId,
 }: ContextCardProps) {
-  const selectContext = useCallback(
-    () => setSelectedContextId(context.id),
-    [context.id, setSelectedContextId]
-  )
-
-  const { title } = context
-  const accentName = context.language.accent?.name
-  const flag = context.language.accent?.flag ?? context.language.code
+  const { language, title } = context
+  const accentName = language.accent?.name
+  const flag = language.flag ?? language.accent?.flag ?? language.code
   const interests = context.interests ?? []
+
+  function handleSelect() {
+    setSelectedContextId(context.id)
+  }
 
   return (
     <article
       className={cn(
-        'border-border bg-card text-card-foreground relative flex min-w-0 flex-col rounded-2xl border p-5 shadow-sm transition-shadow hover:shadow-md dark:border-white/10',
-        isSelected && 'border-primary/50 ring-primary/20 ring-1'
+        'flex h-full min-w-0 flex-col gap-4 rounded-lg p-5 transition-colors',
+        isSelected
+          ? 'bg-card shadow-md dark:shadow-white/15'
+          : 'border border-zinc-200 dark:border-zinc-800'
       )}
     >
-      {isSelected ? (
-        <span className="bg-primary text-primary-foreground absolute top-0 left-5 rounded-b-full px-3 py-1 text-xs font-semibold shadow-sm">
-          <Check aria-hidden="true" className="mr-1 inline size-3.5" />
-          Em foco
-        </span>
-      ) : null}
-
-      <header
-        className={cn(
-          'flex min-w-0 items-start justify-between gap-3',
-          isSelected && 'mt-4'
-        )}
-      >
+      <header className="flex min-w-0 items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-3">
-          <span
-            aria-hidden="true"
-            className="shrink-0 text-xl font-bold tracking-wider"
-          >
+          <span aria-hidden="true" className="shrink-0 text-2xl">
             {flag}
           </span>
-          <div className="min-w-0">
-            <p className="text-muted-foreground truncate text-sm">
-              {context.language.name}
+          <div className="min-w-0 space-y-0.5">
+            <p className="text-description-primary truncate text-sm">
+              {language.name}
               {accentName ? ` (${accentName})` : ''}
             </p>
             <ContextStatus isActive={context.isActive} />
           </div>
         </div>
 
-        <div className="flex items-center justify-center gap-2">
-          <button
-            aria-label={
-              isSelected
-                ? `Contexto selecionado: ${title}`
-                : `Selecionar contexto: ${title}`
-            }
-            aria-pressed={isSelected}
-            className={cn(
-              'shrink-0 rounded-full border px-3 py-1 text-sm font-semibold transition-colors',
-              isSelected
-                ? 'border-primary/30 bg-primary/10 text-primary'
-                : 'border-border bg-muted text-muted-foreground hover:border-primary/40 dark:border-white/10'
-            )}
-            onClick={selectContext}
-            type="button"
-          >
-            {context.goalLevel}
-          </button>
-
-          <Link href={`/contextos/${context.slug}`}>
-            <EllipsisVertical className="text-muted-foreground size-3 shrink-0" />
-          </Link>
-        </div>
+        <Button
+          className="text-primary-700 dark:text-primary-300 -mr-2 shrink-0 rounded-full px-3 text-xs font-semibold"
+          render={
+            <Link href={`/contextos/${encodeURIComponent(context.slug)}`} />
+          }
+          size="sm"
+          variant="ghost"
+        >
+          Detalhes
+        </Button>
       </header>
 
-      <div className="mt-4 space-y-2">
-        <h2 className="text-base leading-snug font-bold">{title}</h2>
+      <div className="space-y-2">
+        <h2 className="font-heading text-heading-primary text-lg leading-snug font-bold wrap-break-word">
+          {title}
+        </h2>
         {context.description ? (
-          <p className="text-muted-foreground line-clamp-4 text-sm leading-relaxed">
+          <p className="text-description-primary line-clamp-4 text-sm leading-relaxed">
             {context.description}
           </p>
         ) : null}
       </div>
 
-      <ContextDetails context={context} />
+      <ContextDetails context={context} isSelected={isSelected} />
 
-      {interests.length > 0 && (
-        <div className="mt-4 flex min-w-0 flex-wrap gap-1.5">
+      {interests.length > 0 ? (
+        <ul aria-label="Interesses" className="flex flex-wrap gap-x-3 gap-y-1">
           {interests.map((interest) => (
-            <span
-              className="border-primary/15 bg-primary/5 text-primary max-w-full rounded-md border px-2 py-1 text-xs wrap-break-word"
+            <li
+              className="text-text-tertiary text-xs wrap-break-word"
               key={interest}
             >
               #{interest}
-            </span>
+            </li>
           ))}
-        </div>
-      )}
+        </ul>
+      ) : null}
 
-      <ContextFooter context={context} />
+      <div className="mt-auto space-y-3">
+        <ContextFooter context={context} />
+
+        {isSelected ? (
+          <p className="text-primary-800 dark:text-secondary-200 flex items-center gap-1.5 text-sm font-semibold">
+            <Check aria-hidden="true" className="size-4" />
+            Em foco
+          </p>
+        ) : (
+          <Button
+            className="bg-surface-container text-heading-primary hover:bg-surface-container-high h-10 w-full rounded-full"
+            onClick={handleSelect}
+            type="button"
+            variant="ghost"
+          >
+            Definir como foco
+          </Button>
+        )}
+      </div>
     </article>
   )
 }
