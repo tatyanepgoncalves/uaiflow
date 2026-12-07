@@ -1,12 +1,14 @@
 import { Plus, Trash2 } from 'lucide-react'
 import type { ChangeEvent } from 'react'
-import { useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import type { MicroCollocationDraft } from '../hooks/create-chunk-draft'
 
 type MicroCollocationField = keyof Omit<MicroCollocationDraft, 'id'>
+
+const fieldClass =
+  'bg-surface-container border-transparent focus-visible:ring-2'
 
 interface ChunkAdditionalFieldsProps {
   isEditing: boolean
@@ -40,58 +42,33 @@ function MicroCollocationRow({
   onChange,
   onRemove,
 }: MicroCollocationRowProps) {
-  const handlePatternChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) =>
-      onChange(index, 'pattern', event.target.value),
-    [index, onChange]
-  )
-  const handleFrequencyChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) =>
-      onChange(index, 'frequency', event.target.value),
-    [index, onChange]
-  )
-  const handleExampleChange = useCallback(
-    (event: ChangeEvent<HTMLTextAreaElement>) =>
-      onChange(index, 'example', event.target.value),
-    [index, onChange]
-  )
-  const handleCategoryChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) =>
-      onChange(index, 'category', event.target.value),
-    [index, onChange]
-  )
-  const handleRemove = useCallback(() => onRemove(index), [index, onRemove])
+  function handleField(field: MicroCollocationField) {
+    return (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      onChange(index, field, event.target.value)
+  }
+
+  function handleRemove() {
+    onRemove(index)
+  }
 
   if (!isEditing) {
     return (
-      <div className="grid space-y-1.5 gap-x-4 text-sm text-zinc-700 sm:grid-cols-2 dark:text-zinc-300">
-        <p>
-          <strong className="font-semibold text-zinc-900 dark:text-zinc-50">
-            Padrão:
-          </strong>{' '}
-          {item.pattern}
-        </p>
-        <p>
-          <strong className="font-semibold text-zinc-900 dark:text-zinc-50">
-            Frequência:
-          </strong>{' '}
-          {item.frequency}
-        </p>
-        <p className="sm:col-span-2">
-          <strong className="font-semibold text-zinc-900 dark:text-zinc-50">
-            Exemplo:
-          </strong>{' '}
-          {item.example}
-        </p>
+      <dl className="text-sm">
+        <dt className="sr-only">Padrão</dt>
+        <dd className="text-heading-primary font-semibold">{item.pattern}</dd>
+        <dt className="sr-only">Frequência</dt>
+        <dd className="text-text-tertiary text-xs">{item.frequency}</dd>
+        <dt className="sr-only">Exemplo</dt>
+        <dd className="text-description-primary mt-1">{item.example}</dd>
         {item.category ? (
-          <p className="sm:col-span-2">
-            <strong className="font-semibold text-zinc-900 dark:text-zinc-50">
-              Categoria:
-            </strong>{' '}
-            {item.category}
-          </p>
+          <>
+            <dt className="sr-only">Categoria</dt>
+            <dd className="bg-surface-container text-description-primary mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs">
+              {item.category}
+            </dd>
+          </>
         ) : null}
-      </div>
+      </dl>
     )
   }
 
@@ -99,43 +76,47 @@ function MicroCollocationRow({
     <div className="space-y-2.5">
       <Input
         aria-label={`Padrão da microcolocação ${index + 1}`}
+        className={fieldClass}
         disabled={isUpdating}
-        onChange={handlePatternChange}
-        placeholder="Padrão Lexical (ex: make a decision)"
+        onChange={handleField('pattern')}
+        placeholder="Padrão lexical (ex: make a decision)"
         required
         value={item.pattern}
       />
       <Input
         aria-label={`Frequência da microcolocação ${index + 1}`}
+        className={fieldClass}
         disabled={isUpdating}
-        onChange={handleFrequencyChange}
-        placeholder="Frequência / Nível"
+        onChange={handleField('frequency')}
+        placeholder="Frequência / nível"
         required
         value={item.frequency}
       />
       <Textarea
         aria-label={`Exemplo da microcolocação ${index + 1}`}
+        className={fieldClass}
         disabled={isUpdating}
-        onChange={handleExampleChange}
-        placeholder="Exemplo Prático"
+        onChange={handleField('example')}
+        placeholder="Exemplo prático"
         required
         value={item.example}
       />
       <Input
         aria-label={`Categoria da microcolocação ${index + 1}`}
+        className={fieldClass}
         disabled={isUpdating}
-        onChange={handleCategoryChange}
+        onChange={handleField('category')}
         placeholder="Categoria (opcional)"
         value={item.category}
       />
       <Button
-        className="mt-1 h-8 w-fit self-end px-4"
+        className="text-destructive hover:bg-destructive/10 h-8 rounded-full px-4"
         disabled={isUpdating}
         onClick={handleRemove}
         type="button"
-        variant="destructive"
+        variant="ghost"
       >
-        <Trash2 className="shrinkage-0 mr-1.5 size-3.5" />
+        <Trash2 aria-hidden="true" className="mr-1.5 size-3.5 shrink-0" />
         Remover microcolocação
       </Button>
     </div>
@@ -152,38 +133,44 @@ export default function ChunkAdditionalFields({
   onVisuospatialAnchorChange,
   visuospatialAnchor,
 }: ChunkAdditionalFieldsProps) {
-  const handleVisuospatialAnchorChange = useCallback(
-    (event: ChangeEvent<HTMLTextAreaElement>) =>
-      onVisuospatialAnchorChange(event.target.value),
-    [onVisuospatialAnchorChange]
-  )
+  function handleAnchorChange(event: ChangeEvent<HTMLTextAreaElement>) {
+    onVisuospatialAnchorChange(event.target.value)
+  }
 
   return (
-    <section className="grid space-y-5 gap-x-6 gap-y-5 border-t border-zinc-100 pt-4 md:grid-cols-2 dark:border-white/5">
-      {/* Âncora Visuoespacial */}
-      <div className="space-y-3">
+    <section
+      aria-label="Memorização e colocações"
+      className="grid gap-4 md:grid-cols-2"
+    >
+      <div className="bg-card space-y-2 rounded-2xl p-5">
+        <h2 className="text-text-tertiary text-xs font-semibold tracking-wide uppercase">
+          Âncora visuoespacial
+        </h2>
         {isEditing ? (
           <Textarea
             aria-label="Âncora visuoespacial mnemônica"
-            className="border-zinc-200 text-sm dark:border-zinc-800 dark:bg-zinc-900"
+            className={`${fieldClass} text-sm`}
             disabled={isUpdating}
-            onChange={handleVisuospatialAnchorChange}
+            onChange={handleAnchorChange}
             placeholder="Descreva uma imagem ou cenário para memorizar o chunk."
             value={visuospatialAnchor}
           />
         ) : (
-          <p className="md:text-md text-sm text-zinc-700 dark:text-zinc-300">
+          <p className="text-description-primary text-sm leading-relaxed">
             {visuospatialAnchor || 'Nenhuma âncora visuoespacial cadastrada.'}
           </p>
         )}
       </div>
 
-      {/* Microcolocações */}
-      <div className="space-y-3">
-        {microCollocations.length ? (
-          <ul className="space-y-3">
+      <div className="bg-card space-y-3 rounded-2xl p-5">
+        <h2 className="text-text-tertiary text-xs font-semibold tracking-wide uppercase">
+          Microcolocações
+        </h2>
+
+        {microCollocations.length > 0 ? (
+          <ul className="space-y-4">
             {microCollocations.map((item, index) => (
-              <li className="space-y-2" key={item.id}>
+              <li key={item.id}>
                 <MicroCollocationRow
                   index={index}
                   isEditing={isEditing}
@@ -196,20 +183,20 @@ export default function ChunkAdditionalFields({
             ))}
           </ul>
         ) : (
-          <p className="md:text-md text-sm text-zinc-700 dark:text-zinc-300">
+          <p className="text-description-primary text-sm">
             Nenhuma microcolocação cadastrada.
           </p>
         )}
 
         {isEditing ? (
           <Button
-            className="h-10 w-full border-zinc-300 dark:border-white/10"
+            className="bg-surface-container hover:bg-surface-container-high h-10 w-full rounded-full"
             disabled={isUpdating}
             onClick={onAddMicroCollocation}
             type="button"
-            variant="outline"
+            variant="ghost"
           >
-            <Plus className="shrinkage-0 mr-1.5 size-4" />
+            <Plus aria-hidden="true" className="mr-1.5 size-4" />
             Adicionar microcolocação
           </Button>
         ) : null}

@@ -18,6 +18,12 @@ import ChunkAdditionalFields from './chunk-additional-fields'
 import ChunkExamples from './chunk-examples'
 import ChunkMeaning from './chunk-meaning'
 
+const SEPARABLE = 'Separável'
+const INSEPARABLE = 'Inseparável'
+
+const fieldClass =
+  'bg-surface-container border-transparent focus-visible:ring-2'
+
 interface ChunkInformationProps {
   chunk: Chunks
 }
@@ -46,52 +52,57 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
     isGenerating,
     isUpdating,
   } = useChunkEditor({ chunk, slug: chunk.slug })
+
   const isBusy = isUpdating || isGenerating
+  const accentName = chunk.language.accent.name
+  const separabilityLabel = draft.isSeparable ? SEPARABLE : INSEPARABLE
 
   return (
-    <form className="flex flex-col gap-6" onSubmit={handleSubmit}>
-      {/* Cabeçalho do Card */}
-      <header className="flex items-center justify-between gap-4 pb-5">
-        <div className="flex w-fit items-center gap-2 rounded-full bg-zinc-100 px-3 py-1 font-semibold tracking-[0.44px] text-zinc-700 dark:border dark:border-white/5 dark:bg-zinc-900 dark:text-zinc-200">
-          <p className="text-2xl font-black text-[#7A52FF] dark:text-[#A855F7]">
-            {chunk.language.code}
-          </p>
-          <p className="text-xs">
-            {chunk.language.name} • {chunk.language.accent.name}
-          </p>
-        </div>
+    <form className="space-y-8" onSubmit={handleSubmit}>
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <p className="bg-primary-100 text-primary-800 dark:bg-secondary-600/40 dark:text-secondary-100 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold">
+          <span className="text-sm font-bold">{chunk.language.code}</span>
+          {chunk.language.name}
+          {accentName ? ` • ${accentName}` : ''}
+        </p>
 
         <div className="flex flex-wrap items-center gap-2">
           <AudioTriggerControls
             audioUrl={chunk.audioUrl ?? undefined}
             isEditing={isEditing}
-            languageFocus={chunk.language.accent.name}
+            languageFocus={accentName || chunk.language.name}
             textToSpeak={isEditing ? draft.expression : chunk.expression}
           />
+
           {isEditing ? (
             <>
-              <Button disabled={isBusy} type="submit">
-                <Save className="h-4 w-4 shrink-0" />
-                Salvar
+              <Button
+                className="text-primary-foreground h-10 rounded-full bg-(image:--gradient-brand) px-5 hover:bg-(image:--gradient-brand-hover)"
+                disabled={isBusy}
+                type="submit"
+              >
+                <Save aria-hidden="true" className="mr-1.5 size-4" />
+                {isUpdating ? 'Salvando...' : 'Salvar'}
               </Button>
               <Button
+                className="h-10 rounded-full px-5"
                 disabled={isBusy}
                 onClick={cancelEditing}
                 type="button"
-                variant="destructive"
+                variant="ghost"
               >
-                <X className="h-4 w-4 shrink-0" />
+                <X aria-hidden="true" className="mr-1.5 size-4" />
                 Cancelar
               </Button>
             </>
           ) : (
             <Button
-              className="rounded-full px-5"
+              className="bg-surface-container text-heading-primary hover:bg-surface-container-high h-10 rounded-full px-5"
               onClick={handleStartEditing}
               type="button"
-              variant="chunkSecondary"
+              variant="ghost"
             >
-              <Pencil className="h-4 w-4 shrink-0" />
+              <Pencil aria-hidden="true" className="mr-1.5 size-4" />
               Editar
             </Button>
           )}
@@ -106,69 +117,65 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
         />
       ) : null}
 
-      {/* Seção Principal: Expressão & Significado */}
-      <article className="min-w-0 flex-1 space-y-3">
+      {/* Expressão */}
+      <div className="space-y-3">
         {isEditing ? (
           <Input
-            aria-label="Expressão Alvo"
-            className="mb-2 h-14 w-full rounded-md border border-zinc-200 bg-zinc-50 px-3 text-4xl font-bold tracking-[-1px] text-zinc-950 outline-none focus-visible:ring-2 focus-visible:ring-[#7A52FF] md:h-16 lg:h-20 dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-50"
+            aria-label="Expressão alvo"
+            className={`${fieldClass} h-14 text-3xl font-bold md:h-16 md:text-4xl`}
             disabled={isBusy}
             onChange={handleExpressionChange}
             required
             value={draft.expression}
           />
         ) : (
-          <h1 className="text-4xl font-bold tracking-[-1px] text-zinc-950 md:text-5xl lg:text-6xl dark:text-zinc-50">
+          <h1 className="font-heading text-heading-primary text-4xl font-bold tracking-tight text-balance uppercase md:text-5xl lg:text-6xl">
             {chunk.expression}
           </h1>
         )}
 
-        <div className="flex items-center gap-2">
-          {isEditing ? (
-            <>
-              <Input
-                aria-label="Método fonético associativo (mnemônico)"
-                className="h-9 w-full min-w-0 rounded-md border border-zinc-200 bg-zinc-50 px-2 text-xs text-zinc-600 outline-none focus-visible:ring-2 focus-visible:ring-[#7A52FF] dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-300"
-                disabled={isBusy}
-                onChange={handlePhoneticMethodChange}
-                required
-                value={draft.associativePhoneticMethod}
-              />
+        {isEditing ? (
+          <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_12rem]">
+            <Input
+              aria-label="Método fonético associativo (mnemônico)"
+              className={`${fieldClass} h-10 text-sm`}
+              disabled={isBusy}
+              onChange={handlePhoneticMethodChange}
+              required
+              value={draft.associativePhoneticMethod}
+            />
 
-              <Select
-                disabled={isBusy}
-                onValueChange={handleSeparabilityChange}
-                value={draft.isSeparable ? 'Separável' : 'Inseparável'}
+            <Select
+              disabled={isBusy}
+              onValueChange={handleSeparabilityChange}
+              value={separabilityLabel}
+            >
+              <SelectTrigger
+                aria-label="Separabilidade"
+                className="bg-surface-container h-10! w-full border-transparent text-sm"
               >
-                <SelectTrigger
-                  aria-label="Separabilidade"
-                  className="h-9 w-md rounded-md border border-zinc-200 bg-zinc-50 px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-[#7A52FF] dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-300"
-                >
-                  <SelectValue />
-                </SelectTrigger>
-
-                <SelectContent>
-                  <SelectItem value="Separável">Separável</SelectItem>
-                  <SelectItem value="Inseparável">Inseparável</SelectItem>
-                </SelectContent>
-              </Select>
-            </>
-          ) : (
-            <>
-              <p className="text-xs tracking-[0.4px] text-zinc-600 dark:text-zinc-300">
+                <SelectValue>{separabilityLabel}</SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={SEPARABLE}>{SEPARABLE}</SelectItem>
+                <SelectItem value={INSEPARABLE}>{INSEPARABLE}</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2">
+            {chunk.associativePhoneticMethod ? (
+              <p className="text-description-primary text-sm">
                 {chunk.associativePhoneticMethod}
               </p>
-              <div className="w-fit rounded-full bg-[#f7f1ff] px-2.5 py-0.5 dark:border dark:border-white/5 dark:bg-zinc-900">
-                <p className="text-[11px] leading-3.5 font-semibold tracking-[0.44px] text-[#551EE7] dark:text-[#c4b5fd]">
-                  {chunk.isSeparable ? 'Separável' : 'Inseparável'}
-                </p>
-              </div>
-            </>
-          )}
-        </div>
-      </article>
+            ) : null}
+            <span className="bg-surface-container text-description-primary rounded-full px-2.5 py-0.5 text-xs font-semibold">
+              {chunk.isSeparable ? 'SEPARABLE' : 'INSEPARABLE'}
+            </span>
+          </div>
+        )}
+      </div>
 
-      {/* Caixa de Significado (Definição) */}
       <ChunkMeaning
         isEditing={isEditing}
         isUpdating={isBusy}
@@ -178,7 +185,6 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
         usageContext={draft.usageContext}
       />
 
-      {/* Frases de Exemplo */}
       <ChunkExamples
         contextExamples={draft.contextExamples}
         exampleSentence={draft.exampleSentence}
@@ -190,7 +196,6 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
         onRemoveContextExample={handleRemoveContextExample}
       />
 
-      {/* Seção Adicional (Âncora & Microcolocações) */}
       <ChunkAdditionalFields
         isEditing={isEditing}
         isUpdating={isBusy}
