@@ -4,7 +4,7 @@ import { useParams } from 'next/navigation'
 import useUserContextDetails from '@/hooks/contexts/use-user-context-details'
 import CefrProgress from '../dashboard/cefr-progress'
 import StatCard from '../dashboard/stat-card'
-import { useUserObjectives } from '../metas-desafios/use-user-objectives'
+import useObjectives from '../metas-desafios/use-objectives'
 import ContextDetailHeader from './context-detail-header'
 import ContextDetailInfo from './context-detail-info'
 import ContextDetailTabs from './context-detail-tabs'
@@ -15,7 +15,7 @@ export default function ContextDetailContent() {
   const { isErrorUserContext, isLoadingUserContext, userContext } =
     useUserContextDetails(slug)
 
-  const objectivesFlow = useUserObjectives({ userContextSlug: slug })
+  const objectivesFlow = useObjectives({ userContextSlug: slug })
 
   if (isLoadingUserContext || !userContext) {
     return <p>Carregando...</p>
@@ -85,12 +85,9 @@ export default function ContextDetailContent() {
 
       <ContextDetailTabs
         chunksCount={language.totalChunks}
-        isError={objectivesFlow.isErrorObjectives}
-        isLoading={objectivesFlow.isLoadingObjectives}
+        flow={objectivesFlow}
         languageId={userContext.language.id}
-        objectives={objectivesFlow.objectives}
         objectivesCount={objectivesFlow.objectives.length}
-        onRetry={objectivesFlow.refetchObjectives}
         userContextSlug={userContext.slug}
       />
     </main>

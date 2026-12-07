@@ -37,14 +37,20 @@ export default function useObjectives({ userContextSlug }: UseObjectivesProps) {
       return
     }
 
-    await createObjective({
-      description,
-      title,
-      type,
-    })
+    try {
+      await createObjective({
+        description,
+        title,
+        type,
+      })
+    } catch {
+      return false
+    }
 
     setDescription('')
     setTitle('')
+
+    return true
   }
 
   const handleStartEdit = (obj: {

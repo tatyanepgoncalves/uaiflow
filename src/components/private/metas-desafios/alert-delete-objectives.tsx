@@ -25,6 +25,7 @@ export default function AlertDeleteObjectives({
   objective,
 }: AlertDeleteObjectivesProps) {
   const label = objective.type === 'GOAL' ? 'meta' : 'dificuldade'
+  const handleConfirmDelete = () => handleDelete(objective.id)
 
   return (
     <AlertDialog>
@@ -53,10 +54,12 @@ export default function AlertDeleteObjectives({
         </AlertDialogHeader>
 
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogCancel className="" variant="ghost">
+            Cancelar
+          </AlertDialogCancel>
           <AlertDialogAction
             disabled={isDeleting}
-            onClick={() => handleDelete(objective.id)}
+            onClick={handleConfirmDelete}
             variant="destructive"
           >
             {isDeleting ? 'Excluindo...' : 'Excluir'}

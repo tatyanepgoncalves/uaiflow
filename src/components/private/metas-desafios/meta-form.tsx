@@ -48,10 +48,12 @@ const navLinkClass = cn(
 const fieldClass =
   'bg-surface-container border-transparent text-sm focus-visible:ring-2'
 
-interface MetaFormProps {
+export interface MetaFormProps {
   description: string
-  handleSubmit: (e: FormEvent) => void
+  embedded?: boolean
+  handleSubmit: (e: FormEvent) => void | Promise<unknown>
   isCreating: boolean
+  onCancel?: () => void
   setDescription: (description: string) => void
   setTitle: (title: string) => void
   setType: (type: ObjectiveType) => void
@@ -61,6 +63,7 @@ interface MetaFormProps {
 
 export default function MetaForm({
   description,
+  embedded,
   handleSubmit,
   isCreating,
   setDescription,
@@ -68,6 +71,7 @@ export default function MetaForm({
   setType,
   title,
   type,
+  onCancel,
 }: MetaFormProps) {
   const id = useId()
   const current = TYPE_OPTIONS.find((o) => o.value === type) ?? TYPE_OPTIONS[0]
@@ -84,16 +88,19 @@ export default function MetaForm({
     setDescription(e.target.value)
   }
 
-  const canSubmit = !isCreating && title.trim() && description.trim()
-
   return (
     <form
-      className="bg-card space-y-5 rounded-2xl p-5 md:p-6"
+      className={cn(
+        'space-y-5',
+        embedded ? '' : 'bg-card rounded-2xl p-5 md:p-6'
+      )}
       onSubmit={handleSubmit}
     >
-      <h2 className="font-heading text-heading-primary text-lg font-bold">
-        Adicionar novo registro
-      </h2>
+      {embedded ? null : (
+        <h2 className="font-heading text-heading-primary text-lg font-bold">
+          Adicionar novo registro
+        </h2>
+      )}
 
       {/* Tipo */}
       <div
@@ -157,27 +164,49 @@ export default function MetaForm({
         />
       </div>
 
-      <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-        <nav aria-label="Atalhos" className="flex items-center gap-1">
-          <Link className={navLinkClass} href="/dashboard">
-            <LayoutDashboard aria-hidden="true" className="size-4" />
-            Dashboard
-          </Link>
-          <Link className={navLinkClass} href="/central-de-aprendizado">
-            <BookOpen aria-hidden="true" className="size-4" />
-            Praticar
-          </Link>
-        </nav>
+      {embedded ? (
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <Button
+            className="h-11 rounded-full px-6"
+            onClick={onCancel}
+            type="button"
+            variant="ghost"
+          >
+            Cancelar
+          </Button>
 
-        <Button
-          className="text-primary-foreground h-11 w-full rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover) disabled:opacity-50 sm:w-auto"
-          disabled={!canSubmit}
-          type="submit"
-        >
-          <Plus aria-hidden="true" className="mr-2 size-4" />
-          {isCreating ? 'Salvando...' : 'Adicionar'}
-        </Button>
-      </div>
+          <Button
+            className="text-primary-foreground h-11 w-full rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover) disabled:opacity-50 sm:w-auto"
+            disabled={!(isCreating && title.trim() && description.trim())}
+            type="submit"
+          >
+            <Plus aria-hidden="true" className="mr-2 size-4" />
+            {isCreating ? 'Salvando...' : 'Adicionar'}
+          </Button>
+        </div>
+      ) : (
+        <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+          <nav aria-label="Atalhos" className="flex items-center gap-1">
+            <Link className={navLinkClass} href="/dashboard">
+              <LayoutDashboard aria-hidden="true" className="size-4" />
+              Dashboard
+            </Link>
+            <Link className={navLinkClass} href="/central-de-aprendizado">
+              <BookOpen aria-hidden="true" className="size-4" />
+              Praticar
+            </Link>
+          </nav>
+
+          <Button
+            className="text-primary-foreground h-11 w-full rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover) disabled:opacity-50 sm:w-auto"
+            disabled={!(isCreating && title.trim() && description.trim())}
+            type="submit"
+          >
+            <Plus aria-hidden="true" className="mr-2 size-4" />
+            {isCreating ? 'Salvando...' : 'Adicionar'}
+          </Button>
+        </div>
+      )}
     </form>
   )
 }

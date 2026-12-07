@@ -1,16 +1,13 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import Chunks from '../acervo/chunks/list-chunks/chunks'
-import type { ObjectiveView } from './objective-item'
+import type useObjectives from '../metas-desafios/use-objectives'
 import ObjectivesTab from './objectives-tab'
 
 interface ContextDetailTabsProps {
   chunksCount: number
-  isError: boolean
-  isLoading: boolean
+  flow: ReturnType<typeof useObjectives>
   languageId: string
-  objectives: (ObjectiveView & { type: string })[]
   objectivesCount: number
-  onRetry: () => void
   userContextSlug: string
 }
 
@@ -22,14 +19,11 @@ export default function ContextDetailTabs({
   objectivesCount,
   languageId,
   userContextSlug,
-  isError,
-  isLoading,
-  objectives,
-  onRetry,
+  flow,
 }: ContextDetailTabsProps) {
   return (
     <Tabs defaultValue="chunks">
-      <TabsList className="bg-card border-outline-variant/50 w-full max-w-md scrollbar-none justify-start gap-2 overflow-x-auto rounded-xl border-0 px-1 shadow-sm [&::-webkit-scrollbar]:hidden">
+      <TabsList className="bg-card border-outline-variant/50 w-full max-w-md scrollbar-none justify-start gap-2 overflow-x-auto overflow-y-hidden rounded-xl border-0 px-1 shadow-sm [&::-webkit-scrollbar]:hidden">
         <TabsTrigger value="chunks">
           Chunks
           <span className={countClass}>
@@ -48,13 +42,7 @@ export default function ContextDetailTabs({
         <Chunks languageId={languageId} userContextSlug={userContextSlug} />
       </TabsContent>
       <TabsContent className="mt-6" value="objectives">
-        <ObjectivesTab
-          isError={isError}
-          isLoading={isLoading}
-          objectives={objectives}
-          onRetry={onRetry}
-          userContextSlug={userContextSlug}
-        />
+        <ObjectivesTab flow={flow} />
       </TabsContent>
     </Tabs>
   )

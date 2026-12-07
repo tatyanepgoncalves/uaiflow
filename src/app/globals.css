@@ -300,8 +300,8 @@
   --outline: #797488;
   --outline-variant: #cac3d9;
   /* Gradientes da marca */
-  --gradient-brand: linear-gradient(135deg, #6e44ff 0%, #9d7bff 100%);
-  --gradient-brand-hover: linear-gradient(135deg, #551ee7 0%, #6e44ff 100%);
+  --gradient-brand: linear-gradient(135deg, #6345cb 0%, #3a0ca3 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #4a28b2 0%, #330098 100%);
   /* Sidebar */
   --sidebar: #faf9fd;
   --sidebar-foreground: #2f3036;
@@ -332,37 +332,13 @@
   --primary-900: #330098;
   --primary-950: #1d0061;
 
-  --secondary: #7209b7;
-  --secondary-100: #faecff;
-  --secondary-200: #f2daff;
-  --secondary-300: #e0b6ff;
-  --secondary-400: #ce91ff;
-  --secondary-500: #bc6aff;
-  --secondary-600: #a14ce6;
-  --secondary-700: #862dcb;
-  --secondary-800: #6b00af;
-  --secondary-900: #4b007d;
-  --secondary-950: #2e004e;
-
-  --tertiary: #f72585;
-  --tertiary-100: #ffecef;
-  --tertiary-200: #ffd9e1;
-  --tertiary-300: #ffb1c6;
-  --tertiary-400: #ff84ac;
-  --tertiary-500: #ff4992;
-  --tertiary-600: #e60d79;
-  --tertiary-700: #ba0060;
-  --tertiary-800: #8e0048;
-  --tertiary-900: #650031;
-  --tertiary-950: #3f001c;
-
   --heading-primary: #fff;
   --description-primary: #9e96bd;
   --description-secondary: #e6dff7;
 
   --shadow-avatar: inset 0px 2px 4px rgba(0, 0, 0, 0.05);
   /* Superfícies e texto — violeta profundo */
-  --background: oklch(14.1% 0.005 285.823);
+  --background: #09090b;
   --background-header: #090713;
   --foreground: #f4eeff;
   --text-foreground: #f3edfe;
@@ -409,8 +385,8 @@
   --surface-container-highest: #352f4d;
   --outline: #a49fbb;
   --outline-variant: #6b6684;
-  --gradient-brand: linear-gradient(135deg, #9d7bff 0%, #6e44ff 100%);
-  --gradient-brand-hover: linear-gradient(135deg, #b79cff 0%, #9d7bff 100%);
+  --gradient-brand: linear-gradient(135deg, #967cff 0%, #6345cb 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #b09eff 0%, #7c60e6 100%);
   --sidebar: #6e44ff;
   --sidebar-foreground: #f4eeff;
   --sidebar-primary: #9d7bff;
