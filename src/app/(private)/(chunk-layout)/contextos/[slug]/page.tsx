@@ -1,10 +1,5 @@
-import ContextContent from '@/components/private/contexto-detail/context-content'
-import { getUser } from '@/services/auth-service'
+import ContextDetailContent from '@/components/private/contexto-detail/context-detail-content'
 
-export default async function ContextosDetails() {
-  const user = await getUser()
-
-  const userSlug = user?.slug || ''
-
-  return <ContextContent userSlug={userSlug} />
+export default function ContextosDetails() {
+  return <ContextDetailContent />
 }
