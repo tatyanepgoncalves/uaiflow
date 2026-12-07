@@ -1,10 +1,11 @@
 'use client'
 
-import { Clock, Volume2 } from 'lucide-react'
+import { ArrowRight, Clock } from 'lucide-react'
 import Link from 'next/link'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { ChunkSearchResult } from '@/services/chunks-service'
+import { typeChunks } from '@/types/chunks'
+import { CHUNK_PATH } from '@/utils/central-de-aprendizagem'
 import HighlightedSentence from '../highlighted-sentence'
 
 interface ChunkItemProps {
@@ -12,63 +13,69 @@ interface ChunkItemProps {
 }
 
 export default function ChunkItem({ chunk }: ChunkItemProps) {
+  const typeLabel =
+    typeChunks.find((item) => item.value === chunk.type)?.label ?? chunk.type
+  const slug = encodeURIComponent(chunk.slug)
+
   return (
-    <div className="border-input flex h-65 w-full max-w-xl flex-col justify-between space-y-3 rounded-md border p-4">
-      <div className="space-y-1">
-        <div className="flex items-center justify-between">
-          <Badge variant="tertiary">
-            <p className="text-[10px] tracking-[0.28px]">{chunk.type}</p>
-          </Badge>
+    <article className="bg-card flex h-full flex-col gap-4 rounded-2xl p-5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="bg-surface-container text-description-primary rounded-full px-2.5 py-1 text-xs font-semibold">
+          {typeLabel}
+        </span>
 
-          <div className="flex items-center gap-1.5 text-[11px] tracking-[0.44px] text-[#6B6684] dark:text-[#8E83B3]">
-            <Clock className="h-3 w-3 shrink-0" />
-            <p>{chunk.userProgress.nextReviewAt ?? 'Sem data revisão'}</p>
-          </div>
-        </div>
+        <span className="text-text-tertiary flex items-center gap-1.5 text-xs">
+          <Clock aria-hidden="true" className="size-3 shrink-0" />
+          <span className="sr-only">Próxima revisão: </span>
+          {chunk.userProgress.nextReviewAt ?? 'Sem revisão agendada'}
+        </span>
+      </div>
 
-        <div>
-          <div className="space-y-0.5">
-            <p className="text-[11px] tracking-[0.44px] text-[#6B6684] dark:text-[#8E83B3]">
+      <div className="space-y-2">
+        <div className="space-y-0.5">
+          <h2 className="font-heading text-heading-primary text-xl leading-snug font-bold wrap-break-word uppercase">
+            {chunk.expression}
+          </h2>
+          {chunk.associativePhoneticMethod ? (
+            <p className="text-text-tertiary text-xs">
               {chunk.associativePhoneticMethod}
             </p>
-            <h2 className="text-xl font-bold tracking-[-0.5px] uppercase">
-              {chunk.expression}
-            </h2>
-
-            <p className="line-clamp-2 text-xs font-light text-wrap text-[#6B6684] dark:text-[#8E83B3]">
-              {chunk.meaning.join(', ')}
-            </p>
-          </div>
-
-          <div>
-            <HighlightedSentence
-              className="text-zinc-400"
-              sentence={chunk.exampleSentence ?? ''}
-              text="text-zinc-400"
-            />
-          </div>
+          ) : null}
         </div>
+
+        <p className="text-description-primary line-clamp-2 text-sm whitespace-pre-line">
+          {chunk.meaning.join('\n')}
+        </p>
+
+        {chunk.exampleSentence ? (
+          <HighlightedSentence
+            className="line-clamp-3 text-xs"
+            sentence={chunk.exampleSentence}
+          />
+        ) : null}
       </div>
 
-      <div className="dark:border-border/12 flex items-center justify-between border-t pt-3">
-        <div className="flex w-fit cursor-not-allowed items-center gap-1.5 rounded-full bg-[#F1EBFF] px-3 py-1 text-[#551EE7] dark:border dark:border-[#B892FF]/20 dark:bg-[#22183E] dark:text-[#CABEFF]">
-          <Volume2 className="h-3 w-3 shrink-0" strokeWidth={2.5} />
-          <p className="text-xs font-semibold">Ouvir</p>
-        </div>
+      <div className="mt-auto flex items-center justify-between gap-2 pt-1">
+        <Button
+          className="text-primary-700 dark:text-secondary-300 -ml-2 rounded-full px-3 text-sm font-semibold"
+          render={<Link href={`/acervo/${slug}`} />}
+          size="sm"
+          variant="ghost"
+        >
+          Detalhes
+        </Button>
 
-        <div className="flex items-center gap-1">
-          <Button
-            className="px-2 text-xs font-semibold tracking-[0.24px] dark:text-[#CFC7EA]"
-            render={<Link href={`/acervo/${chunk.slug}`} />}
-            variant="link"
-          >
-            Detalhes
-          </Button>
-          <Button size="sm" variant="default">
-            Praticar
-          </Button>
-        </div>
+        <Button
+          className="shadow-primary/20 hover:shadow-primary/30 h-9 gap-2 rounded-full bg-(image:--gradient-brand) px-4 font-semibold text-white shadow-sm transition-[transform,box-shadow,background-image] duration-200 hover:-translate-y-0.5 hover:bg-(image:--gradient-brand-hover) hover:shadow-md active:translate-y-0 active:scale-[0.98]"
+          render={<Link href={`${CHUNK_PATH}/${slug}`} />}
+        >
+          Praticar
+          <ArrowRight
+            aria-hidden="true"
+            className="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5"
+          />
+        </Button>
       </div>
-    </div>
+    </article>
   )
 }

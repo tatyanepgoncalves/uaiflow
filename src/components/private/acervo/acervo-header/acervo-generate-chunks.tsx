@@ -1,27 +1,26 @@
+// acervo-generate-chunks.tsx
 import { Brain } from 'lucide-react'
 import AddChunks from '@/components/dialogs/add-chunks/add-chunks'
 
 interface AcervoGenerateChunksProps {
   languageId: string
-  userContextId: string
+  userContextSlug: string
 }
 
 export default function AcervoGenerateChunks({
   languageId,
-  userContextId,
+  userContextSlug,
 }: AcervoGenerateChunksProps) {
   return (
-    <section className="flex w-full items-center justify-between p-4">
-      <div className="flex items-center gap-2">
-        <Brain className="h-4 w-4 shrink-0 text-[#551ee7]" />
-        <p className="text-muted-foreground text-xs">
-          Expanda seu repertório ativo com curadoria inteligente ou anotações
-          próprias.
-        </p>
-      </div>
-      <div>
-        <AddChunks languageId={languageId} userContextId={userContextId} />
-      </div>
-    </section>
+    <div className="bg-card flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
+      <p className="text-description-primary flex items-center gap-2 text-sm">
+        <Brain
+          aria-hidden="true"
+          className="text-primary-700 dark:text-secondary-300 size-4 shrink-0"
+        />
+        Expanda seu repertório com curadoria inteligente ou anotações próprias.
+      </p>
+      <AddChunks languageId={languageId} userContextSlug={userContextSlug} />
+    </div>
   )
 }

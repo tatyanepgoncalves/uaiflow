@@ -1,4 +1,3 @@
-// list-chunks.tsx
 'use client'
 
 import { Clock, Volume2 } from 'lucide-react'

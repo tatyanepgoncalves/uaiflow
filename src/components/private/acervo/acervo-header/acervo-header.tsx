@@ -1,42 +1,35 @@
 import { NotebookPen } from 'lucide-react'
-import AcervoGenerateChunks from './acervo-generate-chunks'
 import AcervoStats from './acervo-stats'
 
 interface AcervoHeaderProps {
-  languageId: string
   languageName: string
   totalChunks: number
   totalSentences: number
-  userContextId: string
 }
 
 export default function AcervoHeader({
   languageName,
-  languageId,
-  totalSentences,
   totalChunks,
-  userContextId,
+  totalSentences,
 }: AcervoHeaderProps) {
   return (
-    <section className="flex w-full flex-col gap-6">
-      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div className="w-full space-y-4 md:w-fit">
-          <div className="flex w-fit items-center gap-1 rounded-full bg-[#ebdcff] px-3 py-1 text-[#260059] dark:border dark:border-[#6E44FF]/30 dark:bg-[#241747] dark:text-[#cabeff] dark:shadow-md">
-            <NotebookPen className="size-3 shrink-0 dark:text-[#6e44ff]" />
-            <p className="text-[10px] font-semibold tracking-[0.55px] uppercase">
-              Repositório neuro-otimizado
-            </p>
-          </div>
-
-          <div>
-            <h1 className="text-2xl font-bold tracking-[-0.6px]">
-              Seu Acervo de Expressões & Frases
-            </h1>
-            <p className="text-sm">
-              {totalSentences} frases originais produzidas e consolidadas no
-              idioma <strong>{languageName}</strong>.
-            </p>
-          </div>
+    <header className="space-y-6">
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="space-y-3">
+          <span className="bg-primary-100 text-primary-700 dark:bg-secondary-600/40 dark:text-secondary-200 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold">
+            <NotebookPen aria-hidden="true" className="size-3" />
+            Repositório neuro-otimizado
+          </span>
+          <h1 className="font-heading text-heading-primary text-2xl font-bold tracking-tight sm:text-3xl">
+            Seu acervo de expressões e frases
+          </h1>
+          <p className="text-description-primary text-sm sm:text-base">
+            Frases originais produzidas e consolidadas em{' '}
+            <strong className="text-heading-primary font-semibold">
+              {languageName}
+            </strong>
+            .
+          </p>
         </div>
 
         <AcervoStats
@@ -44,11 +37,6 @@ export default function AcervoHeader({
           totalSentences={totalSentences}
         />
       </div>
-
-      <AcervoGenerateChunks
-        languageId={languageId}
-        userContextId={userContextId}
-      />
-    </section>
+    </header>
   )
 }

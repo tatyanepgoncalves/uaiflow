@@ -1,22 +1,31 @@
-import { RotateCcw, SearchX } from 'lucide-react'
+// filter-chunks-empty.tsx
+import { RotateCcw } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
-interface FilterChunksProps {
+interface FilterChunksEmptyProps {
   clearFilters: () => void
 }
 
-export default function FilterChunksEmpty({ clearFilters }: FilterChunksProps) {
+export default function FilterChunksEmpty({
+  clearFilters,
+}: FilterChunksEmptyProps) {
   return (
-    <div className="flex min-h-64 flex-col items-center justify-center gap-3 p-8 text-center">
-      <SearchX aria-hidden="true" className="text-muted-foreground size-10" />
-      <div className="space-y-1">
-        <h2 className="text-lg font-semibold">Nenhum resultado encontrado</h2>
-        <p className="text-muted-foreground max-w-md text-sm">
+    <div className="flex min-h-[40dvh] flex-col items-center justify-center gap-4 text-center">
+      <div className="max-w-md space-y-1.5">
+        <h2 className="font-heading text-heading-primary text-lg font-bold">
+          Nenhum resultado encontrado
+        </h2>
+        <p className="text-description-primary text-sm">
           Tente alterar os filtros ou limpe-os para ver todos os chunks.
         </p>
       </div>
-      <Button onClick={clearFilters} type="button" variant="outline">
-        <RotateCcw aria-hidden="true" />
+      <Button
+        className="h-11 rounded-full"
+        onClick={clearFilters}
+        type="button"
+        variant="ghost"
+      >
+        <RotateCcw aria-hidden="true" className="mr-2 size-4" />
         Limpar filtros
       </Button>
     </div>

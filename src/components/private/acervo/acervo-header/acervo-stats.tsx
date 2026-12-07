@@ -1,12 +1,3 @@
-import { Shapes } from 'lucide-react'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-
 interface AcervoStatsProps {
   totalChunks: number
   totalSentences: number
@@ -16,27 +7,24 @@ export default function AcervoStats({
   totalChunks,
   totalSentences,
 }: AcervoStatsProps) {
-  const values = [
-    { label: 'Chunks Ativos', value: totalChunks },
-    { label: 'Frases Criadas', value: totalSentences },
+  const items = [
+    { label: 'Chunks ativos', value: totalChunks },
+    { label: 'Frases criadas', value: totalSentences },
   ]
+
   return (
-    <div className="flex w-full flex-wrap items-center gap-3 md:w-fit md:flex-nowrap">
-      {values.map((item) => (
-        <Card className="w-full md:w-30 lg:w-50" key={item.label}>
-          <CardHeader className="flex items-center justify-between">
-            <CardDescription className="text-[11px] tracking-[0.44px] text-[#6b6684] dark:text-[#8e83b3]">
-              {item.label}
-            </CardDescription>
-
-            <Shapes className="h-4 w-4 shrink-0 text-[#551EE7]" />
-          </CardHeader>
-
-          <CardContent>
-            <CardTitle className="text-xl font-bold">{item.value}</CardTitle>
-          </CardContent>
-        </Card>
+    <dl className="grid grid-cols-2 gap-3">
+      {items.map((item) => (
+        <div
+          className="bg-card min-w-36 space-y-1 rounded-2xl px-5 py-4"
+          key={item.label}
+        >
+          <dt className="text-description-primary text-xs">{item.label}</dt>
+          <dd className="text-heading-primary text-2xl font-bold tabular-nums">
+            {item.value.toLocaleString('pt-BR')}
+          </dd>
+        </div>
       ))}
-    </div>
+    </dl>
   )
 }

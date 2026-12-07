@@ -1,46 +1,43 @@
 import { cn } from '@/lib/utils'
 
+// Aspa simples só conta quando não está colada em letras (evita "don't")
+const HIGHLIGHT_PATTERN =
+  /(\([^)]*\)|\[[^\]]*\]|\{[^}]*\}|(?<!\p{L})'[^']+'(?!\p{L}))/u
+
 interface HighlightedSentenceProps {
   className?: string
+  highlightClassName?: string
   sentence: string
-  text?: string
 }
 
 export default function HighlightedSentence({
-  sentence,
   className,
-  text,
+  highlightClassName,
+  sentence,
 }: HighlightedSentenceProps) {
-  const parts = sentence.split(/(\([^)]*\)|\[[^\]]*\]|\{[^}]*\})/gu)
-  const highlightedParts = new Map<string, number>()
+  const parts = sentence.split(HIGHLIGHT_PATTERN)
 
   return (
-    <p
-      // dark:text-zinc-100 text-[#1C192A]
-      className={cn('text-xs leading-relaxed', className)}
-    >
-      {parts.map((part) => {
-        const isDelimitedText =
-          (part.startsWith('(') && part.endsWith(')')) ||
-          (part.startsWith('[') && part.endsWith(']')) ||
-          (part.startsWith('{') && part.endsWith('}')) ||
-          (part.startsWith("'") && part.endsWith("'"))
+    <p className={cn('text-description-primary leading-relaxed', className)}>
+      {parts.map((part, index) => {
+        // Com grupo de captura, os trechos destacados ficam nos índices ímpares
+        const key = `${index}-${part}`
 
-        if (isDelimitedText) {
-          const occurrence = highlightedParts.get(part) ?? 0
-          highlightedParts.set(part, occurrence + 1)
-          const content = part.slice(1, -1)
-          // text-zinc-800 dark:text-zinc-100
+        if (index % 2 === 1) {
           return (
-            <span
-              className={cn('bg-transparent text-xs font-bold', text)}
-              key={`${part}-${occurrence}`}
+            <strong
+              className={cn(
+                'text-heading-primary font-semibold',
+                highlightClassName
+              )}
+              key={key}
             >
-              {content}
-            </span>
+              {part.slice(1, -1)}
+            </strong>
           )
         }
-        return part
+
+        return <span key={key}>{part}</span>
       })}
     </p>
   )

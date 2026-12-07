@@ -3,6 +3,7 @@
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import { cn } from '@/lib/utils'
 import BannerAutocomplete from './banner-autocomplete'
 import ButtonsFooter from './buttons-footer'
 import ChunkExpressionLevel from './chunk-expression-level'
@@ -13,6 +14,7 @@ import StatusAlgoritmo from './status-algoritmo'
 import useAddChunk from './use-add-chunk'
 
 interface AddChunksProps {
+  classname?: string
   languageId: string
   userContextSlug: string
 }
@@ -20,6 +22,7 @@ interface AddChunksProps {
 export default function AddChunks({
   languageId,
   userContextSlug,
+  classname,
 }: AddChunksProps) {
   const chunk = useAddChunk({
     languageId,
@@ -30,7 +33,9 @@ export default function AddChunks({
   return (
     <Dialog onOpenChange={chunk.setIsOpen} open={chunk.isOpen}>
       <DialogTrigger
-        render={<Button className="py-5" variant="chunkSecondary" />}
+        render={
+          <Button className={cn('py-5', classname)} variant="chunkSecondary" />
+        }
       >
         <Plus className="h-4 w-4 shrink-0 text-[#551ee7] dark:text-[#B892FF]" />
         <p>Add Chunks</p>

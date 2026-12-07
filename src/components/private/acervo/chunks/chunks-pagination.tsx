@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 interface ChunksPaginationProps {
@@ -11,30 +12,50 @@ export default function ChunksPagination({
   onPageChange,
   totalPages,
 }: ChunksPaginationProps) {
+  if (totalPages <= 1) {
+    return null
+  }
+
+  function handlePrevious() {
+    onPageChange(currentPage - 1)
+  }
+
+  function handleNext() {
+    onPageChange(currentPage + 1)
+  }
+
   return (
     <nav
       aria-label="Paginação dos chunks"
-      className="mt-6 flex items-center justify-center gap-4"
+      className="flex items-center justify-center gap-2"
     >
       <Button
+        className="h-10 rounded-full"
         disabled={currentPage <= 1}
-        onClick={() => onPageChange(currentPage - 1)}
+        onClick={handlePrevious}
         type="button"
-        variant="outline"
+        variant="ghost"
       >
+        <ChevronLeft aria-hidden="true" className="size-4" />
         Anterior
       </Button>
-      <span aria-live="polite" className="text-muted-foreground text-sm">
-        Página {currentPage}
-        {totalPages ? ` de ${totalPages}` : ''}
+
+      <span
+        aria-live="polite"
+        className="text-description-primary px-2 text-sm tabular-nums"
+      >
+        Página {currentPage} de {totalPages}
       </span>
+
       <Button
+        className="h-10 rounded-full"
         disabled={currentPage >= totalPages}
-        onClick={() => onPageChange(currentPage + 1)}
+        onClick={handleNext}
         type="button"
-        variant="outline"
+        variant="ghost"
       >
         Próxima
+        <ChevronRight aria-hidden="true" className="size-4" />
       </Button>
     </nav>
   )
