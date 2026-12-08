@@ -1,7 +1,9 @@
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import EditContextDialog from '@/components/dialogs/edit-context/edit-context-dialog'
 import { Button } from '@/components/ui/button'
 import type { UserContext } from '@/types/user-context'
+import ContextActiveToggle from './context-active-toggle'
 
 interface ContextDetailHeaderProps {
   context: UserContext
@@ -45,19 +47,19 @@ export default function ContextDetailHeader({
           ) : null}
         </div>
 
-        {context.isActive ? (
-          <Button
-            className="h-11 shrink-0 rounded-full bg-(image:--gradient-brand) px-6 text-white hover:bg-(image:--gradient-brand-hover)"
-            render={<Link href="/central-de-aprendizado" />}
-          >
-            Praticar
-            <ArrowRight aria-hidden="true" className="ml-2 size-4" />
-          </Button>
-        ) : (
-          <p className="text-description-primary max-w-xs text-sm">
-            Ative este contexto para incluí-lo na sua rotina de prática.
-          </p>
-        )}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <ContextActiveToggle context={context} />
+          <EditContextDialog context={context} />
+          {context.isActive ? (
+            <Button
+              className="h-11 shrink-0 rounded-full bg-(image:--gradient-brand) px-6 text-white hover:bg-(image:--gradient-brand-hover)"
+              render={<Link href="/central-de-aprendizado" />}
+            >
+              Praticar
+              <ArrowRight aria-hidden="true" className="ml-2 size-4" />
+            </Button>
+          ) : null}
+        </div>
       </div>
     </header>
   )

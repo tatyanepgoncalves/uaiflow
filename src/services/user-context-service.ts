@@ -1,5 +1,6 @@
 import { api } from '@/lib/axios'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
+import type { UpdateUserContextBodyData } from '@/schemas/user-contexto/update-user-context'
 import { getToken } from './auth-service'
 
 export async function getUserContext(userSlug: string) {
@@ -98,4 +99,61 @@ export async function deleteUserContext(slug: string) {
   })
 
   return response.data
+}
+
+export async function updateUserContext(
+  slug: string,
+  body: UpdateUserContextBodyData
+) {
+  try {
+    const token = await getToken()
+
+    if (!token) {
+      throw new Error('Token não encontrado ou inválido.')
+    }
+
+    const response = await api.patch(
+      `/context/${encodeURIComponent(slug)}`,
+      body,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
+
+    const { context, message } = response.data
+    return { context, message }
+  } catch (error) {
+    throw new Error('Erro ao atualizar o contexto do usuário.', {
+      cause: error,
+    })
+  }
+}
+
+export async function updateActiveUserContext(slug: string, isActive: boolean) {
+  try {
+    const token = await getToken()
+
+    if (!token) {
+      throw new Error('Token não encontrado ou inválido.')
+    }
+
+    const response = await api.patch(
+      `/context/${encodeURIComponent(slug)}/active`,
+      { isActive },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
+
+    const { context, message } = response.data
+    return { context, message }
+  } catch (error) {
+    throw new Error('Erro ao atualizar o contexto do usuário.', {
+      cause: error,
+    })
+  }
 }

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import FormatText from '@/lib/format-text'
 import type { Accent } from '@/lib/types'
 import type { UserContext } from '@/types/user-context'
 
@@ -35,7 +36,9 @@ export default function ContextDetailInfo({
       </h2>
 
       <dl className="space-y-4">
-        <p>{context.professionArea}</p>
+        <Detail label="Área de atuação">
+          <FormatText text={context.professionArea} />
+        </Detail>
 
         <Detail label="Sotaque">
           {accent ? (
