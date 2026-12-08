@@ -3,8 +3,8 @@ import { cn } from '@/lib/utils'
 import { tabsOptionsPerfil } from '@/types/menu'
 import type { User } from '@/types/user'
 import type { UserContext } from '@/types/user-context'
+import DeleteSection from '../../dialogs/delete-user/delete-section'
 import DataSection from './dados-pessoais/data-section'
-import DeleteSection from './delete-user/delete-section'
 import PasswordSection from './security-password/password-section'
 import TabMobile from './tab-mobile'
 
@@ -54,7 +54,7 @@ export default function TabsOptions({ user, userContext }: TabsOptionsProps) {
         className="w-full rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-xs transition-colors sm:p-8 dark:border-white/10 dark:bg-[#18112E]"
         value="Zona de Perigo"
       >
-        <DeleteSection user={user} userContext={userContext} />
+        {user ? <DeleteSection user={user} userContext={userContext} /> : null}
       </TabsContent>
     </Tabs>
   )

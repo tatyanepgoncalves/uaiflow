@@ -40,7 +40,7 @@ const buttonVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline',
         next: 'h-10 rounded-xl bg-[#551EE7] px-6 text-xs font-bold text-white shadow-lg shadow-[#551EE7]/20 transition-all hover:bg-[#4412c9] sm:text-sm dark:text-white',
         outline:
-          'border-input bg-primary-200 text-foreground hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground rounded-xl px-7 py-4 text-sm font-bold sm:text-base',
+          'border-input text-foreground hover:bg-accent hover:text-accent-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground rounded-xl px-7 py-4 text-sm font-bold sm:text-base',
         popover:
           'bg-secondary-100 border-secondary-300 dark:bg-secondary-500 dark:border-secondary-400 flex h-10 items-center gap-2',
         secondary:

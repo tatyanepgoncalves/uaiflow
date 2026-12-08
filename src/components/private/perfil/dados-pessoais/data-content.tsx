@@ -1,6 +1,6 @@
 import { IdCard, Pen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+import FormatText from '@/lib/format-text'
 import type { User } from '@/types/user'
 
 interface DataContentProps {
@@ -44,9 +44,9 @@ export default function DataContent({
       <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {/* NOME */}
         <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
+          <p className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
             Nome
-          </Label>
+          </p>
 
           <p className="font-medium text-zinc-800 dark:text-zinc-200">
             {user?.name}
@@ -55,9 +55,9 @@ export default function DataContent({
 
         {/* EMAIL */}
         <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
+          <p className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
             Email
-          </Label>
+          </p>
 
           <p className="font-medium text-zinc-800 dark:text-zinc-200">
             {user?.email}
@@ -66,20 +66,21 @@ export default function DataContent({
 
         {/* Profissão */}
         <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
+          <p className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
             Profissão
-          </Label>
-
-          <p className="font-medium text-zinc-800 dark:text-zinc-200">
-            {user?.professionArea}
           </p>
+
+          <FormatText
+            className="font-medium text-zinc-800 dark:text-zinc-200"
+            text={user?.professionArea ?? ''}
+          />
         </div>
 
         {/* IDIOMA NATIVO */}
         <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
+          <p className="pl-0 text-xs tracking-[0.24px] text-zinc-500 uppercase">
             Idioma nativo
-          </Label>
+          </p>
 
           <p className="font-medium text-zinc-800 dark:text-zinc-200">
             {user?.nativeLanguage ?? ''}

@@ -33,8 +33,12 @@ export const dropdownMenuLink = [
 ]
 
 export const tabsOptionsPerfil = [
-  { icon: User, title: 'Dados Pessoais & Conta' },
-  { icon: RotateCwClock, title: 'Segurança & Senha' },
+  { icon: User, title: 'Dados Pessoais & Conta', className: '' },
+  {
+    icon: RotateCwClock,
+    title: 'Segurança & Senha',
+    className: '',
+  },
   {
     className: 'text-[#BA1A1A] dark:text-[#EF7A85]',
     icon: TriangleAlert,
