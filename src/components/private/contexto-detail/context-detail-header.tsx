@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
+import DeleteUserContext from '@/components/dialogs/delete-user-context'
 import EditContextDialog from '@/components/dialogs/edit-context/edit-context-dialog'
 import { Button } from '@/components/ui/button'
 import type { UserContext } from '@/types/user-context'
@@ -59,6 +60,8 @@ export default function ContextDetailHeader({
               <ArrowRight aria-hidden="true" className="ml-2 size-4" />
             </Button>
           ) : null}
+
+          <DeleteUserContext context={context} slug={context.slug} />
         </div>
       </div>
     </header>

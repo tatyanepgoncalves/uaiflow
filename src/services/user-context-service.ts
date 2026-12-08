@@ -85,22 +85,6 @@ export async function createUserContext(
   return { message, context }
 }
 
-export async function deleteUserContext(slug: string) {
-  const token = await getToken()
-
-  if (!token) {
-    throw new Error('Token não encontrado ou inválido.')
-  }
-
-  const response = await api.delete(`/context/${slug}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  })
-
-  return response.data
-}
-
 export async function updateUserContext(
   slug: string,
   body: UpdateUserContextBodyData
@@ -156,4 +140,20 @@ export async function updateActiveUserContext(slug: string, isActive: boolean) {
       cause: error,
     })
   }
+}
+
+export async function deleteUserContext(slug: string) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.delete(`/context/${slug}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  return response.data
 }
