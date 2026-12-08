@@ -27,7 +27,8 @@ export default function DashboardHeader({
           Aprendizagem no seu ritmo
         </span>
         <h1 className="font-heading text-heading-primary text-2xl leading-tight font-bold tracking-tight sm:text-3xl lg:text-4xl">
-          Olá, {firstName}. Vamos dar sequência?
+          Olá, <span className="capitalize">{firstName}</span>. Vamos dar
+          sequência?
         </h1>
         <p className="text-description-primary max-w-2xl text-sm sm:text-base">
           {description}
@@ -35,7 +36,7 @@ export default function DashboardHeader({
       </div>
 
       <Button
-        className="text-primary-foreground h-11 shrink-0 rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover)"
+        className="h-11 shrink-0 rounded-full bg-(image:--gradient-brand) px-6 text-white hover:bg-(image:--gradient-brand-hover)"
         render={<Link href="/contextos" />}
         variant="ghost"
       >

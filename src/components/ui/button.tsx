@@ -26,12 +26,11 @@ const buttonVariants = cva(
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
       },
       variant: {
-        auth: 'text-md from-primary-900 to-secondary-900 hover:bg-primary-900 shadow-primary-700/45 flex h-10 items-center justify-center space-x-2 rounded-full border-0 bg-linear-to-r px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-none disabled:opacity-50',
+        auth: 'text-md from-primary-900 to-primary-900 hover:bg-primary-900 shadow-primary-700/45 flex h-10 items-center justify-center space-x-2 rounded-full border-0 bg-linear-to-r px-6 py-3 font-semibold text-white shadow-lg transition hover:bg-none disabled:opacity-50',
         back: 'h-10 rounded-2xl border border-zinc-700 bg-zinc-800 px-6 text-xs font-bold text-zinc-200 hover:bg-zinc-700',
         chunkSecondary:
           'rounded-full border border-[#ece5fd] bg-white px-4 text-[#6b6684] dark:border-[#B892FF]/15 dark:bg-[#181130] dark:text-white',
-        default:
-          'bg-secondary-500 text-primary-foreground hover:bg-secondary-600',
+        default: 'bg-primary-500 hover:bg-primary-600 text-white',
         destructive:
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:focus-visible:ring-destructive/40 dark:hover:bg-destructive/30',
         ghost:

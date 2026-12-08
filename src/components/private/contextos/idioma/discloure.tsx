@@ -18,7 +18,7 @@ export default function Disclosure({
   return (
     <details
       className={cn(
-        'group bg-surface-container-low open:bg-surface-container rounded-xl transition-colors',
+        'group bg-surface-container-low open:bg-surface-container dark:bg-primary-600/20 rounded-xl transition-colors',
         className
       )}
       open={defaultOpen}

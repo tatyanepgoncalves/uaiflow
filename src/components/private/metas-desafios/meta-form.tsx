@@ -88,10 +88,24 @@ export default function MetaForm({
     setDescription(e.target.value)
   }
 
+  const canSubmit =
+    !isCreating && title.trim() !== '' && description.trim() !== ''
+
+  const submitButton = (
+    <Button
+      className="h-11 w-full rounded-full bg-(image:--gradient-brand) px-6 text-white hover:bg-(image:--gradient-brand-hover) disabled:opacity-50 sm:w-auto"
+      disabled={!canSubmit}
+      type="submit"
+    >
+      <Plus aria-hidden="true" className="mr-2 size-4" />
+      {isCreating ? 'Salvando...' : 'Adicionar'}
+    </Button>
+  )
+
   return (
     <form
       className={cn(
-        'space-y-5',
+        'w-full space-y-5',
         embedded ? '' : 'bg-card rounded-2xl p-5 md:p-6'
       )}
       onSubmit={handleSubmit}
@@ -175,14 +189,7 @@ export default function MetaForm({
             Cancelar
           </Button>
 
-          <Button
-            className="text-primary-foreground h-11 w-full rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover) disabled:opacity-50 sm:w-auto"
-            disabled={!(isCreating && title.trim() && description.trim())}
-            type="submit"
-          >
-            <Plus aria-hidden="true" className="mr-2 size-4" />
-            {isCreating ? 'Salvando...' : 'Adicionar'}
-          </Button>
+          {submitButton}
         </div>
       ) : (
         <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
@@ -197,14 +204,7 @@ export default function MetaForm({
             </Link>
           </nav>
 
-          <Button
-            className="text-primary-foreground h-11 w-full rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover) disabled:opacity-50 sm:w-auto"
-            disabled={!(isCreating && title.trim() && description.trim())}
-            type="submit"
-          >
-            <Plus aria-hidden="true" className="mr-2 size-4" />
-            {isCreating ? 'Salvando...' : 'Adicionar'}
-          </Button>
+          {submitButton}
         </div>
       )}
     </form>

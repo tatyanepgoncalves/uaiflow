@@ -1,6 +1,7 @@
 'use client'
 
 import { useParams } from 'next/navigation'
+import Disclosure from '@/components/private/contextos/idioma/discloure'
 import LoadingObjectives from '@/components/private/metas-desafios/estado/loading-objectives'
 import NotUserContextSelected from '@/components/private/metas-desafios/estado/not-user-context-selected'
 import ListaFilter from '@/components/private/metas-desafios/lista-filter'
@@ -31,8 +32,8 @@ export default function MetasPage() {
 
   return (
     <main className="mx-auto w-full max-w-7xl p-4 sm:px-6 lg:px-8 lg:py-8 2xl:max-w-full">
-      <div className="flex flex-col gap-8 xl:grid xl:grid-cols-[40rem_minmax(0,1fr)] xl:items-start xl:gap-10">
-        <aside className="flex flex-col gap-6 xl:sticky xl:top-6">
+      <div className="flex flex-col items-center justify-center gap-8">
+        <aside className="flex w-full max-w-xl flex-col gap-6">
           <MetaHeader selectedContext={userContext ?? null} />
 
           <MetaForm
@@ -47,22 +48,29 @@ export default function MetasPage() {
           />
         </aside>
 
-        <ListaFilter
-          editingDescription={objectives.editingDescription}
-          editingId={objectives.editingId}
-          handleDelete={objectives.handleDelete}
-          handleSaveEdit={objectives.handleSaveEdit}
-          handleStartEdit={objectives.handleStartEdit}
-          handleToggleStatus={objectives.handleToggleStatus}
-          isDeleting={objectives.isDeleting}
-          isErrorObjectives={objectives.isErrorObjectives}
-          isLoadingObjectives={objectives.isLoadingObjectives}
-          isUpdating={objectives.isUpdating}
-          objectives={objectives.objectives}
-          onRetry={objectives.refetchObjectives}
-          setEditingDescription={objectives.setEditingDescription}
-          setEditingId={objectives.setEditingId}
-        />
+        <Disclosure
+          className="w-full max-w-2xl"
+          title="Registros de metas e dificuldades"
+        >
+          <ListaFilter
+            editingDescription={objectives.editingDescription}
+            editingId={objectives.editingId}
+            filterType={objectives.filterType}
+            handleDelete={objectives.handleDelete}
+            handleSaveEdit={objectives.handleSaveEdit}
+            handleStartEdit={objectives.handleStartEdit}
+            handleToggleStatus={objectives.handleToggleStatus}
+            isDeleting={objectives.isDeleting}
+            isErrorObjectives={objectives.isErrorObjectives}
+            isLoadingObjectives={objectives.isLoadingObjectives}
+            isUpdating={objectives.isUpdating}
+            objectives={objectives.objectives}
+            onRetry={objectives.refetchObjectives}
+            setEditingDescription={objectives.setEditingDescription}
+            setEditingId={objectives.setEditingId}
+            setFilterType={objectives.setFilterType}
+          />
+        </Disclosure>
       </div>
     </main>
   )

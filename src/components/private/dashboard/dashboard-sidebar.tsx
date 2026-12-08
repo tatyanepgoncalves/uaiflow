@@ -1,5 +1,6 @@
 import { Lightbulb } from 'lucide-react'
 import type { ReactNode } from 'react'
+import FormatText from '@/lib/format-text'
 import type { UserContext } from '@/types/user-context'
 
 interface DashboardSidebarProps {
@@ -29,7 +30,7 @@ export default function DashboardSidebar({
         {selectedContext ? (
           <dl className="space-y-4">
             <Detail label="Área profissional">
-              {selectedContext.professionArea}
+              <FormatText text={selectedContext.professionArea} />
             </Detail>
 
             <Detail label="Sotaque">

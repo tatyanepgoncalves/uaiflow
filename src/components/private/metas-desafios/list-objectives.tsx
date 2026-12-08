@@ -22,6 +22,7 @@ export interface ObjectiveActions {
 
 interface ListObjectivesProps extends ObjectiveActions {
   objectives: Objectives[]
+  typeFilter?: ObjectiveType
 }
 
 const COLUMNS = [
@@ -49,6 +50,7 @@ const COLUMNS = [
 
 export default function ListObjectives({
   objectives,
+  typeFilter,
   ...actions
 }: ListObjectivesProps) {
   const grouped = useMemo(
@@ -59,9 +61,14 @@ export default function ListObjectives({
     [objectives]
   )
 
+  const columns = typeFilter
+    ? COLUMNS.filter((column) => column.type === typeFilter)
+    : COLUMNS
+  const gridClass = typeFilter ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
+
   return (
-    <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-      {COLUMNS.map(({ type, label, emptyText, icon: Icon, tone }) => {
+    <div className={cn('grid gap-8', gridClass)}>
+      {columns.map(({ type, label, emptyText, icon: Icon, tone }) => {
         const items = grouped[type]
 
         return (

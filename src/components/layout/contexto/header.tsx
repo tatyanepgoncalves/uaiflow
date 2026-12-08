@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useUserContextFlow } from '@/components/private/contextos/user-context-flow-provider'
+import { cn } from '@/lib/utils'
 import { STEP_LINK, TABS } from '@/types/contexto'
 import DropdownUser from './dropdown-user'
 
@@ -28,7 +29,12 @@ export default function Header() {
 
   return (
     <header className="flex w-full items-center justify-center p-4 sm:p-6 lg:p-8">
-      <div className="flex w-full items-center justify-between">
+      <div
+        className={cn(
+          'flex w-full items-center',
+          isContext ? 'justify-between' : 'justify-end'
+        )}
+      >
         {isContext ? (
           <div className="flex items-center gap-2">
             {currentLink.id === 1 ? (
