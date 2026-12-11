@@ -81,3 +81,9 @@ export const createChunkSchema = z.object({
 })
 
 export type CreateChunkForm = z.infer<typeof createChunkSchema>
+
+export const generateChunkSchema = z.object({
+  observation: z.array(z.string().trim().min(1).max(500)).max(10).optional(),
+})
+
+export type GenerateChunkForm = z.infer<typeof generateChunkSchema>

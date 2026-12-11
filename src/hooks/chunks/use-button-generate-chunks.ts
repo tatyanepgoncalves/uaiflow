@@ -1,20 +1,23 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { toast } from '@/components/ui/toast'
+import type { GenerateChunkForm } from '@/schemas/ia-chunks-schema'
 import { generateAiChunks } from '@/services/ai-service'
 
 interface UseButtonGenerateChunksProps {
+  data?: GenerateChunkForm
   userContextSlug: string
 }
 
 export default function useButtonGenerateChunks({
   userContextSlug,
+  data = {},
 }: UseButtonGenerateChunksProps) {
   const router = useRouter()
   const queryClient = useQueryClient()
 
   const mutation = useMutation({
-    mutationFn: () => generateAiChunks(userContextSlug),
+    mutationFn: () => generateAiChunks(userContextSlug, data),
     onError: (error) => {
       console.error('Error generating AI chunks:', error)
       toast.add({

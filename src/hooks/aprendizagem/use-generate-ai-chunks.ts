@@ -27,7 +27,7 @@ export function useGenerateAiChunks({
       if (!contextId) {
         throw new Error('Contexto de aprendizado não encontrado.')
       }
-      return generateAiChunks(contextId)
+      return generateAiChunks(contextId, {})
     },
     onError: (error: unknown) => {
       const message =

@@ -30,8 +30,8 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
         <h1 className="font-heading text-heading-primary text-3xl font-bold tracking-tight text-balance md:text-5xl">
           {chunkDetail.expression}
         </h1>
-        <p className="text-description-primary text-sm leading-relaxed italic">
-          {chunkDetail.meaning.join(' | ')}
+        <p className="text-description-primary text-sm leading-relaxed whitespace-pre-wrap italic">
+          {chunkDetail.meaning.join('\n ')}
         </p>
       </div>
 
@@ -44,7 +44,6 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
             <HighlightedSentence
               className="text-description-primary"
               sentence={chunkDetail.exampleSentence}
-              text="text-heading-primary"
             />
           </p>
 
@@ -55,7 +54,6 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
                   <HighlightedSentence
                     className="text-description-primary"
                     sentence={example}
-                    text="text-heading-primary"
                   />
                 </li>
               ))}

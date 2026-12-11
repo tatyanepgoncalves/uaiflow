@@ -27,6 +27,8 @@ export default function CentralContent({ userSlug }: CentralContentProps) {
     refetchChunksCloud,
   } = useCloudChunks({ userContextSlug })
 
+  console.log('Chunks: ', chunks)
+
   const { completedIds, handleSelect, selectedChunk, shuffledChunks } =
     useWordCloudPractice({ chunks })
 
@@ -42,9 +44,11 @@ export default function CentralContent({ userSlug }: CentralContentProps) {
     if (isLoadingChunksCloud) {
       return <CloudLoading />
     }
+
     if (isErrorChunksCloud) {
       return <CloudError onRetry={refetchChunksCloud} />
     }
+
     if (chunks.length === 0) {
       return (
         <CloudEmpty

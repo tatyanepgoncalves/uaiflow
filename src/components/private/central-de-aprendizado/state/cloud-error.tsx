@@ -16,7 +16,8 @@ export default function CloudError({ onRetry }: CloudErrorProps) {
           Não foi possível carregar seus chunks
         </h2>
         <p className="text-description-primary text-sm">
-          Verifique sua conexão e tente novamente.
+          Verifique sua conexão, se o contexto selecionado está ativo e tente
+          novamente.
         </p>
       </div>
 

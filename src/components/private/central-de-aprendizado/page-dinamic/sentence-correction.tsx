@@ -1,8 +1,12 @@
 import { CheckCircle2, RotateCcw } from 'lucide-react'
+import { useCallback } from 'react'
 import { Button } from '@/components/ui/button'
+import type { SrsRating } from '@/helpers/src-preview'
+import useRateSentence from '@/hooks/sentences/use-rate-sentence'
 import { cn } from '@/lib/utils'
 import type { Sentences } from '@/types/sentences'
 import LoadingCorrection from './loading-correction'
+import { SrsRatingButtons } from './srs-rating-buttons'
 
 const sectionLabel =
   'text-text-tertiary text-xs font-semibold tracking-wide uppercase'
@@ -33,8 +37,15 @@ export default function SentenceCorrection({
   isLoadingCorrection,
   onRetry,
 }: SentenceCorrectionProps) {
+  const sentenceId = correction?.sentenceId || correction?.id || ''
+  const { mutation } = useRateSentence({ sentenceId })
   const hasScore =
     correction?.aiScore !== undefined && correction?.aiScore !== null
+
+  const handleRating = useCallback(
+    (rating: SrsRating) => mutation.mutate({ rating }),
+    [mutation]
+  )
 
   return (
     <section aria-live="polite" className="m w-full max-w-3xl space-y-4">
@@ -94,6 +105,15 @@ export default function SentenceCorrection({
                 </span>
               </div>
             ) : null}
+
+            <div className="space-y-3">
+              <h4 className={sectionLabel}>Como foi sua lembrança?</h4>
+              <SrsRatingButtons
+                disabled={mutation.isPending || mutation.isSuccess}
+                onRate={handleRating}
+                selectedRating={mutation.variables?.rating}
+              />
+            </div>
           </div>
 
           <div className="flex sm:justify-end">

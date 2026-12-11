@@ -4,7 +4,9 @@ import type {
   AutocompleteChunksForm,
   CreateAIChunksForm,
   CreateChunkForm,
+  GenerateChunkForm,
 } from '@/schemas/ia-chunks-schema'
+import type { ExtractAiChunksBodyForm } from '@/schemas/ia/extract-chunks-schema'
 import { getToken } from './auth-service'
 
 // Extrai { message } devolvido pela API (404, 409, 503...) em vez do
@@ -19,7 +21,10 @@ function toApiError(error: unknown, fallback: string) {
   return error instanceof Error ? error : new Error(fallback)
 }
 
-export async function generateAiChunks(userContextSlug: string) {
+export async function generateAiChunks(
+  userContextSlug: string,
+  data: GenerateChunkForm
+) {
   try {
     const token = await getToken()
 
@@ -29,7 +34,7 @@ export async function generateAiChunks(userContextSlug: string) {
 
     const response = await api.post(
       `/chunks/ai/generate/${userContextSlug}`,
-      {},
+      data,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -43,6 +48,35 @@ export async function generateAiChunks(userContextSlug: string) {
     throw new Error('Error ao gerar chunks via IA.', {
       cause: error,
     })
+  }
+}
+
+export async function extractAiChunks(
+  userContextSlug: string,
+  data: ExtractAiChunksBodyForm
+) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  try {
+    const response = await api.post(
+      `/chunks/ai/extract/${userContextSlug}`,
+      data,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
+
+    const { chunks, message } = response.data
+
+    return { chunks, message }
+  } catch (error) {
+    throw toApiError(error, 'Não foi possível extrair chunks com IA.')
   }
 }
 

@@ -11,7 +11,7 @@ export default function CentralDinamicLayout({
 }: CentralDinamicLayoutProps) {
   return (
     <div className="flex min-h-screen flex-col">
-      <Header />
+      <Header path="" pathText="" />
 
       <main className="flex-1">{children}</main>
     </div>

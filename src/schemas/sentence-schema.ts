@@ -6,3 +6,4 @@ export const createSentenceSchema = z.object({
 })
 
 export type CreateSentenceData = z.infer<typeof createSentenceSchema>
+

@@ -2,8 +2,9 @@
 
 import { RotateCcw, Sparkles } from 'lucide-react'
 import AddChunks from '@/components/dialogs/add-chunks/add-chunks'
+import DialogGenerateChunks from '@/components/dialogs/dialog-generate-chunks'
+import ExtractChunksDialog from '@/components/dialogs/extract-chunks/extract-chunks-dialog'
 import { Button } from '@/components/ui/button'
-import useButtonGenerateChunks from '@/hooks/chunks/use-button-generate-chunks'
 
 interface CloudEmptyProps {
   languageId: string
@@ -16,10 +17,6 @@ export default function CloudEmpty({
   onRetry,
   userContextSlug,
 }: CloudEmptyProps) {
-  const { mutation, handleClickGenerate } = useButtonGenerateChunks({
-    userContextSlug,
-  })
-
   return (
     <section className="flex min-h-[50dvh] w-full flex-col items-center justify-center gap-6 p-4 text-center">
       <span
@@ -40,13 +37,8 @@ export default function CloudEmpty({
       </div>
 
       <div className="flex w-full max-w-sm flex-col gap-2 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
-        <Button
-          className="text-primary-foreground h-11 rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover)"
-          disabled={mutation.isPending}
-          onClick={handleClickGenerate}
-        >
-          {mutation.isPending ? 'Gerando...' : 'Gerar chunks com IA'}
-        </Button>
+        <DialogGenerateChunks userContextSlug={userContextSlug} />
+        <ExtractChunksDialog userContextSlug={userContextSlug} />
 
         <AddChunks languageId={languageId} userContextSlug={userContextSlug} />
 
