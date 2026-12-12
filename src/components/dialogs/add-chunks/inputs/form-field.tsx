@@ -1,5 +1,4 @@
-// components/chunks/form-field.tsx
-
+import type { ReactNode } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
@@ -62,6 +61,21 @@ export function FormField({
           {error}
         </p>
       ) : null}
+    </div>
+  )
+}
+
+interface FieldProps {
+  children: ReactNode
+  htmlFor: string
+  label: string
+}
+
+export function Field({ label, htmlFor, children }: FieldProps) {
+  return (
+    <div className="space-y-2">
+      <Label htmlFor={htmlFor}>{label}</Label>
+      {children}
     </div>
   )
 }

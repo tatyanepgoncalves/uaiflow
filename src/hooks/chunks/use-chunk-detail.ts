@@ -6,6 +6,7 @@ export default function useChunkDetail(slug: string) {
     data: chunkDetail,
     isLoading: isLoadingChunk,
     isError: isErrorChunk,
+    refetch: refetchChunk,
   } = useQuery({
     enabled: !!slug,
     queryFn: () => getChunkBySlug(slug),
@@ -16,5 +17,6 @@ export default function useChunkDetail(slug: string) {
     chunkDetail,
     isErrorChunk,
     isLoadingChunk,
+    refetchChunk,
   }
 }

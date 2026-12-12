@@ -54,7 +54,7 @@ export default function AudioTriggerControls({
             className={cn(
               'h-8 rounded-full px-3.5 text-xs font-semibold',
               active
-                ? 'bg-primary-100 text-primary-800 dark:bg-secondary-600/40 dark:text-secondary-100'
+                ? 'bg-purple-100 text-purple-800 dark:bg-purple-600/40 dark:text-purple-100'
                 : 'text-description-primary hover:text-heading-primary'
             )}
             key={label}

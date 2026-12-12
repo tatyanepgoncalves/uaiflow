@@ -1,7 +1,8 @@
 'use client'
 
-import { Pencil, Save, X } from 'lucide-react'
-import BannerAutocomplete from '@/components/dialogs/add-chunks/banner-autocomplete'
+import { Save, X } from 'lucide-react'
+import EditChunkDialog from '@/components/dialogs/edit-chunk/edit-chunk-dialog'
+import ButtonAutocomplete from '@/components/layout/buttons/button-autocomplete'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -26,15 +27,20 @@ const fieldClass =
 
 interface ChunkInformationProps {
   chunk: Chunks
+  languageId: string
+  userContextSlug: string
 }
 
-export default function ChunkInformation({ chunk }: ChunkInformationProps) {
+export default function ChunkInformation({
+  chunk,
+  languageId,
+  userContextSlug,
+}: ChunkInformationProps) {
   const {
     cancelEditing,
     draft,
     handleAddContextExample,
     handleAddMicroCollocation,
-    handleAutocomplete,
     handleContextExampleChange,
     handleExampleSentenceChange,
     handleExpressionChange,
@@ -44,7 +50,6 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
     handleRemoveContextExample,
     handleRemoveMicroCollocation,
     handleSeparabilityChange,
-    handleStartEditing,
     handleSubmit,
     handleUsageContextChange,
     handleVisuospatialAnchorChange,
@@ -60,7 +65,7 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
   return (
     <form className="space-y-8" onSubmit={handleSubmit}>
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <p className="bg-primary-100 text-primary-800 dark:bg-secondary-600/40 dark:text-secondary-100 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold">
+        <p className="inline-flex items-center gap-2 rounded-full bg-purple-100 px-3 py-1.5 text-xs font-semibold text-purple-800 dark:border dark:border-purple-600 dark:bg-purple-600/30 dark:text-purple-100">
           <span className="text-sm font-bold">{chunk.language.code}</span>
           {chunk.language.name}
           {accentName ? ` • ${accentName}` : ''}
@@ -76,10 +81,16 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
 
           {isEditing ? (
             <>
+              <ButtonAutocomplete
+                languageId={languageId}
+                userContextSlug={userContextSlug}
+              />
+
               <Button
-                className="text-primary-foreground h-10 rounded-full bg-(image:--gradient-brand) px-5 hover:bg-(image:--gradient-brand-hover)"
+                className="text-primary-foreground h-10 px-5"
                 disabled={isBusy}
                 type="submit"
+                variant="secondary"
               >
                 <Save aria-hidden="true" className="mr-1.5 size-4" />
                 {isUpdating ? 'Salvando...' : 'Salvar'}
@@ -96,26 +107,10 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
               </Button>
             </>
           ) : (
-            <Button
-              className="bg-surface-container text-heading-primary hover:bg-surface-container-high h-10 rounded-full px-5"
-              onClick={handleStartEditing}
-              type="button"
-              variant="ghost"
-            >
-              <Pencil aria-hidden="true" className="mr-1.5 size-4" />
-              Editar
-            </Button>
+            <EditChunkDialog chunk={chunk} />
           )}
         </div>
       </header>
-
-      {isEditing ? (
-        <BannerAutocomplete
-          description="Sugere significado, exemplos e informações do chunk para você revisar."
-          handleAiAutocomplete={handleAutocomplete}
-          isGenerating={isGenerating}
-        />
-      ) : null}
 
       {/* Expressão */}
       <div className="space-y-3">
@@ -175,7 +170,6 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
           </div>
         )}
       </div>
-
       <ChunkMeaning
         isEditing={isEditing}
         isUpdating={isBusy}
@@ -184,7 +178,6 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
         onUsageContextChange={handleUsageContextChange}
         usageContext={draft.usageContext}
       />
-
       <ChunkExamples
         contextExamples={draft.contextExamples}
         exampleSentence={draft.exampleSentence}
@@ -195,7 +188,6 @@ export default function ChunkInformation({ chunk }: ChunkInformationProps) {
         onExampleSentenceChange={handleExampleSentenceChange}
         onRemoveContextExample={handleRemoveContextExample}
       />
-
       <ChunkAdditionalFields
         isEditing={isEditing}
         isUpdating={isBusy}

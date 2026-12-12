@@ -3,7 +3,7 @@ import type { ChangeEvent, KeyboardEvent } from 'react'
 import { useId, useState } from 'react'
 import type { Level } from '@/components/dialogs/edit-context/level-field'
 import { LEVELS } from '@/components/dialogs/edit-context/level-field'
-import type { UpdateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
+import type { UpdateUserContextBodyData } from '@/schemas/user-contexto/update-user-context'
 import type { UserContext } from '@/types/user-context'
 
 // Limites do schema do backend

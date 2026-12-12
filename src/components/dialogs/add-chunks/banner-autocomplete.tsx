@@ -29,7 +29,8 @@ export default function BannerAutocomplete({
       </div>
 
       <Button
-        className="h-9 rounded-xl bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-4 text-xs font-semibold text-white shadow-md shadow-[#6E44FF]/25 hover:opacity-90 active:scale-95 disabled:opacity-50"
+        className="h-10 bg-linear-to-r from-purple-600 via-violet-600 to-indigo-600 shadow-lg shadow-purple-600/40 hover:shadow-purple-600/60"
+        // className="h-9 rounded-xl  from-[#8557FF] to-[#6E44FF] px-4 text-xs font-semibold text-whiteshadow-[#6E44FF]/25 hover:opacity-90 active:scale-95 disabled:opacity-50"
         disabled={isGenerating}
         onClick={handleAiAutocomplete}
         type="button"

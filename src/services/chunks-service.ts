@@ -56,7 +56,7 @@ export async function getChunks(
     }
   )
 
-  const { chunks, message } = response.data
+  // const { chunks, message } = response.data
 
   return response.data
 }

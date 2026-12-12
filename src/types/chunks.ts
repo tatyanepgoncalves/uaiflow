@@ -5,11 +5,13 @@ export interface Chunks {
   associativePhoneticMethod: string
   audioUrl: string | null
   cefrLevel: CEFRLevel
+  commonMistake: string
   contextExamples: string[] | null
   createdAt: string
   exampleSentence: string
   explanationContext: string | null
   expression: string
+  grammarPattern: string
   id: string
   isSeparable: boolean
   language: LanguageChunk

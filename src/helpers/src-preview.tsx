@@ -10,10 +10,10 @@ export interface SrsProgressSnapshot {
 }
 
 export interface RatingPreviewItem {
+  days: number | null
   isCompletedToday: boolean
   label: string
   minutes: number | null
-  days: number | null
   rating: SrsRating
 }
 
@@ -45,10 +45,13 @@ function calculateDynamicEasyDays({
   const calculated = Math.round(baseDays * dynamicMultiplier)
   const withFloor = Math.max(minDays, calculated)
 
-  return maxDays !== undefined ? Math.min(maxDays, withFloor) : withFloor
+  return maxDays === undefined ? withFloor : Math.min(maxDays, withFloor)
 }
 
-function formatPreviewLabel(minutes: number | null, days: number | null): string {
+function formatPreviewLabel(
+  minutes: number | null,
+  days: number | null
+): string {
   if (minutes !== null) {
     return `<${minutes}min(s)`
   }
@@ -74,7 +77,10 @@ function computeSingleRatingPreview(
     ? new Date(progress.nextReviewAt)
     : null
   const isDue =
-    isNew || !nextReviewAtDate || Number.isNaN(nextReviewAtDate.getTime()) || nextReviewAtDate <= now
+    isNew ||
+    !nextReviewAtDate ||
+    Number.isNaN(nextReviewAtDate.getTime()) ||
+    nextReviewAtDate <= now
 
   // Prática extra antes do vencimento em avaliação positiva não altera intervalo
   if (!isDue && rating !== 'AGAIN') {

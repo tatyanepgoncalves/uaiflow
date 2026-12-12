@@ -11,7 +11,7 @@ import useEditContextForm, {
   MAX_GOAL,
   MIN_GOAL,
 } from '@/hooks/dialogs/use-edit-context-form'
-import type { UpdateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
+import type { UpdateUserContextBodyData } from '@/schemas/user-contexto/update-user-context'
 import type { UserContext } from '@/types/user-context'
 import LevelField from './level-field'
 

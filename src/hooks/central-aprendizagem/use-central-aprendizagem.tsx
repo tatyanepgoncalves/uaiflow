@@ -28,7 +28,7 @@ export default function useCentralAprendizagem() {
   useEffect(() => {
     setCorrection(null)
     form.reset()
-  }, [form.reset, slug])
+  }, [form.reset])
 
   const currentIndex = slugsQueue.indexOf(slug)
   const hasQueue = currentIndex !== -1 && slugsQueue.length > 1
