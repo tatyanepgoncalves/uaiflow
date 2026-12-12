@@ -2,7 +2,6 @@
 
 import { ChevronDown, Plus } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Popover,
@@ -10,9 +9,7 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover'
 import { Separator } from '@/components/ui/separator'
-import useContexts from '@/hooks/contexts/use-contexts'
-import useListContexts from '@/hooks/contexts/use-list-contexts'
-import useModalContext from '@/hooks/contexts/use-modal-context'
+import useSelectLanguage from '@/hooks/use-select-language'
 import { cn } from '@/lib/utils'
 import InputSearch from './input-search'
 import ListLanguage from './list-language'
@@ -23,84 +20,39 @@ interface SelectLanguageProps {
 }
 
 export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
-  const { userContexts, isErrorUserContexts, isLoadingUserContexts } =
-    useContexts(userSlug)
-  const { listContexts } = useListContexts({ contexts: userContexts })
+  const selectLanguageFlow = useSelectLanguage({ userSlug })
 
-  const {
-    open,
-    setOpen,
-    selectedContextId,
-    setSelectedContextId,
-    searchTerm,
-    setSearchTerm,
-  } = useModalContext()
-
-  // Contexto selecionado (ou o primeiro como padrão)
-  const currentContext =
-    listContexts.find((item) => item.id === selectedContextId) ||
-    listContexts.find((item) => item.isActive) ||
-    listContexts[0]
-  const activeContextsCount = listContexts.filter(
-    (context) => context.isActive
-  ).length
-
-  useEffect(() => {
-    if (isLoadingUserContexts || isErrorUserContexts) {
-      return
-    }
-
-    const selectedContextExists = listContexts.some(
-      (context) => context.id === selectedContextId
-    )
-    if (selectedContextExists) {
-      return
-    }
-
-    const defaultContext =
-      listContexts.find((context) => context.isActive) || listContexts[0]
-    setSelectedContextId(defaultContext?.id ?? null)
-  }, [
-    isLoadingUserContexts,
-    isErrorUserContexts,
-    listContexts,
-    selectedContextId,
-    setSelectedContextId,
-  ])
-
-  // Filtro de idiomas dinâmico pelo termo de busca
-  const filteredContexts = listContexts.filter((item) =>
-    item.language.name.toLowerCase().includes(searchTerm.toLowerCase())
-  )
-
-  if (isLoadingUserContexts) {
+  if (selectLanguageFlow.isLoadingUserContexts) {
     return <LoadingUserContexts />
   }
 
   return (
-    <Popover onOpenChange={setOpen} open={open}>
+    <Popover
+      onOpenChange={selectLanguageFlow.setOpen}
+      open={selectLanguageFlow.open}
+    >
       <PopoverTrigger
         render={
           <Button
-            aria-expanded={open}
-            className="border-border bg-card text-foreground hover:border-primary/30 hover:bg-muted aria-expanded:border-primary/40 aria-expanded:bg-muted dark:border-outline-variant/40 dark:bg-surface-container-low dark:hover:bg-surface-container dark:aria-expanded:bg-surface-container h-10 gap-2 rounded-xl border px-3 shadow-sm transition-colors"
+            aria-expanded={selectLanguageFlow.open}
+            className="h-10 px-3"
             role="combobox"
             type="button"
             variant="popover"
           />
         }
       >
-        <span className="text-xs font-extrabold tracking-tight text-neutral-600 dark:text-neutral-100">
-          {currentContext?.language?.code || ''}
+        <span className="text-xs font-extrabold tracking-tight text-zinc-600 dark:text-zinc-100">
+          {selectLanguageFlow.currentContext?.language?.code || ''}
         </span>
-        <span className="text-xs tracking-[0.24px] text-neutral-700 dark:text-white">
-          {currentContext?.language?.name || ''}
+        <span className="text-xs tracking-[0.24px] text-zinc-700 dark:text-white">
+          {selectLanguageFlow.currentContext?.language?.name || ''}
         </span>
 
         <ChevronDown
           className={cn(
             'text-muted-foreground h-3.5 w-3.5 transition-transform duration-200',
-            open ? 'rotate-180' : ''
+            selectLanguageFlow.open ? 'rotate-180' : ''
           )}
         />
       </PopoverTrigger>
@@ -112,12 +64,14 @@ export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
         {/* Cabeçalho */}
         <div className="px-1">
           <div className="flex items-center justify-between">
-            <h3 className="text-heading-primary font-sans text-xs font-semibold tracking-[0.24px]">
+            <h3 className="text-foreground font-sans text-xs font-semibold tracking-[0.24px]">
               Meus idiomas
             </h3>
-            <div className="border-primary/20 bg-primary/10 text-primary-700 dark:border-secondary-400/25 dark:bg-secondary-400/10 dark:text-secondary-200 flex items-center justify-center rounded-full border px-2 py-0.5 text-[10px] font-bold tracking-[0.44px]">
-              {activeContextsCount}{' '}
-              {activeContextsCount === 1 ? 'ativo' : 'ativos'}
+            <div className="flex items-center justify-center rounded-full bg-purple-100 px-3 py-0.5 text-[10px] font-bold tracking-[0.44px] text-purple-800 dark:bg-violet-600/40 dark:text-violet-100">
+              {selectLanguageFlow.activeContextsCount}{' '}
+              {selectLanguageFlow.activeContextsCount === 1
+                ? 'ativo'
+                : 'ativos'}
             </div>
           </div>
           <p className="text-muted-foreground text-[11px] font-medium tracking-[0.2px]">
@@ -128,15 +82,18 @@ export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
         <Separator className="bg-border dark:bg-outline-variant/30 my-2" />
 
         {/* Input de Pesquisa integrado */}
-        <InputSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+        <InputSearch
+          searchTerm={selectLanguageFlow.searchTerm}
+          setSearchTerm={selectLanguageFlow.setSearchTerm}
+        />
 
         <div className="py-2">
           <ListLanguage
-            currentContext={currentContext}
-            filteredContexts={filteredContexts}
-            selectedContextId={selectedContextId ?? ''}
-            setOpen={setOpen}
-            setSelectedContextId={setSelectedContextId}
+            currentContext={selectLanguageFlow.currentContext}
+            filteredContexts={selectLanguageFlow.filteredContexts}
+            selectedContextId={selectLanguageFlow.selectedContextId ?? ''}
+            setOpen={selectLanguageFlow.setOpen}
+            setSelectedContextId={selectLanguageFlow.setSelectedContextId}
           />
         </div>
 

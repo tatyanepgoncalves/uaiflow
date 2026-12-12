@@ -46,8 +46,8 @@ export default function ListLanguage({
               className={cn(
                 'focus-visible:ring-ring flex w-full cursor-pointer items-center justify-between rounded-xl border p-2.5 text-left transition-colors outline-none focus-visible:ring-2',
                 isSelected
-                  ? 'border-primary/30 bg-primary/10 dark:border-secondary-400/40 dark:bg-secondary-400/10'
-                  : 'hover:bg-muted dark:hover:bg-surface-container-high border-transparent'
+                  ? 'bg-purple-100 text-purple-800 dark:border-purple-700 dark:bg-violet-600/20 dark:text-violet-100'
+                  : 'hover:bg-muted border-transparent dark:hover:bg-zinc-600'
               )}
               key={context.id}
               onClick={context.onSelect}

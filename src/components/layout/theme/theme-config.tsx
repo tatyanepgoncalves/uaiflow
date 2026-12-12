@@ -1,92 +1,71 @@
 'use client'
 
-import type { LucideIcon } from 'lucide-react'
 import { MonitorSmartphone, Moon, SunDim } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useCallback, useEffect, useState } from 'react'
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
+import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+
+const THEME_OPTIONS = [
+  { value: 'light', label: 'Claro', icon: SunDim },
+  { value: 'dark', label: 'Escuro', icon: Moon },
+  { value: 'system', label: 'Sistema', icon: MonitorSmartphone },
+] as const
 
 export function ThemeConfig() {
   const { setTheme, theme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
-  // Evita erros de hidratação renderizando apenas após montar no cliente
   useEffect(() => {
     setMounted(true)
   }, [])
 
-  const setLightTheme = useCallback(() => setTheme('light'), [setTheme])
-  const setDarkTheme = useCallback(() => setTheme('dark'), [setTheme])
-  const setSystemTheme = useCallback(() => setTheme('system'), [setTheme])
-
   if (!mounted) {
-    return <div className="h-9 w-9" /> // Placeholder neutro
-  }
-
-  // Mapeia o nome dinâmico para o texto do lado direito
-  let currentThemeLabel = 'Sistema'
-  let Icon: LucideIcon = MonitorSmartphone
-
-  if (theme === 'light') {
-    currentThemeLabel = 'Claro'
-    Icon = SunDim
-  } else if (theme === 'dark') {
-    currentThemeLabel = 'Escuro'
-    Icon = Moon
+    return (
+      <div
+        aria-hidden="true"
+        className="h-9 w-full animate-pulse rounded-xl bg-zinc-200/70 dark:bg-zinc-800/70"
+      />
+    )
   }
 
   return (
-    <Accordion defaultValue={['system']}>
-      <AccordionItem>
-        <AccordionTrigger className="flex items-center gap-2 text-neutral-700 dark:text-neutral-200">
-          <Icon className="size-4 shrink-0" />
-          <p>{currentThemeLabel}</p>
-        </AccordionTrigger>
-        <AccordionContent className="space-y-3">
-          <Button
-            className={cn(
-              'w-full items-center justify-normal gap-2 font-normal text-neutral-600 dark:text-neutral-200',
-              theme === 'light' && 'bg-primary text-white'
-            )}
-            onClick={setLightTheme}
-            variant="ghost"
-          >
-            <SunDim className="size-4 shrink-0" />
-            <p className="text-sm">Claro</p>
-          </Button>
+    <div className="space-y-2">
+      <div className="flex items-center justify-between px-1">
+        <span className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase dark:text-zinc-500">
+          Aparência
+        </span>
+      </div>
 
-          <Button
-            className={cn(
-              'w-full items-center justify-normal gap-2 font-normal text-neutral-600 dark:text-neutral-200',
-              theme === 'dark' && 'bg-primary text-white'
-            )}
-            onClick={setDarkTheme}
-            variant="ghost"
-          >
-            <Moon className="size-4 shrink-0" />
-            <p className="text-sm">Escuro</p>
-          </Button>
+      <div
+        aria-label="Selecionar tema da interface"
+        className="grid grid-cols-3 gap-1 rounded-xl border border-zinc-200/80 bg-zinc-100/80 p-1 dark:border-zinc-800 dark:bg-zinc-900/90"
+        role="radiogroup"
+      >
+        {THEME_OPTIONS.map(({ value, label, icon: Icon }) => {
+          const isSelected = theme === value
 
-          <Button
-            className={cn(
-              'w-full items-center justify-normal gap-2 font-normal text-neutral-600 dark:text-neutral-200',
-              theme === 'system' && 'bg-primary text-white'
-            )}
-            onClick={setSystemTheme}
-            variant="ghost"
-          >
-            <MonitorSmartphone className="size-4 shrink-0" />
-            <p className="text-sm">Sistema</p>
-          </Button>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+          return (
+            <Button
+              aria-checked={isSelected}
+              className={cn(
+                'flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-150',
+                isSelected
+                  ? 'bg-linear-to-r from-purple-600 to-violet-600 text-white shadow-xs shadow-violet-600/25 hover:text-white'
+                  : 'text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100'
+              )}
+              key={value}
+              onClick={() => setTheme(value)}
+              role="radio"
+              type="button"
+              variant="ghost"
+            >
+              <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+              <span>{label}</span>
+            </Button>
+          )
+        })}
+      </div>
+    </div>
   )
 }

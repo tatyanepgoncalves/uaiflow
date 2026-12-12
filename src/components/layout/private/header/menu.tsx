@@ -21,10 +21,10 @@ export default function Menu() {
           <Link
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'focus-visible:ring-ring rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2',
+              'focus-visible:ring-ring rounded-lg px-6 py-1.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2',
               isActive
-                ? 'bg-primary-100 text-primary-800 dark:bg-secondary-600/40 dark:text-secondary-100'
-                : 'text-description-primary hover:bg-surface-container hover:text-heading-primary'
+                ? 'bg-purple-100 text-purple-800 dark:bg-violet-600/40 dark:text-violet-100'
+                : 'hover:bg-muted text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200'
             )}
             href={link.href}
             key={link.href}
