@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { getPasswordCriteria } from '@/lib/get-password-criteria'
+import { cn } from '@/lib/utils'
 import type { UpdateUserPasswordFormData } from '@/schemas/users/update-user-schema'
 
 interface FormContentProps {
@@ -21,6 +22,17 @@ interface FormContentProps {
   toggleShowNew: () => void
 }
 
+const STRENGTH_LABELS = [
+  'Muito fraca',
+  'Fraca',
+  'Média',
+  'Forte',
+  'Muito forte',
+] as const
+
+const inputClass =
+  'bg-background/80 border-border/80 focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 h-11 w-full rounded-xl pr-10 text-xs sm:text-sm'
+
 export default function FormContent({
   errors,
   handleSubmit,
@@ -36,96 +48,114 @@ export default function FormContent({
 }: FormContentProps) {
   const { hasMinLength, hasSpecialChar, hasUpperCase, hasNumber } =
     getPasswordCriteria(newPassword)
-  const strengthLabel = [
-    'Muito fraca',
-    'Fraca',
-    'Média',
-    'Forte',
-    'Muito forte',
-  ][passedCriteriaCount]
+  const strengthLabel = STRENGTH_LABELS[passedCriteriaCount] ?? 'Muito fraca'
+
+  const criteriaList = [
+    { label: 'Pelo menos 8 caracteres', met: hasMinLength },
+    { label: '1 caractere especial (!@#$)', met: hasSpecialChar },
+    { label: '1 letra maiúscula', met: hasUpperCase },
+    { label: 'Números inclusos', met: hasNumber },
+  ]
 
   return (
-    <div className="space-y-6 pt-4">
-      {/* CAMPOS DE SENHA (GRID DE 3 COLUNAS) */}
+    <div className="space-y-5 pt-1">
       <form
         className="grid grid-cols-1 gap-4 md:grid-cols-2"
         id="password-form"
         onSubmit={handleSubmit}
       >
-        {/* Nova Senha */}
-        <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+        <div className="min-w-0 space-y-1.5">
+          <Label
+            className="text-foreground text-xs font-semibold"
+            htmlFor="new-password"
+          >
             Nova Senha
           </Label>
           <div className="relative">
             <Input
               aria-invalid={Boolean(errors.password)}
-              className="h-11 rounded-lg border-zinc-200 bg-zinc-50/50 pr-10 text-xs text-zinc-900 focus-visible:ring-1 focus-visible:ring-[#551EE7] sm:text-sm dark:border-white/10 dark:bg-zinc-950/60 dark:text-white"
-              placeholder="Digite a nova..."
+              className={inputClass}
+              id="new-password"
+              placeholder="Digite a nova senha..."
               type={showNew ? 'text' : 'password'}
               {...register('password', { deps: 'confirmPassword' })}
             />
             <button
-              className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 transition-colors hover:text-zinc-600 dark:hover:text-zinc-200"
+              aria-label={showNew ? 'Ocultar nova senha' : 'Mostrar nova senha'}
+              className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer transition-colors"
               onClick={toggleShowNew}
               type="button"
             >
               {showNew ? (
-                <EyeOff className="h-4 w-4" />
+                <EyeOff aria-hidden="true" className="size-4" />
               ) : (
-                <Eye className="h-4 w-4" />
+                <Eye aria-hidden="true" className="size-4" />
               )}
             </button>
           </div>
           {errors.password?.message ? (
-            <p className="text-xs text-red-500">{errors.password.message}</p>
+            <p className="text-destructive text-xs font-medium" role="alert">
+              {errors.password.message}
+            </p>
           ) : null}
         </div>
 
-        {/* Confirmar Nova Senha */}
-        <div className="space-y-1.5">
-          <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+        <div className="min-w-0 space-y-1.5">
+          <Label
+            className="text-foreground text-xs font-semibold"
+            htmlFor="confirm-password"
+          >
             Confirmar Nova Senha
           </Label>
           <div className="relative">
             <Input
               aria-invalid={Boolean(errors.confirmPassword)}
-              className="h-11 rounded-lg border-zinc-200 bg-zinc-50/50 pr-10 text-xs text-zinc-900 focus-visible:ring-1 focus-visible:ring-[#551EE7] sm:text-sm dark:border-white/10 dark:bg-zinc-950/60 dark:text-white"
-              placeholder="Confirme a nova..."
+              className={inputClass}
+              id="confirm-password"
+              placeholder="Confirme a nova senha..."
               type={showConfirm ? 'text' : 'password'}
               {...register('confirmPassword')}
             />
             <button
-              className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-400 transition-colors hover:text-zinc-600 dark:hover:text-zinc-200"
+              aria-label={
+                showConfirm
+                  ? 'Ocultar confirmação de senha'
+                  : 'Mostrar confirmação de senha'
+              }
+              className="text-muted-foreground hover:text-foreground absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer transition-colors"
               onClick={toggleShowConfirm}
               type="button"
             >
               {showConfirm ? (
-                <EyeOff className="h-4 w-4" />
+                <EyeOff aria-hidden="true" className="size-4" />
               ) : (
-                <Eye className="h-4 w-4" />
+                <Eye aria-hidden="true" className="size-4" />
               )}
             </button>
           </div>
           {errors.confirmPassword?.message ? (
-            <p className="text-xs text-red-500">
+            <p className="text-destructive text-xs font-medium" role="alert">
               {errors.confirmPassword.message}
             </p>
           ) : null}
         </div>
       </form>
 
-      {/* 3. PAINEL DE FORÇA DA SENHA (4 BARRAS) */}
-      <div className="space-y-4 rounded-2xl border border-purple-100 bg-[#F9F8FE] p-4 sm:p-5 dark:border-white/5 dark:bg-[#140e29]">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+      <div className="border-border/80 bg-muted/45 space-y-4 rounded-2xl border p-4 sm:p-5 dark:bg-zinc-900/50">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-muted-foreground text-xs font-medium">
             Força da nova senha:
           </span>
           <div
-            className={`flex items-center gap-1.5 text-xs font-semibold ${passedCriteriaCount === 4 ? 'text-emerald-600 dark:text-emerald-400' : 'text-zinc-500 dark:text-zinc-400'}`}
+            className={cn(
+              'flex items-center gap-1.5 text-xs font-semibold tabular-nums',
+              passedCriteriaCount === 4
+                ? 'text-purple-700 dark:text-violet-300'
+                : 'text-muted-foreground'
+            )}
           >
             {passedCriteriaCount === 4 ? (
-              <CheckCircle2 className="h-4 w-4" />
+              <CheckCircle2 aria-hidden="true" className="size-4 shrink-0" />
             ) : null}
             <span>
               {strengthLabel} ({passedCriteriaCount}/4)
@@ -133,67 +163,59 @@ export default function FormContent({
           </div>
         </div>
 
-        {/* Barras Segmentadas */}
         <div className="grid grid-cols-4 gap-2">
-          <div
-            className={`h-1.5 rounded-full transition-colors ${passedCriteriaCount >= 1 ? 'bg-emerald-500' : 'bg-zinc-200 dark:bg-zinc-800'}`}
-          />
-          <div
-            className={`h-1.5 rounded-full transition-colors ${passedCriteriaCount >= 2 ? 'bg-emerald-500' : 'bg-zinc-200 dark:bg-zinc-800'}`}
-          />
-          <div
-            className={`h-1.5 rounded-full transition-colors ${passedCriteriaCount >= 3 ? 'bg-emerald-500' : 'bg-zinc-200 dark:bg-zinc-800'}`}
-          />
-          <div
-            className={`h-1.5 rounded-full transition-colors ${passedCriteriaCount >= 4 ? 'bg-emerald-500' : 'bg-zinc-200 dark:bg-zinc-800'}`}
-          />
+          {[1, 2, 3, 4].map((step) => (
+            <div
+              className={cn(
+                'h-1.5 rounded-full transition-all duration-200',
+                passedCriteriaCount >= step
+                  ? 'bg-linear-to-r from-purple-600 to-violet-500'
+                  : 'bg-muted dark:bg-zinc-800'
+              )}
+              key={step}
+            />
+          ))}
         </div>
 
-        {/* Critérios */}
-        <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 md:grid-cols-4">
-          <div
-            className={`flex items-center gap-1.5 text-[11px] ${hasMinLength ? 'font-medium text-emerald-600 dark:text-emerald-400' : 'text-zinc-400'}`}
-          >
-            <span>✓</span> Pelo menos 8 caracteres
-          </div>
-          <div
-            className={`flex items-center gap-1.5 text-[11px] ${hasSpecialChar ? 'font-medium text-emerald-600 dark:text-emerald-400' : 'text-zinc-400'}`}
-          >
-            <span>✓</span> 1 caractere especial (!@#$)
-          </div>
-          <div
-            className={`flex items-center gap-1.5 text-[11px] ${hasUpperCase ? 'font-medium text-emerald-600 dark:text-emerald-400' : 'text-zinc-400'}`}
-          >
-            <span>✓</span> 1 letra maiúscula
-          </div>
-          <div
-            className={`flex items-center gap-1.5 text-[11px] ${hasNumber ? 'font-medium text-emerald-600 dark:text-emerald-400' : 'text-zinc-400'}`}
-          >
-            <span>✓</span> Números inclusos
-          </div>
-        </div>
+        <ul className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-2 lg:grid-cols-4">
+          {criteriaList.map((criterion) => (
+            <li
+              className={cn(
+                'flex items-center gap-1.5 text-xs transition-colors',
+                criterion.met
+                  ? 'font-semibold text-purple-700 dark:text-violet-300'
+                  : 'text-muted-foreground'
+              )}
+              key={criterion.label}
+            >
+              <span aria-hidden="true">{criterion.met ? '✓' : '•'}</span>
+              <span>{criterion.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {/* 4. BOTÕES DE AÇÃO NO RODAPÉ */}
-      <div className="flex items-center justify-end gap-3 pt-2">
+      <div className="flex flex-col-reverse gap-2.5 pt-1 sm:flex-row sm:justify-end sm:gap-3">
         <Button
-          className="h-11 rounded-full border-zinc-300 px-6 text-xs sm:text-sm dark:border-zinc-700 dark:bg-transparent dark:text-zinc-300"
+          className="border-border/90 h-11 w-full gap-2 rounded-xl px-5 text-xs font-semibold hover:bg-purple-500/10 sm:w-auto sm:text-sm"
           onClick={handleCancel}
           type="button"
           variant="outline"
         >
-          <X className="mr-2 h-4 w-4" />
-          Cancelar
+          <X aria-hidden="true" className="size-4 shrink-0" />
+          <span>Cancelar</span>
         </Button>
 
         <Button
-          className="h-11 rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 text-xs font-semibold text-white shadow-lg shadow-[#6E44FF]/30 transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+          className="h-11 w-full gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 text-xs font-semibold text-white shadow-md shadow-purple-600/20 transition hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:text-sm"
           disabled={isSubmitting}
           form="password-form"
           type="submit"
         >
-          <Lock className="mr-2 h-4 w-4" />
-          Atualizar Senha de Acesso
+          <Lock aria-hidden="true" className="size-4 shrink-0" />
+          <span>
+            {isSubmitting ? 'Atualizando...' : 'Atualizar Senha de Acesso'}
+          </span>
         </Button>
       </div>
     </div>

@@ -14,23 +14,9 @@ import {
 import { useAuth } from '@/context/auth-context'
 import { cn } from '@/lib/utils'
 import { dropdownMenuLink, menuLink } from '@/types/menu'
+import { getInitials } from '@/utils/get-initials'
 import LogoutButton from '../../buttons/logout-button'
 import { ThemeConfig } from '../../theme/theme-config'
-
-function getInitials(name?: string) {
-  const initials = (name ?? '')
-    .trim()
-    // biome-ignore lint/style/useUnicodeRegex: it's necessary
-    // biome-ignore lint/performance/useTopLevelRegex: it's necessary
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((part) => part[0])
-    .join('')
-    .toUpperCase()
-    .slice(0, 2)
-
-  return initials || 'U'
-}
 
 const itemClass =
   'group flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-zinc-700 transition-all duration-150 hover:translate-x-0.5 hover:bg-violet-500/10 hover:text-zinc-950 focus:bg-violet-500/10 focus:text-zinc-950 dark:text-zinc-300 dark:hover:bg-violet-500/15 dark:hover:text-white dark:focus:bg-violet-500/15 dark:focus:text-white'
@@ -38,6 +24,8 @@ const itemClass =
 export default function UserMenu() {
   const pathname = usePathname()
   const { user } = useAuth()
+  const name = user?.name || 'U'
+  const initials = getInitials(name)
 
   return (
     <DropdownMenu>
@@ -56,9 +44,7 @@ export default function UserMenu() {
             alt={user?.name ?? 'Avatar do usuário'}
             src={user?.avatarUrl ?? ''}
           />
-          <AvatarFallback className="uppercase">
-            {getInitials(user?.name)}
-          </AvatarFallback>
+          <AvatarFallback className="uppercase">{initials}</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
 

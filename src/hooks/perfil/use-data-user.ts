@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -13,27 +13,13 @@ export default function useDataUser() {
   const [isUpdate, setIsUpdate] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const router = useRouter()
+  const queryClient = useQueryClient()
 
-  const handleUpdate = () => {
-    setIsUpdate(!isUpdate)
-  }
-
-  const handleCancel = () => {
-    form.reset({
-      email: userAuth?.email || '',
-      name: userAuth?.name,
-      nativeLanguage: userAuth?.nativeLanguage || '',
-      professionArea: userAuth?.professionArea,
-    })
-    setError(null)
-    setIsUpdate(false)
-  }
-
-  // Busca os dados do usuário logado
   const {
     data: userAuth,
     isLoading: isLoadingUserAuth,
     isError: isErrorUserAuth,
+    refetch: refetchUserAuth,
   } = useQuery({
     queryFn: () => getUser(),
     queryKey: ['user'],
@@ -49,7 +35,21 @@ export default function useDataUser() {
     resolver: zodResolver(updateUserSchema),
   })
 
-  // Sincroniza o formulário assim que os dados do usuário forem carregados
+  const handleUpdate = () => {
+    setIsUpdate((prev) => !prev)
+  }
+
+  const handleCancel = () => {
+    form.reset({
+      email: userAuth?.email || '',
+      name: userAuth?.name || '',
+      nativeLanguage: userAuth?.nativeLanguage || '',
+      professionArea: userAuth?.professionArea || '',
+    })
+    setError(null)
+    setIsUpdate(false)
+  }
+
   useEffect(() => {
     if (userAuth) {
       form.reset({
@@ -69,7 +69,6 @@ export default function useDataUser() {
     try {
       setError(null)
 
-      // Monta o payload apenas com o que foi preenchido/alterado
       const payload: UpdateUserFormData = {}
 
       if (data.name) {
@@ -88,6 +87,7 @@ export default function useDataUser() {
       const response = await updateUser(userAuth.id, payload)
 
       if (!response.success) {
+        setError(response.error ?? 'Erro ao atualizar dados.')
         toast.add({
           description: response.error,
           title: 'Erro ao atualizar dados.',
@@ -95,6 +95,9 @@ export default function useDataUser() {
         })
         return
       }
+
+      await queryClient.invalidateQueries({ queryKey: ['user'] })
+      await refetchUserAuth()
 
       toast.add({
         description: response.message || 'Atualizado com sucesso!',
@@ -113,6 +116,8 @@ export default function useDataUser() {
         caughtException.data?.message ||
         caughtException.message ||
         'Tente novamente em instantes.'
+
+      setError(message)
       toast.add({
         description: message,
         title: 'Erro inesperado',
@@ -127,10 +132,10 @@ export default function useDataUser() {
     handleCancel,
     handleUpdate,
     isErrorUserAuth,
-
     isLoadingUserAuth,
     isUpdate,
     onUpdate,
+    refetchUserAuth,
     setIsUpdate,
     userAuth,
   }

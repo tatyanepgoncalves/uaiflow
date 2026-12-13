@@ -1,11 +1,11 @@
 'use client'
 
-import { cn } from 'cn'
 import type { UseEmblaCarouselType } from 'embla-carousel-react'
 import useEmblaCarousel from 'embla-carousel-react'
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react'
 import * as React from 'react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 type CarouselApi = UseEmblaCarouselType[1]
 type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
@@ -59,12 +59,12 @@ function Carousel({
   const [canScrollPrev, setCanScrollPrev] = React.useState(false)
   const [canScrollNext, setCanScrollNext] = React.useState(false)
 
-  const onSelect = React.useCallback((api: CarouselApi) => {
-    if (!api) {
+  const onSelect = React.useCallback((carouselApi: CarouselApi) => {
+    if (!carouselApi) {
       return
     }
-    setCanScrollPrev(api.canScrollPrev())
-    setCanScrollNext(api.canScrollNext())
+    setCanScrollPrev(carouselApi.canScrollPrev())
+    setCanScrollNext(carouselApi.canScrollNext())
   }, [])
 
   const scrollPrev = React.useCallback(() => {
@@ -104,27 +104,28 @@ function Carousel({
     api.on('select', onSelect)
 
     return () => {
-      api?.off('select', onSelect)
+      api.off('reInit', onSelect)
+      api.off('select', onSelect)
     }
   }, [api, onSelect])
 
   return (
     <CarouselContext.Provider
       value={{
-        api,
-        canScrollNext,
-        canScrollPrev,
         carouselRef,
+        api,
         opts,
         orientation:
           orientation || (opts?.axis === 'y' ? 'vertical' : 'horizontal'),
-        scrollNext,
         scrollPrev,
+        scrollNext,
+        canScrollPrev,
+        canScrollNext,
       }}
     >
       <div
         aria-roledescription="carousel"
-        className={cn('relative', className)}
+        className={cn('relative w-full', className)}
         data-slot="carousel"
         onKeyDownCapture={handleKeyDown}
         role="region"
@@ -148,7 +149,9 @@ function CarouselContent({ className, ...props }: React.ComponentProps<'div'>) {
       <div
         className={cn(
           'flex',
-          orientation === 'horizontal' ? '-ml-4' : '-mt-4 flex-col',
+          orientation === 'horizontal'
+            ? '-ml-3 sm:-ml-4'
+            : '-mt-3 flex-col sm:-mt-4',
           className
         )}
         {...props}
@@ -165,7 +168,7 @@ function CarouselItem({ className, ...props }: React.ComponentProps<'div'>) {
       aria-roledescription="slide"
       className={cn(
         'min-w-0 shrink-0 grow-0 basis-full',
-        orientation === 'horizontal' ? 'pl-4' : 'pt-4',
+        orientation === 'horizontal' ? 'pl-3 sm:pl-4' : 'pt-3 sm:pt-4',
         className
       )}
       data-slot="carousel-item"
@@ -174,6 +177,9 @@ function CarouselItem({ className, ...props }: React.ComponentProps<'div'>) {
     />
   )
 }
+
+const navButtonClass =
+  'border-purple-500/25 bg-background/90 text-foreground hover:border-purple-500/50 hover:bg-purple-500/10 hover:text-purple-800 dark:border-violet-400/25 dark:bg-zinc-950/90 dark:hover:bg-violet-500/15 dark:hover:text-violet-200 backdrop-blur-xs shadow-sm'
 
 function CarouselPrevious({
   className,
@@ -186,10 +192,11 @@ function CarouselPrevious({
   return (
     <Button
       className={cn(
-        'absolute touch-manipulation rounded-full',
+        'absolute z-10 touch-manipulation rounded-full',
+        navButtonClass,
         orientation === 'horizontal'
-          ? 'inset-y-0 -left-12 my-auto'
-          : '-top-12 left-1/2 -translate-x-1/2 rotate-90',
+          ? 'inset-y-0 left-2 my-auto sm:-left-11'
+          : '-top-11 left-1/2 -translate-x-1/2 rotate-90',
         className
       )}
       data-slot="carousel-previous"
@@ -199,8 +206,8 @@ function CarouselPrevious({
       variant={variant}
       {...props}
     >
-      <ChevronLeftIcon />
-      <span className="sr-only">Previous slide</span>
+      <ChevronLeftIcon className="size-4" />
+      <span className="sr-only">Slide anterior</span>
     </Button>
   )
 }
@@ -216,10 +223,11 @@ function CarouselNext({
   return (
     <Button
       className={cn(
-        'absolute touch-manipulation rounded-full',
+        'absolute z-10 touch-manipulation rounded-full',
+        navButtonClass,
         orientation === 'horizontal'
-          ? 'inset-y-0 -right-12 my-auto'
-          : '-bottom-12 left-1/2 -translate-x-1/2 rotate-90',
+          ? 'inset-y-0 right-2 my-auto sm:-right-11'
+          : '-bottom-11 left-1/2 -translate-x-1/2 rotate-90',
         className
       )}
       data-slot="carousel-next"
@@ -229,8 +237,8 @@ function CarouselNext({
       variant={variant}
       {...props}
     >
-      <ChevronRightIcon />
-      <span className="sr-only">Next slide</span>
+      <ChevronRightIcon className="size-4" />
+      <span className="sr-only">Próximo slide</span>
     </Button>
   )
 }

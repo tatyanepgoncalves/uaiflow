@@ -47,7 +47,7 @@ export interface UserContextAccent {
 }
 
 export interface UserContextLanguage {
-  accent: UserContextAccent | null
+  accent: UserContextAccent
   code: string
   flag: string | null
   id: string

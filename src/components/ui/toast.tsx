@@ -231,7 +231,9 @@ function Toaster({
   )
 }
 
+// biome-ignore lint/style/useDestructuring: it's necessary
 const createToastManager = ToastPrimitive.createToastManager
+// biome-ignore lint/style/useDestructuring: it's necessary
 const useToastManager = ToastPrimitive.useToastManager
 
 export {
