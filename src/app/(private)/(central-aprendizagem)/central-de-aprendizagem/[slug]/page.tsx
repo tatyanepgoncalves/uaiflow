@@ -1,12 +1,12 @@
 'use client'
 
 import type { UseFormReturn } from 'react-hook-form'
+import ErrorPage from '@/components/estado/error-page'
+import LoadingPage from '@/components/estado/loading-page'
 import NavArrow from '@/components/private/central-de-aprendizado/nav-arrow'
-import ChunkDetail from '@/components/private/central-de-aprendizado/page-dinamic/chunk-detail'
-import FormCreateSentence from '@/components/private/central-de-aprendizado/page-dinamic/form-create-sentence'
-import SentenceCorrection from '@/components/private/central-de-aprendizado/page-dinamic/sentence-correction'
-import ChunkError from '@/components/private/central-de-aprendizado/state/chunk-error'
-import ChunkLoading from '@/components/private/central-de-aprendizado/state/chunk-loading'
+import ChunkDetail from '@/components/private/central-frase/chunk-detail'
+import FormCreateSentence from '@/components/private/central-frase/form-create-sentence'
+import SentenceCorrection from '@/components/private/central-frase/sentence-correction'
 import useCentralAprendizagem from '@/hooks/central-aprendizagem/use-central-aprendizagem'
 import { cn } from '@/lib/utils'
 
@@ -21,45 +21,54 @@ export default function ChunkPracticePage() {
     handleFormSubmit,
     form,
     chunkDetail,
-
     isLoadingChunk,
     isErrorChunk,
   } = useCentralAprendizagem()
 
+  const handleRetryLoad = () => {
+    handleNavigate(prevSlug || nextSlug || '')
+  }
+
   if (isLoadingChunk) {
-    return <ChunkLoading />
+    return <LoadingPage text="Carregando chunk para prática..." />
   }
 
   if (isErrorChunk || !chunkDetail) {
-    return <ChunkError />
+    return (
+      <ErrorPage
+        heading="Falha ao carregar o chunk"
+        onRetry={handleRetryLoad}
+        text="Não foi possível carregar o chunk. Tente novamente."
+      />
+    )
   }
 
   return (
     <section
       className={cn(
-        'grid p-4 sm:px-6 md:px-8',
+        'mx-auto grid w-full max-w-6xl flex-1 items-start gap-4 px-4 py-6 sm:px-6 sm:py-8 md:px-8 xl:max-w-full',
         hasQueue
-          ? 'lg:grid-cols-[3rem_minmax(0,1fr)_3rem] lg:gap-8'
+          ? 'lg:grid-cols-[3rem_minmax(0,1fr)_3rem] lg:items-center lg:gap-6'
           : 'grid-cols-1'
       )}
     >
       {hasQueue ? (
-        <NavArrow
-          direction="prev"
-          onNavigate={handleNavigate}
-          target={prevSlug}
-        />
+        <div className="hidden lg:flex lg:justify-center">
+          <NavArrow
+            direction="prev"
+            onNavigate={handleNavigate}
+            target={prevSlug}
+          />
+        </div>
       ) : null}
 
-      <main className="w-full max-w-3xl justify-self-center">
+      <div className="mx-auto w-full max-w-3xl space-y-6">
         {correction ? (
-          <div>
-            <SentenceCorrection
-              correction={correction}
-              isLoadingCorrection={false}
-              onRetry={handleRetry}
-            />
-          </div>
+          <SentenceCorrection
+            correction={correction}
+            isLoadingCorrection={false}
+            onRetry={handleRetry}
+          />
         ) : (
           <>
             <ChunkDetail chunkDetail={chunkDetail} />
@@ -70,14 +79,16 @@ export default function ChunkPracticePage() {
             />
           </>
         )}
-      </main>
+      </div>
 
       {hasQueue ? (
-        <NavArrow
-          direction="next"
-          onNavigate={handleNavigate}
-          target={nextSlug}
-        />
+        <div className="hidden lg:flex lg:justify-center">
+          <NavArrow
+            direction="next"
+            onNavigate={handleNavigate}
+            target={nextSlug}
+          />
+        </div>
       ) : null}
     </section>
   )

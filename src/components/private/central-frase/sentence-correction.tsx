@@ -1,11 +1,11 @@
-import { CheckCircle2, RotateCcw } from 'lucide-react'
+import { CheckCircle2, RotateCcw, Sparkles } from 'lucide-react'
 import { useCallback } from 'react'
+import LoadingPage from '@/components/estado/loading-page'
 import { Button } from '@/components/ui/button'
 import type { SrsRating } from '@/helpers/src-preview'
 import useRateSentence from '@/hooks/sentences/use-rate-sentence'
 import { cn } from '@/lib/utils'
 import type { Sentences } from '@/types/sentences'
-import LoadingCorrection from './loading-correction'
 import { SrsRatingButtons } from './srs-rating-buttons'
 
 const sectionLabel =
@@ -40,7 +40,7 @@ export default function SentenceCorrection({
   const sentenceId = correction?.sentenceId || correction?.id || ''
   const { mutation } = useRateSentence({ sentenceId })
   const hasScore =
-    correction?.aiScore !== undefined && correction?.aiScore !== null
+    correction?.aiScore !== undefined && correction.aiScore !== null
 
   const handleRating = useCallback(
     (rating: SrsRating) => mutation.mutate({ rating }),
@@ -48,19 +48,22 @@ export default function SentenceCorrection({
   )
 
   return (
-    <section aria-live="polite" className="m w-full max-w-3xl space-y-4">
+    <section
+      aria-live="polite"
+      className="border-border/90 bg-card w-full max-w-3xl rounded-3xl border p-5 shadow-xs sm:p-7 dark:border-zinc-800/90"
+    >
       {!isLoadingCorrection && correction ? (
         <div className="space-y-6">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="bg-success/10 text-success flex size-10 shrink-0 items-center justify-center rounded-xl">
+          <div className="border-border/80 flex flex-wrap items-start justify-between gap-3 border-b pb-5">
+            <div className="flex min-w-0 flex-1 items-start gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-purple-500/25 bg-purple-500/10 text-purple-700 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300">
                 <CheckCircle2 aria-hidden="true" className="size-5" />
               </span>
-              <div className="min-w-0">
-                <h3 className="font-heading text-heading-primary text-base font-bold">
+              <div className="min-w-0 space-y-0.5">
+                <h3 className="font-heading text-card-foreground text-base font-bold tracking-tight sm:text-lg">
                   Avaliação concluída
                 </h3>
-                <p className="text-description-primary line-clamp-2 text-xs">
+                <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
                   Sua frase: “{correction.userInput}”
                 </p>
               </div>
@@ -69,7 +72,7 @@ export default function SentenceCorrection({
             {hasScore ? (
               <span
                 className={cn(
-                  'shrink-0 rounded-full px-3.5 py-1 text-sm font-bold tabular-nums',
+                  'shrink-0 rounded-full px-3.5 py-1 text-sm font-extrabold tabular-nums',
                   scoreTone(Number(correction.aiScore))
                 )}
               >
@@ -82,31 +85,36 @@ export default function SentenceCorrection({
             {correction.aiFeedback ? (
               <div className="space-y-1.5">
                 <h4 className={sectionLabel}>Feedback da IA</h4>
-                <p className="text-description-primary text-base leading-relaxed">
+                <p className="text-foreground/90 text-sm leading-relaxed sm:text-base">
                   {correction.aiFeedback}
                 </p>
               </div>
             ) : null}
 
             {correction.nativeSuggestion ? (
-              <div className="space-y-1.5">
-                <h4 className={sectionLabel}>Como um nativo diria</h4>
-                <p className="bg-primary-100 text-heading-primary dark:bg-secondary-600/30 rounded-xl p-4 text-base font-medium italic">
+              <div className="space-y-2">
+                <div className="flex items-center gap-1.5 text-purple-700 dark:text-violet-300">
+                  <Sparkles aria-hidden="true" className="size-3.5 shrink-0" />
+                  <h4 className="text-[11px] font-bold tracking-wider uppercase">
+                    Como um nativo diria
+                  </h4>
+                </div>
+                <p className="rounded-2xl border border-purple-500/25 bg-purple-500/10 p-4 text-sm font-medium text-purple-950 italic sm:text-base dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-100">
                   “{correction.nativeSuggestion}”
                 </p>
               </div>
             ) : null}
 
             {correction.grammarTag ? (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className={sectionLabel}>Ponto gramatical</span>
-                <span className="bg-surface-container text-heading-primary rounded-full px-3 py-0.5 text-xs font-medium capitalize">
+                <span className="border-border/80 bg-muted/70 text-foreground rounded-full border px-3 py-0.5 text-xs font-semibold capitalize">
                   {formatTag(correction.grammarTag)}
                 </span>
               </div>
             ) : null}
 
-            <div className="space-y-3">
+            <div className="border-border/80 space-y-3 border-t pt-5">
               <h4 className={sectionLabel}>Como foi sua lembrança?</h4>
               <SrsRatingButtons
                 disabled={mutation.isPending || mutation.isSuccess}
@@ -116,20 +124,20 @@ export default function SentenceCorrection({
             </div>
           </div>
 
-          <div className="flex sm:justify-end">
+          <div className="border-border/70 flex border-t pt-4 sm:justify-end">
             <Button
-              className="h-11 w-full rounded-full sm:w-auto"
+              className="border-border/90 h-10 w-full gap-2 rounded-xl px-4 text-xs font-semibold hover:border-purple-500/35 hover:bg-purple-500/10 sm:w-auto sm:text-sm"
               onClick={onRetry}
               type="button"
-              variant="ghost"
+              variant="outline"
             >
-              <RotateCcw aria-hidden="true" className="mr-2 size-4" />
-              Tentar outra frase
+              <RotateCcw aria-hidden="true" className="size-4 shrink-0" />
+              <span>Tentar outra frase</span>
             </Button>
           </div>
         </div>
       ) : (
-        <LoadingCorrection />
+        <LoadingPage text="Carregando frase da prática..." />
       )}
     </section>
   )

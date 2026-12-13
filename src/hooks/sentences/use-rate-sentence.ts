@@ -1,6 +1,7 @@
 'use client'
 
 import { useMutation } from '@tanstack/react-query'
+import { useRouter } from 'next/navigation'
 import { toast } from '@/components/ui/toast'
 import type { RateSentenceData } from '@/schemas/sentences/rate-sentence-schema'
 import { rateSentence } from '@/services/sentences-service'
@@ -10,6 +11,8 @@ interface UseRateSentenceProps {
 }
 
 export default function useRateSentence({ sentenceId }: UseRateSentenceProps) {
+  const router = useRouter()
+
   const mutation = useMutation({
     mutationFn: (data: RateSentenceData) => rateSentence(sentenceId, data),
     onError: (error) => {
@@ -27,6 +30,8 @@ export default function useRateSentence({ sentenceId }: UseRateSentenceProps) {
         title: 'Avaliação declarada',
         type: 'success',
       })
+
+      router.push('/central-de-aprendizado')
     },
   })
 
