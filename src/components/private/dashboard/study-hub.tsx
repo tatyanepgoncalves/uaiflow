@@ -1,4 +1,4 @@
-import { BookOpen, Plus } from 'lucide-react'
+import { BookOpen, Plus, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import type { UserContext } from '@/types/user-context'
@@ -10,37 +10,55 @@ interface StudyHubProps {
 
 export default function StudyHub({ selectedContext }: StudyHubProps) {
   return (
-    <section aria-labelledby="study-hub-title" className="min-w-0 space-y-4">
-      <div className="space-y-1">
-        <h2
-          className="font-heading text-heading-primary text-xl font-bold sm:text-2xl"
-          id="study-hub-title"
-        >
-          {selectedContext ? 'Contexto selecionado' : 'Seus contextos'}
-        </h2>
-        <p className="text-description-primary text-sm">
-          {selectedContext
-            ? 'Esta página acompanha o contexto escolhido no cabeçalho.'
-            : 'Crie seu primeiro contexto para organizar temas e metas de aprendizagem.'}
-        </p>
+    <section
+      aria-labelledby="study-hub-title"
+      className="w-full min-w-0 space-y-3"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div>
+          <h2
+            className="font-heading text-foreground text-lg font-bold tracking-tight sm:text-xl"
+            id="study-hub-title"
+          >
+            {selectedContext ? 'Trilha em foco' : 'Seus contextos'}
+          </h2>
+          <p className="text-muted-foreground text-xs sm:text-sm">
+            {selectedContext
+              ? 'Sincronizada com o idioma ativo no cabeçalho.'
+              : 'Crie seu primeiro contexto para organizar temas e metas.'}
+          </p>
+        </div>
+
+        {selectedContext ? (
+          <span className="inline-flex items-center gap-1 rounded-full bg-purple-500/10 px-2.5 py-1 text-[11px] font-semibold text-purple-700 dark:bg-violet-500/15 dark:text-violet-300">
+            <Sparkles aria-hidden="true" className="size-3" />
+            Contexto ativo
+          </span>
+        ) : null}
       </div>
 
       {selectedContext ? (
         <StudyContextCard context={selectedContext} />
       ) : (
-        <div className="bg-card flex min-h-56 flex-col items-center justify-center gap-4 rounded-2xl px-6 py-10 text-center">
-          <span className="bg-primary-100 text-primary-700 dark:bg-secondary-600/40 dark:text-secondary-200 flex size-12 items-center justify-center rounded-2xl">
+        <div className="border-border bg-card flex min-h-56 w-full flex-col items-center justify-center gap-4 rounded-3xl border border-dashed px-6 py-10 text-center">
+          <span className="flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-purple-600 to-violet-600 text-white shadow-md shadow-purple-600/20">
             <BookOpen aria-hidden="true" className="size-6" />
           </span>
-          <p className="text-heading-primary font-semibold">
-            Nenhum contexto ainda
-          </p>
+          <div className="space-y-1">
+            <p className="text-card-foreground font-bold">
+              Nenhum contexto selecionado
+            </p>
+            <p className="text-muted-foreground max-w-sm text-xs sm:text-sm">
+              Configure um idioma, nível atual e objetivo para destravar sua
+              prática diária.
+            </p>
+          </div>
           <Button
-            className="text-primary-foreground h-11 rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover)"
+            className="h-11 rounded-xl bg-purple-600 px-5 text-white hover:bg-purple-700"
             render={<Link href="/contexto" />}
           >
-            <Plus aria-hidden="true" className="size-4" />
-            Criar contexto
+            <Plus aria-hidden="true" className="size-4 shrink-0" />
+            Criar primeiro contexto
           </Button>
         </div>
       )}

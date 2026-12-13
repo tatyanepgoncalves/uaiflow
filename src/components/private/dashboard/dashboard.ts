@@ -1,7 +1,7 @@
 export const CHUNK_TYPES = [
   'COLLOCATION',
   'IDIOM',
-  'PHRASAL VERB', // atenção: o valor tem espaço, vem assim do banco
+  'PHRASAL VERB',
   'FIXED PHRASE',
   'CHUNK',
 ] as const

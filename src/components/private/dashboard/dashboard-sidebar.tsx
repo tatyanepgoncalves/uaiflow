@@ -1,19 +1,16 @@
-import { Lightbulb } from 'lucide-react'
-import type { ReactNode } from 'react'
+import {
+  Briefcase,
+  CalendarCheck,
+  Clock,
+  Lightbulb,
+  Volume2,
+} from 'lucide-react'
 import FormatText from '@/lib/format-text'
 import type { UserContext } from '@/types/user-context'
+import Detail from './detail'
 
 interface DashboardSidebarProps {
   selectedContext?: UserContext
-}
-
-function Detail({ label, children }: { children: ReactNode; label: string }) {
-  return (
-    <div className="space-y-0.5">
-      <dt className="text-text-tertiary text-xs">{label}</dt>
-      <dd className="text-heading-primary text-sm">{children}</dd>
-    </div>
-  )
 }
 
 export default function DashboardSidebar({
@@ -23,22 +20,31 @@ export default function DashboardSidebar({
   const goal = selectedContext?.dailyGoalChunks ?? 0
 
   return (
-    <aside aria-label="Detalhes do contexto" className="space-y-6">
-      <section className="bg-card space-y-4 rounded-2xl p-5 md:p-6">
-        <h2 className="text-heading-primary font-semibold">Detalhes</h2>
+    <aside aria-label="Detalhes do contexto" className="w-full space-y-5">
+      <section className="border-border/90 bg-card w-full space-y-5 rounded-3xl border p-5 shadow-xs sm:p-6 dark:border-zinc-800/90">
+        <div className="flex items-center justify-between">
+          <h2 className="font-heading text-card-foreground text-base font-bold">
+            Ficha do contexto
+          </h2>
+          {selectedContext ? (
+            <span className="rounded-full bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-purple-700 dark:bg-violet-500/15 dark:text-violet-300">
+              {selectedContext.language.code}
+            </span>
+          ) : null}
+        </div>
 
         {selectedContext ? (
-          <dl className="space-y-4">
-            <Detail label="Área profissional">
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-1">
+            <Detail icon={Briefcase} label="Área profissional">
               <FormatText text={selectedContext.professionArea} />
             </Detail>
 
-            <Detail label="Sotaque">
+            <Detail icon={Volume2} label="Sotaque">
               {accent ? (
                 <>
                   {accent.flag} {accent.name}
                   {accent.description ? (
-                    <span className="text-description-primary mt-0.5 block text-xs">
+                    <span className="text-muted-foreground mt-0.5 block text-xs font-normal">
                       {accent.description}
                     </span>
                   ) : null}
@@ -48,13 +54,13 @@ export default function DashboardSidebar({
               )}
             </Detail>
 
-            <Detail label="Meta diária">
+            <Detail icon={CalendarCheck} label="Meta diária">
               {selectedContext.isActive
                 ? `${goal} ${goal === 1 ? 'chunk' : 'chunks'} por dia`
                 : 'Em incubação'}
             </Detail>
 
-            <Detail label="Criado em">
+            <Detail icon={Clock} label="Criado em">
               <time dateTime={selectedContext.createdAt}>
                 {selectedContext.createdAt
                   ? selectedContext.createdAt
@@ -63,20 +69,28 @@ export default function DashboardSidebar({
             </Detail>
           </dl>
         ) : (
-          <p className="text-description-primary text-sm">
-            Selecione um contexto no cabeçalho para ver os detalhes.
+          <p className="text-muted-foreground text-sm">
+            Selecione um contexto no cabeçalho para ver a ficha completa.
           </p>
         )}
       </section>
 
-      <p className="text-description-primary flex items-start gap-2 px-1 text-sm leading-relaxed">
-        <Lightbulb
-          aria-hidden="true"
-          className="text-primary-700 dark:text-secondary-300 mt-0.5 size-4 shrink-0"
-        />
-        Pratique com frases ligadas à sua rotina. Voltar ao mesmo tema em
-        situações diferentes constrói um vocabulário mais útil.
-      </p>
+      <div className="relative overflow-hidden rounded-2xl border border-purple-500/20 bg-linear-to-br from-purple-500/10 via-violet-500/5 to-transparent p-4 dark:border-violet-400/20 dark:from-purple-500/15 dark:via-violet-500/5">
+        <div className="flex items-start gap-3">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white shadow-2xs">
+            <Lightbulb aria-hidden="true" className="size-4" />
+          </span>
+          <div className="space-y-1">
+            <p className="text-foreground text-xs font-bold">
+              Dica de retenção ativa
+            </p>
+            <p className="text-muted-foreground text-xs leading-relaxed">
+              Pratique com frases ligadas à sua rotina real. Reutilizar o mesmo
+              chunk em situações diferentes acelera a memória de longo prazo.
+            </p>
+          </div>
+        </div>
+      </div>
     </aside>
   )
 }

@@ -6,8 +6,12 @@ import useModalContext from '@/hooks/contexts/use-modal-context'
 import type { UserContext } from '@/types/user-context'
 
 export default function useDashboard(userSlug: string) {
-  const { userContexts, isLoadingUserContexts, isErrorUserContexts } =
-    useContexts(userSlug)
+  const {
+    userContexts,
+    isLoadingUserContexts,
+    isErrorUserContexts,
+    refetchUserContexts,
+  } = useContexts(userSlug)
   const { selectedContextId } = useModalContext()
 
   const selectedContext = useMemo<UserContext | undefined>(() => {
@@ -38,6 +42,7 @@ export default function useDashboard(userSlug: string) {
     isLoadingUserContexts,
     selectedContext,
     stats,
+    refetchUserContexts,
   }
 }
 
