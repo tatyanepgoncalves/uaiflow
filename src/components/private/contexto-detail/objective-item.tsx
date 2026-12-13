@@ -37,7 +37,7 @@ export default function ObjectiveItem({
   const isResolved = objective.status === 'RESOLVED'
 
   return (
-    <article className="bg-card space-y-2 rounded-2xl p-5">
+    <article className="border-border/90 bg-card space-y-2.5 rounded-2xl border p-5 shadow-2xs transition-colors hover:border-purple-500/30 dark:border-zinc-800/90">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span
           className={cn(
@@ -48,7 +48,7 @@ export default function ObjectiveItem({
           {STATUS_LABEL[objective.status] ?? objective.status}
         </span>
 
-        <span className="text-text-tertiary text-xs">
+        <span className="text-muted-foreground text-xs tabular-nums">
           {isResolved && objective.resolvedAt
             ? `Resolvida em ${formatDate(objective.resolvedAt)}`
             : `Criada em ${formatDate(objective.createdAt)}`}
@@ -57,8 +57,8 @@ export default function ObjectiveItem({
 
       <h3
         className={cn(
-          'text-base font-semibold wrap-break-word',
-          isResolved ? 'text-text-tertiary' : 'text-heading-primary'
+          'font-heading text-base font-bold wrap-break-word',
+          isResolved ? 'text-muted-foreground' : 'text-card-foreground'
         )}
       >
         {objective.title}
@@ -67,8 +67,8 @@ export default function ObjectiveItem({
         className={cn(
           'text-sm leading-relaxed wrap-break-word',
           isResolved
-            ? 'text-text-tertiary line-through'
-            : 'text-description-primary'
+            ? 'text-muted-foreground line-through'
+            : 'text-muted-foreground'
         )}
       >
         {objective.description}

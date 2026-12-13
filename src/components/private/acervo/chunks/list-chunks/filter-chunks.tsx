@@ -101,13 +101,13 @@ export default function FilterChunks({
 
         <div
           className={cn(
-            'flex flex-wrap items-center justify-end gap-2',
+            'flex items-center gap-2',
             hasActiveFilters ? 'sm:col-span-3' : 'sm:col-span-2'
           )}
         >
           {hasActiveFilters ? (
             <Button
-              className="text-muted-foreground hover:text-foreground h-11 shrink-0 gap-1.5 rounded-xl px-3 hover:bg-purple-500/10"
+              className="text-muted-foreground hover:text-foreground h-11 w-full max-w-35 shrink-0 gap-1.5 rounded-xl px-3 hover:bg-purple-500/10"
               onClick={clearFilters}
               type="button"
               variant="ghost"
@@ -121,7 +121,7 @@ export default function FilterChunks({
             <AddChunks
               classname={cn(
                 'h-11 shrink-0 rounded-xl',
-                hasActiveFilters ? 'w-auto' : 'w-full sm:w-auto'
+                hasActiveFilters ? 'w-auto' : 'w-full'
               )}
               languageId={languageId}
               userContextSlug={userContextSlug}

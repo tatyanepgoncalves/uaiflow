@@ -1,3 +1,4 @@
+import { Info } from 'lucide-react'
 import type { ReactNode } from 'react'
 import FormatText from '@/lib/format-text'
 import type { Accent } from '@/lib/types'
@@ -5,9 +6,11 @@ import type { UserContext } from '@/types/user-context'
 
 function Detail({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <div className="space-y-0.5">
-      <dt className="text-text-tertiary text-xs">{label}</dt>
-      <dd className="text-heading-primary text-sm">{children}</dd>
+    <div className="border-border/60 space-y-1 border-b pb-3.5 last:border-b-0 last:pb-0">
+      <dt className="text-muted-foreground text-[11px] font-bold tracking-wider uppercase">
+        {label}
+      </dt>
+      <dd className="text-card-foreground text-sm font-medium">{children}</dd>
     </div>
   )
 }
@@ -26,32 +29,39 @@ export default function ContextDetailInfo({
   return (
     <section
       aria-labelledby="context-info-title"
-      className="bg-card space-y-4 rounded-2xl p-5 md:p-6"
+      className="border-border/90 bg-card space-y-4 rounded-3xl border p-5 shadow-xs sm:p-6 dark:border-zinc-800/90"
     >
-      <h2
-        className="text-heading-primary font-semibold"
-        id="context-info-title"
-      >
-        Detalhes
-      </h2>
+      <div className="flex items-center gap-2.5">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-purple-500/25 bg-purple-500/10 text-purple-700 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300">
+          <Info aria-hidden="true" className="size-4" />
+        </div>
+        <h2
+          className="font-heading text-card-foreground text-base font-bold tracking-tight"
+          id="context-info-title"
+        >
+          Detalhes
+        </h2>
+      </div>
 
-      <dl className="space-y-4">
+      <dl className="space-y-3.5">
         <Detail label="Área de atuação">
           <FormatText text={context.professionArea} />
         </Detail>
 
         <Detail label="Sotaque">
           {accent ? (
-            <>
-              <span aria-hidden="true">{accent.flag}</span> {accent.name}
+            <div>
+              <p className="font-semibold">
+                <span aria-hidden="true">{accent.flag}</span> {accent.name}
+              </p>
               {accent.description ? (
-                <span className="text-description-primary mt-0.5 block text-xs">
+                <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed">
                   {accent.description}
-                </span>
+                </p>
               ) : null}
-            </>
+            </div>
           ) : (
-            'Não definido'
+            <span className="text-muted-foreground">Não definido</span>
           )}
         </Detail>
 
@@ -60,7 +70,7 @@ export default function ContextDetailInfo({
             <ul className="flex flex-wrap gap-1.5 pt-1">
               {interests.map((interest) => (
                 <li
-                  className="bg-surface-container-low text-description-primary rounded-full px-3 py-1 text-xs"
+                  className="rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1 text-xs font-semibold text-purple-800 dark:border-violet-400/20 dark:bg-violet-500/15 dark:text-violet-200"
                   key={interest}
                 >
                   {interest}
@@ -68,7 +78,9 @@ export default function ContextDetailInfo({
               ))}
             </ul>
           ) : (
-            'Nenhum interesse cadastrado'
+            <span className="text-muted-foreground">
+              Nenhum interesse cadastrado
+            </span>
           )}
         </Detail>
 

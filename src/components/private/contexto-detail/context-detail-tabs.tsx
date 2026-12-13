@@ -12,7 +12,7 @@ interface ContextDetailTabsProps {
 }
 
 const countClass =
-  'bg-surface-container-high text-description-primary rounded-full px-2 py-0.5 text-xs tabular-nums group-data-active:bg-primary-200 group-data-active:text-primary-900 dark:group-data-active:bg-primary-500/30 dark:group-data-active:text-primary-100'
+  'rounded-full bg-purple-500/12 px-2 py-0.5 text-xs font-bold text-purple-800 tabular-nums dark:bg-violet-500/20 dark:text-violet-200'
 
 export default function ContextDetailTabs({
   chunksCount,
@@ -22,26 +22,32 @@ export default function ContextDetailTabs({
   flow,
 }: ContextDetailTabsProps) {
   return (
-    <Tabs defaultValue="chunks">
-      <TabsList className="bg-card border-outline-variant/50 w-full max-w-md scrollbar-none justify-start gap-2 overflow-x-auto overflow-y-hidden rounded-xl border-0 px-1 shadow-sm [&::-webkit-scrollbar]:hidden">
-        <TabsTrigger value="chunks">
-          Chunks
+    <Tabs className="w-full space-y-5" defaultValue="chunks">
+      <TabsList className="border-border/80 bg-muted/70 w-full max-w-lg scrollbar-none justify-start gap-1.5 overflow-x-auto overflow-y-hidden rounded-2xl border p-1 dark:border-zinc-800/80 dark:bg-zinc-900/70 [&::-webkit-scrollbar]:hidden">
+        <TabsTrigger
+          className="gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm"
+          value="chunks"
+        >
+          <span>Chunks</span>
           <span className={countClass}>
             {chunksCount.toLocaleString('pt-BR')}
           </span>
         </TabsTrigger>
-        <TabsTrigger value="objectives">
-          Objetivos e dificuldades
+        <TabsTrigger
+          className="gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm"
+          value="objectives"
+        >
+          <span>Objetivos e dificuldades</span>
           <span className={countClass}>
             {objectivesCount.toLocaleString('pt-BR')}
           </span>
         </TabsTrigger>
       </TabsList>
 
-      <TabsContent className="mt-6" value="chunks">
+      <TabsContent className="outline-none" value="chunks">
         <Chunks languageId={languageId} userContextSlug={userContextSlug} />
       </TabsContent>
-      <TabsContent className="mt-6" value="objectives">
+      <TabsContent className="outline-none" value="objectives">
         <ObjectivesTab flow={flow} />
       </TabsContent>
     </Tabs>

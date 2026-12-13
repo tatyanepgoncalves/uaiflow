@@ -1,6 +1,6 @@
 'use client'
 
-import Header from '@/components/private/central-de-aprendizado/page-dinamic/header'
+import Header from '@/components/layout/central-de-aprendizado/header'
 
 interface ChunkPracticeLayoutProps {
   children: React.ReactNode

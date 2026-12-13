@@ -53,7 +53,7 @@ export default function ObjectivesTab({ flow }: ObjectivesTabProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         {isReady && objectives.length > 0 ? (
           <fieldset
             aria-label="Filtrar por status"
@@ -66,24 +66,26 @@ export default function ObjectivesTab({ flow }: ObjectivesTabProps) {
                 <button
                   aria-pressed={isSelected}
                   className={cn(
-                    'focus-visible:ring-ring rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors outline-none focus-visible:ring-2',
+                    'focus-visible:ring-ring inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all outline-none focus-visible:ring-2',
                     isSelected
-                      ? 'bg-primary-100 text-primary-800 dark:bg-primary-600 dark:text-primary-100'
-                      : 'bg-card text-description-primary hover:bg-surface-container'
+                      ? 'border-purple-600 bg-linear-to-r from-purple-600 to-violet-600 text-white shadow-2xs'
+                      : 'border-border/80 bg-card text-muted-foreground hover:text-foreground hover:border-purple-500/35 hover:bg-purple-500/10 dark:border-zinc-800/90'
                   )}
                   key={value}
                   onClick={handleStatusChange}
                   type="button"
                   value={value}
                 >
-                  {label}{' '}
-                  <span className="tabular-nums">({countOf(value)})</span>
+                  <span>{label}</span>
+                  <span className="tabular-nums opacity-85">
+                    ({countOf(value)})
+                  </span>
                 </button>
               )
             })}
           </fieldset>
         ) : (
-          <span />
+          <span className="hidden sm:inline" />
         )}
 
         <AddObjectiveDialog
