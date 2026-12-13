@@ -27,34 +27,36 @@ export default function ChunksPagination({
   return (
     <nav
       aria-label="Paginação dos chunks"
-      className="flex items-center justify-center gap-2"
+      className="flex flex-wrap items-center justify-center gap-2 sm:gap-3"
     >
       <Button
-        className="h-10 rounded-full"
+        className="h-10 gap-1.5 rounded-full border-purple-500/20 px-4 hover:bg-purple-500/10 dark:border-violet-400/20 dark:hover:bg-violet-500/15"
         disabled={currentPage <= 1}
         onClick={handlePrevious}
         type="button"
-        variant="ghost"
+        variant="outline"
       >
         <ChevronLeft aria-hidden="true" className="size-4" />
-        Anterior
+        <span>Anterior</span>
       </Button>
 
       <span
         aria-live="polite"
-        className="text-description-primary px-2 text-sm tabular-nums"
+        className="border-border/80 bg-card text-muted-foreground rounded-full border px-4 py-2 text-xs font-semibold tabular-nums sm:text-sm"
       >
-        Página {currentPage} de {totalPages}
+        Página{' '}
+        <strong className="text-foreground font-bold">{currentPage}</strong> de{' '}
+        <strong className="text-foreground font-bold">{totalPages}</strong>
       </span>
 
       <Button
-        className="h-10 rounded-full"
+        className="h-10 gap-1.5 rounded-full border-purple-500/20 px-4 hover:bg-purple-500/10 dark:border-violet-400/20 dark:hover:bg-violet-500/15"
         disabled={currentPage >= totalPages}
         onClick={handleNext}
         type="button"
-        variant="ghost"
+        variant="outline"
       >
-        Próxima
+        <span>Próxima</span>
         <ChevronRight aria-hidden="true" className="size-4" />
       </Button>
     </nav>

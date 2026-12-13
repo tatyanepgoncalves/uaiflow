@@ -1,11 +1,11 @@
 'use client'
 
-import useDashboard from '../dashboard/hooks/use-dashboard'
+import ErrorPage from '@/components/estado/error-page'
+import LoadingPage from '@/components/estado/loading-page'
+import ParamsError from '@/components/estado/params-error'
+import useDashboard from '@/hooks/dashboard/use-dashboard'
 import AcervoHeader from './acervo-header/acervo-header'
 import Chunks from './chunks/list-chunks/chunks'
-import AcervoError from './states/acervo-error'
-import AcervoLoading from './states/acervo-loading'
-import AcervoNoContext from './states/acervo-no-context'
 
 interface ContentAcervoProps {
   userSlug: string
@@ -17,13 +17,18 @@ export default function ContentAcervo({ userSlug }: ContentAcervoProps) {
 
   function renderContent() {
     if (isLoadingUserContexts) {
-      return <AcervoLoading />
+      return <LoadingPage text="Carregando seu acervo de aprendizagem..." />
     }
     if (isErrorUserContexts) {
-      return <AcervoError />
+      return <ErrorPage text="Não foi possível carregar seu acervo." />
     }
     if (!selectedContext) {
-      return <AcervoNoContext />
+      return (
+        <ParamsError
+          description="Entre novamente para ver seus contextos."
+          heading="Não foi possível identificar sua sessão."
+        />
+      )
     }
 
     const { language } = selectedContext
@@ -44,8 +49,8 @@ export default function ContentAcervo({ userSlug }: ContentAcervoProps) {
   }
 
   return (
-    <main className="mx-auto w-full max-w-7xl space-y-8 p-4 sm:px-6 lg:max-w-full lg:px-8 lg:py-8">
+    <div className="mx-auto w-full max-w-7xl space-y-6 py-2 sm:space-y-8 sm:py-4 xl:max-w-full">
       {renderContent()}
-    </main>
+    </div>
   )
 }

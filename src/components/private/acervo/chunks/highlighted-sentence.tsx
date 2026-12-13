@@ -18,22 +18,22 @@ export default function HighlightedSentence({
   const parts = sentence.split(HIGHLIGHT_PATTERN)
 
   return (
-    <p className={cn('text-description-primary leading-relaxed', className)}>
+    <p className={cn('text-muted-foreground leading-relaxed', className)}>
       {parts.map((part, index) => {
         // Com grupo de captura, os trechos destacados ficam nos índices ímpares
         const key = `${index}-${part}`
 
         if (index % 2 === 1) {
           return (
-            <strong
+            <mark
               className={cn(
-                'text-heading-primary font-semibold',
+                'rounded-md border border-purple-500/25 bg-purple-500/12 px-1.5 py-0.5 font-semibold text-purple-800 dark:border-violet-400/25 dark:bg-violet-500/20 dark:text-violet-200',
                 highlightClassName
               )}
               key={key}
             >
               {part.slice(1, -1)}
-            </strong>
+            </mark>
           )
         }
 
