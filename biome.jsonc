@@ -3,13 +3,13 @@
   "extends": [
     "ultracite/biome/core",
     "ultracite/biome/react",
-    "ultracite/biome/next",
-    "ultracite/biome/tanstack"
+    "ultracite/biome/tanstack",
+    "ultracite/biome/next"
   ],
   "javascript": {
     "formatter": {
-      "quoteStyle": "single",
-      "semicolons": "asNeeded"
+      "semicolons": "asNeeded",
+      "quoteStyle": "single"
     }
   }
 }
