@@ -21,7 +21,7 @@ export default function Menu() {
           <Link
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'focus-visible:ring-ring rounded-lg px-6 py-1.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2',
+              'focus-visible:ring-ring shrink-0 rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 lg:px-5',
               isActive
                 ? 'bg-purple-100 text-purple-800 dark:bg-violet-600/40 dark:text-violet-100'
                 : 'hover:bg-muted text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200'

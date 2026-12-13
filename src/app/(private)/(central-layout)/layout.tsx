@@ -6,9 +6,11 @@ interface PrivateLayoutProps {
 
 export default function PrivateLayout({ children }: PrivateLayoutProps) {
   return (
-    <section className="space-y-3">
+    <div className="min-h-screen w-full">
       <HeaderPrivate />
-      <section>{children}</section>
-    </section>
+      <main className="mx-auto w-full px-4 pt-3 pb-8 sm:px-6 lg:px-8">
+        {children}
+      </main>
+    </div>
   )
 }

@@ -36,7 +36,7 @@ export default function ListLanguage({
   )
 
   return (
-    <div className="no-scrollbar max-h-52 w-full space-y-1 overflow-y-auto pr-0.5">
+    <div className="no-scrollbar max-h-48 w-full space-y-1 overflow-y-auto pr-0.5 sm:max-h-56">
       {contexts.length > 0 ? (
         contexts.map((context) => {
           const { isSelected } = context
@@ -44,23 +44,23 @@ export default function ListLanguage({
           return (
             <button
               className={cn(
-                'focus-visible:ring-ring flex w-full cursor-pointer items-center justify-between rounded-xl border p-2.5 text-left transition-colors outline-none focus-visible:ring-2',
+                'focus-visible:ring-ring flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border p-2 text-left transition-colors outline-none focus-visible:ring-2 sm:p-2.5',
                 isSelected
                   ? 'bg-purple-100 text-purple-800 dark:border-purple-700 dark:bg-violet-600/20 dark:text-violet-100'
-                  : 'hover:bg-muted border-transparent dark:hover:bg-zinc-600'
+                  : 'hover:bg-muted border-transparent dark:hover:bg-zinc-800/70'
               )}
               key={context.id}
               onClick={context.onSelect}
               title={`Contexto do idioma ${context.language.name}`}
               type="button"
             >
-              <div className="flex items-center gap-3">
-                <span className="text-xl">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+                <span className="shrink-0 text-lg sm:text-xl">
                   {context.language.accent?.flag ?? context.language.code}
                 </span>
 
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
                     <h3 className="text-heading-primary truncate text-xs font-bold tracking-[0.24px]">
                       {context.language.name}
                     </h3>
@@ -76,7 +76,7 @@ export default function ListLanguage({
                     </div>
                   </div>
 
-                  <p className="text-muted-foreground text-[11px] font-medium tracking-[0.2px]">
+                  <p className="text-muted-foreground truncate text-[11px] font-medium tracking-[0.2px]">
                     {context.language.totalChunks > 0 ? (
                       <span>
                         {context.language.totalChunks}{' '}
@@ -94,7 +94,7 @@ export default function ListLanguage({
               {isSelected ? (
                 <CheckCircle
                   aria-hidden="true"
-                  className="text-primary dark:text-secondary-300 ml-2 size-4 shrink-0"
+                  className="text-primary dark:text-secondary-300 ml-1 size-4 shrink-0"
                 />
               ) : null}
             </button>

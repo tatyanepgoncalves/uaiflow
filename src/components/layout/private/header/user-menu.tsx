@@ -45,7 +45,7 @@ export default function UserMenu() {
         render={
           <Button
             aria-label="Abrir menu do usuário"
-            className="relative size-10 rounded-full p-0 ring-2 ring-violet-500/35 ring-offset-2 ring-offset-white transition hover:ring-violet-500/75 dark:ring-offset-zinc-950"
+            className="relative size-10 shrink-0 rounded-full p-0 ring-2 ring-violet-500/35 ring-offset-2 ring-offset-white transition hover:ring-violet-500/75 dark:ring-offset-zinc-950"
             type="button"
             variant="ghost"
           />
@@ -64,10 +64,9 @@ export default function UserMenu() {
 
       <DropdownMenuContent
         align="end"
-        className="w-88 max-w-[calc(100vw-2rem)] space-y-3 rounded-2xl border border-zinc-200/90 bg-white/95 p-3 shadow-xl shadow-violet-950/10 backdrop-blur-md sm:w-96 dark:border-zinc-800/90 dark:bg-zinc-950/95 dark:shadow-black/40"
+        className="max-h-[min(36rem,var(--available-height))] w-[calc(100vw-2rem)] space-y-3 overflow-y-auto rounded-2xl border border-zinc-200/90 bg-white/95 p-3 shadow-xl shadow-violet-950/10 backdrop-blur-md sm:w-96 dark:border-zinc-800/90 dark:bg-zinc-950/95 dark:shadow-black/40"
         side="bottom"
       >
-        {/* Cabeçalho do perfil com destaque criativo na medida */}
         <div className="relative overflow-hidden rounded-xl border border-purple-500/20 bg-linear-to-br from-purple-500/10 via-violet-500/5 to-zinc-100/60 p-3 dark:border-purple-400/20 dark:from-purple-500/15 dark:via-violet-500/10 dark:to-zinc-900/60">
           <div className="flex items-center gap-3">
             <Avatar className="size-10 shrink-0 ring-1 ring-purple-500/30">
@@ -92,13 +91,12 @@ export default function UserMenu() {
             </div>
           </div>
 
-          <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-700 dark:text-violet-300">
+          <div className="mt-2.5 inline-flex max-w-full items-center gap-1.5 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-700 dark:text-violet-300">
             <Sparkles aria-hidden="true" className="size-3 shrink-0" />
-            <span>Banco de chunks individual</span>
+            <span className="truncate">Banco de chunks individual</span>
           </div>
         </div>
 
-        {/* Navegação principal: só quando o Menu do header está oculto */}
         <nav
           aria-label="Principal"
           className="border-t border-zinc-200/80 pt-2 min-[999px]:hidden dark:border-zinc-800/80"
@@ -129,13 +127,13 @@ export default function UserMenu() {
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'size-1.5 rounded-full transition',
+                        'size-1.5 shrink-0 rounded-full transition',
                         isActive
                           ? 'bg-violet-600 dark:bg-violet-400'
                           : 'bg-zinc-300 group-hover:bg-violet-500 dark:bg-zinc-700'
                       )}
                     />
-                    <span>{link.name}</span>
+                    <span className="truncate">{link.name}</span>
                   </DropdownMenuItem>
                 </li>
               )
@@ -143,7 +141,6 @@ export default function UserMenu() {
           </ul>
         </nav>
 
-        {/* Links de conta */}
         <nav
           aria-label="Conta"
           className="border-t border-zinc-200/80 pt-2 dark:border-zinc-800/80"
@@ -176,7 +173,7 @@ export default function UserMenu() {
                       aria-hidden="true"
                       className="size-4 shrink-0 text-purple-600/80 transition group-hover:text-violet-600 dark:text-purple-400/80 dark:group-hover:text-violet-300"
                     />
-                    <span>{link.name}</span>
+                    <span className="truncate">{link.name}</span>
                   </DropdownMenuItem>
                 </li>
               )
@@ -184,7 +181,6 @@ export default function UserMenu() {
           </ul>
         </nav>
 
-        {/* Tema e saída */}
         <div className="space-y-1.5 border-t border-zinc-200/80 pt-2 dark:border-zinc-800/80">
           <div className="rounded-xl bg-zinc-100/70 px-2 py-1.5 dark:bg-zinc-900/60">
             <ThemeConfig />

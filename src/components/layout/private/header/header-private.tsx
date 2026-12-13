@@ -9,14 +9,14 @@ export default async function HeaderPrivate() {
   const userSlug = user?.slug ?? ''
 
   return (
-    <header className="bg-background-header w-full p-4 sm:px-6 lg:px-8">
+    <header className="bg-background/85 border-border sticky top-0 z-30 w-full border-b p-4 backdrop-blur-md sm:px-6 lg:px-8">
       <div className="mx-auto flex w-full items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Logo />
           <Menu />
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <SelectLanguage userSlug={userSlug} />
           <UserMenu />
         </div>
