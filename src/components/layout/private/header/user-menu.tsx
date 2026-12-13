@@ -61,7 +61,7 @@ export default function UserMenu() {
                 src={user?.avatarUrl ?? ''}
               />
               <AvatarFallback className="uppercase">
-                {getInitials(user?.name)}
+                {getInitials(user?.name ?? 'U')}
               </AvatarFallback>
             </Avatar>
 

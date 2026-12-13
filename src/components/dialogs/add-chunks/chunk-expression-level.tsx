@@ -1,4 +1,5 @@
 import type { ChangeEvent } from 'react'
+import { useId } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
@@ -18,10 +19,13 @@ interface ChunkExpressionLevelProps {
   errorExpression?: string
   expression: string
   setCefrLevelValue: (
-    value: NonNullable<AutocompleteChunksForm['cefrLevelTarget']>
+    value: NonNullable<AutocompleteChunksForm['cefrLevelValue']>
   ) => void
   setExpression: (value: string) => void
 }
+
+const controlClass =
+  'bg-background/80 border-border/80 focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 text-xs sm:text-sm'
 
 export default function ChunkExpressionLevel({
   expression,
@@ -31,6 +35,9 @@ export default function ChunkExpressionLevel({
   errorExpression,
   errorCefrLevel,
 }: ChunkExpressionLevelProps) {
+  const expressionId = useId()
+  const levelId = useId()
+
   const handleExpressionChange = (event: ChangeEvent<HTMLInputElement>) =>
     setExpression(event.target.value)
 
@@ -51,37 +58,49 @@ export default function ChunkExpressionLevel({
   }
 
   return (
-    <div className="my-10 grid grid-cols-1 gap-3 sm:grid-cols-12">
-      <div className="space-y-1.5 sm:col-span-7">
-        <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+    <div className="grid grid-cols-1 gap-3.5 py-1 sm:grid-cols-12">
+      <div className="min-w-0 space-y-1.5 sm:col-span-7">
+        <Label
+          className="text-foreground text-xs font-semibold"
+          htmlFor={expressionId}
+        >
           Expressão / Chunk Alvo *
         </Label>
         <Input
-          className="h-11 rounded-xl border-zinc-200 bg-zinc-50/50 text-xs text-zinc-900 focus-visible:ring-1 focus-visible:ring-[#551EE7] dark:border-white/10 dark:bg-zinc-950/60 dark:text-white"
+          aria-invalid={Boolean(errorExpression)}
+          className={`${controlClass} h-11 w-full rounded-xl`}
+          id={expressionId}
           onChange={handleExpressionChange}
           placeholder="ex: look forward to, hit the nail..."
           value={expression}
         />
 
         {errorExpression ? (
-          <p className="text-destructive text-sm" role="alert">
+          <p className="text-destructive text-xs font-medium" role="alert">
             {errorExpression}
           </p>
         ) : null}
       </div>
 
       <div className="min-w-0 space-y-1.5 sm:col-span-5">
-        <Label className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
+        <Label
+          className="text-foreground text-xs font-semibold"
+          htmlFor={levelId}
+        >
           Nível CEFR Estimado
         </Label>
         <Select onValueChange={handleLevelChange} value={cefrLevelValue}>
-          <SelectTrigger className="h-11! w-full max-w-none rounded-xl border-zinc-200 bg-zinc-50/50 text-xs text-zinc-900 dark:border-white/10 dark:bg-zinc-950/60 dark:text-white">
+          <SelectTrigger
+            aria-invalid={Boolean(errorCefrLevel)}
+            className={`${controlClass} h-11! w-full rounded-xl`}
+            id={levelId}
+          >
             <SelectValue placeholder="Selecione o nível" />
           </SelectTrigger>
-          <SelectContent className="rounded-xl border-zinc-200 bg-white px-3 py-4 dark:border-zinc-800 dark:bg-zinc-950">
+          <SelectContent className="border-border/90 bg-card rounded-xl">
             {cefrLevel.map((level) => (
               <SelectItem
-                className="text-xs"
+                className="text-xs sm:text-sm"
                 key={level.value}
                 value={level.value}
               >
@@ -92,7 +111,7 @@ export default function ChunkExpressionLevel({
         </Select>
 
         {errorCefrLevel ? (
-          <p className="text-destructive text-sm" role="alert">
+          <p className="text-destructive text-xs font-medium" role="alert">
             {errorCefrLevel}
           </p>
         ) : null}

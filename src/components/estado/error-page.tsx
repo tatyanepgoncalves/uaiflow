@@ -2,11 +2,12 @@ import { RotateCcw, TriangleAlert } from 'lucide-react'
 import { Button } from '../ui/button'
 
 interface ErrorPageProps {
+  heading?: string
   onRetry?: () => void
   text?: string
 }
 
-export default function ErrorPage({ text, onRetry }: ErrorPageProps) {
+export default function ErrorPage({ text, heading, onRetry }: ErrorPageProps) {
   return (
     <section className="flex min-h-[55vh] w-full items-center justify-center px-4 py-10 lg:min-h-[70vh]">
       <div
@@ -31,10 +32,10 @@ export default function ErrorPage({ text, onRetry }: ErrorPageProps) {
               Falha na operação
             </span>
             <h2 className="text-foreground text-base font-bold tracking-tight sm:text-lg">
-              {text}
+              {heading}
             </h2>
             <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
-              Verifique sua conexão ou tente novamente em instantes.
+              {text || 'Verifique sua conexão ou tente novamente em instantes.'}
             </p>
           </div>
 

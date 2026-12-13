@@ -35,6 +35,12 @@ interface SourceFieldsProps {
   url: string
 }
 
+const inputClass =
+  'bg-background/80 border-border/80 focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 h-11 w-full rounded-xl text-xs sm:text-sm'
+
+const selectTriggerClass =
+  'bg-background/80 border-border/80 h-11! w-full max-w-none rounded-xl text-xs sm:text-sm'
+
 export function SourceFields({
   chapter,
   disabled,
@@ -55,13 +61,18 @@ export function SourceFields({
   url,
 }: SourceFieldsProps) {
   return (
-    <>
+    <div className="space-y-4">
       {sourceType === 'TRANSCRIPT' ? (
-        <div className="space-y-2">
-          <Label htmlFor="extract-transcript">Transcrição ou trecho</Label>
+        <div className="space-y-1.5">
+          <Label
+            className="text-foreground text-xs font-semibold"
+            htmlFor="extract-transcript"
+          >
+            Transcrição ou trecho
+          </Label>
           <Textarea
             aria-invalid={Boolean(errors['source.transcript'])}
-            className="min-h-32"
+            className="bg-background/80 border-border/80 min-h-32 resize-y rounded-xl text-xs focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-sm"
             disabled={disabled}
             id="extract-transcript"
             maxLength={30_000}
@@ -74,10 +85,16 @@ export function SourceFields({
       ) : null}
 
       {sourceType === 'LINK' ? (
-        <div className="space-y-2">
-          <Label htmlFor="extract-url">Link público</Label>
+        <div className="space-y-1.5">
+          <Label
+            className="text-foreground text-xs font-semibold"
+            htmlFor="extract-url"
+          >
+            Link público
+          </Label>
           <Input
             aria-invalid={Boolean(errors['source.url'])}
+            className={inputClass}
             disabled={disabled}
             id="extract-url"
             onChange={onUrlChange}
@@ -90,10 +107,16 @@ export function SourceFields({
       ) : null}
 
       {sourceType === 'TRANSCRIPT' || sourceType === 'LINK' ? (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="extract-media-title">Título da mídia</Label>
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+          <div className="min-w-0 space-y-1.5">
+            <Label
+              className="text-foreground text-xs font-semibold"
+              htmlFor="extract-media-title"
+            >
+              Título da mídia
+            </Label>
             <Input
+              className={inputClass}
               disabled={disabled}
               id="extract-media-title"
               maxLength={200}
@@ -102,19 +125,31 @@ export function SourceFields({
               value={mediaTitle}
             />
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="extract-media-type">Tipo de mídia</Label>
+          <div className="min-w-0 space-y-1.5">
+            <Label
+              className="text-foreground text-xs font-semibold"
+              htmlFor="extract-media-type"
+            >
+              Tipo de mídia
+            </Label>
             <Select
               disabled={disabled}
               onValueChange={onMediaTypeChange}
               value={mediaType || null}
             >
-              <SelectTrigger className="max-w-none" id="extract-media-type">
+              <SelectTrigger
+                className={selectTriggerClass}
+                id="extract-media-type"
+              >
                 <SelectValue placeholder="Opcional" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="border-border/90 bg-card rounded-xl">
                 {MEDIA_TYPES.map((option) => (
-                  <SelectItem key={option.value} value={option.value}>
+                  <SelectItem
+                    className="text-xs sm:text-sm"
+                    key={option.value}
+                    value={option.value}
+                  >
                     {option.label}
                   </SelectItem>
                 ))}
@@ -125,10 +160,16 @@ export function SourceFields({
       ) : null}
 
       {sourceType === 'LINK' ? (
-        <div className="space-y-2">
-          <Label htmlFor="extract-link-chapter">Capítulo</Label>
+        <div className="space-y-1.5">
+          <Label
+            className="text-foreground text-xs font-semibold"
+            htmlFor="extract-link-chapter"
+          >
+            Capítulo
+          </Label>
           <Input
             aria-invalid={Boolean(errors['source.chapter'])}
+            className={inputClass}
             disabled={disabled}
             id="extract-link-chapter"
             maxLength={200}
@@ -142,12 +183,16 @@ export function SourceFields({
 
       {sourceType === 'CHAPTER' ? (
         <>
-          <div className="space-y-2">
-            <Label htmlFor="extract-chapter-title">
+          <div className="space-y-1.5">
+            <Label
+              className="text-foreground text-xs font-semibold"
+              htmlFor="extract-chapter-title"
+            >
               Título da série ou novela
             </Label>
             <Input
               aria-invalid={Boolean(errors['source.mediaTitle'])}
+              className={inputClass}
               disabled={disabled}
               id="extract-chapter-title"
               maxLength={200}
@@ -156,33 +201,50 @@ export function SourceFields({
             />
             <FormError message={errors['source.mediaTitle']} />
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="extract-chapter-media-type">Tipo de mídia</Label>
+
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div className="min-w-0 space-y-1.5">
+              <Label
+                className="text-foreground text-xs font-semibold"
+                htmlFor="extract-chapter-media-type"
+              >
+                Tipo de mídia
+              </Label>
               <Select
                 disabled={disabled}
                 onValueChange={onMediaTypeChange}
                 value={mediaType || 'SERIES'}
               >
                 <SelectTrigger
-                  className="max-w-none"
+                  className={selectTriggerClass}
                   id="extract-chapter-media-type"
                 >
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="border-border/90 bg-card rounded-xl">
                   {CHAPTER_MEDIA_TYPES.map((option) => (
-                    <SelectItem key={option.value} value={option.value}>
+                    <SelectItem
+                      className="text-xs sm:text-sm"
+                      key={option.value}
+                      value={option.value}
+                    >
                       {option.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="extract-chapter-name">Capítulo</Label>
+
+            <div className="min-w-0 space-y-1.5">
+              <Label
+                className="text-foreground text-xs font-semibold"
+                htmlFor="extract-chapter-name"
+              >
+                Capítulo
+              </Label>
               <Input
                 aria-invalid={Boolean(errors['source.chapter'])}
+                className={inputClass}
                 disabled={disabled}
                 id="extract-chapter-name"
                 maxLength={200}
@@ -192,11 +254,18 @@ export function SourceFields({
               <FormError message={errors['source.chapter']} />
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="extract-season">Temporada</Label>
+
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div className="min-w-0 space-y-1.5">
+              <Label
+                className="text-foreground text-xs font-semibold"
+                htmlFor="extract-season"
+              >
+                Temporada
+              </Label>
               <Input
                 aria-invalid={Boolean(errors['source.season'])}
+                className={inputClass}
                 disabled={disabled}
                 id="extract-season"
                 min={1}
@@ -208,10 +277,17 @@ export function SourceFields({
               />
               <FormError message={errors['source.season']} />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="extract-episode">Episódio</Label>
+
+            <div className="min-w-0 space-y-1.5">
+              <Label
+                className="text-foreground text-xs font-semibold"
+                htmlFor="extract-episode"
+              >
+                Episódio
+              </Label>
               <Input
                 aria-invalid={Boolean(errors['source.episode'])}
+                className={inputClass}
                 disabled={disabled}
                 id="extract-episode"
                 min={1}
@@ -226,6 +302,6 @@ export function SourceFields({
           </div>
         </>
       ) : null}
-    </>
+    </div>
   )
 }

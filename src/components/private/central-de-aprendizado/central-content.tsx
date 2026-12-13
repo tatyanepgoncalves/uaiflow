@@ -1,15 +1,13 @@
 'use client'
 
+import ErrorPage from '@/components/estado/error-page'
+import LoadingPage from '@/components/estado/loading-page'
+import ParamsError from '@/components/estado/params-error'
 import useCloudChunks from '@/hooks/chunks/use-cloud-chunks'
 import useWordCloudPractice from '@/hooks/chunks/use-word-cloud-practice'
-import useDashboard from '../dashboard/hooks/use-dashboard'
+import useDashboard from '../../../hooks/dashboard/use-dashboard'
 import ChunksCloudPractice from './chunks-cloud-practice'
 import CloudEmpty from './state/cloud-empty'
-import CloudError from './state/cloud-error'
-import CloudLoading from './state/cloud-loading'
-import CloudNoContext from './state/cloud-no-context'
-
-// import CloudNoContext from './state/cloud-no-context'
 
 interface CentralContentProps {
   userSlug: string
@@ -27,26 +25,37 @@ export default function CentralContent({ userSlug }: CentralContentProps) {
     refetchChunksCloud,
   } = useCloudChunks({ userContextSlug })
 
-  console.log('Chunks: ', chunks)
-
   const { completedIds, handleSelect, selectedChunk, shuffledChunks } =
     useWordCloudPractice({ chunks })
 
-  // Estados mutuamente exclusivos, em ordem de prioridade.
   function renderContent() {
     if (isLoadingUserContexts) {
-      return <CloudLoading />
+      return (
+        <LoadingPage text="Carregando seu contexto de estudo selecionado..." />
+      )
     }
-    // Sem contexto, a query fica desabilitada: não adianta esperar.
+
     if (!userContextSlug) {
-      return <CloudNoContext />
+      return (
+        <ParamsError
+          description="Nenhum contexto selecionado"
+          heading="Por favor, selecione um contexto ativo para visualizar seus chunks."
+        />
+      )
     }
+
     if (isLoadingChunksCloud) {
-      return <CloudLoading />
+      return <LoadingPage text="Carregando seus chunks de hoje..." />
     }
 
     if (isErrorChunksCloud) {
-      return <CloudError onRetry={refetchChunksCloud} />
+      return (
+        <ErrorPage
+          heading="Não foi possível carregar seus chunks"
+          onRetry={refetchChunksCloud}
+          text="Ocorreu um erro ao carregar seus chunks. Por favor, tente novamente."
+        />
+      )
     }
 
     if (chunks.length === 0) {
@@ -58,6 +67,7 @@ export default function CentralContent({ userSlug }: CentralContentProps) {
         />
       )
     }
+
     return (
       <ChunksCloudPractice
         completedIds={completedIds}
@@ -69,8 +79,8 @@ export default function CentralContent({ userSlug }: CentralContentProps) {
   }
 
   return (
-    <section className="mx-auto flex min-h-[70dvh] w-full max-w-6xl items-center justify-center p-4 sm:px-6 lg:px-8">
+    <div className="mx-auto flex min-h-[65dvh] w-full max-w-6xl items-center justify-center py-2 sm:py-4">
       {renderContent()}
-    </section>
+    </div>
   )
 }

@@ -1,4 +1,5 @@
-import { MEDIA_TYPES, SourceType } from "./types"
+import type { SourceType } from '../components/dialogs/extract-chunks/types'
+import { MEDIA_TYPES } from '../components/dialogs/extract-chunks/types'
 
 export function getMediaType(value: string | null, sourceType: SourceType) {
   if (value === null) {

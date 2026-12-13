@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import type { MicroCollocationDraft } from '@/components/dialogs/add-chunks/types'
 import { toast } from '@/components/ui/toast'
 import useAutocompleteChunk from '@/hooks/chunks/use-autocomplete-chunk'
 import useCreateChunk from '@/hooks/chunks/use-create-chunk'
 import type { AutocompleteChunksForm } from '@/schemas/ia-chunks-schema'
-import type { MicroCollocationDraft } from './types'
 
 interface UseAddChunkProps {
   languageId: string

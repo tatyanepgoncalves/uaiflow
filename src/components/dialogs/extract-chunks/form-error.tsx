@@ -8,7 +8,7 @@ export function FormError({ message }: FormErrorProps) {
   }
 
   return (
-    <p className="text-destructive text-sm" role="alert">
+    <p className="text-destructive text-xs font-medium" role="alert">
       {message}
     </p>
   )

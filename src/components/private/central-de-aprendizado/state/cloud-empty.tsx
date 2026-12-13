@@ -18,33 +18,45 @@ export default function CloudEmpty({
   userContextSlug,
 }: CloudEmptyProps) {
   return (
-    <section className="flex min-h-[50dvh] w-full flex-col items-center justify-center gap-6 p-4 text-center">
+    <section className="border-border/90 bg-card relative flex min-h-[48dvh] w-full flex-col items-center justify-center gap-6 overflow-hidden rounded-3xl border border-dashed px-5 py-12 text-center sm:px-8 dark:border-zinc-800">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 size-64 -translate-x-1/2 rounded-full bg-purple-500/15 blur-3xl dark:bg-violet-500/20"
+      />
+
       <span
         aria-hidden="true"
-        className="bg-primary-100 text-primary-700 dark:bg-secondary-600/40 dark:text-secondary-200 flex size-14 items-center justify-center rounded-2xl"
+        className="relative flex size-15 items-center justify-center rounded-2xl bg-linear-to-br from-purple-600 to-violet-600 text-white shadow-md shadow-purple-600/25"
       >
-        <Sparkles className="size-6" />
+        <Sparkles className="size-7" />
       </span>
 
-      <div className="max-w-md space-y-1.5">
-        <h2 className="font-heading text-heading-primary text-xl font-bold text-balance">
+      <div className="relative max-w-md space-y-2">
+        <span className="inline-flex rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-purple-800 uppercase dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300">
+          Fila SRS vazia
+        </span>
+        <h2 className="font-heading text-card-foreground text-xl font-extrabold tracking-tight text-balance sm:text-2xl">
           Nenhum chunk para praticar hoje
         </h2>
-        <p className="text-description-primary text-sm text-pretty">
-          Gere novos chunks agora ou aguarde o próximo ciclo de revisão do seu
-          algoritmo SRS.
+        <p className="text-muted-foreground text-sm leading-relaxed text-pretty">
+          Gere novos chunks agora, extraia expressões de um conteúdo ou aguarde
+          o próximo ciclo de revisão do seu algoritmo SRS.
         </p>
       </div>
 
-      <div className="flex w-full max-w-sm flex-col gap-2 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
+      <div className="relative flex w-full max-w-sm flex-col gap-2.5 sm:max-w-2xl sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
         <DialogGenerateChunks userContextSlug={userContextSlug} />
         <ExtractChunksDialog userContextSlug={userContextSlug} />
-
         <AddChunks languageId={languageId} userContextSlug={userContextSlug} />
 
-        <Button className="h-11 rounded-full" onClick={onRetry} variant="ghost">
-          <RotateCcw aria-hidden="true" className="mr-2 size-4" />
-          Atualizar
+        <Button
+          className="border-border/90 h-11 w-full gap-2 rounded-xl px-4 text-xs font-semibold hover:bg-purple-500/10 sm:w-auto sm:text-sm dark:hover:bg-violet-500/15"
+          onClick={onRetry}
+          type="button"
+          variant="outline"
+        >
+          <RotateCcw aria-hidden="true" className="size-4 shrink-0" />
+          <span>Atualizar</span>
         </Button>
       </div>
     </section>
