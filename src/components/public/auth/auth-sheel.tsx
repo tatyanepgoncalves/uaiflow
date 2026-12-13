@@ -14,43 +14,39 @@ export default function AuthShell({
   children,
 }: AuthShellProps) {
   return (
-    // min-h-dvh 
-    <section className="relative max-w-xl h-fit flex w-full items-center justify-center overflow-hidden p-8">
-      {/* Luz ambiente */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="bg-primary-500/25 dark:bg-primary-600/25 absolute -top-32 left-1/2 size-80 -translate-x-1/2 rounded-full blur-[120px] md:size-112" />
-        <div className="bg-tertiary-500/10 dark:bg-tertiary-600/15 absolute -right-24 -bottom-24 size-64 rounded-full blur-[110px] md:size-96" />
+    <div className="relative z-10 flex w-full max-w-120 flex-col items-center gap-6">
+      <div className="motion-safe:animate-fade-up relative flex flex-col items-center">
+        <div
+          aria-hidden="true"
+          className="absolute inset-1 rounded-2xl bg-linear-to-tr from-purple-600/35 to-violet-500/35 blur-2xl"
+        />
+        <Image
+          alt="UAIFlow"
+          className="relative h-auto w-auto object-contain"
+          priority
+          src={Logo}
+        />
       </div>
 
-      <div className="relative z-10 flex w-full max-w-125 flex-col items-center gap-6">
-        <div className="motion-safe:animate-fade-up relative">
-          <div
-            aria-hidden
-            className="bg-secondary-600/40 absolute inset-2 rounded-2xl blur-2xl"
-          />
-          <Image alt="UAIFlow" className="relative" priority src={Logo} />
-        </div>
-
-        <div className="motion-safe:animate-fade-up text-center [--delay:80ms]">
-          <h1 className="text-2xl font-bold tracking-[-0.24px] text-neutral-700 dark:text-neutral-100">
-            {title}
-          </h1>
-          <p className="text-neutral-600 dark:text-neutral-300">
-            {description}
-          </p>
-        </div>
-
-        <div 
-        className='w-full'
-          // className="shadow-primary-900/5 motion-safe:animate-fade-up relative w-full rounded-xl border border-black/5 bg-white/70 p-5 shadow-xl backdrop-blur-xl [--delay:160ms] sm:p-6 dark:border-white/10 dark:bg-white/4 dark:shadow-black/30"
-        >
-          <div
-            aria-hidden
-            className="via-primary-400/50 absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent to-transparent dark:via-white/30"
-          />
-          {children}
-        </div>
+      <div className="motion-safe:animate-fade-up space-y-1.5 text-center [--delay:80ms]">
+        <span className="inline-flex items-center rounded-full border border-purple-500/25 bg-purple-500/10 px-3 py-0.5 text-[11px] font-semibold tracking-wider text-purple-700 uppercase dark:text-purple-300">
+          UAIFlow
+        </span>
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          {title}
+        </h1>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          {description}
+        </p>
       </div>
-    </section>
+
+      <div className="motion-safe:animate-fade-up relative w-full rounded-2xl border border-zinc-200/90 bg-white/80 p-5 shadow-xl shadow-violet-950/5 backdrop-blur-xl [--delay:160ms] sm:p-6 dark:border-zinc-800/90 dark:bg-zinc-950/80 dark:shadow-black/40">
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-10 top-0 h-px bg-linear-to-r from-transparent via-violet-500/50 to-transparent dark:via-purple-400/40"
+        />
+        {children}
+      </div>
+    </div>
   )
 }

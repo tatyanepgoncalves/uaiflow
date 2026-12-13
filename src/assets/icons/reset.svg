@@ -1,0 +1,60 @@
+<svg
+  aria-hidden="true"
+  className="size-12"
+  fill="none"
+  viewBox="0 0 48 48"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient
+      id="uaiflow-password-box"
+      x1="8"
+      x2="40"
+      y1="8"
+      y2="40"
+    >
+      <stop offset="0%" stopColor="#9333ea" />
+      <stop offset="100%" stopColor="#7c3aed" />
+    </linearGradient>
+  </defs>
+
+  <rect
+    fill="url(#uaiflow-password-box)"
+    height="32"
+    rx="9"
+    width="32"
+    x="8"
+    y="8"
+  />
+
+  
+  <path
+    d="M16.5 18.5V23.5M14.3 19.8L18.7 22.2M18.7 19.8L14.3 22.2"
+    stroke="#ffffff"
+    strokeLinecap="round"
+    strokeWidth="1.8"
+  />
+  <path
+    d="M24 18.5V23.5M21.8 19.8L26.2 22.2M26.2 19.8L21.8 22.2"
+    stroke="#ffffff"
+    strokeLinecap="round"
+    strokeWidth="1.8"
+  />
+  <path
+    d="M31.5 18.5V23.5M29.3 19.8L33.7 22.2M33.7 19.8L29.3 22.2"
+    stroke="#ffffff"
+    strokeLinecap="round"
+    strokeWidth="1.8"
+  />
+
+  
+  <line
+    stroke="#e9d5ff"
+    strokeLinecap="round"
+    strokeWidth="2.2"
+    x1="15"
+    x2="33"
+    y1="29.5"
+    y2="29.5"
+  />
+</svg>

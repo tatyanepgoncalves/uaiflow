@@ -13,7 +13,7 @@ export default function LoadingPage({ text }: LoadingPageProps) {
           aria-live="polite"
           className="text-muted-foreground py-16 text-center text-sm"
         >
-          {text ?? ' Carregando seu acervo de aprendizagem...'}
+          {text || 'Carregando seu acervo de aprendizagem...'}
         </p>
       </div>
     </section>

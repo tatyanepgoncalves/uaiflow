@@ -1,15 +1,11 @@
 import type { Metadata } from 'next'
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import './globals.css'
 import { Toaster } from '@/components/ui/toast'
 import { cn } from '@/lib/utils'
 import Providers from '@/providers/providers'
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  weight: ['200', '300', '400', '500', '600', '700', '800'],
-})
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 export const metadata: Metadata = {
   title: 'UAIFlow',
@@ -18,9 +14,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html
+      className={cn('font-sans', inter.variable)}
+      lang="pt-BR"
+      suppressHydrationWarning
+    >
       <body
-        className={cn('bg-background font-sans', plusJakartaSans.variable)}
+        className={cn('bg-zinc-100 font-sans dark:bg-zinc-900', inter.variable)}
         suppressHydrationWarning
       >
         <Toaster />

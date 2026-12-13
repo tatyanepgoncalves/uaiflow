@@ -3,18 +3,14 @@ import { ResetPasswordForm } from '@/components/public/redefinir-senha/reset-pas
 
 export default function RedefinirSenha() {
   return (
-    <main className="bg-background flex h-[80vh] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-120">
-        <Suspense
-          fallback={
-            <div className="text-muted-foreground p-8 text-center text-sm">
-              Carregando formulário...
-            </div>
-          }
-        >
-          <ResetPasswordForm />
-        </Suspense>
-      </div>
-    </main>
+    <div className="w-full max-w-md">
+      <Suspense
+        fallback={
+          <div className="h-96 w-full animate-pulse rounded-2xl border border-zinc-200/80 bg-white/80 p-6 dark:border-zinc-800/80 dark:bg-zinc-900/70" />
+        }
+      >
+        <ResetPasswordForm />
+      </Suspense>
+    </div>
   )
 }
