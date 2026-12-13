@@ -1,6 +1,4 @@
 import { RotateCcw, Search, Tag } from 'lucide-react'
-import type { ChangeEvent } from 'react'
-import { useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -10,20 +8,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-
-type StatusFilter = 'all' | 'active' | 'incubating'
-
-const STATUS_LABEL: Record<StatusFilter, string> = {
-  all: 'Todos',
-  active: 'Ativos',
-  incubating: 'Incubados',
-}
-
-const STATUS_TO_VALUE: Record<StatusFilter, boolean | null> = {
-  all: null,
-  active: true,
-  incubating: false,
-}
+import type { StatusFilter } from '@/hooks/contexts/use-filters-contexts'
+import useFiltersContexts, {
+  STATUS_LABEL,
+} from '@/hooks/contexts/use-filters-contexts'
 
 interface FiltersContextsProps {
   isActive: boolean | null
@@ -32,109 +20,79 @@ interface FiltersContextsProps {
   setSearchTerm: (searchTerm: string) => void
 }
 
-function toFilter(isActive: boolean | null): StatusFilter {
-  if (isActive === true) {
-    return 'active'
-  }
-  if (isActive === false) {
-    return 'incubating'
-  }
-  return 'all'
-}
-
 export default function FiltersContexts({
   isActive,
   searchTerm,
   setIsActive,
   setSearchTerm,
 }: FiltersContextsProps) {
-  const searchInputRef = useRef<HTMLInputElement>(null)
-  const status = toFilter(isActive)
-  const hasFilters = Boolean(searchTerm.trim()) || isActive !== null
-
-  // Ctrl/Cmd + K foca a busca
-  useEffect(() => {
-    function focusSearch(event: KeyboardEvent) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        searchInputRef.current?.focus()
-      }
-    }
-
-    window.addEventListener('keydown', focusSearch)
-    return () => window.removeEventListener('keydown', focusSearch)
-  }, [])
-
-  function handleSearchChange(event: ChangeEvent<HTMLInputElement>) {
-    setSearchTerm(event.target.value)
-  }
-
-  function handleStatusChange(value: string | null) {
-    if (value && value in STATUS_TO_VALUE) {
-      setIsActive(STATUS_TO_VALUE[value as StatusFilter])
-    }
-  }
-
-  function handleClear() {
-    setSearchTerm('')
-    setIsActive(null)
-  }
+  const contextsFilters = useFiltersContexts({
+    isActive,
+    searchTerm,
+    setIsActive,
+    setSearchTerm,
+  })
 
   return (
-    <search className="grid gap-3 sm:grid-cols-12">
-      <div className="relative sm:col-span-6">
-        <Search
-          aria-hidden="true"
-          className="text-description-primary pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2"
-        />
-        <Input
-          aria-label="Buscar contexto"
-          className="bg-card h-11 border-transparent pr-16 pl-10"
-          onChange={handleSearchChange}
-          placeholder="Buscar por tema, idioma ou gatilho..."
-          ref={searchInputRef}
-          type="search"
-          value={searchTerm}
-        />
-        {searchTerm ? null : (
-          <kbd className="bg-surface-container text-text-tertiary pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded px-1.5 py-0.5 text-xs sm:inline">
-            Ctrl K
-          </kbd>
-        )}
-      </div>
+    <search className="border-border/90 bg-card/90 rounded-2xl border p-3 shadow-2xs sm:p-3.5 dark:border-zinc-800/90">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+        <div className="relative min-w-0 sm:col-span-6">
+          <Search
+            aria-hidden="true"
+            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2"
+          />
+          <Input
+            aria-label="Buscar contexto"
+            className="bg-background/80 border-border/80 h-11 w-full rounded-xl pr-16 pl-10 text-sm focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20"
+            onChange={contextsFilters.handleSearchChange}
+            placeholder="Buscar por tema, idioma ou gatilho..."
+            ref={contextsFilters.searchInputRef}
+            type="search"
+            value={searchTerm}
+          />
+          {searchTerm ? null : (
+            <kbd className="bg-muted text-muted-foreground border-border/70 pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-md border px-1.5 py-0.5 text-[11px] font-medium sm:inline">
+              Ctrl K
+            </kbd>
+          )}
+        </div>
 
-      <div className="relative w-full sm:col-span-4">
-        <Tag
-          aria-hidden="true"
-          className="text-description-primary pointer-events-none absolute top-1/2 left-3.5 z-10 size-4 -translate-y-1/2"
-        />
-        <Select onValueChange={handleStatusChange} value={status}>
-          <SelectTrigger
-            aria-label="Filtrar por status"
-            className="bg-card h-11! w-full max-w-180 border-transparent pl-10"
+        <div className="relative min-w-0 sm:col-span-4">
+          <Tag
+            aria-hidden="true"
+            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3.5 z-10 size-4 -translate-y-1/2"
+          />
+          <Select
+            onValueChange={contextsFilters.handleStatusChange}
+            value={contextsFilters.status}
           >
-            <SelectValue>{STATUS_LABEL[status]}</SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            {(Object.keys(STATUS_LABEL) as StatusFilter[]).map((key) => (
-              <SelectItem key={key} value={key}>
-                {STATUS_LABEL[key]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+            <SelectTrigger
+              aria-label="Filtrar por status"
+              className="bg-background/80 border-border/80 h-11! w-full rounded-xl pl-10 text-sm"
+            >
+              <SelectValue>{STATUS_LABEL[contextsFilters.status]}</SelectValue>
+            </SelectTrigger>
+            <SelectContent className="rounded-xl">
+              {(Object.keys(STATUS_LABEL) as StatusFilter[]).map((key) => (
+                <SelectItem key={key} value={key}>
+                  {STATUS_LABEL[key]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
 
-      <Button
-        className="h-11 w-full rounded-md sm:col-span-2"
-        disabled={!hasFilters}
-        onClick={handleClear}
-        type="button"
-        variant="ghost"
-      >
-        <RotateCcw aria-hidden="true" className="mr-2 size-4" />
-        Limpar
-      </Button>
+        <Button
+          className="text-muted-foreground hover:text-foreground h-11 w-full gap-1.5 rounded-xl hover:bg-purple-500/10 sm:col-span-2"
+          disabled={!contextsFilters.hasFilters}
+          onClick={contextsFilters.handleClear}
+          type="button"
+          variant="ghost"
+        >
+          <RotateCcw aria-hidden="true" className="size-4 shrink-0" />
+          <span>Limpar</span>
+        </Button>
+      </div>
     </search>
   )
 }

@@ -15,7 +15,7 @@ export default function ListContexts({
   return (
     <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
       {filteredContexts.map((context) => (
-        <li key={context.id}>
+        <li className="min-w-0" key={context.id}>
           <ContextCard
             context={context}
             isSelected={context.id === selectedContextId}

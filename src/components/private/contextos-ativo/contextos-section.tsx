@@ -1,70 +1,64 @@
 'use client'
 
-import ContextUserSlug from './estado/context-user-slug'
+import ErrorPage from '@/components/estado/error-page'
+import LoadingPage from '@/components/estado/loading-page'
+import ParamsError from '@/components/estado/params-error'
+import useContextosSection from '@/hooks/contexts/use-contextos-section'
 import ContextsEmpty from './estado/contexts-empty'
-import ContextsError from './estado/contexts-error'
 import ContextsList from './estado/contexts-list'
-import ContextsLoading from './estado/contexts-loading'
-import useContextosSection from './hooks/use-contextos-section'
 
 interface ContextosSectionProps {
   userSlug: string
 }
 
 export default function ContextosSection({ userSlug }: ContextosSectionProps) {
-  const {
-    activeContexts,
-    effectiveSelectedContextId,
-    filteredContexts,
-    hasNoContexts,
-    isActive,
-    isErrorUserContexts,
-    isLoadingUserContexts,
-    linkedLanguageCount,
-    listContexts,
-    nameLanguage,
-    primaryContext,
-    refetchUserContexts,
-    setIsActive,
-    setNameLanguage,
-    setSelectedContextId,
-    totalChunks,
-  } = useContextosSection({ userSlug })
+  const contextActive = useContextosSection({ userSlug })
 
   function renderContent() {
     if (!userSlug) {
-      return <ContextUserSlug onRetry={refetchUserContexts} />
+      return (
+        <ParamsError
+          description="Slug do usuário não fornecido"
+          heading="Slug ausente"
+          onRetry={contextActive.refetchUserContexts}
+        />
+      )
     }
-    if (isErrorUserContexts) {
-      return <ContextsError onRetry={refetchUserContexts} />
+    if (contextActive.isErrorUserContexts) {
+      return (
+        <ErrorPage
+          onRetry={contextActive.refetchUserContexts}
+          text="Contextos de usuários não encontrados"
+        />
+      )
     }
-    if (isLoadingUserContexts) {
-      return <ContextsLoading />
+    if (contextActive.isLoadingUserContexts) {
+      return <LoadingPage text="Carregando contextos..." />
     }
-    if (listContexts.length === 0) {
-      return <ContextsEmpty hasNoContexts={hasNoContexts} />
+    if (contextActive.listContexts.length === 0) {
+      return <ContextsEmpty hasNoContexts={contextActive.hasNoContexts} />
     }
 
     return (
       <ContextsList
-        activeContexts={activeContexts}
-        effectiveSelectedContextId={effectiveSelectedContextId}
-        filteredContexts={filteredContexts}
-        isActive={isActive}
-        linkedLanguageCount={linkedLanguageCount}
-        listContexts={listContexts}
-        nameLanguage={nameLanguage}
-        primaryContext={primaryContext}
-        setIsActive={setIsActive}
-        setNameLanguage={setNameLanguage}
-        setSelectedContextId={setSelectedContextId}
-        totalChunks={totalChunks}
+        activeContexts={contextActive.activeContexts}
+        effectiveSelectedContextId={contextActive.effectiveSelectedContextId}
+        filteredContexts={contextActive.filteredContexts}
+        isActive={contextActive.isActive}
+        linkedLanguageCount={contextActive.linkedLanguageCount}
+        listContexts={contextActive.listContexts}
+        nameLanguage={contextActive.nameLanguage}
+        primaryContext={contextActive.primaryContext}
+        setIsActive={contextActive.setIsActive}
+        setNameLanguage={contextActive.setNameLanguage}
+        setSelectedContextId={contextActive.setSelectedContextId}
+        totalChunks={contextActive.totalChunks}
       />
     )
   }
 
   return (
-    <main className="mx-auto w-full max-w-7xl p-4 sm:px-6 lg:max-w-full lg:px-8 lg:py-8">
+    <main className="mx-auto w-full max-w-7xl py-2 sm:py-4 xl:max-w-full">
       {renderContent()}
     </main>
   )
