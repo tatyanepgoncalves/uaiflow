@@ -1,11 +1,13 @@
-import { Plus } from 'lucide-react'
+import { Plus, Trash2 } from 'lucide-react'
 import type { ChangeEvent } from 'react'
+import { useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
+import { cn } from '@/lib/utils'
 import HighlightedSentence from '../../chunks/highlighted-sentence'
 
 const fieldClass =
-  'bg-surface-container border-transparent focus-visible:ring-2'
+  'bg-background/80 border-border/80 focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 resize-none rounded-xl'
 
 interface ContextExampleDraft {
   id: string
@@ -38,32 +40,36 @@ function ContextExampleEditor({
   onChange,
   onRemove,
 }: ContextExampleRowProps) {
-  function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
-    onChange(index, event.target.value)
-  }
+  const handleChange = useCallback(
+    (event: ChangeEvent<HTMLTextAreaElement>) => {
+      onChange(index, event.target.value)
+    },
+    [index, onChange]
+  )
 
-  function handleRemove() {
+  const handleRemove = useCallback(() => {
     onRemove(index)
-  }
+  }, [index, onRemove])
 
   return (
-    <div className="flex w-full flex-col gap-2">
+    <div className="border-border/80 bg-muted/35 flex w-full flex-col gap-2 rounded-2xl border p-3 dark:bg-zinc-900/45">
       <Textarea
         aria-label={`Exemplo de contexto ${index + 1}`}
-        className={`${fieldClass} text-base`}
+        className={`${fieldClass} min-h-20 text-xs sm:text-sm`}
         disabled={isUpdating}
         onChange={handleChange}
         value={example.text}
       />
       <Button
         aria-label={`Remover exemplo ${index + 1}`}
-        className="text-destructive hover:bg-destructive/10 h-8 w-fit self-end rounded-full px-4"
+        className="text-destructive hover:bg-destructive/10 h-8 w-fit cursor-pointer gap-1.5 self-end rounded-xl px-3 text-xs font-semibold"
         disabled={isUpdating}
         onClick={handleRemove}
         type="button"
         variant="ghost"
       >
-        Remover
+        <Trash2 aria-hidden="true" className="size-3.5 shrink-0" />
+        <span>Remover</span>
       </Button>
     </div>
   )
@@ -90,16 +96,19 @@ export default function ChunkExamples({
   return (
     <section
       aria-label="Frases de exemplo"
-      className={`grid gap-4 ${hasContext ? 'md:grid-cols-2' : ''}`}
+      className={cn(
+        'grid grid-cols-1 gap-4 sm:gap-5',
+        hasContext ? 'md:grid-cols-2' : ''
+      )}
     >
-      <div className="bg-card space-y-2 rounded-2xl p-5">
-        <h2 className="text-text-tertiary text-xs font-semibold tracking-wide uppercase">
+      <div className="border-border/90 bg-card space-y-3 rounded-3xl border p-5 shadow-2xs sm:p-6 dark:border-zinc-800/90">
+        <h2 className="text-xs font-bold tracking-wider text-purple-700 uppercase dark:text-violet-300">
           Exemplo principal
         </h2>
         {isEditing ? (
           <Textarea
             aria-label="Exemplo principal"
-            className={`${fieldClass} text-lg`}
+            className={`${fieldClass} min-h-24 text-sm sm:text-base`}
             disabled={isUpdating}
             onChange={handleExampleSentenceChange}
             required
@@ -107,15 +116,15 @@ export default function ChunkExamples({
           />
         ) : (
           <HighlightedSentence
-            className="font-heading text-md"
+            className="font-heading text-card-foreground text-sm leading-relaxed sm:text-base"
             sentence={exampleSentence}
           />
         )}
       </div>
 
       {hasContext ? (
-        <div className="bg-card space-y-3 rounded-2xl p-5">
-          <h2 className="text-text-tertiary text-xs font-semibold tracking-wide uppercase">
+        <div className="border-border/90 bg-card space-y-3.5 rounded-3xl border p-5 shadow-2xs sm:p-6 dark:border-zinc-800/90">
+          <h2 className="text-xs font-bold tracking-wider text-purple-700 uppercase dark:text-violet-300">
             Em outros contextos
           </h2>
 
@@ -132,30 +141,32 @@ export default function ChunkExamples({
                       onRemove={onRemoveContextExample}
                     />
                   ) : (
-                    <HighlightedSentence
-                      className="text-md"
-                      sentence={example.text}
-                    />
+                    <div className="border-border/70 bg-muted/35 rounded-2xl border p-3.5 dark:bg-zinc-900/45">
+                      <HighlightedSentence
+                        className="text-muted-foreground text-sm leading-relaxed"
+                        sentence={example.text}
+                      />
+                    </div>
                   )}
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-description-primary text-sm">
+            <p className="text-muted-foreground text-sm">
               Nenhum exemplo de contexto ainda.
             </p>
           )}
 
           {isEditing ? (
             <Button
-              className="bg-surface-container hover:bg-surface-container-high h-10 w-full rounded-full"
+              className="border-border/90 h-10 w-full cursor-pointer gap-1.5 rounded-xl text-xs font-semibold hover:border-purple-500/35 hover:bg-purple-500/10 sm:text-sm"
               disabled={isUpdating}
               onClick={onAddContextExample}
               type="button"
-              variant="ghost"
+              variant="outline"
             >
-              <Plus aria-hidden="true" className="mr-1.5 size-4" />
-              Adicionar exemplo
+              <Plus aria-hidden="true" className="size-4 shrink-0" />
+              <span>Adicionar exemplo</span>
             </Button>
           ) : null}
         </div>

@@ -1,10 +1,10 @@
 import type { ChangeEvent, FormEvent } from 'react'
 import { useState } from 'react'
+import type { MicroCollocationDraft } from '@/components/private/acervo/chunk-detail/create-chunk-draft'
+import createChunkDraft from '@/components/private/acervo/chunk-detail/create-chunk-draft'
 import useAutocompleteChunk from '@/hooks/chunks/use-autocomplete-chunk'
 import useUpdateChunk from '@/hooks/chunks/use-update-chunk'
 import type { Chunks } from '@/types/chunks'
-import type { MicroCollocationDraft } from './create-chunk-draft'
-import createChunkDraft from './create-chunk-draft'
 
 const chunkTypes = [
   'COLLOCATION',
@@ -85,7 +85,7 @@ export default function useChunkEditor({ chunk, slug }: UseChunkEditorProps) {
 
     onGenerate({
       ...autocompleteForm.getValues(),
-      cefrLevelTarget: cefrLevel,
+      cefrLevelValue: cefrLevel,
       expression: draft.expression,
       type,
     })

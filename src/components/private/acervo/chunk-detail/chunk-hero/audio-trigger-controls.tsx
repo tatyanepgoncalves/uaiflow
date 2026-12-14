@@ -39,7 +39,7 @@ export default function AudioTriggerControls({
     <div
       aria-label="Ouvir pronúncia"
       className={cn(
-        'bg-surface-container inline-flex items-center gap-1 rounded-full p-1',
+        'border-border/80 bg-muted/70 inline-flex items-center gap-1 rounded-full border p-1 dark:border-zinc-800/80 dark:bg-zinc-900/70',
         className
       )}
       role="group"
@@ -52,10 +52,10 @@ export default function AudioTriggerControls({
           <Button
             aria-pressed={active}
             className={cn(
-              'h-8 rounded-full px-3.5 text-xs font-semibold',
+              'h-8 cursor-pointer rounded-full px-3.5 text-xs font-semibold transition-all',
               active
-                ? 'bg-purple-100 text-purple-800 dark:bg-purple-600/40 dark:text-purple-100'
-                : 'text-description-primary hover:text-heading-primary'
+                ? 'bg-linear-to-r from-purple-600 to-violet-600 text-white shadow-2xs hover:from-purple-700 hover:to-violet-700'
+                : 'text-muted-foreground hover:bg-purple-500/10 hover:text-purple-900 dark:hover:bg-violet-500/15 dark:hover:text-violet-200'
             )}
             key={label}
             onClick={onClick}
@@ -63,7 +63,7 @@ export default function AudioTriggerControls({
             variant="ghost"
           >
             <Icon aria-hidden="true" className="mr-1.5 size-3.5 shrink-0" />
-            {label}
+            <span>{label}</span>
           </Button>
         )
       })}

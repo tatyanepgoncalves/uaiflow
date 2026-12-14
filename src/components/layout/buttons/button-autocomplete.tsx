@@ -1,8 +1,8 @@
 'use client'
 
 import { Wand2 } from 'lucide-react'
-import useAddChunk from '@/components/dialogs/add-chunks/use-add-chunk'
 import { Button } from '@/components/ui/button'
+import useAddChunk from '@/hooks/dialogs/use-add-chunk'
 
 interface ButtonAutocompleteProps {
   languageId: string
