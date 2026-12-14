@@ -1,7 +1,9 @@
+import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
+import type { UserContextFlow } from '@/hooks/contexts/criar-contexto/use-user-context'
+import { cn } from '@/lib/utils'
 import { TABS } from '@/types/contexto'
 import ButtonTabs from './button-tabs'
-import type { UserContextFlow } from './hooks/use-user-context'
 
 interface ContextShellProps {
   children: ReactNode
@@ -23,32 +25,47 @@ export default function ContextShell({
   title,
 }: ContextShellProps) {
   const titleId = `context-shell-title-${id}`
+  const isCompleted = flow.isCurrentStepComplete
 
   return (
-    <section aria-labelledby={titleId} className="flex w-full flex-col gap-6">
-      <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <div className="flex min-w-0 items-center gap-3">
+    <section
+      aria-labelledby={titleId}
+      className="border-border/90 bg-card flex w-full flex-col gap-6 rounded-3xl border p-5 shadow-xs sm:p-7 dark:border-zinc-800/90"
+    >
+      <header className="border-border/70 flex flex-wrap items-start justify-between gap-x-4 gap-y-3 border-b pb-5">
+        <div className="flex min-w-0 items-start gap-3.5">
           <span
             aria-hidden="true"
-            className="bg-primary-100 text-primary-700 dark:bg-secondary-600/50 dark:text-secondary-100 flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold"
+            className={cn(
+              'flex size-9 shrink-0 items-center justify-center rounded-xl border text-sm font-bold transition-colors',
+              isCompleted
+                ? 'border-emerald-500/35 bg-emerald-500/15 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-500/20 dark:text-emerald-300'
+                : 'border-purple-500/25 bg-purple-500/10 text-purple-700 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300'
+            )}
           >
-            {id}
+            {isCompleted ? (
+              <Check aria-hidden="true" className="size-4 stroke-3" />
+            ) : (
+              id
+            )}
           </span>
 
-          <div className="min-w-0">
+          <div className="min-w-0 space-y-1">
             <h2
-              className="text-heading-primary text-lg leading-7 font-semibold"
+              className="font-heading text-card-foreground text-lg font-bold tracking-tight sm:text-xl"
               id={titleId}
             >
               {title}
             </h2>
             {description ? (
-              <p className="text-description-primary text-sm">{description}</p>
+              <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
+                {description}
+              </p>
             ) : null}
           </div>
         </div>
 
-        <span className="bg-tertiary-100 text-tertiary-700 dark:bg-tertiary-950/40 dark:text-tertiary-400 shrink-0 rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap">
+        <span className="shrink-0 rounded-full border border-purple-500/25 bg-purple-500/10 px-3 py-1 text-xs font-bold whitespace-nowrap text-purple-800 tabular-nums dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-200">
           Passo {step} de {TOTAL_STEPS}
         </span>
       </header>
@@ -56,7 +73,7 @@ export default function ContextShell({
       <div>{children}</div>
 
       <ButtonTabs
-        className="pt-0"
+        className="border-border/70 border-t pt-5"
         handleBackTab={flow.isFirstTab ? undefined : flow.handleBackTab}
         handleNextTab={flow.handleNextTab}
         isLastTab={flow.isLastTab}

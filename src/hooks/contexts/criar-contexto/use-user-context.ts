@@ -1,22 +1,29 @@
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
 import type { ChangeEvent } from 'react'
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { toast } from '@/components/ui/toast'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
 // Sub-hooks de cada aba
-import useChunks from './use-chunks'
+import useChunks from '../use-chunks'
 import useHobbiesInteresses from './use-hobbies-interests'
 import useLanguageAccent from './use-language-accent'
 import useLanguages from './use-languages'
 import useNivelCefr from './use-nivel-cefr'
 import useTemaConteudos from './use-tema-conteudos'
 
+export type ContextStepValue =
+  | 'contexto'
+  | 'cenario'
+  | 'idioma-nivel'
+  | 'cefr'
+  | 'ritmo'
+
 export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState('contexto')
+  const [activeTab, setActiveTab] = useState<string>('contexto')
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [currentLevel, setCurrentLevel] = useState<
@@ -26,7 +33,6 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     'incubation'
   )
 
-  // Instâncias dos sub-hooks
   const languageFlow = useLanguages()
   const topicsFlow = useTemaConteudos()
   const hobbiesFlow = useHobbiesInteresses()
@@ -34,7 +40,73 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   const levelCefrFlow = useNivelCefr()
   const chunksFlow = useChunks()
 
-  // Mutação final para submeter o contexto consolidado
+  const stepCompletion = useMemo<Record<string, boolean>>(() => {
+    const isContextoComplete = Boolean(title.trim() && description.trim())
+    const isCenarioComplete =
+      topicsFlow.favoriteTopics.length > 0 ||
+      hobbiesFlow.favoriteHobbies.length > 0
+    const isIdiomaComplete = Boolean(languageFlow.selectedLanguage)
+    const isCefrComplete = [
+      levelCefrFlow.currentLevel,
+      levelCefrFlow.targetLevel,
+    ].every(Boolean)
+    const isRitmoComplete =
+      chunksFlow.dailyGoalChunks >= 1 && chunksFlow.dailyGoalChunks <= 100
+
+    return {
+      contexto: isContextoComplete,
+      cenario: isCenarioComplete,
+      'idioma-nivel': isIdiomaComplete,
+      cefr: isCefrComplete,
+      ritmo: isRitmoComplete,
+    }
+  }, [
+    title,
+    description,
+    topicsFlow.favoriteTopics.length,
+    hobbiesFlow.favoriteHobbies.length,
+    languageFlow.selectedLanguage,
+    levelCefrFlow.currentLevel,
+    levelCefrFlow.targetLevel,
+    chunksFlow.dailyGoalChunks,
+  ])
+
+  const isStepAccessible = useCallback(
+    (targetTab: string) => {
+      const targetIndex = TABS.findIndex((tab) => tab.value === targetTab)
+      if (targetIndex <= 0) {
+        return true
+      }
+
+      // Só permite ir para a aba alvo se todas as etapas anteriores estiverem concluídas
+      for (let i = 0; i < targetIndex; i += 1) {
+        const prevStep = TABS[i]
+        if (!stepCompletion[prevStep.value]) {
+          return false
+        }
+      }
+
+      return true
+    },
+    [stepCompletion]
+  )
+
+  const handleSelectTab = useCallback(
+    (nextTab: string) => {
+      if (!isStepAccessible(nextTab)) {
+        toast.add({
+          title: 'Complete a etapa anterior',
+          description:
+            'Preencha os campos obrigatórios da etapa atual antes de avançar.',
+          type: 'warning',
+        })
+        return
+      }
+      setActiveTab(nextTab)
+    },
+    [isStepAccessible]
+  )
+
   const submitContextMutation = useMutation({
     mutationFn: (body: CreateUserContextBodyData) =>
       createUserContext(
@@ -55,7 +127,6 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
       const slug = context?.slug
 
       if (!slug) {
-        // Ajuda a descobrir o formato real que o backend devolve
         console.error('Resposta sem slug do contexto:', response)
 
         toast.add({
@@ -80,32 +151,41 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     },
   })
 
-  // Função para compilar e disparar todos os dados
+  const isAllRequiredComplete = useMemo(
+    () =>
+      Boolean(
+        stepCompletion.contexto &&
+          stepCompletion['idioma-nivel'] &&
+          stepCompletion.cefr &&
+          stepCompletion.ritmo
+      ),
+    [stepCompletion]
+  )
+
   const handleSubmitAll = useCallback(() => {
     const contextTitle = title.trim()
     const contextDescription = description.trim()
-    if (!contextTitle) {
+    if (
+      !(contextTitle && contextDescription && languageFlow.selectedLanguage)
+    ) {
       return
     }
 
-    // Agrupa interesses (Temas + Hobbies)
     const combinedInterests = [
       ...topicsFlow.favoriteTopics,
       ...hobbiesFlow.favoriteHobbies,
     ]
 
-    // Agrupa metas de aprendizado (Metas específicas)
-
     const isIncubationMode = activationMode === 'incubation'
 
     const payload: CreateUserContextBodyData = {
-      currentLevel: levelCefrFlow.currentLevel, // 'A1' | 'A2' | 'B1' | 'C1' | 'C2'
-      goalLevel: levelCefrFlow.targetLevel, // 'A1' | 'A2' | 'B1' | 'C1' | 'C2'
-      dailyGoalChunks: chunksFlow.dailyGoalChunks, // número de chunks diários
+      currentLevel: levelCefrFlow.currentLevel,
+      goalLevel: levelCefrFlow.targetLevel,
+      dailyGoalChunks: chunksFlow.dailyGoalChunks,
       description: contextDescription,
-      interests: combinedInterests, // array de strings ou nulo
+      interests: combinedInterests,
       isActive: !isIncubationMode,
-      languageSlug: languageFlow.selectedLanguage?.slug || initialLanguageSlug,
+      languageSlug: languageFlow.selectedLanguage.slug || initialLanguageSlug,
       title: contextTitle,
     }
 
@@ -118,7 +198,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     levelCefrFlow.targetLevel,
     description,
     chunksFlow.dailyGoalChunks,
-    languageFlow.selectedLanguage?.slug,
+    languageFlow.selectedLanguage,
     initialLanguageSlug,
     submitContextMutation,
     title,
@@ -135,19 +215,24 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     []
   )
 
-  // Validações de navegação
   const isFirstTab = activeTab === TABS[0].value
   const isLastTab = activeTab === TABS.at(-1)?.value
+  const isCurrentStepComplete = Boolean(stepCompletion[activeTab])
 
-  // Lógica para avançar abas ou finalizar no último passo
   const handleNextTab = useCallback(() => {
+    if (!isCurrentStepComplete) {
+      return
+    }
+
     const currentIndex = TABS.findIndex((tab) => tab.value === activeTab)
     if (currentIndex === TABS.length - 1) {
-      handleSubmitAll()
+      if (isAllRequiredComplete) {
+        handleSubmitAll()
+      }
     } else if (currentIndex >= 0) {
       setActiveTab(TABS[currentIndex + 1].value)
     }
-  }, [activeTab, handleSubmitAll])
+  }, [activeTab, handleSubmitAll, isAllRequiredComplete, isCurrentStepComplete])
 
   const handleBackTab = useCallback(() => {
     const currentIndex = TABS.findIndex((tab) => tab.value === activeTab)
@@ -156,6 +241,11 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
       setActiveTab(TABS[currentIndex - 1].value)
     }
   }, [activeTab])
+
+  const isNextDisabled =
+    submitContextMutation.isPending ||
+    !isCurrentStepComplete ||
+    (isLastTab && !isAllRequiredComplete)
 
   return {
     accentFlow,
@@ -168,23 +258,23 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     handleBackTab,
     handleDescriptionChange,
     handleNextTab,
+    handleSelectTab,
     handleSubmitAll,
     handleTitleChange,
     hobbiesFlow,
+    isCurrentStepComplete,
     isFirstTab,
     isLastTab,
-    isNextDisabled:
-      submitContextMutation.isPending ||
-      (activeTab === TABS.at(-1)?.value && !title.trim()),
+    isNextDisabled,
+    isStepAccessible,
     isSubmitting: submitContextMutation.isPending,
-
-    // Repassa os estados dos sub-hooks para as abas
     languageFlow,
     levelCefrFlow,
     setActivationMode,
-    setActiveTab,
+    setActiveTab: handleSelectTab,
     setCurrentLevel,
     setDailyGoalChunks: chunksFlow.setDailyGoalChunks,
+    stepCompletion,
     title,
     topicsFlow,
   }

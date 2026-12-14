@@ -1,9 +1,10 @@
 'use client'
 
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useUserContextFlow } from '@/components/private/contextos/user-context-flow-provider'
 import { cn } from '@/lib/utils'
+import { useUserContextFlow } from '@/providers/user-context-flow-provider'
 import { STEP_LINK, TABS } from '@/types/contexto'
 import DropdownUser from './dropdown-user'
 
@@ -27,34 +28,32 @@ export default function Header() {
     }
   }
 
+  const actionPillClass =
+    'inline-flex h-10 w-fit cursor-pointer items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/10 px-4 text-xs font-semibold text-purple-900 shadow-2xs transition-all hover:border-purple-600/45 hover:bg-purple-500/18 sm:text-sm dark:border-violet-400/25 dark:bg-violet-950/55 dark:text-violet-100 dark:hover:border-violet-400/45 dark:hover:bg-violet-900/65'
+
   return (
-    <header className="flex w-full items-center justify-center p-4 sm:p-6 lg:p-8">
+    <header className="border-border/70 bg-background/80 sticky top-0 z-20 flex w-full items-center justify-center border-b px-4 py-3 backdrop-blur-md sm:px-6 lg:px-8 dark:border-zinc-800/80">
       <div
         className={cn(
-          'flex w-full items-center',
+          'flex w-full items-center gap-3',
           isContext ? 'justify-between' : 'justify-end'
         )}
       >
         {isContext ? (
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             {currentLink.id === 1 ? (
-              <Link
-                className="flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1.5 shadow-[0,1px_2px_0px_0px_rgba(0,0,0,0.05)] dark:border dark:border-[#B892FF]/15 dark:bg-[#1F173D]/70"
-                href="/contextos"
-              >
-                <p className="text-xs font-semibold tracking-[0.24px] text-[#1C192A] dark:text-[#E9E2FB]">
-                  {currentLink.label}
-                </p>
+              <Link className={actionPillClass} href="/contextos">
+                <ArrowLeft aria-hidden="true" className="size-4 shrink-0" />
+                <span className="truncate">{currentLink.label}</span>
               </Link>
             ) : (
               <button
-                className="flex w-fit items-center gap-2 rounded-full bg-white px-3 py-1.5 shadow-[0,1px_2px_0px_0px_rgba(0,0,0,0.05)] dark:border dark:border-[#B892FF]/15 dark:bg-[#1F173D]/70"
+                className={actionPillClass}
                 onClick={advanceTab}
                 type="button"
               >
-                <p className="text-xs font-semibold tracking-[0.24px] text-[#1C192A] dark:text-[#E9E2FB]">
-                  {currentLink.label}
-                </p>
+                <span className="truncate">{currentLink.label}</span>
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
               </button>
             )}
           </div>

@@ -2,8 +2,8 @@
 
 import type { ReactNode } from 'react'
 import { createContext, useContext } from 'react'
-import type { UserContextFlow } from './hooks/use-user-context'
-import useUserContext from './hooks/use-user-context'
+import type { UserContextFlow } from '../hooks/contexts/criar-contexto/use-user-context'
+import useUserContext from '../hooks/contexts/criar-contexto/use-user-context'
 
 const UserContextFlowContext = createContext<UserContextFlow | null>(null)
 

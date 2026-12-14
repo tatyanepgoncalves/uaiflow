@@ -12,15 +12,15 @@ import { Separator } from '@/components/ui/separator'
 import { useAuth } from '@/context/auth-context'
 import { dropdownMenuLink } from '@/types/menu'
 import LogoutButton from '../buttons/logout-button'
-import { ThemeToggle } from '../theme-toggle'
+import { ThemeToggle } from '../theme/theme-toggle'
 
 export default function DropdownUser() {
   const { user } = useAuth()
 
-  // Correção segura para pegar a primeira letra do Nome e do Sobrenome
   const initials =
     user?.name
       ?.split(' ')
+      .filter(Boolean)
       .map((n) => n[0])
       .join('')
       .toUpperCase()
@@ -29,76 +29,87 @@ export default function DropdownUser() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button className="h-11 w-fit" type="button" variant="ghost" />}
+        render={
+          <Button
+            className="border-border/80 bg-card/90 h-11 w-fit max-w-48 cursor-pointer gap-2.5 rounded-full border pr-3.5 pl-1.5 shadow-2xs transition-all hover:border-purple-500/35 hover:bg-purple-500/10 sm:max-w-60 dark:border-zinc-800/90 dark:hover:border-violet-400/35 dark:hover:bg-violet-500/15"
+            type="button"
+            variant="outline"
+          />
+        }
       >
-        <Avatar>
+        <Avatar className="size-8 shrink-0">
           <AvatarImage
-            alt={`Imagem de ${user?.name}`}
+            alt={user?.name ? `Imagem de ${user.name}` : 'Avatar do usuário'}
             src={user?.avatarUrl ?? ''}
           />
-
-          {/* <AvatarFallback className="flex items-center justify-center bg-[#551EE7] text-xs font-bold text-white uppercase dark:hidden">
-            {initials}
-          </AvatarFallback> */}
-
-          <AvatarFallback className="bg-primary border-secondary-400 items-center justify-center border text-xs font-bold text-white uppercase">
+          <AvatarFallback className="bg-linear-to-br from-purple-600 to-violet-600 text-xs font-bold text-white uppercase">
             {initials}
           </AvatarFallback>
         </Avatar>
 
-        <p className="truncate text-zinc-900 capitalize max-sm:w-20 dark:text-zinc-100">
-          {user?.name}
-        </p>
+        <span className="text-card-foreground truncate text-xs font-semibold capitalize sm:text-sm">
+          {user?.name || 'Usuário'}
+        </span>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-full space-y-2 rounded-md border-[#A855F7]/20 p-5 sm:w-[288px]">
-        <div className="flex items-center gap-2">
-          <Avatar>
+
+      <DropdownMenuContent
+        align="end"
+        className="border-border/90 bg-card text-card-foreground w-72 space-y-2.5 rounded-3xl border p-4 shadow-xl dark:border-zinc-800/90"
+      >
+        <div className="flex items-center gap-3 px-1 py-0.5">
+          <Avatar className="size-10 shrink-0">
             <AvatarImage
-              alt={`Imagem de ${user?.name}`}
+              alt={user?.name ? `Imagem de ${user.name}` : 'Avatar do usuário'}
               src={user?.avatarUrl ?? ''}
             />
-
-            <AvatarFallback className="flex items-center justify-center bg-[#551EE7] text-xs font-bold text-white uppercase dark:hidden">
-              {initials}
-            </AvatarFallback>
-
-            <AvatarFallback className="hidden items-center justify-center bg-linear-to-tr from-[#6E44FF] to-[#8054FF] text-xs font-bold text-white uppercase dark:flex">
+            <AvatarFallback className="bg-linear-to-br from-purple-600 to-violet-600 text-xs font-bold text-white uppercase">
               {initials}
             </AvatarFallback>
           </Avatar>
 
-          <div>
-            <p className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+          <div className="min-w-0 flex-1">
+            <p className="text-card-foreground truncate text-xs font-bold capitalize sm:text-sm">
               {user?.name}
             </p>
-            <p className="text-xs text-zinc-500">{user?.email}</p>
+            <p className="text-muted-foreground truncate text-xs">
+              {user?.email}
+            </p>
           </div>
         </div>
 
-        <Separator />
+        <Separator className="bg-border/70" />
 
-        {dropdownMenuLink.map((link) => {
-          const Icon = link.icon
+        <nav aria-label="Menu do usuário" className="flex flex-col gap-1">
+          {dropdownMenuLink.map((link) => {
+            const Icon = link.icon
 
-          return (
-            <Link
-              className="flex items-center gap-2"
-              href={link.href}
-              key={link.name}
-            >
-              <Icon className="text-primary dark:text-primary-500 size-4 shrink-0" />
-              <p className="text-zinc-900 dark:text-zinc-300">{link.name}</p>
-            </Link>
-          )
-        })}
+            return (
+              <Link
+                className="text-foreground/90 flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-semibold transition-colors hover:bg-purple-500/10 hover:text-purple-900 sm:text-sm dark:hover:bg-violet-500/15 dark:hover:text-violet-100"
+                href={link.href}
+                key={link.name}
+              >
+                <Icon
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-purple-600 dark:text-violet-400"
+                />
+                <span className="truncate">{link.name}</span>
+              </Link>
+            )
+          })}
+        </nav>
 
-        <Separator />
+        <Separator className="bg-border/70" />
 
-        <ThemeToggle />
+        <div className="px-1">
+          <ThemeToggle />
+        </div>
 
-        <Separator />
+        <Separator className="bg-border/70" />
 
-        <LogoutButton />
+        <div className="px-1">
+          <LogoutButton />
+        </div>
       </DropdownMenuContent>
     </DropdownMenu>
   )

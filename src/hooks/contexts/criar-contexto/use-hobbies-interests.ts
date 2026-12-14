@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { PRESET_HOBBIES } from '../data'
+import { PRESET_HOBBIES } from './data'
 
 export default function useHobbiesInteresses() {
   const [favoriteHobbies, setFavoriteHobbies] = useState<string[]>([])

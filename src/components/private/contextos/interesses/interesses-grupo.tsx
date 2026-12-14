@@ -42,23 +42,24 @@ export default function InteressesGrupo({
   }
 
   return (
-    <div className="flex h-80 flex-col justify-between transition-[height] duration-300 has-[[open]]:h-120 md:p-5">
+    <div className="border-border/80 bg-muted/25 flex h-full flex-col justify-between gap-6 rounded-2xl border p-4 sm:p-5 dark:border-zinc-800/80 dark:bg-zinc-900/35">
       <div className="space-y-4">
-        <div className="flex items-center justify-between gap-10">
-          <div className="space-y-1">
-            <h3 className="text-heading-primary font-semibold">{title}</h3>
-            <p className="text-description-primary text-sm">{description}</p>
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0 space-y-1">
+            <h3 className="font-heading text-card-foreground text-base font-bold tracking-tight sm:text-lg">
+              {title}
+            </h3>
+            <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
+              {description}
+            </p>
           </div>
 
-          <div className="bg-tertiary-100 text-tertiary-700 border-tertiary-300 dark:bg-tertiary-950/40 dark:text-tertiary-400 dark:border-tertiary-500/40 shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold">
-            <span>
-              {selected.length}{' '}
-              {selected.length === 1 ? 'selecionado' : 'selecionados'}
-            </span>
-          </div>
+          <span className="shrink-0 rounded-full border border-purple-500/25 bg-purple-500/10 px-3 py-1 text-xs font-bold whitespace-nowrap text-purple-800 tabular-nums dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-200">
+            {selected.length}{' '}
+            {selected.length === 1 ? 'selecionado' : 'selecionados'}
+          </span>
         </div>
 
-        {/* Chips */}
         <div className="flex flex-wrap gap-2">
           {items.map((item) => {
             const isSelected = selected.includes(item)
@@ -67,10 +68,10 @@ export default function InteressesGrupo({
               <button
                 aria-pressed={isSelected}
                 className={cn(
-                  'focus-visible:ring-ring/50 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                  'focus-visible:ring-ring inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all outline-none focus-visible:ring-2 sm:text-sm',
                   isSelected
-                    ? 'border-primary-500 bg-primary-100 text-primary-800 dark:border-secondary-400 dark:bg-secondary-600/30 dark:text-secondary-100'
-                    : 'bg-card border-border text-description-primary hover:border-primary-300 hover:bg-surface-container-low dark:border-outline-variant/40 dark:hover:border-secondary-400/60'
+                    ? 'border-purple-600/60 bg-purple-500/12 text-purple-950 shadow-2xs dark:border-violet-400/50 dark:bg-violet-500/20 dark:text-violet-100'
+                    : 'border-border/80 bg-card text-muted-foreground hover:text-foreground hover:border-purple-500/35 hover:bg-purple-500/8 dark:border-zinc-800/90 dark:hover:border-violet-400/35 dark:hover:bg-violet-500/12'
                 )}
                 key={item}
                 onClick={handleChipClick}
@@ -80,27 +81,27 @@ export default function InteressesGrupo({
                 {isSelected ? (
                   <CircleCheck
                     aria-hidden="true"
-                    className="text-primary-700 dark:text-secondary-400 size-4 shrink-0"
+                    className="size-4 shrink-0 text-purple-600 dark:text-violet-300"
                   />
                 ) : null}
-                {item}
+                <span>{item}</span>
               </button>
             )
           })}
         </div>
       </div>
 
-      {/* Adicionar novo */}
       <Disclosure title={addTitle}>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-          <div className="space-y-1 sm:col-span-9">
+          <div className="space-y-1.5 sm:col-span-9">
             <Label
-              className="text-description-primary text-[11px]"
+              className="text-muted-foreground text-xs font-semibold"
               htmlFor={`${id}-custom`}
             >
               {customLabel}
             </Label>
             <Input
+              className="bg-background/80 border-border/80 h-10 rounded-xl text-xs focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-sm"
               id={`${id}-custom`}
               onChange={onCustomChange}
               onKeyDown={onCustomKeyDown}
@@ -111,7 +112,7 @@ export default function InteressesGrupo({
 
           <div className="flex items-end sm:col-span-3">
             <Button
-              className="h-10 w-full rounded-md text-white"
+              className="h-10 w-full cursor-pointer rounded-xl bg-linear-to-r from-purple-600 to-violet-600 text-xs font-semibold text-white shadow-2xs transition hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 sm:text-sm"
               disabled={!customValue.trim()}
               onClick={onAdd}
               type="button"

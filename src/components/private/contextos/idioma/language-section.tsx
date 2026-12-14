@@ -1,4 +1,4 @@
-import { Globe } from 'lucide-react'
+import { Globe, Mic } from 'lucide-react'
 import { Label } from '@/components/ui/label'
 import {
   Select,
@@ -8,7 +8,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import type { AccentOption } from '@/types/languages'
-import type { UserContextFlow } from '../hooks/use-user-context'
+import type { UserContextFlow } from '../../../../hooks/contexts/criar-contexto/use-user-context'
 import CustomAccentForm from './custom-accent-form'
 import CustomLanguageForm from './custom-language-form'
 import DialectList from './dialect-list'
@@ -30,7 +30,6 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
     setSelectedLanguageCode,
   } = languageFlow
 
-  // O hook guarda o sotaque selecionado pelo NOME
   const accentOptions: AccentOption[] = accentFlow.availableAccents.map(
     (accent) => ({
       value: accent.name,
@@ -44,26 +43,29 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
       return
     }
     setSelectedLanguageCode(next)
-    // Sotaque de outro idioma não vale mais
     accentFlow.setSelectedAccent('')
   }
 
   return (
-    <section className="grid gap-6 xl:grid-cols-12 xl:gap-10">
-      {/* Idioma */}
-      <div className="space-y-6 xl:col-span-6">
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <Label htmlFor="language">Idioma Principal / Idioma Alvo</Label>
+    <section className="grid grid-cols-1 gap-6 xl:grid-cols-12 xl:gap-8">
+      <div className="border-border/80 bg-muted/25 space-y-5 rounded-2xl border p-4 sm:p-5 xl:col-span-5 dark:border-zinc-800/80 dark:bg-zinc-900/35">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <Label
+              className="text-card-foreground text-xs font-semibold sm:text-sm"
+              htmlFor="language"
+            >
+              Idioma Principal / Idioma Alvo
+            </Label>
             {selectedLanguage ? (
-              <span className="text-primary-700 dark:text-secondary-300 text-xs font-semibold tracking-wide uppercase">
+              <span className="rounded-full border border-purple-500/25 bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-purple-800 uppercase dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-200">
                 Definido
               </span>
             ) : null}
           </div>
 
           {isLoadingLanguages ? (
-            <div className="bg-surface-container-high h-10 w-full animate-pulse rounded-md" />
+            <div className="bg-muted h-11 w-full animate-pulse rounded-xl" />
           ) : (
             <Select
               disabled={isErrorLanguage || languages.length === 0}
@@ -71,15 +73,18 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
               value={selectedLanguageCode}
             >
               <SelectTrigger
-                className="bg-muted w-full max-w-6xl"
+                className="bg-background/80 border-border/80 h-11! w-full rounded-xl text-xs focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-sm"
                 id="language"
               >
-                <Globe className="text-primary-700 dark:text-secondary-400 size-4" />
+                <Globe
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-purple-600 dark:text-violet-400"
+                />
                 <SelectValue placeholder="Selecione um idioma">
                   {selectedLanguage?.name}
                 </SelectValue>
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="border-border/90 bg-card rounded-xl">
                 {languages.map((lang) => (
                   <SelectItem key={lang.code || lang.id} value={lang.code}>
                     {lang.name}
@@ -90,13 +95,13 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
           )}
 
           {isErrorLanguage ? (
-            <small className="text-destructive" role="alert">
+            <p className="text-destructive text-xs font-medium" role="alert">
               Não foi possível carregar os idiomas. Tente novamente.
-            </small>
+            </p>
           ) : (
-            <small className="text-description-primary">
+            <p className="text-muted-foreground text-xs leading-relaxed">
               Escolha um idioma existente ou cadastre um novo abaixo.
-            </small>
+            </p>
           )}
         </div>
 
@@ -105,42 +110,47 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
         </Disclosure>
       </div>
 
-      {/* <div className="md:col-span-1" /> */}
-
-      {/* Sotaques do idioma selecionado */}
-      <div className="space-y-6 xl:col-span-6">
-        <h3 className="text-heading-primary font-semibold">
-          Sotaque / Dialeto
-          {selectedLanguage ? (
-            <span className="text-primary-700 dark:text-secondary-300">
-              {' '}
-              - {selectedLanguage.name}
-            </span>
-          ) : null}
-        </h3>
+      <div className="border-border/80 bg-muted/25 space-y-5 rounded-2xl border p-4 sm:p-5 xl:col-span-7 dark:border-zinc-800/80 dark:bg-zinc-900/35">
+        <div className="flex items-center gap-2.5">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-purple-500/25 bg-purple-500/10 text-purple-700 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300">
+            <Mic aria-hidden="true" className="size-4" />
+          </div>
+          <h3 className="font-heading text-card-foreground text-sm font-bold tracking-tight sm:text-base">
+            Sotaque / Dialeto
+            {selectedLanguage ? (
+              <span className="text-purple-700 dark:text-violet-300">
+                {' '}
+                • {selectedLanguage.name}
+              </span>
+            ) : null}
+          </h3>
+        </div>
 
         {selectedLanguage ? null : (
-          <p className="text-description-primary border-border dark:border-outline-variant/40 rounded-xl border border-dashed p-4 text-sm">
-            Escolha um idioma acima para ver os sotaques disponíveis.
+          <p className="text-muted-foreground border-border/80 rounded-2xl border border-dashed p-4 text-xs leading-relaxed sm:text-sm dark:border-zinc-800">
+            Escolha um idioma ao lado para ver os sotaques disponíveis.
           </p>
         )}
 
-        {Boolean(selectedLanguage) && accentFlow.isLoadingAccents && (
-          <div className="space-y-3">
+        {selectedLanguage && accentFlow.isLoadingAccents ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {[0, 1, 2].map((i) => (
               <div
-                className="bg-surface-container-high h-20 animate-pulse rounded-xl"
+                className="bg-muted h-22 animate-pulse rounded-2xl"
                 key={i}
               />
             ))}
           </div>
-        )}
+        ) : null}
 
-        {Boolean(selectedLanguage) && accentFlow.isErrorAccents && (
-          <p className="text-destructive text-sm" role="alert">
+        {selectedLanguage && accentFlow.isErrorAccents ? (
+          <p
+            className="text-destructive text-xs font-medium sm:text-sm"
+            role="alert"
+          >
             Não foi possível carregar os sotaques deste idioma.
           </p>
-        )}
+        ) : null}
 
         {selectedLanguage ? (
           <Disclosure
@@ -151,21 +161,21 @@ export default function LanguageSection({ flow }: LanguageSectionProps) {
         ) : null}
 
         {selectedLanguage &&
-          !accentFlow.isLoadingAccents &&
-          !accentFlow.isErrorAccents &&
-          (accentOptions.length === 0 ? (
-            <p className="text-description-primary text-sm">
-              Nenhum sotaque cadastrado para este idioma. Adicione um
-              personalizado abaixo.
-            </p>
-          ) : (
-            <DialectList
-              dialects={accentOptions}
-              key={selectedLanguage.code}
-              onChange={accentFlow.setSelectedAccent}
-              value={accentFlow.selectedAccent}
-            />
-          ))}
+        !accentFlow.isLoadingAccents &&
+        !accentFlow.isErrorAccents &&
+        (accentOptions.length === 0 ? (
+          <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
+            Nenhum sotaque cadastrado para este idioma. Adicione um
+            personalizado acima.
+          </p>
+        ) : (
+          <DialectList
+            dialects={accentOptions}
+            key={selectedLanguage.code}
+            onChange={accentFlow.setSelectedAccent}
+            value={accentFlow.selectedAccent}
+          />
+        ))}
       </div>
     </section>
   )

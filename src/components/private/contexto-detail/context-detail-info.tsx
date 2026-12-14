@@ -1,12 +1,24 @@
+import { cn } from 'cn'
 import { Info } from 'lucide-react'
 import type { ReactNode } from 'react'
 import FormatText from '@/lib/format-text'
 import type { Accent } from '@/lib/types'
 import type { UserContext } from '@/types/user-context'
 
-function Detail({ children, label }: { children: ReactNode; label: string }) {
+interface DetailProps {
+  children: ReactNode
+  className?: string
+  label: string
+}
+
+function Detail({ children, label, className }: DetailProps) {
   return (
-    <div className="border-border/60 space-y-1 border-b pb-3.5 last:border-b-0 last:pb-0">
+    <div
+      className={cn(
+        'border-border/60 space-y-1 border-b pb-3.5 last:border-b-0 last:pb-0',
+        className
+      )}
+    >
       <dt className="text-muted-foreground text-[11px] font-bold tracking-wider uppercase">
         {label}
       </dt>
@@ -29,7 +41,7 @@ export default function ContextDetailInfo({
   return (
     <section
       aria-labelledby="context-info-title"
-      className="border-border/90 bg-card space-y-4 rounded-3xl border p-5 shadow-xs sm:p-6 dark:border-zinc-800/90"
+      className="border-border/90 bg-card space-y-4 rounded-3xl border p-5 shadow-xs sm:p-6 md:col-span-6 dark:border-zinc-800/90"
     >
       <div className="flex items-center gap-2.5">
         <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-purple-500/25 bg-purple-500/10 text-purple-700 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300">
@@ -54,11 +66,9 @@ export default function ContextDetailInfo({
               <p className="font-semibold">
                 <span aria-hidden="true">{accent.flag}</span> {accent.name}
               </p>
-              {accent.description ? (
-                <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed">
-                  {accent.description}
-                </p>
-              ) : null}
+              <p className="text-muted-foreground mt-0.5 text-xs leading-relaxed whitespace-pre-wrap">
+                {accent.description}
+              </p>
             </div>
           ) : (
             <span className="text-muted-foreground">Não definido</span>
@@ -84,15 +94,17 @@ export default function ContextDetailInfo({
           )}
         </Detail>
 
-        <Detail label="Criado em">
-          <time dateTime={context.createdAt}>{context.createdAt}</time>
-        </Detail>
-
-        {context.updatedAt ? (
-          <Detail label="Atualizado em">
-            <time dateTime={context.updatedAt}>{context.updatedAt}</time>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Detail className="border-0 pb-0" label="Criado em">
+            <time dateTime={context.createdAt}>{context.createdAt}</time>
           </Detail>
-        ) : null}
+
+          {context.updatedAt ? (
+            <Detail className="border-0 pb-0" label="Atualizado em">
+              <time dateTime={context.updatedAt}>{context.updatedAt}</time>
+            </Detail>
+          ) : null}
+        </div>
       </dl>
     </section>
   )

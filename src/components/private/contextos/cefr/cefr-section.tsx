@@ -1,6 +1,7 @@
-import { CEFR_LEVELS } from '../data'
-import type { UserContextFlow } from '../hooks/use-user-context'
-import LevelPicker from './level-option'
+import { AlertTriangle } from 'lucide-react'
+import { CEFR_LEVELS } from '../../../../hooks/contexts/criar-contexto/data'
+import type { UserContextFlow } from '../../../../hooks/contexts/criar-contexto/use-user-context'
+import LevelPicker from './level-picker'
 
 interface CEFRSectionProps {
   flow: UserContextFlow
@@ -16,7 +17,7 @@ export default function CEFRSection({ flow }: CEFRSectionProps) {
     currentIndex >= 0 && targetIndex >= 0 && targetIndex < currentIndex
 
   return (
-    <section className="grid items-start gap-4 xl:grid-cols-2">
+    <section className="grid grid-cols-1 items-stretch gap-6 xl:grid-cols-2 xl:gap-8">
       <LevelPicker
         description="Onde você está hoje no idioma."
         id="cefr-current"
@@ -38,13 +39,19 @@ export default function CEFRSection({ flow }: CEFRSectionProps) {
       />
 
       {isTargetBelowCurrent ? (
-        <p
-          className="text-warning-foreground dark:text-warning text-sm xl:col-span-2"
+        <div
+          className="flex items-start gap-2.5 rounded-2xl border border-amber-500/35 bg-amber-500/12 p-4 text-xs font-medium text-amber-900 sm:text-sm xl:col-span-2 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200"
           role="alert"
         >
-          O nível objetivo está abaixo do nível atual. Confira se é isso mesmo
-          que você quer.
-        </p>
+          <AlertTriangle
+            aria-hidden="true"
+            className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-300"
+          />
+          <p className="leading-relaxed">
+            O nível objetivo está abaixo do nível atual. Confira se é isso mesmo
+            que você quer.
+          </p>
+        </div>
       ) : null}
     </section>
   )

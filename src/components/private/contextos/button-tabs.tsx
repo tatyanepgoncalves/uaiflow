@@ -1,4 +1,4 @@
-import { ChevronRight, Loader2 } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -27,12 +27,14 @@ export default function ButtonTabs({
     >
       {handleBackTab ? (
         <Button
-          className="text-description-primary hover:bg-surface-container hover:text-heading-primary h-11 rounded-full px-6"
+          className="border-border/90 text-muted-foreground hover:text-foreground h-11 cursor-pointer gap-1.5 rounded-xl px-5 text-xs font-semibold transition-all hover:border-purple-500/35 hover:bg-purple-500/10 sm:text-sm dark:border-zinc-800/90"
+          disabled={isSubmitting}
           onClick={handleBackTab}
           type="button"
-          variant="ghost"
+          variant="outline"
         >
-          Voltar
+          <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
+          <span>Voltar</span>
         </Button>
       ) : (
         <div />
@@ -40,20 +42,23 @@ export default function ButtonTabs({
 
       <Button
         aria-busy={isSubmitting}
-        className="text-primary-foreground h-11 rounded-full bg-(image:--gradient-brand) px-6 hover:bg-(image:--gradient-brand-hover) disabled:opacity-50"
+        className="h-11 cursor-pointer gap-1.5 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 text-xs font-semibold text-white shadow-sm shadow-purple-600/20 transition-all hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         disabled={isNextDisabled || isSubmitting}
         onClick={handleNextTab}
         type="button"
       >
         {isSubmitting ? (
           <>
-            Criando contexto...
-            <Loader2 aria-hidden="true" className="ml-1 size-4 animate-spin" />
+            <Loader2
+              aria-hidden="true"
+              className="size-4 shrink-0 animate-spin"
+            />
+            <span>Criando contexto...</span>
           </>
         ) : (
           <>
-            {isLastTab ? submitLabel : 'Avançar'}
-            <ChevronRight aria-hidden="true" className="ml-1 size-4" />
+            <span>{isLastTab ? submitLabel : 'Avançar'}</span>
+            <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
           </>
         )}
       </Button>

@@ -1,10 +1,10 @@
 'use client'
 
 import { TabsContent } from '@/components/ui/tabs'
+import type { UserContextFlow } from '../../../hooks/contexts/criar-contexto/use-user-context'
 import CEFRSection from './cefr/cefr-section'
 import ContextShell from './context-shell'
 import DefinicaoContent from './definicao/definicao-content'
-import type { UserContextFlow } from './hooks/use-user-context'
 import LanguageSection from './idioma/language-section'
 import InteressesContent from './interesses/interesses-content'
 import RitmoSection from './ritmo/ritmo-section'

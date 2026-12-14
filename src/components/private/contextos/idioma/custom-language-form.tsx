@@ -1,7 +1,8 @@
+import { useId } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import type { UserContextFlow } from '../hooks/use-user-context'
+import type { UserContextFlow } from '../../../../hooks/contexts/criar-contexto/use-user-context'
 
 interface CustomLanguageFormProps {
   languageFlow: UserContextFlow['languageFlow']
@@ -10,6 +11,7 @@ interface CustomLanguageFormProps {
 export default function CustomLanguageForm({
   languageFlow,
 }: CustomLanguageFormProps) {
+  const id = useId()
   const {
     addCustomLanguage,
     customLanguageCode,
@@ -22,15 +24,16 @@ export default function CustomLanguageForm({
 
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-      <div className="space-y-1 sm:col-span-7">
+      <div className="space-y-1.5 sm:col-span-6 lg:col-span-7">
         <Label
-          className="text-description-primary text-[11px]"
-          htmlFor="custom-language-name"
+          className="text-muted-foreground text-xs font-semibold"
+          htmlFor={`${id}-custom-language-name`}
         >
           Nome do Idioma
         </Label>
         <Input
-          id="custom-language-name"
+          className="bg-background/80 border-border/80 h-10 rounded-xl text-xs focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-sm"
+          id={`${id}-custom-language-name`}
           onChange={handleCustomNameChange}
           onKeyDown={handleKeyDownLanguage}
           placeholder="Ex: Italiano, Sueco..."
@@ -38,16 +41,16 @@ export default function CustomLanguageForm({
         />
       </div>
 
-      <div className="space-y-1 sm:col-span-3">
+      <div className="space-y-1.5 sm:col-span-3">
         <Label
-          className="text-description-primary text-[11px]"
-          htmlFor="custom-language-code"
+          className="text-muted-foreground text-xs font-semibold"
+          htmlFor={`${id}-custom-language-code`}
         >
           Sigla / Código
         </Label>
         <Input
-          className="uppercase"
-          id="custom-language-code"
+          className="bg-background/80 border-border/80 h-10 rounded-xl font-mono text-xs uppercase focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-sm"
+          id={`${id}-custom-language-code`}
           maxLength={4}
           onChange={handleCustomCodeChange}
           onKeyDown={handleKeyDownLanguage}
@@ -56,9 +59,9 @@ export default function CustomLanguageForm({
         />
       </div>
 
-      <div className="flex items-end sm:col-span-2">
+      <div className="flex items-end sm:col-span-3 lg:col-span-2">
         <Button
-          className="h-10 w-full rounded-md text-white"
+          className="h-10 w-full cursor-pointer rounded-xl bg-linear-to-r from-purple-600 to-violet-600 text-xs font-semibold text-white shadow-2xs transition hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 sm:text-sm"
           disabled={!customLanguageName.trim() || isCreatingLanguage}
           onClick={addCustomLanguage}
           type="button"

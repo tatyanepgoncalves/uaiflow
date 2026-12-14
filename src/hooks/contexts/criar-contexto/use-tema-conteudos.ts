@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { PRESET_TOPICS } from '../data'
+import { PRESET_TOPICS } from './data'
 
 export default function useTemaConteudos() {
   const [favoriteTopics, setFavoriteTopics] = useState<string[]>([])

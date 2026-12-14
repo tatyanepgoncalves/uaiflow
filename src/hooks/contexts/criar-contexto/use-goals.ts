@@ -1,6 +1,6 @@
 import type React from 'react'
 import { useCallback, useState } from 'react'
-import { PRESET_GOALS } from '../data'
+import { PRESET_GOALS } from './data'
 
 export default function useGoals() {
   const [favoriteGoals, setFavoriteGoals] = useState<string[]>([])
