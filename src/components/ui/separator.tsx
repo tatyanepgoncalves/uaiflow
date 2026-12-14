@@ -11,7 +11,7 @@ function Separator({
   return (
     <SeparatorPrimitive
       className={cn(
-        'bg-input shrink-0 data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch dark:bg-zinc-700',
+        'bg-border shrink-0 data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch',
         className
       )}
       data-slot="separator"

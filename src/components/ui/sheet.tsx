@@ -63,7 +63,7 @@ function SheetContent({
             data-slot="sheet-close"
             render={
               <Button
-                className="absolute top-3 right-3"
+                className="absolute top-4 right-4"
                 size="icon-sm"
                 variant="ghost"
               />
@@ -81,7 +81,7 @@ function SheetContent({
 function SheetHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
-      className={cn('flex flex-col gap-0.5 p-4', className)}
+      className={cn('flex flex-col gap-1.5 p-4', className)}
       data-slot="sheet-header"
       {...props}
     />
@@ -101,10 +101,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<'div'>) {
 function SheetTitle({ className, ...props }: SheetPrimitive.Title.Props) {
   return (
     <SheetPrimitive.Title
-      className={cn(
-        'font-heading text-foreground text-base font-medium',
-        className
-      )}
+      className={cn('font-heading text-foreground font-medium', className)}
       data-slot="sheet-title"
       {...props}
     />
