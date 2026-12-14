@@ -1,12 +1,12 @@
 import { isAxiosError } from 'axios'
 import { api } from '@/lib/axios'
+import type { ExtractAiChunksBodyForm } from '@/schemas/ia/extract-chunks-schema'
 import type {
   AutocompleteChunksForm,
   CreateAIChunksForm,
   CreateChunkForm,
   GenerateChunkForm,
 } from '@/schemas/ia-chunks-schema'
-import type { ExtractAiChunksBodyForm } from '@/schemas/ia/extract-chunks-schema'
 import { getToken } from './auth-service'
 
 // Extrai { message } devolvido pela API (404, 409, 503...) em vez do

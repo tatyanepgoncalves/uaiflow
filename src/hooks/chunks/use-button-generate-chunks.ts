@@ -19,7 +19,6 @@ export default function useButtonGenerateChunks({
   const mutation = useMutation({
     mutationFn: () => generateAiChunks(userContextSlug, data),
     onError: (error) => {
-      console.error('Error generating AI chunks:', error)
       toast.add({
         description:
           error.message || 'Erro ao gerar chunks com IA. Tente novamente.',

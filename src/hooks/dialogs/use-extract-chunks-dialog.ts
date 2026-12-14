@@ -1,7 +1,6 @@
 import type { ChangeEvent, FormEvent } from 'react'
 import { useEffect, useState } from 'react'
 import { buildSource } from '@/components/dialogs/extract-chunks/build-source'
-import { getMediaType } from '@/components/dialogs/extract-chunks/get-media-type'
 import type {
   MediaType,
   SourceType,
@@ -11,6 +10,7 @@ import {
   SOURCE_TYPES,
 } from '@/components/dialogs/extract-chunks/types'
 import { extractAiChunksBodySchema } from '@/schemas/ia/extract-chunks-schema'
+import { getMediaType } from '@/utils/get-media-type'
 import useExtractChunks from '../chunks/use-extract-chunks'
 
 interface UseExtractChunksDialogProps {

@@ -68,7 +68,6 @@ export default function useRegister() {
     } catch (error: any) {
       const message =
         error.data?.message || error.message || 'Tente novamente em instantes.'
-      console.log(message)
 
       toast.add({
         description: message,
