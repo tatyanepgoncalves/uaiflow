@@ -3,6 +3,7 @@
 import { CheckCircle2, Pencil, RotateCcw } from 'lucide-react'
 import type { ChangeEvent, KeyboardEvent } from 'react'
 import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import type { Objectives } from '@/types/objectives'
@@ -25,6 +26,8 @@ export default function ObjectiveCard({
   isUpdating,
   setEditingDescription,
   setEditingId,
+  setEditingTitle,
+  editingTitle,
 }: ObjectiveCardProps) {
   const isEditing = editingId === objective.id
   const isResolved = objective.status === 'RESOLVED'
@@ -47,6 +50,10 @@ export default function ObjectiveCard({
 
   function handleChange(e: ChangeEvent<HTMLTextAreaElement>) {
     setEditingDescription(e.target.value)
+  }
+
+  const handleChangeTitle = (e: ChangeEvent<HTMLInputElement>) => {
+    setEditingTitle(e.target.value)
   }
 
   function handleKeyDown(e: KeyboardEvent<HTMLTextAreaElement>) {
@@ -114,17 +121,15 @@ export default function ObjectiveCard({
         )}
       </div>
 
-      <h4
-        className={cn(
-          'text-sm font-bold wrap-break-word sm:text-base',
-          isResolved ? 'text-muted-foreground' : 'text-card-foreground'
-        )}
-      >
-        {objective.title}
-      </h4>
-
       {isEditing ? (
         <div className="space-y-3">
+          <Input
+            aria-label="Título"
+            disabled={isUpdating}
+            onChange={handleChangeTitle}
+            placeholder="Título da meta ou dificuldade"
+            value={editingTitle}
+          />
           <Textarea
             aria-label="Descrição"
             className="bg-background/80 border-border/80 min-h-24 rounded-xl text-xs leading-relaxed focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-sm"
@@ -152,16 +157,26 @@ export default function ObjectiveCard({
           </div>
         </div>
       ) : (
-        <p
-          className={cn(
-            'text-xs leading-relaxed wrap-break-word sm:text-sm',
-            isResolved
-              ? 'text-muted-foreground line-through'
-              : 'text-muted-foreground'
-          )}
-        >
-          {objective.description}
-        </p>
+        <>
+          <h4
+            className={cn(
+              'text-sm font-bold wrap-break-word sm:text-base',
+              isResolved ? 'text-muted-foreground' : 'text-card-foreground'
+            )}
+          >
+            {objective.title}
+          </h4>
+          <p
+            className={cn(
+              'text-xs leading-relaxed wrap-break-word sm:text-sm',
+              isResolved
+                ? 'text-muted-foreground line-through'
+                : 'text-muted-foreground'
+            )}
+          >
+            {objective.description}
+          </p>
+        </>
       )}
     </article>
   )

@@ -1,4 +1,3 @@
-// loading-objectives.tsx
 const COLUMNS = ['a', 'b']
 const ROWS = ['a', 'b', 'c']
 

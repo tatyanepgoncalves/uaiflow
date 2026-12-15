@@ -10,6 +10,7 @@ type ObjectiveType = 'GOAL' | 'DIFFICULTY'
 export interface ObjectiveActions {
   editingDescription: string
   editingId: string | null
+  editingTitle: string
   handleDelete: (id: string) => void
   handleSaveEdit: (id: string) => void
   handleStartEdit: (obj: Objectives) => void
@@ -18,6 +19,7 @@ export interface ObjectiveActions {
   isUpdating: boolean
   setEditingDescription: (description: string) => void
   setEditingId: (id: string | null) => void
+  setEditingTitle: (title: string) => void
 }
 
 interface ListObjectivesProps extends ObjectiveActions {

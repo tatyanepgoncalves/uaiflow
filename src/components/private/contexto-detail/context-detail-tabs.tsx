@@ -1,6 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import type useObjectives from '../../../hooks/objectives/use-objectives'
 import Chunks from '../acervo/chunks/list-chunks/chunks'
-import type useObjectives from '../metas-desafios/use-objectives'
 import ObjectivesTab from './objectives-tab'
 
 interface ContextDetailTabsProps {

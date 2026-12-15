@@ -64,14 +64,20 @@ export default function useObjectives({ userContextSlug }: UseObjectivesProps) {
   }
 
   const handleSaveEdit = async (id: string) => {
-    if (!editingDescription.trim()) {
+    const trimmedTitle = editingTitle.trim()
+    const trimmedDescription = editingDescription.trim()
+
+    if (!(trimmedTitle && trimmedDescription)) {
       return
     }
+
     await updateObjective({
       data: { description: editingDescription, title: editingTitle },
       id,
     })
     setEditingId(null)
+    setDescription('')
+    setTitle('')
   }
 
   const handleToggleStatus = async (id: string, currentStatus: string) => {

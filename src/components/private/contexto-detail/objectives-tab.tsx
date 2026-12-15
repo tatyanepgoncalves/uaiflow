@@ -116,6 +116,7 @@ export default function ObjectivesTab({ flow }: ObjectivesTabProps) {
         <ListObjectives
           editingDescription={flow.editingDescription}
           editingId={flow.editingId}
+          editingTitle={flow.editingTitle}
           handleDelete={flow.handleDelete}
           handleSaveEdit={flow.handleSaveEdit}
           handleStartEdit={flow.handleStartEdit}
@@ -125,6 +126,7 @@ export default function ObjectivesTab({ flow }: ObjectivesTabProps) {
           objectives={visible}
           setEditingDescription={flow.setEditingDescription}
           setEditingId={flow.setEditingId}
+          setEditingTitle={flow.setEditingTitle}
         />
       ) : null}
     </div>
