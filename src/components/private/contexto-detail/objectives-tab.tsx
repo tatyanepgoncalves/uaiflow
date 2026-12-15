@@ -6,7 +6,7 @@ import EmptyObjectives from '@/components/private/metas-desafios/estado/empty-ob
 import ErrorObjectives from '@/components/private/metas-desafios/estado/error-objectives'
 import LoadingObjectives from '@/components/private/metas-desafios/estado/loading-objectives'
 import ListObjectives from '@/components/private/metas-desafios/list-objectives'
-import type useObjectives from '@/components/private/metas-desafios/use-objectives'
+import type useObjectives from '@/hooks/objectives/use-objectives'
 import { cn } from '@/lib/utils'
 
 type StatusFilter = 'ALL' | 'ACTIVE' | 'RESOLVED' | 'ARCHIVED'

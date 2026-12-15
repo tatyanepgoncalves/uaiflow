@@ -56,10 +56,15 @@ export default function ObjectiveCard({
   }
 
   return (
-    <article className="bg-card space-y-2 rounded-xl p-4">
+    <article
+      className={cn(
+        'border-border/80 bg-card space-y-2.5 rounded-2xl border p-4 shadow-2xs transition-colors dark:border-zinc-800/90',
+        isResolved && 'opacity-75'
+      )}
+    >
       <div className="flex items-center justify-between gap-2">
         <time
-          className="text-text-tertiary text-xs"
+          className="text-muted-foreground text-xs tabular-nums"
           dateTime={objective.createdAt}
         >
           {new Date(objective.createdAt).toLocaleDateString('pt-BR')}
@@ -71,26 +76,33 @@ export default function ObjectiveCard({
               aria-label={
                 isResolved ? 'Reativar registro' : 'Marcar como resolvido'
               }
+              className="cursor-pointer rounded-lg hover:bg-purple-500/10"
               disabled={isUpdating}
               onClick={handleToggle}
               size="icon-sm"
               variant="ghost"
             >
               {isResolved ? (
-                <RotateCcw className="text-description-primary size-4" />
+                <RotateCcw
+                  aria-hidden="true"
+                  className="text-muted-foreground size-4"
+                />
               ) : (
-                <CheckCircle2 className="text-success size-4" />
+                <CheckCircle2
+                  aria-hidden="true"
+                  className="size-4 text-emerald-600 dark:text-emerald-400"
+                />
               )}
             </Button>
 
             <Button
               aria-label="Editar descrição"
-              className="text-description-primary hover:text-heading-primary"
+              className="text-muted-foreground hover:text-foreground cursor-pointer rounded-lg hover:bg-purple-500/10"
               onClick={handleEdit}
               size="icon-sm"
               variant="ghost"
             >
-              <Pencil className="size-4" />
+              <Pencil aria-hidden="true" className="size-4" />
             </Button>
 
             <AlertDeleteObjectives
@@ -104,8 +116,8 @@ export default function ObjectiveCard({
 
       <h4
         className={cn(
-          'text-sm font-semibold wrap-break-word sm:text-base',
-          isResolved ? 'text-text-tertiary' : 'text-heading-primary'
+          'text-sm font-bold wrap-break-word sm:text-base',
+          isResolved ? 'text-muted-foreground' : 'text-card-foreground'
         )}
       >
         {objective.title}
@@ -115,17 +127,22 @@ export default function ObjectiveCard({
         <div className="space-y-3">
           <Textarea
             aria-label="Descrição"
-            className="bg-surface-container min-h-24 border-transparent text-sm"
+            className="bg-background/80 border-border/80 min-h-24 rounded-xl text-xs leading-relaxed focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-sm"
             onChange={handleChange}
             onKeyDown={handleKeyDown}
             value={editingDescription}
           />
           <div className="flex justify-end gap-2">
-            <Button onClick={handleCancel} size="sm" variant="ghost">
+            <Button
+              className="cursor-pointer rounded-xl text-xs font-semibold sm:text-sm"
+              onClick={handleCancel}
+              size="sm"
+              variant="ghost"
+            >
               Cancelar
             </Button>
             <Button
-              className="text-primary-foreground bg-(image:--gradient-brand) hover:bg-(image:--gradient-brand-hover)"
+              className="cursor-pointer rounded-xl bg-linear-to-r from-purple-600 to-violet-600 text-xs font-semibold text-white shadow-2xs hover:from-purple-700 hover:to-violet-700 sm:text-sm"
               disabled={isUpdating || !editingDescription.trim()}
               onClick={handleSave}
               size="sm"
@@ -137,10 +154,10 @@ export default function ObjectiveCard({
       ) : (
         <p
           className={cn(
-            'text-sm leading-relaxed wrap-break-word',
+            'text-xs leading-relaxed wrap-break-word sm:text-sm',
             isResolved
-              ? 'text-text-tertiary line-through'
-              : 'text-description-primary'
+              ? 'text-muted-foreground line-through'
+              : 'text-muted-foreground'
           )}
         >
           {objective.description}

@@ -31,14 +31,14 @@ const COLUMNS = [
     label: 'Metas',
     emptyText: 'Nenhuma meta cadastrada.',
     icon: Target,
-    tone: 'bg-primary-100 text-primary-700 dark:bg-secondary-600/40 dark:text-secondary-200',
+    tone: 'border-purple-500/25 bg-purple-500/12 text-purple-700 dark:border-violet-400/25 dark:bg-violet-500/20 dark:text-violet-300',
   },
   {
     type: 'DIFFICULTY',
     label: 'Dificuldades',
     emptyText: 'Nenhuma dificuldade cadastrada.',
     icon: AlertCircle,
-    tone: 'bg-destructive/10 text-destructive',
+    tone: 'border-rose-500/25 bg-rose-500/12 text-rose-700 dark:border-rose-400/25 dark:bg-rose-500/15 dark:text-rose-300',
   },
 ] as const satisfies ReadonlyArray<{
   type: ObjectiveType
@@ -67,29 +67,34 @@ export default function ListObjectives({
   const gridClass = typeFilter ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
 
   return (
-    <div className={cn('grid gap-8', gridClass)}>
+    <div className={cn('grid gap-6 lg:gap-8', gridClass)}>
       {columns.map(({ type, label, emptyText, icon: Icon, tone }) => {
         const items = grouped[type]
 
         return (
           <section
             aria-label={label}
-            className="flex min-w-0 flex-col gap-4"
+            className="border-border/80 bg-muted/25 flex min-w-0 flex-col gap-4 rounded-2xl border p-4 sm:p-5 dark:border-zinc-800/80 dark:bg-zinc-900/35"
             key={type}
           >
-            <header className="flex items-center gap-3">
-              <span
-                className={cn(
-                  'flex size-8 items-center justify-center rounded-lg',
-                  tone
-                )}
-              >
-                <Icon aria-hidden="true" className="size-4" />
+            <header className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className={cn(
+                    'flex size-8 items-center justify-center rounded-xl border',
+                    tone
+                  )}
+                >
+                  <Icon aria-hidden="true" className="size-4" />
+                </span>
+                <h3 className="font-heading text-card-foreground text-base font-bold tracking-tight">
+                  {label}
+                </h3>
+              </div>
+
+              <span className="border-border/80 bg-card text-muted-foreground rounded-full border px-2.5 py-0.5 text-xs font-bold tabular-nums dark:border-zinc-800">
+                {items.length}
               </span>
-              <h3 className="font-heading text-heading-primary text-base font-bold">
-                {label}
-              </h3>
-              <span className="text-text-tertiary text-sm">{items.length}</span>
             </header>
 
             {items.length === 0 ? (

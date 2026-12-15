@@ -18,7 +18,6 @@ interface AlertDeleteObjectivesProps {
   isDeleting: boolean
   objective: Objectives
 }
-
 export default function AlertDeleteObjectives({
   handleDelete,
   isDeleting,
@@ -29,35 +28,40 @@ export default function AlertDeleteObjectives({
 
   return (
     <AlertDialog>
-      {/* O trigger só ABRE o diálogo; a exclusão acontece na confirmação. */}
       <AlertDialogTrigger
         render={
           <Button
             aria-label={`Excluir ${label}`}
-            className="text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
+            className="text-destructive/75 hover:bg-destructive/10 hover:text-destructive cursor-pointer rounded-lg"
             disabled={isDeleting}
             size="icon-sm"
             variant="ghost"
           />
         }
       >
-        <Trash2 className="size-3.5 shrink-0" />
+        <Trash2 aria-hidden="true" className="size-3.5 shrink-0" />
       </AlertDialogTrigger>
 
-      <AlertDialogContent>
+      <AlertDialogContent className="border-border/90 bg-card rounded-3xl dark:border-zinc-800/90">
         <AlertDialogHeader>
-          <AlertDialogTitle>Excluir {label}?</AlertDialogTitle>
-          <AlertDialogDescription>
+          <AlertDialogTitle className="font-heading text-card-foreground font-bold">
+            Excluir {label}?
+          </AlertDialogTitle>
+          <AlertDialogDescription className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
             “{objective.title}” será removida permanentemente. Essa ação não
             pode ser desfeita.
           </AlertDialogDescription>
         </AlertDialogHeader>
 
         <AlertDialogFooter>
-          <AlertDialogCancel className="" variant="ghost">
+          <AlertDialogCancel
+            className="cursor-pointer rounded-xl text-xs font-semibold sm:text-sm"
+            variant="ghost"
+          >
             Cancelar
           </AlertDialogCancel>
           <AlertDialogAction
+            className="cursor-pointer rounded-xl text-xs font-semibold sm:text-sm"
             disabled={isDeleting}
             onClick={handleConfirmDelete}
             variant="destructive"

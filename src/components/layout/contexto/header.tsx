@@ -6,11 +6,13 @@ import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { useUserContextFlow } from '@/providers/user-context-flow-provider'
 import { STEP_LINK, TABS } from '@/types/contexto'
+import Logo from '../private/header/logo'
 import DropdownUser from './dropdown-user'
 
 export default function Header() {
   const pathname = usePathname()
   const isContext = pathname === '/contexto'
+
   const flow = useUserContextFlow()
   const activeTabIndex = TABS.findIndex((tab) => tab.value === flow.activeTab)
   const linkIndex =
@@ -33,12 +35,7 @@ export default function Header() {
 
   return (
     <header className="border-border/70 bg-background/80 sticky top-0 z-20 flex w-full items-center justify-center border-b px-4 py-3 backdrop-blur-md sm:px-6 lg:px-8 dark:border-zinc-800/80">
-      <div
-        className={cn(
-          'flex w-full items-center gap-3',
-          isContext ? 'justify-between' : 'justify-end'
-        )}
-      >
+      <div className={cn('flex w-full items-center justify-between gap-3')}>
         {isContext ? (
           <div className="flex min-w-0 items-center gap-2">
             {currentLink.id === 1 ? (
@@ -57,7 +54,9 @@ export default function Header() {
               </button>
             )}
           </div>
-        ) : null}
+        ) : (
+          <Logo />
+        )}
 
         <DropdownUser />
       </div>

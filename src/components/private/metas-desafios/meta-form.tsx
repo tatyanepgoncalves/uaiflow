@@ -23,9 +23,9 @@ const TYPE_OPTIONS = [
     icon: Target,
     titlePlaceholder: 'Ex: Dominar phrasal verbs de reunião',
     descriptionPlaceholder:
-      'Ex: Quero usar phrasal verbs com naturalidade em reuniões de negócios...',
+      'Ex: Quero usar phrasal verbs com naturalidade em reuniões...',
     checked:
-      'has-checked:bg-primary-100 has-checked:text-primary-800 dark:has-checked:bg-secondary-600/40 dark:has-checked:text-secondary-100',
+      'has-checked:border-purple-600/60 has-checked:bg-purple-500/15 has-checked:text-purple-950 dark:has-checked:border-violet-400/50 dark:has-checked:bg-violet-500/25 dark:has-checked:text-violet-100',
   },
   {
     value: 'DIFFICULTY',
@@ -34,24 +34,25 @@ const TYPE_OPTIONS = [
     titlePlaceholder: 'Ex: Preposições de tempo (in/on/at)',
     descriptionPlaceholder:
       'Ex: Tenho dificuldade em diferenciar in/on em contextos temporais...',
-    checked: 'has-checked:bg-destructive/10 has-checked:text-destructive',
+    checked:
+      'has-checked:border-rose-500/50 has-checked:bg-rose-500/12 has-checked:text-rose-900 dark:has-checked:border-rose-400/40 dark:has-checked:bg-rose-500/15 dark:has-checked:text-rose-200',
   },
 ] as const
 
 const navLinkClass = cn(
-  'inline-flex h-11 items-center justify-center gap-2 rounded-full px-4',
-  'text-description-primary text-sm font-medium transition-colors',
-  'hover:bg-surface-container hover:text-heading-primary',
+  'inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-transparent px-3',
+  'text-muted-foreground text-xs font-semibold transition-all',
+  'hover:text-foreground hover:border-purple-500/30 hover:bg-purple-500/10',
   'focus-visible:ring-ring outline-none focus-visible:ring-2'
 )
 
 const fieldClass =
-  'bg-surface-container border-transparent text-sm focus-visible:ring-2'
+  'bg-background/80 border-border/80 focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 rounded-xl text-xs sm:text-sm'
 
 export interface MetaFormProps {
   description: string
   embedded?: boolean
-  handleSubmit: (e: FormEvent) => void | Promise<unknown>
+  handleSubmit: (e: FormEvent) => unknown
   isCreating: boolean
   onCancel?: () => void
   setDescription: (description: string) => void
@@ -93,39 +94,40 @@ export default function MetaForm({
 
   const submitButton = (
     <Button
-      className="h-11 w-full rounded-full bg-(image:--gradient-brand) px-6 text-white hover:bg-(image:--gradient-brand-hover) disabled:opacity-50 sm:w-auto"
+      className="h-10 w-full cursor-pointer gap-1.5 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-5 text-xs font-semibold text-white shadow-sm shadow-purple-600/20 transition-all hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:text-sm"
       disabled={!canSubmit}
       type="submit"
     >
-      <Plus aria-hidden="true" className="mr-2 size-4" />
-      {isCreating ? 'Salvando...' : 'Adicionar'}
+      <Plus aria-hidden="true" className="size-4 shrink-0" />
+      <span>{isCreating ? 'Salvando...' : 'Adicionar'}</span>
     </Button>
   )
 
   return (
     <form
       className={cn(
-        'w-full space-y-5',
-        embedded ? '' : 'bg-card rounded-2xl p-5 md:p-6'
+        'w-full space-y-4',
+        embedded
+          ? ''
+          : 'border-border/80 bg-card rounded-3xl border p-4 sm:p-5 dark:border-zinc-800/90'
       )}
       onSubmit={handleSubmit}
     >
       {embedded ? null : (
-        <h2 className="font-heading text-heading-primary text-lg font-bold">
-          Adicionar novo registro
+        <h2 className="font-heading text-card-foreground text-base font-bold tracking-tight">
+          Novo registro
         </h2>
       )}
 
-      {/* Tipo */}
       <div
         aria-label="Tipo de registro"
-        className="bg-surface-container grid grid-cols-2 gap-1 rounded-xl p-1"
+        className="border-border/80 bg-muted/60 grid grid-cols-2 gap-1.5 rounded-2xl border p-1 dark:border-zinc-800/80 dark:bg-zinc-900/70"
         role="radiogroup"
       >
         {TYPE_OPTIONS.map(({ value, label, icon: Icon, checked }) => (
           <label
             className={cn(
-              'text-description-primary has-focus-visible:ring-ring flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors has-focus-visible:ring-2',
+              'text-muted-foreground has-focus-visible:ring-ring flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-transparent text-xs font-semibold transition-all outline-none has-focus-visible:ring-2 sm:text-sm',
               checked
             )}
             key={value}
@@ -138,21 +140,21 @@ export default function MetaForm({
               type="radio"
               value={value}
             />
-            <Icon aria-hidden="true" className="size-4" />
-            {label}
+            <Icon aria-hidden="true" className="size-4 shrink-0" />
+            <span>{label}</span>
           </label>
         ))}
       </div>
 
       <div className="space-y-1.5">
         <Label
-          className="text-heading-primary text-sm font-medium"
+          className="text-card-foreground text-xs font-semibold"
           htmlFor={`${id}-title`}
         >
           Título
         </Label>
         <Input
-          className={fieldClass}
+          className={cn(fieldClass, 'h-10')}
           id={`${id}-title`}
           onChange={handleTitleChange}
           placeholder={current.titlePlaceholder}
@@ -163,13 +165,13 @@ export default function MetaForm({
 
       <div className="space-y-1.5">
         <Label
-          className="text-heading-primary text-sm font-medium"
+          className="text-card-foreground text-xs font-semibold"
           htmlFor={`${id}-description`}
         >
           Descrição
         </Label>
         <Textarea
-          className={cn(fieldClass, 'min-h-28')}
+          className={cn(fieldClass, 'min-h-20 resize-none leading-relaxed')}
           id={`${id}-description`}
           onChange={handleDescriptionChange}
           placeholder={current.descriptionPlaceholder}
@@ -181,7 +183,7 @@ export default function MetaForm({
       {embedded ? (
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button
-            className="h-11 rounded-full px-6"
+            className="h-9 cursor-pointer rounded-xl px-4 text-xs font-semibold"
             onClick={onCancel}
             type="button"
             variant="ghost"
@@ -192,15 +194,18 @@ export default function MetaForm({
           {submitButton}
         </div>
       ) : (
-        <div className="flex flex-col-reverse gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-border/70 flex flex-col-reverse gap-2.5 border-t pt-3.5 sm:flex-row sm:items-center sm:justify-between">
           <nav aria-label="Atalhos" className="flex items-center gap-1">
             <Link className={navLinkClass} href="/dashboard">
-              <LayoutDashboard aria-hidden="true" className="size-4" />
-              Dashboard
+              <LayoutDashboard
+                aria-hidden="true"
+                className="size-3.5 shrink-0"
+              />
+              <span>Dashboard</span>
             </Link>
             <Link className={navLinkClass} href="/central-de-aprendizado">
-              <BookOpen aria-hidden="true" className="size-4" />
-              Praticar
+              <BookOpen aria-hidden="true" className="size-3.5 shrink-0" />
+              <span>Praticar</span>
             </Link>
           </nav>
 
