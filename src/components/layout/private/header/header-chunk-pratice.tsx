@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
-import ThemeConfig from './theme-config'
+import { ThemeConfig } from '../../theme/theme-config'
 
 interface HeaderChunkPracticeProps {
   slug: string
@@ -31,7 +31,7 @@ export default function HeaderChunkPractice({
         </div>
 
         <div className="w-fit max-w-50">
-          <ThemeConfig button="rounded-full w-7 h-7" text="sr-only" />
+          <ThemeConfig />
         </div>
       </div>
     </header>

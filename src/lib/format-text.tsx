@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 // Aspa simples só conta quando não está colada em letras (evita "don't")
 const HIGHLIGHT_PATTERN =
   /(\([^)]*\)|\[[^\]]*\]|\{[^}]*\}|(?<!\p{L})'[^']+'(?!\p{L}))/u
-const POSTGRES_ARRAY_PATTERN = /^\{"(?<values>.*)"\}$/u
+const POSTGRES_ARRAY_PATTERN = /^\{"(.*)"\}$/u
 
 interface FormatTextProps {
   className?: string
@@ -17,8 +17,7 @@ export default function FormatText({
   text,
 }: FormatTextProps) {
   const textValue = Array.isArray(text) ? text.join(', ') : text
-  const postgresArrayValue =
-    POSTGRES_ARRAY_PATTERN.exec(textValue)?.groups?.values
+  const postgresArrayValue = POSTGRES_ARRAY_PATTERN.exec(textValue)?.[1]
   const normalizedText =
     postgresArrayValue === undefined
       ? textValue

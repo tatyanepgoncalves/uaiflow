@@ -16,7 +16,7 @@ export default function useAddChunks(languageId: string) {
     CreateAIChunksForm
   >({
     defaultValues: {
-      cefrLevelTarget: 'A1',
+      cefrLevelValue: 'A2',
       expression: '',
       type: 'COLLOCATION',
     },

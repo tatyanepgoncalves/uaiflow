@@ -42,6 +42,7 @@ export default function ExtractChunksDialog({
         render={
           <Button
             className="border-border/90 h-11 gap-2 rounded-xl px-5 font-semibold hover:border-purple-500/35 hover:bg-purple-500/10 dark:hover:bg-violet-500/15"
+            nativeButton={false}
             type="button"
             variant="outline"
           />
