@@ -4,7 +4,7 @@ import { useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import type { MicroCollocationDraft } from '../hooks/create-chunk-draft'
+import type { MicroCollocationDraft } from '../create-chunk-draft'
 
 type MicroCollocationField = keyof Omit<MicroCollocationDraft, 'id'>
 

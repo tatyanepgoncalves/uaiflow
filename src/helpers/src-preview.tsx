@@ -61,7 +61,113 @@ function formatPreviewLabel(
   return ''
 }
 
-function computeSingleRatingPreview(
+function createRatingPreview(
+  rating: SrsRating,
+  days: number | null,
+  minutes: number | null,
+  isCompletedToday: boolean
+): RatingPreviewItem {
+  return {
+    days,
+    isCompletedToday,
+    label: formatPreviewLabel(minutes, days),
+    minutes,
+    rating,
+  }
+}
+
+function computeNewRatingPreview(
+  rating: SrsRating,
+  easeFactor: number,
+  stability: number,
+  accuracy: number
+): RatingPreviewItem {
+  if (rating === 'HARD') {
+    return createRatingPreview(rating, null, 6, false)
+  }
+
+  if (rating === 'GOOD') {
+    return createRatingPreview(rating, null, 10, false)
+  }
+
+  const nextEase = Math.max(MIN_EASE, easeFactor + 0.15)
+  const easyDays = calculateDynamicEasyDays({
+    accuracy,
+    baseDays: INITIAL_NEW_EASY_DAYS,
+    easeFactor: nextEase,
+    maxDays: 5,
+    minDays: 2,
+    stability,
+  })
+
+  return createRatingPreview(rating, easyDays, null, true)
+}
+
+function computeFirstReviewRatingPreview(
+  rating: SrsRating,
+  intervalDays: number,
+  easeFactor: number,
+  stability: number,
+  accuracy: number
+): RatingPreviewItem {
+  if (rating === 'HARD') {
+    return createRatingPreview(rating, 1, null, true)
+  }
+
+  if (rating === 'EASY') {
+    const nextEase = Math.max(MIN_EASE, easeFactor + 0.15)
+    const baseStepDays = Math.max(3, intervalDays)
+    const easyDays = calculateDynamicEasyDays({
+      accuracy,
+      baseDays: baseStepDays,
+      easeFactor: nextEase,
+      minDays: 4,
+      stability,
+    })
+
+    return createRatingPreview(rating, easyDays, null, true)
+  }
+
+  return createRatingPreview(rating, 1, null, true)
+}
+
+function computeMatureRatingPreview(
+  rating: SrsRating,
+  intervalDays: number,
+  easeFactor: number,
+  stability: number,
+  accuracy: number
+): RatingPreviewItem {
+  const baseGoodInterval = Math.max(
+    1,
+    Math.round(Math.max(1, intervalDays) * easeFactor)
+  )
+
+  if (rating === 'HARD') {
+    const hardDays = Math.max(
+      1,
+      Math.round(Math.max(1, intervalDays) * HARD_MULTIPLIER)
+    )
+    return createRatingPreview(rating, hardDays, null, true)
+  }
+
+  if (rating === 'EASY') {
+    const nextEase = Math.max(MIN_EASE, easeFactor + 0.15)
+    const easyDays = calculateDynamicEasyDays({
+      accuracy,
+      baseDays: baseGoodInterval,
+      easeFactor: nextEase,
+      minDays: baseGoodInterval + 1,
+      stability,
+    })
+
+    return createRatingPreview(rating, easyDays, null, true)
+  }
+
+  return createRatingPreview(rating, baseGoodInterval, null, true)
+}
+
+export function computeSingleRatingPreview(
   rating: SrsRating,
   progress: SrsProgressSnapshot | null | undefined,
   now: Date
@@ -96,142 +202,30 @@ function computeSingleRatingPreview(
   }
 
   if (rating === 'AGAIN') {
-    return {
-      days: null,
-      isCompletedToday: false,
-      label: formatPreviewLabel(1, null),
-      minutes: 1,
-      rating,
-    }
+    return createRatingPreview(rating, null, 1, false)
   }
 
   if (repetitions === 0) {
-    if (rating === 'HARD') {
-      return {
-        days: null,
-        isCompletedToday: false,
-        label: formatPreviewLabel(6, null),
-        minutes: 6,
-        rating,
-      }
-    }
-
-    if (rating === 'GOOD') {
-      return {
-        days: null,
-        isCompletedToday: false,
-        label: formatPreviewLabel(10, null),
-        minutes: 10,
-        rating,
-      }
-    }
-
-    // EASY em cartão novo (dinâmico)
-    const nextEase = Math.max(MIN_EASE, easeFactor + 0.15)
-    const easyDays = calculateDynamicEasyDays({
-      accuracy,
-      baseDays: INITIAL_NEW_EASY_DAYS,
-      easeFactor: nextEase,
-      maxDays: 5,
-      minDays: 2,
-      stability,
-    })
-
-    return {
-      days: easyDays,
-      isCompletedToday: true,
-      label: formatPreviewLabel(null, easyDays),
-      minutes: null,
-      rating,
-    }
+    return computeNewRatingPreview(rating, easeFactor, stability, accuracy)
   }
 
   if (repetitions === 1) {
-    if (rating === 'HARD') {
-      return {
-        days: 1,
-        isCompletedToday: true,
-        label: formatPreviewLabel(null, 1),
-        minutes: null,
-        rating,
-      }
-    }
-
-    if (rating === 'EASY') {
-      const nextEase = Math.max(MIN_EASE, easeFactor + 0.15)
-      const baseStepDays = Math.max(3, intervalDays)
-      const easyDays = calculateDynamicEasyDays({
-        accuracy,
-        baseDays: baseStepDays,
-        easeFactor: nextEase,
-        minDays: 4,
-        stability,
-      })
-
-      return {
-        days: easyDays,
-        isCompletedToday: true,
-        label: formatPreviewLabel(null, easyDays),
-        minutes: null,
-        rating,
-      }
-    }
-
-    return {
-      days: 1,
-      isCompletedToday: true,
-      label: formatPreviewLabel(null, 1),
-      minutes: null,
+    return computeFirstReviewRatingPreview(
       rating,
-    }
-  }
-
-  // repetitions >= 2
-  const baseGoodInterval = Math.max(
-    1,
-    Math.round(Math.max(1, intervalDays) * easeFactor)
-  )
-
-  if (rating === 'HARD') {
-    const hardDays = Math.max(
-      1,
-      Math.round(Math.max(1, intervalDays) * HARD_MULTIPLIER)
-    )
-    return {
-      days: hardDays,
-      isCompletedToday: true,
-      label: formatPreviewLabel(null, hardDays),
-      minutes: null,
-      rating,
-    }
-  }
-
-  if (rating === 'EASY') {
-    const nextEase = Math.max(MIN_EASE, easeFactor + 0.15)
-    const easyDays = calculateDynamicEasyDays({
-      accuracy,
-      baseDays: baseGoodInterval,
-      easeFactor: nextEase,
-      minDays: baseGoodInterval + 1,
+      intervalDays,
+      easeFactor,
       stability,
-    })
-
-    return {
-      days: easyDays,
-      isCompletedToday: true,
-      label: formatPreviewLabel(null, easyDays),
-      minutes: null,
-      rating,
-    }
+      accuracy
+    )
   }
 
-  return {
-    days: baseGoodInterval,
-    isCompletedToday: true,
-    label: formatPreviewLabel(null, baseGoodInterval),
-    minutes: null,
+  return computeMatureRatingPreview(
     rating,
-  }
+    intervalDays,
+    easeFactor,
+    stability,
+    accuracy
+  )
 }
 
 export function calculateRatingPreviews(

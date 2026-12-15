@@ -2,7 +2,7 @@ import { Plus } from 'lucide-react'
 import type { ChangeEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import type { MicroCollocationDraft } from '../hooks/create-chunk-draft'
+import type { MicroCollocationDraft } from '../create-chunk-draft'
 import MicroCollocationRow, { fieldClass } from './microcollocation-row'
 
 type MicroCollocationField = keyof Omit<MicroCollocationDraft, 'id'>

@@ -1,8 +1,8 @@
 'use client'
 
 import { useParams } from 'next/navigation'
+import ParamsError from '@/components/estado/params-error'
 import LoadingObjectives from '@/components/private/metas-desafios/estado/loading-objectives'
-import NotUserContextSelected from '@/components/private/metas-desafios/estado/not-user-context-selected'
 import ListaFilter from '@/components/private/metas-desafios/lista-filter'
 import MetaForm from '@/components/private/metas-desafios/meta-form'
 import MetaHeader from '@/components/private/metas-desafios/meta-header'
@@ -12,7 +12,8 @@ import useObjectives from '@/hooks/objectives/use-objectives'
 export default function MetasPage() {
   const { slug } = useParams<{ slug: string }>()
 
-  const { isLoadingUserContext, userContext } = useUserContextDetails(slug)
+  const { isLoadingUserContext, userContext, refetchUserContext } =
+    useUserContextDetails(slug)
 
   const userContextSlug = userContext?.slug ?? ''
   const objectives = useObjectives({ userContextSlug })
@@ -26,7 +27,13 @@ export default function MetasPage() {
   }
 
   if (!userContextSlug) {
-    return <NotUserContextSelected />
+    return (
+      <ParamsError
+        description="O contexto de estudo selecionado não foi encontrado."
+        heading="Contexto de estudo não encontrado."
+        onRetry={refetchUserContext}
+      />
+    )
   }
 
   return (
@@ -39,6 +46,7 @@ export default function MetasPage() {
           <ListaFilter
             editingDescription={objectives.editingDescription}
             editingId={objectives.editingId}
+            editingTitle={objectives.editingTitle}
             filterType={objectives.filterType}
             handleDelete={objectives.handleDelete}
             handleSaveEdit={objectives.handleSaveEdit}
@@ -52,6 +60,7 @@ export default function MetasPage() {
             onRetry={objectives.refetchObjectives}
             setEditingDescription={objectives.setEditingDescription}
             setEditingId={objectives.setEditingId}
+            setEditingTitle={objectives.setEditingTitle}
             setFilterType={objectives.setFilterType}
           />
         </section>
