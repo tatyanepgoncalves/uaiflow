@@ -8,7 +8,7 @@
 
 O **UAIFlow** é a aplicação frontend da plataforma UAIFlow, projetada para oferecer uma experiência fluida, moderna e sem atritos para estudantes de idiomas com rotinas corridas.
 
-A aplicação foca no **desafio diário de produção ativa de frases**, apresentando blocos lexicais personalizados (*chunks*, *phrasal verbs*, *collocations*, expressões) gerados dinamicamente com base no perfil e interesses do usuário, exibindo avaliações pedagógicas instantâneas e sugestões *native-like* via IA.
+A aplicação foca no **desafio diário de produção ativa de frases**, apresentando blocos lexicais personalizados (_chunks_, _phrasal verbs_, _collocations_, expressões) gerados dinamicamente com base no perfil e interesses do usuário, exibindo avaliações pedagógicas instantâneas e sugestões _native-like_ via IA.
 
 ---
 
@@ -67,9 +67,9 @@ uai-flow-web/
 
 ### Pré-requisitos
 
-* **Node.js** (v18 ou superior)
-* Servidor backend **UAIFlow API** rodando (localmente em `http://localhost:3333` ou remoto)
-* Gerenciador de pacotes (`npm`, `pnpm` ou `bun`)
+- **Node.js** (v18 ou superior)
+- Servidor backend **UAIFlow API** rodando (localmente em `http://localhost:3333` ou remoto)
+- Gerenciador de pacotes (`npm`, `pnpm` ou `bun`)
 
 ### 1. Clonar o repositório e instalar dependências
 
@@ -104,10 +104,10 @@ Abra `http://localhost:3000` no seu navegador para visualizar a aplicação.
 
 ## Principais Funcionalidades da Interface
 
-* **Dashboard Diário (Core Loop):** Nuvem interativa com os chunks do dia e formulário de produção de frases com feedback da IA em tempo real.
-* **Banco de Frases Privado:** Galeria estilo feed/cards com busca e filtros por status de avaliação, tipo de chunk e data.
-* **Configuração de Contexto IA:** Formulário de perfil para informar nível (A1-B2), profissão e interesses que alimentam as sugestões do tutor IA.
-* **Isolamento de Idiomas:** Seletor no header que alterna instantaneamente o idioma ativo do usuário.
+- **Dashboard Diário (Core Loop):** Nuvem interativa com os chunks do dia e formulário de produção de frases com feedback da IA em tempo real.
+- **Banco de Frases Privado:** Galeria estilo feed/cards com busca e filtros por status de avaliação, tipo de chunk e data.
+- **Configuração de Contexto IA:** Formulário de perfil para informar nível (A1-B2), profissão e interesses que alimentam as sugestões do tutor IA.
+- **Isolamento de Idiomas:** Seletor no header que alterna instantaneamente o idioma ativo do usuário.
 
 ---
 
@@ -118,4 +118,3 @@ Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](./LI
 ---
 
 Developed with 🔺 by **Tatyane**
-

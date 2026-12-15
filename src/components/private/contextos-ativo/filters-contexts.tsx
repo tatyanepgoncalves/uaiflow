@@ -1,5 +1,4 @@
 import { RotateCcw, Search, Tag } from 'lucide-react'
-import { type ChangeEvent, useCallback, useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import {
@@ -9,6 +8,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
+import type { StatusFilter } from '@/hooks/contexts/use-filters-contexts'
+import useFiltersContexts, {
+  STATUS_LABEL,
+} from '@/hooks/contexts/use-filters-contexts'
 
 interface FiltersContextsProps {
   isActive: boolean | null
@@ -23,101 +26,73 @@ export default function FiltersContexts({
   setIsActive,
   setSearchTerm,
 }: FiltersContextsProps) {
-  const searchInputRef = useRef<HTMLInputElement>(null)
-
-  const handleSearchChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => setSearchTerm(event.target.value),
-    [setSearchTerm]
-  )
-  const handleClearFilters = useCallback(() => {
-    setSearchTerm('')
-    setIsActive(null)
-  }, [setIsActive, setSearchTerm])
-  useEffect(() => {
-    const focusSearch = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault()
-        searchInputRef.current?.focus()
-      }
-    }
-
-    window.addEventListener('keydown', focusSearch)
-    return () => window.removeEventListener('keydown', focusSearch)
-  }, [])
-  const handleActiveChange = useCallback(
-    (value: string | null) => {
-      if (value === 'Todos') {
-        setIsActive(null)
-        return
-      }
-      if (value === 'Ativos') {
-        setIsActive(true)
-        return
-      }
-      if (value === 'Incubados') {
-        setIsActive(false)
-      }
-    },
-    [setIsActive]
-  )
-  let activeFilterValue = 'Todos'
-  if (isActive === true) {
-    activeFilterValue = 'Ativos'
-  }
-  if (isActive === false) {
-    activeFilterValue = 'Incubados'
-  }
+  const contextsFilters = useFiltersContexts({
+    isActive,
+    searchTerm,
+    setIsActive,
+    setSearchTerm,
+  })
 
   return (
-    <div className="grid w-full gap-3 rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-4 lg:grid-cols-[minmax(0,2fr)_minmax(12rem,1fr)_auto] dark:border-white/10">
-      <div className="relative flex min-w-0 items-center">
-        <Search
-          aria-hidden="true"
-          className="pointer-events-none absolute left-3 size-4 text-muted-foreground"
-        />
-        <Input
-          aria-label="Buscar contexto"
-          className="h-11 w-full rounded-xl border-border bg-background pr-3 pl-10 transition-colors hover:bg-accent/50 dark:border-white/10"
-          onChange={handleSearchChange}
-          placeholder="Buscar por tema, idioma ou gatilho..."
-          ref={searchInputRef}
-          type="text"
-          value={searchTerm}
-        />
-        <kbd className="pointer-events-none absolute right-3 hidden rounded border border-border bg-muted px-1.5 py-0.5 text-muted-foreground text-xs sm:inline">
-          Ctrl K
-        </kbd>
-      </div>
-      <div className="relative flex min-w-0 items-center">
-        <Tag
-          aria-hidden="true"
-          className="pointer-events-none absolute left-3 z-10 size-4 text-foreground"
-        />
-        <Select onValueChange={handleActiveChange} value={activeFilterValue}>
-          <SelectTrigger
-            aria-label="Filtrar por status"
-            className="h-11! w-full max-w-none rounded-xl border-border bg-background pr-3 pl-10 dark:border-white/10"
-          >
-            <SelectValue placeholder="Todos" />
-          </SelectTrigger>
+    <search className="border-border/90 bg-card/90 rounded-2xl border p-3 shadow-2xs sm:p-3.5 dark:border-zinc-800/90">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+        <div className="relative min-w-0 sm:col-span-6">
+          <Search
+            aria-hidden="true"
+            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2"
+          />
+          <Input
+            aria-label="Buscar contexto"
+            className="bg-background/80 border-border/80 h-11 w-full rounded-xl pr-16 pl-10 text-sm focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20"
+            onChange={contextsFilters.handleSearchChange}
+            placeholder="Buscar por tema, idioma ou gatilho..."
+            ref={contextsFilters.searchInputRef}
+            type="search"
+            value={searchTerm}
+          />
+          {searchTerm ? null : (
+            <kbd className="bg-muted text-muted-foreground border-border/70 pointer-events-none absolute top-1/2 right-3 hidden -translate-y-1/2 rounded-md border px-1.5 py-0.5 text-[11px] font-medium sm:inline">
+              Ctrl K
+            </kbd>
+          )}
+        </div>
 
-          <SelectContent>
-            <SelectItem value="Todos">Todos</SelectItem>
-            <SelectItem value="Ativos">Ativos</SelectItem>
-            <SelectItem value="Incubados">Incubados</SelectItem>
-          </SelectContent>
-        </Select>
+        <div className="relative min-w-0 sm:col-span-4">
+          <Tag
+            aria-hidden="true"
+            className="text-muted-foreground pointer-events-none absolute top-1/2 left-3.5 z-10 size-4 -translate-y-1/2"
+          />
+          <Select
+            onValueChange={contextsFilters.handleStatusChange}
+            value={contextsFilters.status}
+          >
+            <SelectTrigger
+              aria-label="Filtrar por status"
+              className="bg-background/80 border-border/80 h-11! w-full rounded-xl pl-10 text-sm"
+            >
+              <SelectValue>{STATUS_LABEL[contextsFilters.status]}</SelectValue>
+            </SelectTrigger>
+            <SelectContent className="rounded-xl">
+              {(Object.keys(STATUS_LABEL) as StatusFilter[]).map((key) => (
+                <SelectItem key={key} value={key}>
+                  {STATUS_LABEL[key]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <Button
+          className="text-muted-foreground hover:text-foreground h-11 w-full gap-1.5 rounded-xl hover:bg-purple-500/10 sm:col-span-2"
+          disabled={!contextsFilters.hasFilters}
+          onClick={contextsFilters.handleClear}
+          type="button"
+          variant="ghost"
+        >
+          <RotateCcw aria-hidden="true" className="size-4 shrink-0" />
+          <span>Limpar</span>
+        </Button>
       </div>
-      <Button
-        className="h-11 rounded-xl"
-        disabled={!searchTerm.trim() && isActive === null}
-        onClick={handleClearFilters}
-        type="button"
-        variant="outline"
-      >
-        <RotateCcw aria-hidden="true" />
-        Limpar filtros
-      </Button>
-    </div>
+    </search>
   )
 }

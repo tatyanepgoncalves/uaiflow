@@ -5,6 +5,7 @@ import { cookies } from 'next/headers'
 import { api, COOKIE_NAME } from '@/lib/axios'
 import type { LoginFormData } from '@/schemas/auth/login-schema'
 import type { RegisterFormData } from '@/schemas/auth/register-schema'
+import type { ResetPasswordPayload } from '@/schemas/auth/reset-schema'
 import type { User } from '@/types/user'
 
 export async function getToken(): Promise<string | undefined> {
@@ -99,6 +100,7 @@ export async function loginUser(data: LoginFormData) {
   }
 }
 
+// Logout usuário
 export async function handleSignOut() {
   const cookieStore = await cookies()
   const token = cookieStore.get(COOKIE_NAME)?.value
@@ -114,4 +116,23 @@ export async function handleSignOut() {
 
   // Agora que o servidor foi avisado, remove o cookie do navegador com segurança
   await removeToken()
+}
+
+// Solicitação de redefinição de senha
+export async function forgotPassword(email: string) {
+  const response = await api.post<{ message: string }>(
+    '/auth/forgot-password',
+    {
+      email,
+    }
+  )
+  return response.data
+}
+
+// Redefine a senha
+export async function resetPassword(data: ResetPasswordPayload) {
+  const response = await api.patch('/auth/reset-password', data)
+  const { message } = response.data
+
+  return { message, success: true }
 }

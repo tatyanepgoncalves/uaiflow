@@ -1,7 +1,6 @@
 'use client'
 
-import { useParams } from 'next/navigation'
-import HeaderChunkPractice from '@/components/layout/private/header/header-chunk-pratice'
+import Header from '@/components/layout/central-de-aprendizado/header'
 
 interface ChunkPracticeLayoutProps {
   children: React.ReactNode
@@ -10,11 +9,9 @@ interface ChunkPracticeLayoutProps {
 export default function ChunkPracticeLayout({
   children,
 }: ChunkPracticeLayoutProps) {
-  const { slug } = useParams<{ slug: string }>()
-
   return (
     <div className="flex min-h-screen flex-col">
-      <HeaderChunkPractice slug={slug} />
+      <Header path="/contextos" pathText="Voltar aos contextos" />
       <main className="flex-1">{children}</main>
     </div>
   )

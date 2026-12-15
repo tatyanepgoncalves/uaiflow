@@ -1,50 +1,81 @@
-import { FlaskConical, Layers3 } from 'lucide-react'
+import { ArrowRight, FlaskConical, Target } from 'lucide-react'
+import { cn } from '@/lib/utils'
 import type { UserContext } from '@/types/user-context'
 
-export default function ContextDetails({ context }: { context: UserContext }) {
+interface ContextDetailsProps {
+  context: UserContext
+  isSelected: boolean
+}
+
+export default function ContextDetails({
+  context,
+  isSelected,
+}: ContextDetailsProps) {
+  const surface = isSelected
+    ? 'border-purple-500/20 bg-purple-500/[0.06] dark:border-violet-400/20 dark:bg-violet-500/10'
+    : 'border-border/70 bg-muted/50 dark:border-zinc-800/80 dark:bg-zinc-900/60'
+
   if (!context.isActive) {
     return (
-      <div className="mt-4 rounded-xl border border-primary/15 bg-primary/5 p-3">
-        <p className="flex items-start gap-2 font-medium text-sm">
-          <FlaskConical
-            aria-hidden="true"
-            className="mt-0.5 size-4 shrink-0 text-primary"
-          />
-          <span>
-            Contexto incubado
-            <span className="mt-1 block font-normal text-muted-foreground">
-              Ative o contexto quando estiver pronto para incluí-lo na sua
-              rotina de aprendizagem.
-            </span>
-          </span>
+      <div
+        className={cn(
+          'flex items-start gap-2.5 rounded-2xl border p-3.5',
+          surface
+        )}
+      >
+        <FlaskConical
+          aria-hidden="true"
+          className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-300"
+        />
+        <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
+          <strong className="text-foreground font-semibold">
+            Contexto incubado.
+          </strong>{' '}
+          Ative quando estiver pronto para incluí-lo na sua rotina diária.
         </p>
       </div>
     )
   }
 
+  const goal = context.dailyGoalChunks
+
   return (
-    <div className="mt-4 rounded-xl border border-border bg-muted/30 p-3 dark:border-white/10">
-      <div className="flex items-center justify-between gap-3 text-sm">
-        <span className="text-muted-foreground">Nível atual</span>
-        <span className="font-semibold">{context.currentLevel}</span>
+    <dl
+      className={cn(
+        'grid grid-cols-2 gap-3 rounded-2xl border p-3.5 text-xs sm:text-sm',
+        surface
+      )}
+    >
+      <div className="space-y-1">
+        <dt className="text-muted-foreground text-[11px] font-medium">
+          Evolução CEFR
+        </dt>
+        <dd className="text-foreground flex items-center gap-1.5 font-bold">
+          <span>{context.currentLevel}</span>
+          <ArrowRight
+            aria-hidden="true"
+            className="size-3.5 text-purple-600 dark:text-violet-400"
+          />
+          <span className="text-purple-700 dark:text-violet-300">
+            {context.goalLevel}
+          </span>
+        </dd>
       </div>
-      <div className="mt-2 flex items-center justify-between gap-3 text-sm">
-        <span className="text-muted-foreground">Objetivo</span>
-        <span className="font-semibold text-primary">{context.goalLevel}</span>
+
+      <div className="space-y-1">
+        <dt className="text-muted-foreground text-[11px] font-medium">
+          Meta diária
+        </dt>
+        <dd className="text-foreground flex items-center gap-1.5 font-bold tabular-nums">
+          <Target
+            aria-hidden="true"
+            className="size-3.5 text-purple-600 dark:text-violet-400"
+          />
+          <span>
+            {goal} {goal === 1 ? 'chunk' : 'chunks'}/dia
+          </span>
+        </dd>
       </div>
-      <div className="mt-3 flex items-center justify-between gap-3 border-border border-t pt-2 text-sm dark:border-white/10">
-        <span className="flex items-center gap-1.5 text-muted-foreground">
-          <Layers3 aria-hidden="true" className="size-4" />
-          Chunks no idioma
-        </span>
-        <span className="font-semibold">
-          {context.language.totalChunks.toLocaleString('pt-BR')}
-        </span>
-      </div>
-      <p className="mt-1 text-muted-foreground text-xs">
-        Meta diária: {context.dailyGoalChunks}{' '}
-        {context.dailyGoalChunks === 1 ? 'chunk' : 'chunks'}
-      </p>
-    </div>
+    </dl>
   )
 }

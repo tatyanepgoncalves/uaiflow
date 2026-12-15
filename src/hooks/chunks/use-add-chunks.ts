@@ -3,10 +3,8 @@ import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import type { z } from 'zod'
 import { toast } from '@/components/ui/toast'
-import {
-  type CreateAIChunksForm,
-  createAiChunksSchema,
-} from '@/schemas/ia-chunks-schema'
+import type { CreateAIChunksForm } from '@/schemas/ia-chunks-schema'
+import { createAiChunksSchema } from '@/schemas/ia-chunks-schema'
 import { createChunksAI } from '@/services/ai-service'
 
 export default function useAddChunks(languageId: string) {
@@ -18,7 +16,7 @@ export default function useAddChunks(languageId: string) {
     CreateAIChunksForm
   >({
     defaultValues: {
-      cefrLevelTarget: 'A1',
+      cefrLevelValue: 'A2',
       expression: '',
       type: 'COLLOCATION',
     },
@@ -32,18 +30,18 @@ export default function useAddChunks(languageId: string) {
       if (!response.success) {
         toast.add({
           description: response.message || 'Falha ao gerar chunks de IA',
-          title: `Chunk ${response.chunk} criado com sucesso.`,
+          title: `Chunk ${response.chunks} criado com sucesso.`,
           type: 'error',
         })
 
         return
       }
 
-      const { chunk, message } = response
+      const { chunks, message } = response
 
       toast.add({
         description: message || 'Chunk de IA gerados com sucesso',
-        title: `Chunk ${chunk} criado com sucesso.`,
+        title: `Chunk ${chunks} criado com sucesso.`,
         type: 'success',
       })
 

@@ -7,18 +7,18 @@ import {
 
 export default function DialogHeaderChunk() {
   return (
-    <DialogHeader className="flex flex-row items-center gap-3.5 space-y-0">
-      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#E6DEFF] text-[#551EE7] dark:bg-[#551EE7]/20 dark:text-[#a388ff]">
-        <BookmarkCheck className="h-6 w-6 shrink-0" />
+    <DialogHeader className="flex flex-row items-center gap-3.5 space-y-0 text-left">
+      <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl border border-purple-500/25 bg-purple-500/10 text-purple-700 sm:size-12 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300">
+        <BookmarkCheck aria-hidden="true" className="size-5 sm:size-6" />
       </div>
 
-      <div className="space-y-0.5">
-        <DialogTitle className="font-bold font-serif text-lg text-zinc-900 tracking-tight dark:text-white">
+      <div className="min-w-0 space-y-0.5">
+        <DialogTitle className="font-heading text-card-foreground text-lg font-extrabold tracking-tight sm:text-xl">
           Novo Chunk de Aprendizagem
         </DialogTitle>
-        <DialogDescription className="text-xs text-zinc-500 dark:text-zinc-400">
-          Adicione uma expressão, phrasal verb ou collocation para o algoritmo
-          de repetição espaçada (SM-2)
+        <DialogDescription className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
+          Adicione uma expressão, phrasal verb ou collocation para a revisão
+          espaçada.
         </DialogDescription>
       </div>
     </DialogHeader>

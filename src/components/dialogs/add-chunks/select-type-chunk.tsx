@@ -16,33 +16,37 @@ export default function SelectTypeChunk({
 }: SelectTypeChunkProps) {
   return (
     <div className="space-y-2">
-      <Label className="font-semibold text-xs text-zinc-700 dark:text-zinc-300">
+      <Label className="text-foreground text-xs font-semibold" htmlFor="type">
         Tipo de Estrutura
       </Label>
+
       <div className="flex flex-wrap items-center gap-2">
         {typeChunks.map((chunk) => {
           const isSelected = selectedType === chunk.value
           return (
             <button
+              aria-pressed={isSelected}
               className={cn(
-                'flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-semibold text-xs transition-all',
+                'inline-flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all',
                 isSelected
-                  ? 'border-[#551EE7] bg-[#551EE7] text-white shadow-xs dark:border-[#7A52FF] dark:bg-[#7A52FF]'
-                  : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80'
+                  ? 'border-purple-600 bg-linear-to-r from-purple-600 to-violet-600 text-white shadow-xs'
+                  : 'border-border/90 bg-muted/50 text-muted-foreground hover:text-foreground hover:border-purple-500/35 hover:bg-purple-500/10 dark:border-zinc-800'
               )}
               key={chunk.value}
               onClick={() => setSelectedType(chunk.value)}
               type="button"
             >
-              <p>{chunk.label}</p>
-              {isSelected && <Check className="h-3 w-3 shrink-0" />}
+              <span>{chunk.label}</span>
+              {isSelected ? (
+                <Check aria-hidden="true" className="size-3.5 shrink-0" />
+              ) : null}
             </button>
           )
         })}
       </div>
 
       {error ? (
-        <p className="text-destructive text-sm" role="alert">
+        <p className="text-destructive text-xs font-medium" role="alert">
           {error}
         </p>
       ) : null}

@@ -1,178 +1,116 @@
-import {
-  AlertCircle,
-  CheckCircle2,
-  Pencil,
-  RotateCcw,
-  Save,
-  Target,
-  Trash2,
-  X,
-} from 'lucide-react'
-import { useCallback } from 'react'
-import { Button } from '@/components/ui/button'
-import { Textarea } from '@/components/ui/textarea'
+import { AlertCircle, Target } from 'lucide-react'
+import { useMemo } from 'react'
 import { cn } from '@/lib/utils'
 import type { Objectives } from '@/types/objectives'
+import EmptyObjectives from './estado/empty-objectives'
+import ObjectiveCard from './objectives-card'
 
-interface ListObjectivesProps {
+type ObjectiveType = 'GOAL' | 'DIFFICULTY'
+
+export interface ObjectiveActions {
   editingDescription: string
   editingId: string | null
+  editingTitle: string
   handleDelete: (id: string) => void
   handleSaveEdit: (id: string) => void
   handleStartEdit: (obj: Objectives) => void
   handleToggleStatus: (id: string, status: string) => void
   isDeleting: boolean
   isUpdating: boolean
-  objectives: Objectives[]
   setEditingDescription: (description: string) => void
   setEditingId: (id: string | null) => void
+  setEditingTitle: (title: string) => void
 }
 
+interface ListObjectivesProps extends ObjectiveActions {
+  objectives: Objectives[]
+  typeFilter?: ObjectiveType
+}
+
+const COLUMNS = [
+  {
+    type: 'GOAL',
+    label: 'Metas',
+    emptyText: 'Nenhuma meta cadastrada.',
+    icon: Target,
+    tone: 'border-purple-500/25 bg-purple-500/12 text-purple-700 dark:border-violet-400/25 dark:bg-violet-500/20 dark:text-violet-300',
+  },
+  {
+    type: 'DIFFICULTY',
+    label: 'Dificuldades',
+    emptyText: 'Nenhuma dificuldade cadastrada.',
+    icon: AlertCircle,
+    tone: 'border-rose-500/25 bg-rose-500/12 text-rose-700 dark:border-rose-400/25 dark:bg-rose-500/15 dark:text-rose-300',
+  },
+] as const satisfies ReadonlyArray<{
+  type: ObjectiveType
+  label: string
+  emptyText: string
+  icon: typeof Target
+  tone: string
+}>
+
 export default function ListObjectives({
-  setEditingId,
-  setEditingDescription,
-  editingDescription,
   objectives,
-  handleSaveEdit,
-  editingId,
-  isUpdating,
-  isDeleting,
-  handleToggleStatus,
-  handleStartEdit,
-  handleDelete,
+  typeFilter,
+  ...actions
 }: ListObjectivesProps) {
-  const handleCancelEdit = useCallback(() => setEditingId(null), [setEditingId])
+  const grouped = useMemo(
+    () => ({
+      GOAL: objectives.filter((o) => o.type === 'GOAL'),
+      DIFFICULTY: objectives.filter((o) => o.type === 'DIFFICULTY'),
+    }),
+    [objectives]
+  )
+
+  const columns = typeFilter
+    ? COLUMNS.filter((column) => column.type === typeFilter)
+    : COLUMNS
+  const gridClass = typeFilter ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2'
 
   return (
-    <div className="grid gap-4">
-      {objectives.map((obj: any) => {
-        const isEditing = editingId === obj.id
-        const isResolved = obj.status === 'RESOLVED'
+    <div className={cn('grid gap-6 lg:gap-8', gridClass)}>
+      {columns.map(({ type, label, emptyText, icon: Icon, tone }) => {
+        const items = grouped[type]
 
         return (
-          <div
-            className="flex items-start justify-between gap-4 rounded-3xl border border-input p-6 shadow-xs transition-all hover:shadow-md"
-            key={obj.id}
+          <section
+            aria-label={label}
+            className="border-border/80 bg-muted/25 flex min-w-0 flex-col gap-4 rounded-2xl border p-4 sm:p-5 dark:border-zinc-800/80 dark:bg-zinc-900/35"
+            key={type}
           >
-            <div className="flex items-start gap-3.5">
-              <div
-                className={cn(
-                  'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl',
-                  {
-                    'bg-destructive/10 text-destructive':
-                      obj.type === 'DIFFICULTY',
-                    'bg-primary/10 text-primary': obj.type === 'GOAL',
-                  }
-                )}
-              >
-                {obj.type === 'GOAL' ? (
-                  <Target className="size-5" />
-                ) : (
-                  <AlertCircle className="size-5" />
-                )}
-              </div>
-              <div className="w-full max-w-130 space-y-1">
-                <div className="flex items-center gap-2">
-                  <span
-                    className={cn(
-                      'rounded-full px-2.5 py-0.5 font-bold text-[10px] uppercase tracking-wider',
-                      {
-                        'bg-destructive/10 text-destructive':
-                          obj.type === 'DIFFICULTY',
-                        'bg-primary/10 text-primary': obj.type === 'GOAL',
-                      }
-                    )}
-                  >
-                    {obj.type === 'GOAL' ? 'Meta' : 'Dificuldade'}
-                  </span>
-                  <span className="font-mono text-muted-foreground text-xs">
-                    {new Date(obj.createdAt).toLocaleDateString('pt-BR')}
-                  </span>
-                </div>
-                <p className="font-medium text-description text-sm sm:text-base">
-                  {obj.title}
-                </p>
-
-                {/* Modo Edição Inline */}
-                {isEditing ? (
-                  <div className="flex items-center gap-2 pt-1">
-                    <Textarea
-                      className="min-h-20"
-                      onChange={(e) => setEditingDescription(e.target.value)}
-                      value={editingDescription}
-                    />
-                  </div>
-                ) : (
-                  <p
-                    className={`font-medium text-sm sm:text-base ${isResolved ? 'text-muted-foreground line-through' : 'text-description'}`}
-                  >
-                    {obj.description}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Ações */}
-            <div>
-              {isEditing && (
-                <div className="flex gap-1">
-                  <Button
-                    disabled={isUpdating}
-                    onClick={() => handleSaveEdit(obj.id)}
-                    size="icon"
-                    variant="ghost"
-                  >
-                    <Save className="size-4 text-primary" />
-                  </Button>
-                  <Button
-                    onClick={handleCancelEdit}
-                    size="icon"
-                    variant="ghost"
-                  >
-                    <X className="size-4 text-muted-foreground" />
-                  </Button>
-                </div>
-              )}
-              <div className="flex shrink-0 items-center gap-2 self-end border-border border-t pt-3 sm:self-center sm:border-t-0 sm:pt-0">
-                {/* Alterar Status (Resolve / Reativa) */}
-                <Button
-                  disabled={isUpdating}
-                  onClick={() => handleToggleStatus(obj.id, obj.status)}
-                  size="icon-sm"
-                  variant="ghost"
-                >
-                  {isResolved ? (
-                    <RotateCcw className="size-3.5" />
-                  ) : (
-                    <CheckCircle2 className="size-3.5 text-success" />
+            <header className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className={cn(
+                    'flex size-8 items-center justify-center rounded-xl border',
+                    tone
                   )}
-                </Button>
-
-                {/* Editar */}
-                {!isEditing && (
-                  <Button
-                    className="h-8 w-8 rounded-full text-muted-foreground hover:text-heading-primary"
-                    onClick={() => handleStartEdit(obj)}
-                    size="icon"
-                    variant="ghost"
-                  >
-                    <Pencil className="size-4" />
-                  </Button>
-                )}
-
-                {/* Excluir */}
-                <Button
-                  className="h-8 w-8 rounded-full text-destructive/70 hover:bg-destructive/10 hover:text-destructive"
-                  disabled={isDeleting}
-                  onClick={() => handleDelete(obj.id)}
-                  size="icon"
-                  variant="ghost"
                 >
-                  <Trash2 className="size-4" />
-                </Button>
+                  <Icon aria-hidden="true" className="size-4" />
+                </span>
+                <h3 className="font-heading text-card-foreground text-base font-bold tracking-tight">
+                  {label}
+                </h3>
               </div>
-            </div>
-          </div>
+
+              <span className="border-border/80 bg-card text-muted-foreground rounded-full border px-2.5 py-0.5 text-xs font-bold tabular-nums dark:border-zinc-800">
+                {items.length}
+              </span>
+            </header>
+
+            {items.length === 0 ? (
+              <EmptyObjectives compact text={emptyText} />
+            ) : (
+              <ul className="space-y-3">
+                {items.map((objective) => (
+                  <li key={objective.id}>
+                    <ObjectiveCard objective={objective} {...actions} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         )
       })}
     </div>

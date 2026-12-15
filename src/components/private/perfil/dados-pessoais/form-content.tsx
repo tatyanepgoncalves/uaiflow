@@ -12,6 +12,12 @@ interface FormContentProps {
   user: User | null
 }
 
+const inputClass =
+  'bg-background/80 border-border/80 focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 h-11 w-full rounded-xl text-sm'
+
+const labelClass =
+  'text-muted-foreground text-[11px] font-semibold tracking-wider uppercase'
+
 export default function FormContent({
   handleSubmit,
   errors,
@@ -19,87 +25,73 @@ export default function FormContent({
 }: FormContentProps) {
   return (
     <form
-      className="grid gap-4 md:grid-cols-2"
+      className="grid grid-cols-1 gap-4 md:grid-cols-2"
       id="account-form"
       onSubmit={handleSubmit}
     >
-      {/* NOME */}
-      <div className="space-y-1">
-        <Label
-          className="text-xs text-zinc-500 uppercase tracking-[0.24px]"
-          htmlFor="name"
-        >
+      <div className="space-y-1.5">
+        <Label className={labelClass} htmlFor="name">
           Nome
         </Label>
         <Input
-          className="rounded-md"
+          className={inputClass}
           id="name"
           {...register('name')}
           type="text"
         />
         {errors.name ? (
-          <p className="pl-2 text-destructive text-sm">{errors.name.message}</p>
+          <p className="text-destructive pl-1 text-xs font-medium" role="alert">
+            {errors.name.message}
+          </p>
         ) : null}
       </div>
 
-      {/* EMAIL */}
-      <div className="space-y-1">
-        <Label
-          className="text-xs text-zinc-500 uppercase tracking-[0.24px]"
-          htmlFor="email"
-        >
+      <div className="space-y-1.5">
+        <Label className={labelClass} htmlFor="email">
           Email
         </Label>
         <Input
-          className="rounded-md"
+          className={inputClass}
           id="email"
           {...register('email')}
           type="email"
         />
         {errors.email ? (
-          <p className="pl-2 text-destructive text-sm">
+          <p className="text-destructive pl-1 text-xs font-medium" role="alert">
             {errors.email.message}
           </p>
         ) : null}
       </div>
 
-      {/* PROFISSÃO */}
-      <div className="space-y-1">
-        <Label
-          className="text-xs text-zinc-500 uppercase tracking-[0.24px]"
-          htmlFor="professionArea"
-        >
+      <div className="space-y-1.5">
+        <Label className={labelClass} htmlFor="professionArea">
           Profissão
         </Label>
         <Input
-          className="rounded-md"
+          className={inputClass}
           id="professionArea"
           {...register('professionArea')}
           type="text"
         />
         {errors.professionArea ? (
-          <p className="pl-2 text-destructive text-sm">
+          <p className="text-destructive pl-1 text-xs font-medium" role="alert">
             {errors.professionArea.message}
           </p>
         ) : null}
       </div>
 
-      {/* IDIOMA NATIVO */}
-      <div className="space-y-1">
-        <Label
-          className="text-xs text-zinc-500 uppercase tracking-[0.24px]"
-          htmlFor="nativeLanguage"
-        >
+      <div className="space-y-1.5">
+        <Label className={labelClass} htmlFor="nativeLanguage">
           Idioma Nativo
         </Label>
         <Input
-          className="rounded-md"
+          className={inputClass}
           id="nativeLanguage"
           {...register('nativeLanguage')}
           type="text"
         />
         {errors.nativeLanguage ? (
-          <p className="pl-2 text-destructive text-sm">
+          <p className="text-destructive pl-1 text-xs font-medium" role="alert">
             {errors.nativeLanguage.message}
           </p>
         ) : null}

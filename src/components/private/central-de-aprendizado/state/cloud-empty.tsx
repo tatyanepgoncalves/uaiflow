@@ -1,26 +1,63 @@
-import DialogGenerateChunks from '@/components/dialogs/generate-chunks/dialog-generate-chunks'
+'use client'
+
+import { RotateCcw, Sparkles } from 'lucide-react'
+import AddChunks from '@/components/dialogs/add-chunks/add-chunks'
+import DialogGenerateChunks from '@/components/dialogs/dialog-generate-chunks'
+import ExtractChunksDialog from '@/components/dialogs/extract-chunks/extract-chunks-dialog'
+import { Button } from '@/components/ui/button'
 
 interface CloudEmptyProps {
-  userContextId: string
+  languageId: string
+  onRetry: () => void
+  userContextSlug: string
 }
 
-export default function CloudEmpty({ userContextId }: CloudEmptyProps) {
+export default function CloudEmpty({
+  languageId,
+  onRetry,
+  userContextSlug,
+}: CloudEmptyProps) {
   return (
-    <section className="flex h-screen max-h-[70vh] flex-col items-center justify-center gap-3 p-4 md:min-h-[60vh] lg:max-h-[82vh]">
-      <div className="text-center">
-        <h2 className="font-semibold text-lg text-zinc-700 dark:text-zinc-300">
-          Nenhum chunk disponível para prática hoje.
+    <section className="border-border/90 bg-card relative flex min-h-[48dvh] w-full flex-col items-center justify-center gap-6 overflow-hidden rounded-3xl border border-dashed px-5 py-12 text-center sm:px-8 dark:border-zinc-800">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/2 size-64 -translate-x-1/2 rounded-full bg-purple-500/15 blur-3xl dark:bg-violet-500/20"
+      />
+
+      <span
+        aria-hidden="true"
+        className="relative flex size-15 items-center justify-center rounded-2xl bg-linear-to-br from-purple-600 to-violet-600 text-white shadow-md shadow-purple-600/25"
+      >
+        <Sparkles className="size-7" />
+      </span>
+
+      <div className="relative max-w-md space-y-2">
+        <span className="inline-flex rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-0.5 text-[11px] font-semibold tracking-wide text-purple-800 uppercase dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300">
+          Fila SRS vazia
+        </span>
+        <h2 className="font-heading text-card-foreground text-xl font-extrabold tracking-tight text-balance sm:text-2xl">
+          Nenhum chunk para praticar hoje
         </h2>
-        <p className="text-sm text-zinc-500">
-          Crie novos chunks ou aguarde o ciclo de revisão do seu algoritmo SRS.
+        <p className="text-muted-foreground text-sm leading-relaxed text-pretty">
+          Gere novos chunks agora, extraia expressões de um conteúdo ou aguarde
+          o próximo ciclo de revisão do seu algoritmo SRS.
         </p>
       </div>
 
-      <div className="flex flex-col items-center space-y-2">
-        <h3 className="font-medium text-md text-zinc-600 dark:text-zinc-400">
-          Gostaria de gerar chunks para aprendizagem?
-        </h3>
-        <DialogGenerateChunks userContextId={userContextId} />
+      <div className="relative flex w-full max-w-sm flex-col gap-2.5 sm:max-w-2xl sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+        <DialogGenerateChunks userContextSlug={userContextSlug} />
+        <ExtractChunksDialog userContextSlug={userContextSlug} />
+        <AddChunks languageId={languageId} userContextSlug={userContextSlug} />
+
+        <Button
+          className="border-border/90 h-11 w-full gap-2 rounded-xl px-4 text-xs font-semibold hover:bg-purple-500/10 sm:w-auto sm:text-sm dark:hover:bg-violet-500/15"
+          onClick={onRetry}
+          type="button"
+          variant="outline"
+        >
+          <RotateCcw aria-hidden="true" className="size-4 shrink-0" />
+          <span>Atualizar</span>
+        </Button>
       </div>
     </section>
   )

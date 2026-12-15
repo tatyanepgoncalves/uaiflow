@@ -1,59 +1,50 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { getChunks } from '@/services/chunks-service'
+import type { Chunks } from '@/types/chunks'
 
-export default function useChunks(userContextId: string) {
+type ChunkType =
+  | 'COLLOCATION'
+  | 'IDIOM'
+  | 'PHRASAL VERB'
+  | 'FIXED PHRASE'
+  | 'CHUNK'
+  | ''
+
+// Referência estável: um `[]` novo a cada render dispararia o
+// useEffect([chunks]) do useListChunks sem necessidade.
+const EMPTY_CHUNKS: Chunks[] = []
+
+export default function useChunks(userContextSlug: string) {
   const [expression, setExpression] = useState<string>('')
   const [language, setLanguage] = useState<string>('')
-  const [type, setType] = useState<
-    'COLLOCATION' | 'IDIOM' | 'PHRASAL VERB' | 'FIXED PHRASE' | 'CHUNK' | ''
-  >('')
-  const [page, setPage] = useState(1)
-  const limit = 8
+  const [type, setType] = useState<ChunkType>('')
 
-  const { data, isLoading, isError } = useQuery({
-    enabled: !!userContextId,
+  const {
+    data: chunksResponse,
+    isLoading: isLoadingChunks,
+    isError: isErrorChunks,
+  } = useQuery({
+    enabled: !!userContextSlug,
     queryFn: () =>
-      getChunks(userContextId, {
+      getChunks(userContextSlug, {
         expression: expression.trim() || undefined,
-        limit,
-        page,
         type: type || undefined,
       }),
-    queryKey: ['chunks', userContextId, { expression, limit, page, type }],
+    queryKey: ['chunks', userContextSlug, { expression, type }],
   })
 
-  function updateExpression(value: string) {
-    setExpression(value)
-    setPage(1)
-  }
-
-  function updateType(
-    value:
-      | 'COLLOCATION'
-      | 'IDIOM'
-      | 'PHRASAL VERB'
-      | 'FIXED PHRASE'
-      | 'CHUNK'
-      | ''
-  ) {
-    setType(value)
-    setPage(1)
-  }
-
   return {
-    chunks: data?.chunks ?? [],
+    // Antes: `chunksResponse` podia ser undefined (carregando / query
+    // desabilitada) e `chunks.length` estourava nos consumidores.
+    chunks: chunksResponse?.chunks ?? EMPTY_CHUNKS,
     expression,
-    isError,
-    isLoading,
+    isErrorChunks,
+    isLoadingChunks,
     language,
-    limit,
-    page,
-    pagination: data?.pagination,
-    setExpression: updateExpression,
+    setExpression,
     setLanguage,
-    setPage,
-    setType: updateType,
+    setType,
     type,
   }
 }

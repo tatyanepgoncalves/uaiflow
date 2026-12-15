@@ -4,10 +4,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useRouter } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { toast } from '@/components/ui/toast'
-import {
-  type CreateSentenceData,
-  createSentenceSchema,
-} from '@/schemas/sentence-schema'
+import type { CreateSentenceData } from '@/schemas/sentence-schema'
+import { createSentenceSchema } from '@/schemas/sentence-schema'
 import { createSentence } from '@/services/sentences-service'
 
 export default function useCreateSentence() {

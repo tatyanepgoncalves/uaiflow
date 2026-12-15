@@ -13,29 +13,29 @@ export default function BannerAutocomplete({
   handleAiAutocomplete,
 }: BannerAutocompleteProps) {
   return (
-    <div className="flex flex-col justify-between gap-3 rounded-2xl border border-purple-200 bg-purple-50/60 p-3.5 sm:flex-row sm:items-center dark:border-[#7A52FF]/30 dark:bg-[#1E1538]">
-      <div className="flex items-center gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#551EE7] text-white">
-          <Sparkles className="h-4 w-4" />
+    <div className="to-background flex flex-col justify-between gap-3.5 rounded-2xl border border-purple-500/25 bg-linear-to-br from-purple-500/12 via-violet-500/6 p-4 sm:flex-row sm:items-center dark:border-violet-400/25 dark:from-purple-950/50 dark:via-violet-950/25 dark:to-zinc-950">
+      <div className="flex min-w-0 items-center gap-3">
+        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-purple-600 to-violet-600 text-white shadow-xs">
+          <Sparkles aria-hidden="true" className="size-4" />
         </div>
-        <div>
-          <h4 className="font-bold font-heading text-xs text-zinc-900 dark:text-white">
+        <div className="min-w-0 space-y-0.5">
+          <h4 className="font-heading text-card-foreground text-xs font-bold sm:text-sm">
             Autocompletar com IA
           </h4>
-          <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+          <p className="text-muted-foreground text-xs leading-snug">
             {description}
           </p>
         </div>
       </div>
 
       <Button
-        className="h-9 rounded-xl bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-4 font-semibold text-white text-xs shadow-[#6E44FF]/25 shadow-md hover:opacity-90 active:scale-95 disabled:opacity-50"
+        className="h-10 w-full shrink-0 gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-4 text-xs font-semibold text-white shadow-sm shadow-purple-600/20 transition hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] sm:w-auto"
         disabled={isGenerating}
         onClick={handleAiAutocomplete}
         type="button"
       >
-        <Wand2 className="mr-1.5 h-3.5 w-3.5" />
-        {isGenerating ? 'A gerar...' : 'Preencher com IA'}
+        <Wand2 aria-hidden="true" className="size-3.5 shrink-0" />
+        <span>{isGenerating ? 'A gerar...' : 'Preencher com IA'}</span>
       </Button>
     </div>
   )

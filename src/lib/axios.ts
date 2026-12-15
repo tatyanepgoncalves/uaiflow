@@ -1,4 +1,5 @@
-import axios, { type AxiosError } from 'axios'
+import type { AxiosError } from 'axios'
+import axios from 'axios'
 import { getCookie } from 'cookies-next'
 
 export const COOKIE_NAME = 'uaiflow.token'

@@ -1,19 +1,28 @@
-import { BookOpen } from 'lucide-react'
+import { BookOpen, Sparkles } from 'lucide-react'
 
 export default function ListEmpty() {
   return (
-    <div className="flex h-[80vh] flex-col items-center justify-center gap-3 p-4 text-center xl:h-[calc(100vh-26.3rem)]">
-      <div className="flex size-20 items-center justify-center rounded-full bg-primary/10 text-primary">
-        <BookOpen aria-hidden="true" className="size-10" />
-      </div>
+    <div className="border-border/90 bg-card relative flex min-h-[38dvh] w-full flex-col items-center justify-center gap-4 overflow-hidden rounded-3xl border border-dashed px-6 py-12 text-center dark:border-zinc-800">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 left-1/2 size-52 -translate-x-1/2 rounded-full bg-purple-500/12 blur-3xl dark:bg-violet-500/15"
+      />
 
-      <div className="space-y-1">
-        <h2 className="font-semibold text-lg md:text-xl">
+      <span
+        aria-hidden="true"
+        className="relative flex size-14 items-center justify-center rounded-2xl bg-linear-to-br from-purple-600 to-violet-600 text-white shadow-md shadow-purple-600/20"
+      >
+        <BookOpen className="size-6" />
+        <Sparkles className="absolute -top-1 -right-1 size-4 text-violet-200" />
+      </span>
+
+      <div className="relative max-w-md space-y-1.5">
+        <h2 className="font-heading text-card-foreground text-xl font-bold tracking-tight">
           Seu acervo está vazio
         </h2>
-        <p className="max-w-md text-muted-foreground text-sm">
-          Adicione ou gere seus primeiros chunks para começar a montar seu
-          repertório de aprendizagem.
+        <p className="text-muted-foreground text-sm leading-relaxed">
+          Use a ação acima para gerar ou adicionar seus primeiros chunks e
+          começar a montar seu repertório.
         </p>
       </div>
     </div>

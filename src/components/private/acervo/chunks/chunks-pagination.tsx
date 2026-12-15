@@ -1,44 +1,64 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import type { Chunks } from '@/types/chunks'
 
 interface ChunksPaginationProps {
-  chunks: Chunks[]
-  hasNextPage: boolean
-  isLoading: boolean
-  nextPage: () => void
-  page: number
-  pagination: any
-  previousPage: () => void
+  currentPage: number
+  onPageChange: (page: number) => void
+  totalPages: number
 }
 
 export default function ChunksPagination({
-  isLoading,
-  page,
-  pagination,
-  hasNextPage,
-  previousPage,
-  nextPage,
-  chunks,
+  currentPage,
+  onPageChange,
+  totalPages,
 }: ChunksPaginationProps) {
+  if (totalPages <= 1) {
+    return null
+  }
+
+  function handlePrevious() {
+    onPageChange(currentPage - 1)
+  }
+
+  function handleNext() {
+    onPageChange(currentPage + 1)
+  }
+
   return (
-    <>
-      {!isLoading && chunks.length > 0 ? (
-        <nav
-          aria-label="Paginação dos chunks"
-          className="mt-6 flex items-center justify-center gap-4"
-        >
-          <Button disabled={page <= 1} onClick={previousPage} variant="outline">
-            Anterior
-          </Button>
-          <span aria-live="polite" className="text-muted-foreground text-sm">
-            Página {page}
-            {pagination ? ` de ${pagination.totalPages}` : ''}
-          </span>
-          <Button disabled={!hasNextPage} onClick={nextPage} variant="outline">
-            Próxima
-          </Button>
-        </nav>
-      ) : null}
-    </>
+    <nav
+      aria-label="Paginação dos chunks"
+      className="flex flex-wrap items-center justify-center gap-2 sm:gap-3"
+    >
+      <Button
+        className="h-10 gap-1.5 rounded-full border-purple-500/20 px-4 hover:bg-purple-500/10 dark:border-violet-400/20 dark:hover:bg-violet-500/15"
+        disabled={currentPage <= 1}
+        onClick={handlePrevious}
+        type="button"
+        variant="outline"
+      >
+        <ChevronLeft aria-hidden="true" className="size-4" />
+        <span>Anterior</span>
+      </Button>
+
+      <span
+        aria-live="polite"
+        className="border-border/80 bg-card text-muted-foreground rounded-full border px-4 py-2 text-xs font-semibold tabular-nums sm:text-sm"
+      >
+        Página{' '}
+        <strong className="text-foreground font-bold">{currentPage}</strong> de{' '}
+        <strong className="text-foreground font-bold">{totalPages}</strong>
+      </span>
+
+      <Button
+        className="h-10 gap-1.5 rounded-full border-purple-500/20 px-4 hover:bg-purple-500/10 dark:border-violet-400/20 dark:hover:bg-violet-500/15"
+        disabled={currentPage >= totalPages}
+        onClick={handleNext}
+        type="button"
+        variant="outline"
+      >
+        <span>Próxima</span>
+        <ChevronRight aria-hidden="true" className="size-4" />
+      </Button>
+    </nav>
   )
 }

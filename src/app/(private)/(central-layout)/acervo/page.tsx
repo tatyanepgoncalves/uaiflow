@@ -1,9 +1,14 @@
-import AcervoContent from '@/components/private/acervo/acervo-content'
+import ContentAcervo from '@/components/private/acervo/content-acervo'
 import { getUser } from '@/services/auth-service'
 
 export default async function Acervo() {
   const user = await getUser()
-  const userId = user?.id || ''
+  const userSlug = user?.slug || ''
 
-  return <AcervoContent userId={userId} />
+  if (!(user && userSlug)) {
+    // Handle case where user is not found
+    return null
+  }
+
+  return <ContentAcervo userSlug={userSlug} />
 }

@@ -1,26 +1,32 @@
 import type React from 'react'
 import { useMemo, useState } from 'react'
-import type { Language } from '@/types/types'
 import type { CEFRLevel } from '@/types/uaiFlow'
 import useCreateSentence from './use-create-sentence'
 
 export interface ChunkPracticeItem {
-  associativePhoneticMethod: string
-  audioUrl: string | null
   cefrLevel: CEFRLevel
   contextExamples: string[] | null
-  exampleSentence: string
+  explanationContext: string
   expression: string
   id: string
-  language: Language
   meaning: string
   slug: string
-  type: string
 }
 
 interface UseWordCloudPracticeProps {
   chunks: ChunkPracticeItem[]
   onCompleteChunk?: (chunkSlug: string, userInput: string) => void
+}
+
+// Fisher–Yates: embaralhamento uniforme.
+// `sort(() => Math.random() - 0.5)` é enviesado e não é estável.
+function shuffle<T>(items: T[]): T[] {
+  const result = [...items]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
 }
 
 export default function useWordCloudPractice({
@@ -34,11 +40,9 @@ export default function useWordCloudPractice({
   const [userInput, setUserInputState] = useState('')
   const { form, onSubmit } = useCreateSentence()
 
-  // Embaralha levemente as posições para criar o efeito orgânico de nuvem
-  const shuffledChunks = useMemo(
-    () => [...chunks].sort(() => Math.random() - 0.5),
-    [chunks]
-  )
+  // Só reembaralha quando a lista de chunks realmente muda
+  // (depende de `chunks` estar memoizado em useCloudChunks).
+  const shuffledChunks = useMemo(() => shuffle(chunks), [chunks])
 
   const handleSelect = (chunk: ChunkPracticeItem) => {
     if (completedIds.includes(chunk.id)) {

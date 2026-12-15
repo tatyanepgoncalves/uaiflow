@@ -1,6 +1,6 @@
 import { IdCard, Pen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
+import FormatText from '@/lib/format-text'
 import type { User } from '@/types/user'
 
 interface DataContentProps {
@@ -14,75 +14,68 @@ export default function DataContent({
 }: DataContentProps) {
   return (
     <div className="space-y-6">
-      <div className="flex flex-col items-center justify-between min-[500px]:flex-row">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#f1ebff] dark:bg-[#6E44FF]/15">
-            <IdCard className="text-[#551ee7] dark:text-[#6E44FF]" />
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-purple-500/20 bg-purple-500/10 text-purple-700 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300">
+            <IdCard aria-hidden="true" className="size-5" />
           </div>
 
-          <div>
-            <h2 className="font-semibold text-lg">
+          <div className="min-w-0 space-y-0.5">
+            <h2 className="font-heading text-card-foreground text-base font-bold tracking-tight sm:text-lg">
               Informações Pessoais & Cadastro
             </h2>
-            <p className="text-xs">
+            <p className="text-muted-foreground text-xs sm:text-sm">
               Dados de identidade sincronizados com seu grafo cognitivo.
             </p>
           </div>
         </div>
 
         <Button
-          className="max-[500px]:w-full"
+          className="h-10 w-full shrink-0 gap-2 rounded-xl border-purple-500/25 px-4 font-semibold hover:bg-purple-500/10 sm:w-auto dark:border-violet-400/25 dark:hover:bg-violet-500/15"
           onClick={handleFormActive}
           type="button"
           variant="outline"
         >
-          <Pen className="h-4 w-4 shrink-0" />
-          <p className="text-sm tracking-[0.44px]">Atualizar</p>
+          <Pen aria-hidden="true" className="size-4 shrink-0" />
+          <span>Atualizar</span>
         </Button>
       </div>
 
-      <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {/* NOME */}
-        <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs text-zinc-500 uppercase tracking-[0.24px]">
+      <section className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+        <div className="min-w-0 space-y-1">
+          <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
             Nome
-          </Label>
-
-          <p className="font-medium text-zinc-800 dark:text-zinc-200">
-            {user?.name}
+          </p>
+          <p className="text-card-foreground truncate text-sm font-semibold">
+            {user?.name || '—'}
           </p>
         </div>
 
-        {/* EMAIL */}
-        <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs text-zinc-500 uppercase tracking-[0.24px]">
+        <div className="min-w-0 space-y-1">
+          <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
             Email
-          </Label>
-
-          <p className="font-medium text-zinc-800 dark:text-zinc-200">
-            {user?.email}
+          </p>
+          <p className="text-card-foreground truncate text-sm font-semibold">
+            {user?.email || '—'}
           </p>
         </div>
 
-        {/* Profissão */}
-        <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs text-zinc-500 uppercase tracking-[0.24px]">
+        <div className="min-w-0 space-y-1">
+          <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
             Profissão
-          </Label>
-
-          <p className="font-medium text-zinc-800 dark:text-zinc-200">
-            {user?.professionArea}
           </p>
+          <FormatText
+            className="text-card-foreground text-sm font-semibold wrap-break-word"
+            text={user?.professionArea ?? ''}
+          />
         </div>
 
-        {/* IDIOMA NATIVO */}
-        <div className="space-y-0.5 px-3 py-2">
-          <Label className="pl-0 text-xs text-zinc-500 uppercase tracking-[0.24px]">
+        <div className="min-w-0 space-y-1">
+          <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
             Idioma nativo
-          </Label>
-
-          <p className="font-medium text-zinc-800 dark:text-zinc-200">
-            {user?.nativeLanguage ?? ''}
+          </p>
+          <p className="text-card-foreground truncate text-sm font-semibold">
+            {user?.nativeLanguage || '—'}
           </p>
         </div>
       </section>

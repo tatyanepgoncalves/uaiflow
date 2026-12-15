@@ -1,50 +1,86 @@
 'use client'
 
+import ErrorPage from '@/components/estado/error-page'
+import LoadingPage from '@/components/estado/loading-page'
+import ParamsError from '@/components/estado/params-error'
 import useCloudChunks from '@/hooks/chunks/use-cloud-chunks'
 import useWordCloudPractice from '@/hooks/chunks/use-word-cloud-practice'
-import useDashboard from '../dashboard/hooks/use-dashboard'
+import useDashboard from '../../../hooks/dashboard/use-dashboard'
 import ChunksCloudPractice from './chunks-cloud-practice'
 import CloudEmpty from './state/cloud-empty'
-import CloudError from './state/cloud-error'
-import CloudLoading from './state/cloud-loading'
 
 interface CentralContentProps {
-  userId: string
+  userSlug: string
 }
 
-export default function CentralContent({ userId }: CentralContentProps) {
-  const { selectedContext } = useDashboard(userId)
-  const userContextId = selectedContext?.id ?? null
-  const userContextSlug = selectedContext?.slug ?? null
-  const { isErrorChunksCloud, isLoadingChunksCloud, chunks } = useCloudChunks({
-    userContextSlug,
-  })
+export default function CentralContent({ userSlug }: CentralContentProps) {
+  const { isLoadingUserContexts, selectedContext } = useDashboard(userSlug)
+  const userContextSlug = selectedContext?.slug ?? ''
+  const languageId = selectedContext?.language.id ?? ''
+
+  const {
+    chunks,
+    isErrorChunksCloud,
+    isLoadingChunksCloud,
+    refetchChunksCloud,
+  } = useCloudChunks({ userContextSlug })
 
   const { completedIds, handleSelect, selectedChunk, shuffledChunks } =
     useWordCloudPractice({ chunks })
 
-  return (
-    <section className="flex h-[80vh] max-h-[90vh] w-full items-center justify-center px-6 py-4 md:px-8 lg:h-[77vh]">
-      <div className="flex w-full flex-col items-center justify-center space-y-8 max-2xl:max-w-7xl">
-        {isLoadingChunksCloud && !isErrorChunksCloud && !chunks ? (
-          <CloudLoading />
-        ) : null}
-        {isErrorChunksCloud && !chunks && !isLoadingChunksCloud ? (
-          <CloudError />
-        ) : null}
+  function renderContent() {
+    if (isLoadingUserContexts) {
+      return (
+        <LoadingPage text="Carregando seu contexto de estudo selecionado..." />
+      )
+    }
 
-        {!(isLoadingChunksCloud || isErrorChunksCloud) &&
-        chunks.length === 0 ? (
-          <CloudEmpty userContextId={userContextId ?? ''} />
-        ) : (
-          <ChunksCloudPractice
-            completedIds={completedIds}
-            handleSelect={handleSelect}
-            selectedChunk={selectedChunk}
-            shuffledChunks={shuffledChunks}
-          />
-        )}
-      </div>
-    </section>
+    if (!userContextSlug) {
+      return (
+        <ParamsError
+          description="Nenhum contexto selecionado"
+          heading="Por favor, selecione um contexto ativo para visualizar seus chunks."
+        />
+      )
+    }
+
+    if (isLoadingChunksCloud) {
+      return <LoadingPage text="Carregando seus chunks de hoje..." />
+    }
+
+    if (isErrorChunksCloud) {
+      return (
+        <ErrorPage
+          heading="Não foi possível carregar seus chunks"
+          onRetry={refetchChunksCloud}
+          text="Ocorreu um erro ao carregar seus chunks. Por favor, tente novamente."
+        />
+      )
+    }
+
+    if (chunks.length === 0) {
+      return (
+        <CloudEmpty
+          languageId={languageId}
+          onRetry={refetchChunksCloud}
+          userContextSlug={userContextSlug}
+        />
+      )
+    }
+
+    return (
+      <ChunksCloudPractice
+        completedIds={completedIds}
+        handleSelect={handleSelect}
+        selectedChunk={selectedChunk}
+        shuffledChunks={shuffledChunks}
+      />
+    )
+  }
+
+  return (
+    <div className="mx-auto flex min-h-[65dvh] w-full max-w-6xl items-center justify-center py-2 sm:py-4">
+      {renderContent()}
+    </div>
   )
 }

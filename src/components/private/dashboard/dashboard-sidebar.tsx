@@ -1,140 +1,96 @@
-import { ArrowRight, BookOpen, Lightbulb, Sparkles } from 'lucide-react'
-import Link from 'next/link'
+import {
+  Briefcase,
+  CalendarCheck,
+  Clock,
+  Lightbulb,
+  Volume2,
+} from 'lucide-react'
+import FormatText from '@/lib/format-text'
 import type { UserContext } from '@/types/user-context'
+import Detail from './detail'
 
 interface DashboardSidebarProps {
-  languages: Array<{
-    flag: string
-    id: string
-    name: string
-    totalChunks: number
-  }>
   selectedContext?: UserContext
-  totalChunks: number
 }
 
 export default function DashboardSidebar({
-  languages,
   selectedContext,
-  totalChunks,
 }: DashboardSidebarProps) {
+  const accent = selectedContext?.language.accent
+  const goal = selectedContext?.dailyGoalChunks ?? 0
+
   return (
-    <aside aria-label="Resumo da aprendizagem" className="space-y-4">
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm dark:border-white/10">
-        <div className="flex items-center justify-between gap-3">
-          <p className="font-semibold text-muted-foreground text-xs tracking-wide">
-            SEU ACERVO ATIVO
-          </p>
-          <BookOpen aria-hidden="true" className="size-4 text-primary" />
-        </div>
-        <h2 className="mt-3 font-bold font-heading text-2xl text-foreground">
-          {totalChunks.toLocaleString('pt-BR')} chunks
-        </h2>
-        <p className="mt-1 text-muted-foreground text-sm">
-          {selectedContext
-            ? `Disponíveis em ${selectedContext.language.name}.`
-            : 'Selecione um contexto para ver seu acervo.'}
-        </p>
-
-        {languages.length > 0 ? (
-          <ul className="mt-5 space-y-4">
-            {languages.map((language) => {
-              const share =
-                totalChunks > 0
-                  ? Math.round((language.totalChunks / totalChunks) * 100)
-                  : 0
-
-              return (
-                <li key={language.id}>
-                  <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
-                    <span className="flex min-w-0 items-center gap-2 text-foreground">
-                      <span aria-hidden="true">{language.flag}</span>
-                      <span className="truncate">{language.name}</span>
-                    </span>
-                    <span className="shrink-0 text-muted-foreground">
-                      {language.totalChunks.toLocaleString('pt-BR')}
-                    </span>
-                  </div>
-                  <div
-                    aria-label={`${language.name}: ${share}% do acervo`}
-                    className="h-2 overflow-hidden rounded-full bg-muted"
-                    role="img"
-                  >
-                    <div
-                      className="h-full rounded-full bg-primary transition-[width]"
-                      style={{ width: `${share}%` }}
-                    />
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-        ) : (
-          <p className="mt-4 text-muted-foreground text-sm">
-            Ative um contexto para acompanhar seus chunks por idioma.
-          </p>
-        )}
-      </section>
-
-      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm dark:border-white/10">
-        <div className="flex items-center justify-between gap-3">
-          <p className="font-semibold text-muted-foreground text-xs tracking-wide">
-            CONTEXTO SELECIONADO
-          </p>
-          <span className="rounded-full bg-primary/10 px-2.5 py-1 font-medium text-primary text-xs">
-            {selectedContext?.currentLevel ?? '—'}
-          </span>
-        </div>
-        {selectedContext ? (
-          <>
-            <h2 className="mt-3 font-bold font-heading text-foreground text-xl">
-              {selectedContext.title || selectedContext.name}
-            </h2>
-            <p className="mt-1 text-muted-foreground text-sm">
-              {selectedContext.language.accent.flag}{' '}
-              {selectedContext.language.name}
-            </p>
-            <p className="mt-2 text-muted-foreground text-sm">
-              Objetivo: {selectedContext.goalLevel}
-              {selectedContext.isActive
-                ? ` · Meta de ${selectedContext.dailyGoalChunks} ${
-                    selectedContext.dailyGoalChunks === 1 ? 'chunk' : 'chunks'
-                  } por dia`
-                : ' · Em incubação'}
-            </p>
-            <Link
-              className="mt-4 inline-flex items-center gap-1 font-semibold text-primary text-sm hover:text-primary-hover"
-              href="/contextos"
-            >
-              Ver contexto
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </Link>
-          </>
-        ) : (
-          <p className="mt-3 text-muted-foreground text-sm">
-            Selecione um contexto no cabeçalho para ver os detalhes dele aqui.
-          </p>
-        )}
-      </section>
-
-      <section className="rounded-2xl border border-primary/15 bg-primary/5 p-5 dark:bg-primary/10">
-        <div className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <Sparkles aria-hidden="true" className="size-4" />
-          </span>
-          <h2 className="font-bold font-heading text-foreground text-lg">
-            Dica de aprendizagem
+    <aside aria-label="Detalhes do contexto" className="w-full space-y-5">
+      <section className="border-border/90 bg-card w-full space-y-5 rounded-3xl border p-5 shadow-xs sm:p-6 dark:border-zinc-800/90">
+        <div className="flex items-center justify-between">
+          <h2 className="font-heading text-card-foreground text-base font-bold">
+            Ficha do contexto
           </h2>
+          {selectedContext ? (
+            <span className="rounded-full bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-purple-700 dark:bg-violet-500/15 dark:text-violet-300">
+              {selectedContext.language.code}
+            </span>
+          ) : null}
         </div>
-        <p className="mt-3 text-foreground/80 text-sm leading-relaxed">
-          Pratique com frases ligadas à sua rotina. Voltar ao mesmo tema em
-          diferentes situações ajuda a construir um vocabulário mais útil.
-        </p>
-        <p className="mt-3 flex items-center gap-1.5 border-primary/10 border-t pt-3 text-muted-foreground text-xs">
-          <Lightbulb aria-hidden="true" className="size-3.5 text-primary" />
-          Escolha um contexto e comece por uma expressão.
-        </p>
+
+        {selectedContext ? (
+          <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-1">
+            <Detail icon={Briefcase} label="Área profissional">
+              <FormatText text={selectedContext.professionArea} />
+            </Detail>
+
+            <Detail icon={Volume2} label="Sotaque">
+              {accent ? (
+                <>
+                  {accent.flag} {accent.name}
+                  {accent.description ? (
+                    <span className="text-muted-foreground mt-0.5 block text-xs font-normal">
+                      {accent.description}
+                    </span>
+                  ) : null}
+                </>
+              ) : (
+                'Não definido'
+              )}
+            </Detail>
+
+            <Detail icon={CalendarCheck} label="Meta diária">
+              {selectedContext.isActive
+                ? `${goal} ${goal === 1 ? 'chunk' : 'chunks'} por dia`
+                : 'Em incubação'}
+            </Detail>
+
+            <Detail icon={Clock} label="Criado em">
+              <time dateTime={selectedContext.createdAt}>
+                {selectedContext.createdAt
+                  ? selectedContext.createdAt
+                  : 'Data não disponível'}
+              </time>
+            </Detail>
+          </dl>
+        ) : (
+          <p className="text-muted-foreground text-sm">
+            Selecione um contexto no cabeçalho para ver a ficha completa.
+          </p>
+        )}
       </section>
+
+      <div className="relative overflow-hidden rounded-2xl border border-purple-500/20 bg-linear-to-br from-purple-500/10 via-violet-500/5 to-transparent p-4 dark:border-violet-400/20 dark:from-purple-500/15 dark:via-violet-500/5">
+        <div className="flex items-start gap-3">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white shadow-2xs">
+            <Lightbulb aria-hidden="true" className="size-4" />
+          </span>
+          <div className="space-y-1">
+            <p className="text-foreground text-xs font-bold">
+              Dica de retenção ativa
+            </p>
+            <p className="text-muted-foreground text-xs leading-relaxed">
+              Pratique com frases ligadas à sua rotina real. Reutilizar o mesmo
+              chunk em situações diferentes acelera a memória de longo prazo.
+            </p>
+          </div>
+        </div>
+      </div>
     </aside>
   )
 }

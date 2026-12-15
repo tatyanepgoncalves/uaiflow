@@ -1,12 +1,16 @@
-
-import { Briefcase, Lightbulb } from 'lucide-react'
+import { Briefcase } from 'lucide-react'
 import type { ChangeEvent } from 'react'
+import { useId } from 'react'
+import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+
+const fieldClass =
+  'bg-background/80 border-border/80 focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 rounded-xl'
 
 interface ChunkMeaningProps {
   isEditing: boolean
   isUpdating: boolean
-  meaning: string[]
+  meaning: string | string[]
   onMeaningChange: (meaning: string) => void
   onUsageContextChange: (usageContext: string) => void
   usageContext: string | null
@@ -20,6 +24,9 @@ export default function ChunkMeaning({
   onUsageContextChange,
   usageContext,
 }: ChunkMeaningProps) {
+  const id = useId()
+  const meaningText = Array.isArray(meaning) ? meaning.join('\n') : meaning
+
   function handleMeaningChange(event: ChangeEvent<HTMLTextAreaElement>) {
     onMeaningChange(event.target.value)
   }
@@ -29,60 +36,63 @@ export default function ChunkMeaning({
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-5 dark:border-white/5 dark:bg-zinc-950">
-      <div className="flex items-center gap-2.5 text-[#551ee7] dark:text-[#B892FF]">
-        <Lightbulb className="size-5 shrink-0" strokeWidth={2.5} />
-        <p className="font-semibold text-sm tracking-[0.24px]">
-          Significado Essencial & Nuance Cognitiva
-        </p>
-      </div>
+    <section
+      aria-label="Significado e uso"
+      className="border-border/90 bg-card space-y-4 rounded-3xl border p-5 shadow-2xs sm:p-6 dark:border-zinc-800/90"
+    >
       {isEditing ? (
-        <Textarea
-          aria-label="Significado Essencial"
-          className="border-zinc-100 bg-white font-medium text-base text-zinc-950 md:text-lg dark:border-white/10 dark:bg-zinc-900 dark:text-zinc-50"
-          disabled={isUpdating}
-          onChange={handleMeaningChange}
-          required
-          value={meaning}
-        />
+        <div className="space-y-1.5">
+          <Label
+            className="text-foreground text-xs font-semibold"
+            htmlFor={`${id}-meaning`}
+          >
+            Significado essencial
+          </Label>
+          <Textarea
+            className={`${fieldClass} min-h-24 resize-none text-sm sm:text-base`}
+            disabled={isUpdating}
+            id={`${id}-meaning`}
+            onChange={handleMeaningChange}
+            required
+            value={meaningText}
+          />
+        </div>
       ) : (
-        <p className="font-medium text-base text-zinc-950 md:text-lg dark:text-zinc-50">
-          {meaning}
+        <p className="text-card-foreground text-sm leading-relaxed font-semibold whitespace-pre-wrap sm:text-base">
+          {meaningText}
         </p>
       )}
 
-      {/* Caixa de Uso Corporativo (Sempre visível, mas condicional na edição) */}
-      <div className="flex gap-3 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 dark:border-white/5 dark:bg-zinc-900">
-        <Briefcase className="size-5 shrink-0 text-[#8c3354] dark:text-[#e06b94]" />
-
-        {isEditing ? (
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <label
-              className="font-bold text-xs text-zinc-900 dark:text-zinc-50"
-              htmlFor="chunk-usage-context"
-            >
-              Uso Corporativo
-            </label>
-            <Textarea
-              aria-label="Contexto Profissional"
-              className="text-sm text-zinc-600 dark:text-zinc-300"
-              disabled={isUpdating}
-              id="chunk-usage-context"
-              onChange={handleUsageContextChange}
-              placeholder="Descreva o uso deste chunk no contexto profissional (opcional)"
-              value={usageContext ?? ''}
-            />
+      {isEditing ? (
+        <div className="space-y-1.5">
+          <Label
+            className="text-foreground text-xs font-semibold"
+            htmlFor={`${id}-usage`}
+          >
+            Uso corporativo
+          </Label>
+          <Textarea
+            className={`${fieldClass} min-h-20 resize-none text-xs sm:text-sm`}
+            disabled={isUpdating}
+            id={`${id}-usage`}
+            onChange={handleUsageContextChange}
+            placeholder="Descreva o uso deste chunk no contexto profissional (opcional)"
+            value={usageContext ?? ''}
+          />
+        </div>
+      ) : (
+        <div className="border-border/80 bg-muted/45 flex items-start gap-3 rounded-2xl border p-4 dark:bg-zinc-900/55">
+          <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-purple-500/25 bg-purple-500/10 text-purple-700 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300">
+            <Briefcase aria-hidden="true" className="size-4" />
           </div>
-        ) : (
-          <p className="text-sm text-zinc-600 md:text-md dark:text-zinc-300">
-            <strong className="font-bold text-zinc-900 dark:text-zinc-50">
+          <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
+            <strong className="text-card-foreground font-semibold">
               Uso corporativo:
             </strong>{' '}
-            {usageContext ||
-              'Sem detalhes do chunk dentro do contexto profissional adicionado.'}
+            {usageContext || 'Nenhum detalhe de uso profissional cadastrado.'}
           </p>
-        )}
-      </div>
+        </div>
+      )}
     </section>
   )
 }

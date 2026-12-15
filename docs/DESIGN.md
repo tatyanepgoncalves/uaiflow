@@ -1,127 +1,127 @@
 ---
 name: Neuro-Cognitive Language Flow
 colors:
-  surface: '#fdf8ff'
-  surface-dim: '#ddd7ef'
-  surface-bright: '#fdf8ff'
-  surface-container-lowest: '#ffffff'
-  surface-container-low: '#f7f1ff'
-  surface-container: '#f1ebff'
-  surface-container-high: '#ece5fd'
-  surface-container-highest: '#e6dff7'
-  on-surface: '#1c192a'
-  on-surface-variant: '#484456'
-  inverse-surface: '#312e40'
-  inverse-on-surface: '#f4eeff'
-  outline: '#797488'
-  outline-variant: '#cac3d9'
-  surface-tint: '#6132f2'
-  primary: '#551ee7'
-  on-primary: '#ffffff'
-  primary-container: '#6e44ff'
-  on-primary-container: '#f0eaff'
-  inverse-primary: '#cabeff'
-  secondary: '#6e49b1'
-  on-secondary: '#ffffff'
-  secondary-container: '#b892ff'
-  on-secondary-container: '#4a228b'
-  tertiary: '#8c3354'
-  on-tertiary: '#ffffff'
-  tertiary-container: '#aa4b6c'
-  on-tertiary-container: '#ffe7eb'
-  error: '#ba1a1a'
-  on-error: '#ffffff'
-  error-container: '#ffdad6'
-  on-error-container: '#93000a'
-  primary-fixed: '#e6deff'
-  primary-fixed-dim: '#cabeff'
-  on-primary-fixed: '#1c0062'
-  on-primary-fixed-variant: '#4800d6'
-  secondary-fixed: '#ebdcff'
-  secondary-fixed-dim: '#d4bbff'
-  on-secondary-fixed: '#260059'
-  on-secondary-fixed-variant: '#552f97'
-  tertiary-fixed: '#ffd9e2'
-  tertiary-fixed-dim: '#ffb1c7'
-  on-tertiary-fixed: '#3f001c'
-  on-tertiary-fixed-variant: '#7c2748'
-  background: '#fdf8ff'
-  on-background: '#1c192a'
-  surface-variant: '#e6dff7'
-  surface-bg: '#FAF9FD'
-  surface-card: '#FFFFFF'
-  surface-border: '#EAE6F8'
-  text-muted: '#6B6684'
-  accent-pink-glow: '#FFC2E2'
-  warm-terracotta: '#EF7A85'
-  feedback-success: '#10B981'
-  feedback-warning: '#F59E0B'
-  feedback-error: '#EF4444'
+  surface: "#fdf8ff"
+  surface-dim: "#ddd7ef"
+  surface-bright: "#fdf8ff"
+  surface-container-lowest: "#ffffff"
+  surface-container-low: "#f7f1ff"
+  surface-container: "#f1ebff"
+  surface-container-high: "#ece5fd"
+  surface-container-highest: "#e6dff7"
+  on-surface: "#1c192a"
+  on-surface-variant: "#484456"
+  inverse-surface: "#312e40"
+  inverse-on-surface: "#f4eeff"
+  outline: "#797488"
+  outline-variant: "#cac3d9"
+  surface-tint: "#6132f2"
+  primary: "#551ee7"
+  on-primary: "#ffffff"
+  primary-container: "#6e44ff"
+  on-primary-container: "#f0eaff"
+  inverse-primary: "#cabeff"
+  secondary: "#6e49b1"
+  on-secondary: "#ffffff"
+  secondary-container: "#b892ff"
+  on-secondary-container: "#4a228b"
+  tertiary: "#8c3354"
+  on-tertiary: "#ffffff"
+  tertiary-container: "#aa4b6c"
+  on-tertiary-container: "#ffe7eb"
+  error: "#ba1a1a"
+  on-error: "#ffffff"
+  error-container: "#ffdad6"
+  on-error-container: "#93000a"
+  primary-fixed: "#e6deff"
+  primary-fixed-dim: "#cabeff"
+  on-primary-fixed: "#1c0062"
+  on-primary-fixed-variant: "#4800d6"
+  secondary-fixed: "#ebdcff"
+  secondary-fixed-dim: "#d4bbff"
+  on-secondary-fixed: "#260059"
+  on-secondary-fixed-variant: "#552f97"
+  tertiary-fixed: "#ffd9e2"
+  tertiary-fixed-dim: "#ffb1c7"
+  on-tertiary-fixed: "#3f001c"
+  on-tertiary-fixed-variant: "#7c2748"
+  background: "#fdf8ff"
+  on-background: "#1c192a"
+  surface-variant: "#e6dff7"
+  surface-bg: "#FAF9FD"
+  surface-card: "#FFFFFF"
+  surface-border: "#EAE6F8"
+  text-muted: "#6B6684"
+  accent-pink-glow: "#FFC2E2"
+  warm-terracotta: "#EF7A85"
+  feedback-success: "#10B981"
+  feedback-warning: "#F59E0B"
+  feedback-error: "#EF4444"
 typography:
   headline-xl:
     fontFamily: Literata
     fontSize: 40px
-    fontWeight: '700'
+    fontWeight: "700"
     lineHeight: 48px
     letterSpacing: -0.02em
   headline-xl-mobile:
     fontFamily: Literata
     fontSize: 30px
-    fontWeight: '700'
+    fontWeight: "700"
     lineHeight: 38px
     letterSpacing: -0.01em
   headline-lg:
     fontFamily: Literata
     fontSize: 32px
-    fontWeight: '600'
+    fontWeight: "600"
     lineHeight: 40px
     letterSpacing: -0.01em
   headline-lg-mobile:
     fontFamily: Literata
     fontSize: 26px
-    fontWeight: '600'
+    fontWeight: "600"
     lineHeight: 34px
   headline-md:
     fontFamily: Literata
     fontSize: 24px
-    fontWeight: '600'
+    fontWeight: "600"
     lineHeight: 32px
   headline-sm:
     fontFamily: Literata
     fontSize: 20px
-    fontWeight: '600'
+    fontWeight: "600"
     lineHeight: 28px
   body-lg:
     fontFamily: Inter
     fontSize: 18px
-    fontWeight: '400'
+    fontWeight: "400"
     lineHeight: 28px
   body-md:
     fontFamily: Inter
     fontSize: 16px
-    fontWeight: '400'
+    fontWeight: "400"
     lineHeight: 24px
   body-sm:
     fontFamily: Inter
     fontSize: 14px
-    fontWeight: '400'
+    fontWeight: "400"
     lineHeight: 20px
   label-lg:
     fontFamily: Inter
     fontSize: 14px
-    fontWeight: '600'
+    fontWeight: "600"
     lineHeight: 20px
     letterSpacing: 0.01em
   label-md:
     fontFamily: Inter
     fontSize: 12px
-    fontWeight: '500'
+    fontWeight: "500"
     lineHeight: 16px
     letterSpacing: 0.02em
   label-sm:
     fontFamily: Inter
     fontSize: 11px
-    fontWeight: '600'
+    fontWeight: "600"
     lineHeight: 14px
     letterSpacing: 0.04em
 rounded:

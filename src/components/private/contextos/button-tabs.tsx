@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -8,37 +8,59 @@ interface ButtonTabsProps {
   handleNextTab?: () => void
   isLastTab: boolean
   isNextDisabled: boolean
+  isSubmitting?: boolean
+  submitLabel?: string
 }
 
 export default function ButtonTabs({
+  className,
   handleBackTab,
   handleNextTab,
-  isNextDisabled,
-  className,
   isLastTab,
+  isNextDisabled,
+  isSubmitting = false,
+  submitLabel = 'Finalizar',
 }: ButtonTabsProps) {
   return (
-    <div className={cn('flex items-center justify-between pt-2', className)}>
+    <div
+      className={cn('flex items-center justify-between gap-3 pt-2', className)}
+    >
       {handleBackTab ? (
         <Button
-          className="h-10 border-input bg-card px-7 py-4 font-bold text-foreground text-sm hover:bg-accent hover:text-accent-foreground"
+          className="border-border/90 text-muted-foreground hover:text-foreground h-11 cursor-pointer gap-1.5 rounded-xl px-5 text-xs font-semibold transition-all hover:border-purple-500/35 hover:bg-purple-500/10 sm:text-sm dark:border-zinc-800/90"
+          disabled={isSubmitting}
           onClick={handleBackTab}
           type="button"
+          variant="outline"
         >
-          Voltar
+          <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
+          <span>Voltar</span>
         </Button>
       ) : (
         <div />
       )}
 
       <Button
-        className="h-10 rounded-xl bg-[#551EE7] px-6 font-bold text-white text-xs shadow-[#551EE7]/20 shadow-lg transition-all hover:bg-[#4412c9] sm:text-sm dark:text-white"
-        disabled={isNextDisabled}
+        aria-busy={isSubmitting}
+        className="h-11 cursor-pointer gap-1.5 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 text-xs font-semibold text-white shadow-sm shadow-purple-600/20 transition-all hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+        disabled={isNextDisabled || isSubmitting}
         onClick={handleNextTab}
         type="button"
       >
-        <span>{isLastTab ? 'Finalizar' : 'Avançar'}</span>
-        <ChevronRight className="ml-1 h-4 w-4" />
+        {isSubmitting ? (
+          <>
+            <Loader2
+              aria-hidden="true"
+              className="size-4 shrink-0 animate-spin"
+            />
+            <span>Criando contexto...</span>
+          </>
+        ) : (
+          <>
+            <span>{isLastTab ? submitLabel : 'Avançar'}</span>
+            <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
+          </>
+        )}
       </Button>
     </div>
   )

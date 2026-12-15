@@ -1,7 +1,7 @@
 import {
-  BellRing,
+  FileText,
+  FolderOpen,
   RotateCwClock,
-  SlidersHorizontal,
   TriangleAlert,
   User,
 } from 'lucide-react'
@@ -12,8 +12,6 @@ export const menuLink = [
     name: 'Início',
   },
   { href: '/central-de-aprendizado', name: 'Central de Aprendizado' },
-  { href: '/acervo', name: 'Acervo' },
-  { href: '/contextos', name: 'Contextos' },
 ]
 
 export const dropdownMenuLink = [
@@ -22,13 +20,25 @@ export const dropdownMenuLink = [
     icon: User,
     name: 'Perfil',
   },
-  { href: '/preferencias', icon: SlidersHorizontal, name: 'Preferências SRS' },
-  { href: '/notificacoes', icon: BellRing, name: 'Notificações' },
+  {
+    href: '/acervo',
+    icon: FileText,
+    name: 'Acervo',
+  },
+  {
+    href: '/contextos',
+    icon: FolderOpen,
+    name: 'Contextos',
+  },
 ]
 
 export const tabsOptionsPerfil = [
-  { icon: User, title: 'Dados Pessoais & Conta' },
-  { icon: RotateCwClock, title: 'Segurança & Senha' },
+  { icon: User, title: 'Dados Pessoais & Conta', className: '' },
+  {
+    icon: RotateCwClock,
+    title: 'Segurança & Senha',
+    className: '',
+  },
   {
     className: 'text-[#BA1A1A] dark:text-[#EF7A85]',
     icon: TriangleAlert,

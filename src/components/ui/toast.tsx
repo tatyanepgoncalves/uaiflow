@@ -1,7 +1,6 @@
 'use client'
 
 import { Toast as ToastPrimitive } from '@base-ui/react/toast'
-import { cn } from 'cn'
 import {
   CircleCheckIcon,
   InfoIcon,
@@ -12,6 +11,7 @@ import {
 } from 'lucide-react'
 import type * as React from 'react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
 const toast = ToastPrimitive.createToastManager()
 
@@ -40,12 +40,12 @@ function Toast({ className, ...props }: ToastPrimitive.Root.Props) {
   return (
     <ToastPrimitive.Root
       className={cn(
-        'group/toast pointer-events-auto absolute right-0 bottom-0 z-300 w-full origin-bottom select-none rounded-2xl border border-border/12 bg-popover text-popover-foreground shadow-lg outline-none will-change-transform focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000-var(--toast-index))] w-full origin-bottom rounded-2xl border border-zinc-200/90 bg-white/95 text-zinc-900 shadow-xl shadow-violet-950/10 backdrop-blur-md will-change-transform outline-none select-none focus-visible:border-violet-500 focus-visible:ring-[3px] focus-visible:ring-violet-500/25 dark:border-zinc-800/90 dark:bg-zinc-950/95 dark:text-zinc-100 dark:shadow-black/40',
         '[--gap:0.75rem] [--height:var(--toast-frontmost-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset-y)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-movement-y))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]',
-        'transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] h-(--height) [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]',
+        'h-(--height) transform-[translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--toast-swipe-movement-y)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms]',
         "after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)+1px)] after:w-full after:content-['']",
-        'data-expanded:transform-[translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))] data-expanded:h-(--toast-height)',
-        'data-starting-style:transform-[translateY(150%)] data-limited:opacity-0',
+        'data-expanded:h-(--toast-height) data-expanded:transform-[translateX(var(--toast-swipe-movement-x))_translateY(var(--offset-y))]',
+        'data-limited:opacity-0 data-starting-style:transform-[translateY(150%)]',
         '[&[data-ending-style]:not([data-limited]):not([data-swipe-direction])]:transform-[translateY(150%)]',
         'data-ending-style:data-[swipe-direction=down]:transform-[translateY(calc(var(--toast-swipe-movement-y)+150%))]',
         'data-ending-style:data-[swipe-direction=left]:transform-[translateX(calc(var(--toast-swipe-movement-x)-150%))_translateY(var(--offset-y))]',
@@ -79,7 +79,10 @@ function ToastContent({ className, ...props }: ToastPrimitive.Content.Props) {
 function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props) {
   return (
     <ToastPrimitive.Title
-      className={cn('font-medium font-sans text-sm', className)}
+      className={cn(
+        'text-sm font-semibold text-zinc-900 dark:text-zinc-100',
+        className
+      )}
       data-slot="toast-title"
       {...props}
     />
@@ -92,7 +95,10 @@ function ToastDescription({
 }: ToastPrimitive.Description.Props) {
   return (
     <ToastPrimitive.Description
-      className={cn('font-sans text-muted-foreground text-sm', className)}
+      className={cn(
+        'text-xs leading-relaxed text-zinc-600 dark:text-zinc-400',
+        className
+      )}
       data-slot="toast-description"
       {...props}
     />
@@ -106,7 +112,10 @@ function ToastAction({
 }: ToastPrimitive.Action.Props) {
   return (
     <ToastPrimitive.Action
-      className={cn('shrink-0', className)}
+      className={cn(
+        'shrink-0 rounded-lg border-violet-500/30 text-violet-700 hover:bg-violet-500/10 dark:border-violet-400/30 dark:text-violet-300',
+        className
+      )}
       data-slot="toast-action"
       render={render}
       {...props}
@@ -122,53 +131,67 @@ function ToastClose({
 }: ToastPrimitive.Close.Props) {
   return (
     <ToastPrimitive.Close
-      aria-label="Close toast"
+      aria-label="Fechar notificação"
       className={cn(
-        "relative shrink-0 text-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-foreground",
+        "relative shrink-0 cursor-pointer rounded-lg text-zinc-400 transition after:absolute after:-inset-2 after:content-[''] hover:bg-violet-500/10 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-zinc-100",
         className
       )}
       data-slot="toast-close"
       render={render}
       {...props}
     >
-      {children ?? <XIcon aria-hidden="true" />}
+      {children ?? <XIcon aria-hidden="true" className="size-4" />}
     </ToastPrimitive.Close>
   )
 }
 
+const TOAST_ICON_STYLES: Record<
+  string,
+  { icon: React.ReactNode; badgeClass: string }
+> = {
+  success: {
+    icon: <CircleCheckIcon aria-hidden="true" className="size-4" />,
+    badgeClass:
+      'bg-emerald-500/12 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400',
+  },
+  info: {
+    icon: <InfoIcon aria-hidden="true" className="size-4" />,
+    badgeClass:
+      'bg-violet-500/12 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300',
+  },
+  warning: {
+    icon: <TriangleAlertIcon aria-hidden="true" className="size-4" />,
+    badgeClass:
+      'bg-amber-500/12 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400',
+  },
+  error: {
+    icon: <OctagonXIcon aria-hidden="true" className="size-4" />,
+    badgeClass:
+      'bg-red-500/12 text-red-600 dark:bg-red-500/15 dark:text-red-400',
+  },
+  loading: {
+    icon: <Loader2Icon aria-hidden="true" className="size-4 animate-spin" />,
+    badgeClass:
+      'bg-purple-500/12 text-purple-600 dark:bg-purple-500/15 dark:text-purple-300',
+  },
+}
+
 function ToastIcon({ type }: { type: string | undefined }) {
-  let icon: React.ReactNode = null
+  const config = type ? TOAST_ICON_STYLES[type] : undefined
 
-  if (type === 'success') {
-    icon = <CircleCheckIcon aria-hidden="true" className="text-success" />
-  }
-
-  if (type === 'info') {
-    icon = <InfoIcon aria-hidden="true" className="text-primary" />
-  }
-
-  if (type === 'warning') {
-    icon = <TriangleAlertIcon aria-hidden="true" className="text-warning" />
-  }
-
-  if (type === 'error') {
-    icon = <OctagonXIcon aria-hidden="true" className="text-destructive" />
-  }
-
-  if (type === 'loading') {
-    icon = <Loader2Icon aria-hidden="true" className="animate-spin" />
-  }
-
-  if (!icon) {
+  if (!config) {
     return null
   }
 
   return (
     <span
-      className="shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none"
+      className={cn(
+        'flex size-8 shrink-0 items-center justify-center rounded-xl [&_svg]:pointer-events-none',
+        config.badgeClass
+      )}
       data-slot="toast-icon"
     >
-      {icon}
+      {config.icon}
     </span>
   )
 }
@@ -180,7 +203,7 @@ function ToastList() {
     <Toast key={toastItem.id} toast={toastItem}>
       <ToastContent>
         <ToastIcon type={toastItem.type} />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <ToastTitle />
           <ToastDescription />
         </div>
@@ -208,9 +231,9 @@ function Toaster({
   )
 }
 
-// biome-ignore lint/style/useDestructuring: it's native on Toast
+// biome-ignore lint/style/useDestructuring: it's necessary
 const createToastManager = ToastPrimitive.createToastManager
-// biome-ignore lint/style/useDestructuring: it's native on Toast
+// biome-ignore lint/style/useDestructuring: it's necessary
 const useToastManager = ToastPrimitive.useToastManager
 
 export {

@@ -5,7 +5,7 @@ export default function ListEmpty() {
     <div className="flex h-70 w-full max-w-[1800px] flex-col items-center justify-center gap-2 rounded-3xl border border-zinc-700/60 bg-linear-to-r from-zinc-900 via-indigo-950/40 to-zinc-950 p-6 shadow-2xl sm:p-8">
       <Compass className="h-10 w-10 text-zinc-500" />
       <div className="text-center">
-        <h3 className="font-bold text-lg text-white">
+        <h3 className="text-lg font-bold text-white">
           Nenhum contexto criado ainda
         </h3>
         <p className="text-xs text-zinc-300">

@@ -1,56 +1,46 @@
 import { api } from '@/lib/axios'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
-import type { UserContext } from '@/types/user-context'
+import type { UpdateUserContextBodyData } from '@/schemas/user-contexto/update-user-context'
 import { getToken } from './auth-service'
 
-interface GetUserContextResponse {
-  contexts: UserContext[]
-  message: string
-}
-
-export async function getUserContext(userId: string): Promise<UserContext[]> {
+export async function getUserContext(userSlug: string) {
   const token = await getToken()
 
   if (!token) {
     throw new Error('Token não encontrado ou inválido.')
   }
 
-  const response = await api.get<GetUserContextResponse | UserContext[]>(
-    `/contexts/${userId}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  )
-
-  const contexts = Array.isArray(response.data)
-    ? response.data
-    : response.data.contexts
-
-  if (!Array.isArray(contexts)) {
-    throw new Error('Resposta inválida ao buscar os contextos do usuário.')
-  }
-
-  return contexts
-}
-
-export async function getUserContextBySlugDetails(userContextSlug: string) {
-  const token = await getToken()
-
-  if (!token) {
-    throw new Error('Token não encontrado ou inválido.')
-  }
-
-  const response = await api.get(`/context/${userContextSlug}`, {
+  const response = await api.get(`/contexts/${userSlug}`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
   })
 
-  const result = response.data?.context || response.data
+  const result = response.data?.contexts || response.data
 
   return result
+}
+
+export async function getUserContextBySlugDetails(slug: string) {
+  try {
+    const token = await getToken()
+
+    if (!token) {
+      throw new Error('Token não encontrado ou inválido.')
+    }
+
+    const response = await api.get(`/context/${slug}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+
+    const result = response.data?.context || response.data
+
+    return result
+  } catch (error) {
+    throw new Error('Erro ao carregar detalhes do contexto.', { cause: error })
+  }
 }
 
 export async function getChunksCount(userId: string) {
@@ -72,9 +62,9 @@ export async function getChunksCount(userId: string) {
 }
 
 export async function createUserContext(
-  languageId: string,
+  languageSlug: string,
   data: CreateUserContextBodyData
-): Promise<{ id: string }> {
+) {
   const token = await getToken()
 
   if (!token) {
@@ -86,18 +76,84 @@ export async function createUserContext(
       Authorization: `Bearer ${token}`,
     },
     params: {
-      languageId: languageId || data.languageId,
+      languageSlug: languageSlug || data.languageSlug,
     },
   })
 
-  const context = response.data?.context ?? response.data?.userContext
-  const id = context?.id ?? response.data?.contextId ?? response.data?.id
+  const { message, context } = response.data
 
-  if (typeof id !== 'string' || !id) {
-    throw new Error(
-      'O contexto foi criado, mas a resposta não trouxe seu identificador.'
+  return { message, context }
+}
+
+export async function updateUserContext(
+  slug: string,
+  body: UpdateUserContextBodyData
+) {
+  try {
+    const token = await getToken()
+
+    if (!token) {
+      throw new Error('Token não encontrado ou inválido.')
+    }
+
+    const response = await api.patch(
+      `/context/${encodeURIComponent(slug)}`,
+      body,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
     )
+
+    const { context, message } = response.data
+    return { context, message }
+  } catch (error) {
+    throw new Error('Erro ao atualizar o contexto do usuário.', {
+      cause: error,
+    })
+  }
+}
+
+export async function updateActiveUserContext(slug: string, isActive: boolean) {
+  try {
+    const token = await getToken()
+
+    if (!token) {
+      throw new Error('Token não encontrado ou inválido.')
+    }
+
+    const response = await api.patch(
+      `/context/${encodeURIComponent(slug)}/active`,
+      { isActive },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
+
+    const { context, message } = response.data
+    return { context, message }
+  } catch (error) {
+    throw new Error('Erro ao atualizar o contexto do usuário.', {
+      cause: error,
+    })
+  }
+}
+
+export async function deleteUserContext(slug: string) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
   }
 
-  return { id }
+  const response = await api.delete(`/context/${slug}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  return response.data
 }

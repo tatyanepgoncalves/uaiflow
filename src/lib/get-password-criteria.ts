@@ -1,9 +1,9 @@
 // Valida se tem carateres especiais
-const hasSpecialCharacterPattern = /[^A-Za-z0-9]/
+const hasSpecialCharacterPattern = /[^A-Za-z0-9]/u
 // Valida se tem letras maiúsculas
-const hasUpperCasePattern = /[A-Z]/
+const hasUpperCasePattern = /[A-Z]/u
 // Valida se tem números
-const hasNumberPattern = /\d/
+const hasNumberPattern = /\d/u
 
 export function getPasswordCriteria(password: string) {
   return {

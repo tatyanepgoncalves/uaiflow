@@ -3,7 +3,7 @@ export const getFormattedDate = (dateStr: string) => {
     return ''
   }
 
-  const date = /^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)
+  const date = /^\d{2}\/\d{2}\/\d{4}$/u.test(dateStr)
     ? (() => {
         const [day, month, year] = dateStr.split('/').map(Number)
         const parsedDate = new Date(year, month - 1, day)
@@ -105,4 +105,27 @@ export const formatRelativeTime = (dateParam: Date | string) => {
 
   // Passou de 24 horas: retorna a data completa com horário (ex: 07/08/2026)
   return formatDate(date)
+}
+
+// Formata Formata objetos Date ou DD/MM/AAAA para strings ISO
+export function parseReviewDate(value: unknown): Date | null {
+  if (value === null || value === undefined || value === '') {
+    return null
+  }
+  if (value instanceof Date) {
+    return Number.isNaN(value.getTime()) ? null : value
+  }
+  if (typeof value === 'string') {
+    // dd/MM/yyyy [HH:mm]
+    const br = value.match(
+      /^(\d{2})\/(\d{2})\/(\d{4})(?:[ ,]+(\d{2}):(\d{2}))?/u
+    )
+    if (br) {
+      const [, dd, mm, yyyy, hh = '0', min = '0'] = br
+      return new Date(+yyyy, +mm - 1, +dd, +hh, +min)
+    }
+    const iso = new Date(value)
+    return Number.isNaN(iso.getTime()) ? null : iso
+  }
+  return null
 }

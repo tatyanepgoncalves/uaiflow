@@ -1,5 +1,5 @@
+import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
 import { toast } from '@/components/ui/toast'
 import { useAuth } from '@/context/auth-context'
 import { removeToken } from '@/services/auth-service'
@@ -9,86 +9,57 @@ import type { User } from '@/types/user'
 interface UseUserDeleteProps {
   // Opcional: notifica o componente pai após a exclusão da própria conta.
   onSuccess?: () => void
-  user: User | null
+  user: User
 }
 
 export default function useUserDelete({ onSuccess, user }: UseUserDeleteProps) {
-  const { clearSession } = useAuth()
   const router = useRouter()
-  const [isOpen, setIsOpen] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  const handleDelete = () => {
-    setIsOpen(true)
-  }
-
-  const handleCancel = () => {
-    setIsOpen(false)
-  }
-
-  const onDelete = async () => {
-    if (!user?.id) {
-      toast.add({
-        description: 'Insira um usuário válido para excluir.',
-        title: 'Usuário inválido ou não encontrado',
-        type: 'error',
-      })
-      return
-    }
-
-    try {
-      setIsSubmitting(true)
-      const response = await deleteUser()
-      let tokenRemovalFailed = false
+  const { clearSession } = useAuth()
+  const mutation = useMutation({
+    mutationFn: () => deleteUser(),
+    onSuccess: async (res) => {
+      let sessionCleanupFailed = false
 
       try {
         await removeToken()
-      } catch (error: unknown) {
-        tokenRemovalFailed = true
+      } catch (error) {
+        sessionCleanupFailed = true
         console.error('Erro ao remover o cookie de autenticação:', error)
       }
 
       clearSession()
-      setIsOpen(false)
-      onSuccess?.()
-      router.replace('/')
 
-      if (tokenRemovalFailed) {
+      toast.add({
+        description:
+          res.message || `${user.name}, sua conta foi excluída com sucesso!`,
+        title: 'Conta excluída com sucesso!',
+        type: 'success',
+      })
+
+      if (sessionCleanupFailed) {
         toast.add({
           description:
-            'A conta foi excluída, mas não foi possível remover o cookie de autenticação do servidor.',
+            'Não foi possível limpar o cookie de autenticação. Faça login novamente se a sessão continuar ativa.',
           title: 'Falha ao limpar a sessão',
           type: 'error',
         })
-      } else {
-        toast.add({
-          description:
-            response.message || `Usuário ${user.name} excluído com sucesso!`,
-          title: 'Usuário excluído com sucesso!',
-          type: 'success',
-        })
       }
-    } catch (error: unknown) {
-      const errorMessage =
-        error instanceof Error ? error.message : 'Erro ao excluir usuário.'
 
+      onSuccess?.()
+      router.replace('/')
+    },
+    onError: (error) => {
       toast.add({
-        description: errorMessage,
-        title: 'Erro ao excluir usuário',
+        description: 'Ocorreu um erro ao tentar excluir sua conta.',
+        title: 'Erro ao excluir conta!',
         type: 'error',
       })
-      console.error('Erro ao excluir usuário:', error)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
+
+      console.error('Erro ao excluir conta:', error)
+    },
+  })
 
   return {
-    handleCancel,
-    handleDelete,
-    isOpen,
-    isSubmitting,
-    onDelete,
-    setIsOpen,
+    mutation,
   }
 }

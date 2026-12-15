@@ -1,4 +1,5 @@
-import { type ChangeEvent, useCallback } from 'react'
+import type { ChangeEvent } from 'react'
+import { useCallback } from 'react'
 import type { MicroCollocationDraft } from '../types'
 import { FormField } from './form-field'
 
@@ -99,16 +100,15 @@ export default function AddChunksInputs({
     [setCommonMistake]
   )
 
-  // Helper para conversão de textarea de exemplos em array
-  const handleContextExamplesChange = (
-    event: ChangeEvent<HTMLTextAreaElement>
-  ) => {
-    const lines = event.target.value.split('\n').filter((v): v is string => !!v)
-    setContextExamples(lines)
-  }
+  const handleContextExamplesChange = useCallback(
+    (event: ChangeEvent<HTMLTextAreaElement>) => {
+      setContextExamples(event.target.value.split('\n'))
+    },
+    [setContextExamples]
+  )
 
   return (
-    <>
+    <div className="space-y-4">
       <FormField
         error={errorMeaning}
         label="Significado / Tradução Explicativa *"
@@ -146,7 +146,7 @@ export default function AddChunksInputs({
       <FormField
         as="textarea"
         error={errorContextExamples}
-        hint="Destaque com colchetes ou aspas"
+        hint="Uma frase por linha"
         label="Frases dentro do contexto do usuário *"
         onChange={handleContextExamplesChange}
         placeholder="ex: I am really looking forward to hearing your feedback..."
@@ -168,6 +168,6 @@ export default function AddChunksInputs({
         placeholder="ex: descrição do erro comum"
         value={commonMistake}
       />
-    </>
+    </div>
   )
 }

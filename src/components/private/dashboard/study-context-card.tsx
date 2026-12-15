@@ -1,7 +1,6 @@
-import { ArrowRight, Layers3 } from 'lucide-react'
+import { ArrowRight, Compass, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
 import type { UserContext } from '@/types/user-context'
 
 interface StudyContextCardProps {
@@ -9,71 +8,104 @@ interface StudyContextCardProps {
 }
 
 export default function StudyContextCard({ context }: StudyContextCardProps) {
-  const languageFlag = context.language.accent.flag || context.language.code
+  const { language } = context
+  const flag = language.flag ?? language.accent?.flag ?? language.code
+  const interests = context.interests ?? []
 
   return (
-    <article className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-shadow hover:shadow-md dark:border-white/10">
-      <span
+    <article className="border-border/90 bg-card relative overflow-hidden rounded-3xl border shadow-xs transition-all duration-200 hover:border-purple-500/35 dark:border-zinc-800/90">
+      {/* Faixa superior decorativa */}
+      <div
         aria-hidden="true"
-        className={cn(
-          'absolute inset-x-0 top-0 h-1',
-          context.dailyGoalChunks > 0 ? 'bg-primary' : 'bg-muted-foreground/30'
-        )}
+        className="h-1.5 w-full bg-linear-to-r from-purple-600 via-violet-500 to-indigo-500"
       />
 
-      <div className="flex items-start justify-between gap-3 pt-1">
-        <span className="rounded-full bg-primary/10 px-2.5 py-1 font-semibold text-primary text-xs">
-          {languageFlag} {context.language.name}
-        </span>
-        <span className="rounded-md bg-muted px-2 py-1 font-semibold text-muted-foreground text-xs">
-          {context.currentLevel}
-        </span>
-      </div>
-
-      <h3 className="mt-4 font-bold font-heading text-foreground text-xl leading-snug">
-        {context.title || context.name}
-      </h3>
-      {context.description ? (
-        <p className="mt-2 line-clamp-3 text-muted-foreground text-sm leading-relaxed">
-          {context.description}
-        </p>
-      ) : null}
-
-      {context.interests.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {context.interests.slice(0, 3).map((interest: string) => (
-            <span
-              className="rounded-md border border-primary/15 bg-primary/5 px-2 py-1 text-primary text-xs"
-              key={interest}
-            >
-              {interest}
+      <div className="space-y-5 p-5 sm:p-6">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/25 bg-purple-500/10 px-3.5 py-1 text-xs font-bold text-purple-800 dark:border-violet-400/25 dark:bg-violet-500/20 dark:text-violet-200">
+              <span className="text-sm">{flag}</span>
+              <span>{language.name}</span>
             </span>
-          ))}
-          {context.interests.length > 3 && (
-            <span className="px-1 py-1 text-muted-foreground text-xs">
-              +{context.interests.length - 3}
+
+            <span className="bg-muted text-foreground inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold">
+              <Compass
+                aria-hidden="true"
+                className="size-3.5 text-purple-600 dark:text-violet-400"
+              />
+              {context.currentLevel} → {context.goalLevel}
+            </span>
+          </div>
+
+          {context.isActive ? null : (
+            <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
+              Em incubação
             </span>
           )}
         </div>
-      )}
 
-      <div className="mt-auto flex items-center justify-between gap-3 pt-5 text-muted-foreground text-sm">
-        <span className="inline-flex items-center gap-1.5">
-          <Layers3 aria-hidden="true" className="size-4" />
-          {context.language.totalChunks.toLocaleString('pt-BR')} chunks
-        </span>
-        <span>
-          Meta: {context.dailyGoalChunks}{' '}
-          {context.dailyGoalChunks === 1 ? 'chunk/dia' : 'chunks/dia'}
-        </span>
+        <div className="space-y-2">
+          <h3 className="font-heading text-card-foreground text-xl leading-snug font-extrabold tracking-tight sm:text-2xl">
+            {context.title}
+          </h3>
+          {context.description ? (
+            <p className="text-muted-foreground text-sm leading-relaxed">
+              {context.description}
+            </p>
+          ) : null}
+        </div>
+
+        {interests.length > 0 ? (
+          <div className="space-y-2">
+            <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
+              Temas de imersão
+            </p>
+            <ul aria-label="Interesses" className="flex flex-wrap gap-1.5">
+              {interests.map((interest) => (
+                <li
+                  className="rounded-full border border-purple-500/15 bg-purple-500/6 px-3 py-1 text-xs font-medium text-zinc-700 transition-colors hover:border-purple-500/35 hover:bg-purple-500/12 dark:border-violet-400/15 dark:bg-violet-500/10 dark:text-zinc-200"
+                  key={interest}
+                >
+                  #{interest}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+
+        <div className="border-border/70 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+          {context.isActive ? (
+            <>
+              <Button
+                className="h-11 w-full gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 font-semibold text-white shadow-sm shadow-purple-600/20 hover:from-purple-700 hover:to-violet-700 sm:w-auto"
+                render={<Link href="/central-de-aprendizado" />}
+              >
+                <Sparkles aria-hidden="true" className="size-4" />
+                Iniciar sessão de prática
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Button>
+
+              <Link
+                className="text-xs font-semibold text-purple-700 transition hover:text-purple-800 hover:underline dark:text-violet-300 dark:hover:text-violet-200"
+                href="/central-de-chunks"
+              >
+                Gerenciar chunks do contexto →
+              </Link>
+            </>
+          ) : (
+            <p className="text-muted-foreground text-sm">
+              Ative este contexto em{' '}
+              <Link
+                className="font-semibold text-purple-700 underline-offset-4 hover:underline dark:text-violet-300"
+                href="/contextos"
+              >
+                Meus contextos
+              </Link>{' '}
+              para liberar as sessões diárias.
+            </p>
+          )}
+        </div>
       </div>
-      <Button
-        className="mt-4 w-full rounded-full"
-        render={<Link href="/pratica-ativa" />}
-      >
-        Iniciar prática
-        <ArrowRight aria-hidden="true" className="size-4" />
-      </Button>
     </article>
   )
 }

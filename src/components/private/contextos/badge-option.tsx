@@ -32,13 +32,16 @@ export default function BadgeOption({
     onToggle(topic)
   }, [topic, onToggle])
 
+  const visualSelected = isSelected
+    ? 'border-purple-600/60 bg-purple-500/12 text-purple-950 shadow-2xs dark:border-violet-400/50 dark:bg-violet-500/20 dark:text-violet-100'
+    : 'border-border/80 bg-muted/40 text-foreground/85 hover:border-purple-500/35 hover:bg-purple-500/8 hover:text-foreground dark:border-zinc-800/90 dark:bg-zinc-900/55 dark:hover:border-violet-400/35 dark:hover:bg-violet-500/12'
+
   return (
     <button
+      aria-pressed={isSelected}
       className={cn(
-        'group relative flex w-fit items-center gap-3 rounded-xl border px-3 py-1 transition-all duration-200',
-        isSelected
-          ? 'border-[#551ee7] bg-[#F7F1FF] shadow-[#551ee7]/5 shadow-md dark:border-[#6e44ff] dark:bg-[#1f173d]/90'
-          : 'border-[#eae6fb] bg-[#FAF9FD] hover:border-zinc-300 hover:bg-zinc-100/60 dark:border-[#b892ff]/15 dark:bg-[#1b1435] dark:hover:bg-[#221945]',
+        'group focus-visible:ring-ring relative inline-flex w-fit cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2 text-left transition-all duration-200 outline-none focus-visible:ring-2 disabled:cursor-not-allowed disabled:opacity-50',
+        visualSelected,
         className
       )}
       disabled={disabled}
@@ -47,16 +50,18 @@ export default function BadgeOption({
     >
       <span
         className={cn(
-          'w-full truncate font-sans text-sm text-zinc-800 tracking-wider dark:text-zinc-100',
+          'truncate font-sans text-xs font-semibold tracking-wide sm:text-sm',
           text
         )}
       >
         {topic}
       </span>
+
       {isSelected ? (
         <Icon
+          aria-hidden="true"
           className={cn(
-            'h-4 w-4 shrink-0 text-[#551ee7] dark:text-[#8054ff]',
+            'size-4 shrink-0 text-purple-600 dark:text-violet-300',
             color
           )}
         />

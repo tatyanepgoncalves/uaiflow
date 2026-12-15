@@ -36,7 +36,7 @@ export default function ListLanguage({
   )
 
   return (
-    <div className="no-scrollbar max-h-48 w-full space-y-1.5 overflow-y-auto">
+    <div className="no-scrollbar max-h-48 w-full space-y-1 overflow-y-auto pr-0.5 sm:max-h-56">
       {contexts.length > 0 ? (
         contexts.map((context) => {
           const { isSelected } = context
@@ -44,39 +44,39 @@ export default function ListLanguage({
           return (
             <button
               className={cn(
-                'flex w-full cursor-pointer items-center justify-between rounded-xl p-2.5 text-left transition-all duration-200',
+                'focus-visible:ring-ring flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-xl border p-2 text-left transition-colors outline-none focus-visible:ring-2 sm:p-2.5',
                 isSelected
-                  ? 'border border-[#7A52FF]/40 bg-[#7A52FF]/15 dark:border-[#7A52FF]/35 dark:bg-[#7A52FF]/20'
-                  : 'border border-transparent hover:bg-zinc-100 dark:hover:bg-white/5'
+                  ? 'bg-purple-100 text-purple-800 dark:border-purple-700 dark:bg-violet-600/20 dark:text-violet-100'
+                  : 'hover:bg-muted border-transparent dark:hover:bg-zinc-800/70'
               )}
               key={context.id}
               onClick={context.onSelect}
               title={`Contexto do idioma ${context.language.name}`}
               type="button"
             >
-              <div className="flex items-center gap-3">
-                <span className="text-xl">
+              <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+                <span className="shrink-0 text-lg sm:text-xl">
                   {context.language.accent?.flag ?? context.language.code}
                 </span>
 
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-bold text-xs text-zinc-900 tracking-[0.24px] dark:text-zinc-50">
-                      {context.language.name} {context.language.accent?.flag}
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+                    <h3 className="text-heading-primary truncate text-xs font-bold tracking-[0.24px]">
+                      {context.language.name}
                     </h3>
 
                     <div
                       className={cn(
-                        'rounded bg-zinc-200 px-1.5 py-0.5 font-bold text-[10px] text-zinc-700 tracking-[0.44px] dark:bg-[#241A45] dark:text-[#A59CB8]',
+                        'bg-muted text-muted-foreground shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold tracking-[0.44px]',
                         isSelected &&
-                          'bg-[#7A52FF] text-white dark:bg-[#7A52FF] dark:text-[#D4BBFF]'
+                          'bg-primary text-primary-foreground dark:bg-secondary-400 dark:text-secondary-950'
                       )}
                     >
                       {context.goalLevel}
                     </div>
                   </div>
 
-                  <p className="font-semibold text-[11px] text-zinc-500 tracking-[0.44px] dark:text-[#CABEFF]">
+                  <p className="text-muted-foreground truncate text-[11px] font-medium tracking-[0.2px]">
                     {context.language.totalChunks > 0 ? (
                       <span>
                         {context.language.totalChunks}{' '}
@@ -92,15 +92,16 @@ export default function ListLanguage({
               </div>
 
               {isSelected ? (
-                <div>
-                  <CheckCircle className="h-4 w-4 shrink-0 text-[#7A52FF] dark:text-[#B892FF]" />
-                </div>
+                <CheckCircle
+                  aria-hidden="true"
+                  className="text-primary dark:text-secondary-300 ml-1 size-4 shrink-0"
+                />
               ) : null}
             </button>
           )
         })
       ) : (
-        <p className="py-4 text-center text-xs text-zinc-500">
+        <p className="text-muted-foreground py-5 text-center text-xs">
           Nenhum idioma encontrado.
         </p>
       )}

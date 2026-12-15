@@ -1,69 +1,114 @@
 'use client'
 
+import { Flame, Layers, MessageSquareQuote, Target } from 'lucide-react'
+import ErrorPage from '@/components/estado/error-page'
+import LoadingPage from '@/components/estado/loading-page'
+import useDashboard from '@/hooks/dashboard/use-dashboard'
+import CefrProgress from './cefr-progress'
 import DashboardHeader from './dashboard-header'
 import DashboardSidebar from './dashboard-sidebar'
-import useDashboard from './hooks/use-dashboard'
+import StatCard from './stat-card'
 import StudyHub from './study-hub'
 
 interface DashboardContentProps {
-  userId: string
   userName: string
+  userSlug: string
 }
 
 export default function DashboardContent({
-  userId,
   userName,
+  userSlug,
 }: DashboardContentProps) {
-  const {
-    dailyGoal,
-    isErrorUserContexts,
-    isLoadingUserContexts,
-    languages,
-    selectedActiveContexts,
-    selectedContext,
-    totalChunks,
-  } = useDashboard(userId)
+  const dashboard = useDashboard(userSlug)
+
+  const isReady = !(
+    dashboard.isErrorUserContexts || dashboard.isLoadingUserContexts
+  )
+  const goalLabel = dashboard.selectedContext?.isActive
+    ? `${dashboard.stats.dailyGoal} ${dashboard.stats.dailyGoal === 1 ? 'chunk' : 'chunks'}/dia`
+    : 'Incubação'
 
   return (
-    <main className="mx-auto w-full px-4 py-6 sm:px-6 md:px-8">
-      <div className="w-full space-y-8 max-2xl:max-w-7xl">
-        <DashboardHeader
-          dailyGoal={dailyGoal}
-          selectedContext={selectedContext}
-          userName={userName}
-        />
+    <div className="mx-auto w-full max-w-7xl space-y-6 py-2 sm:py-4 xl:max-w-full">
+      {dashboard.isLoadingUserContexts &&
+      !dashboard.isErrorUserContexts &&
+      !isReady ? (
+        <LoadingPage text="Carregando sua aprendizagem..." />
+      ) : null}
 
-        {isErrorUserContexts ? (
-          <p
-            className="rounded-2xl border border-destructive/30 bg-destructive/5 p-5 text-destructive text-sm"
-            role="alert"
-          >
-            Não foi possível carregar seu dashboard. Tente novamente em
-            instantes.
-          </p>
-        ) : null}
-        {!isErrorUserContexts && isLoadingUserContexts && (
-          <p
-            aria-live="polite"
-            className="py-16 text-center text-muted-foreground text-sm"
-          >
-            Carregando sua aprendizagem...
-          </p>
-        )}
-        {!(isErrorUserContexts || isLoadingUserContexts) && (
-          <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(18rem,0.95fr)]">
-            <StudyHub
-              activeContexts={selectedActiveContexts}
-              selectedContext={selectedContext}
-            />
-            <DashboardSidebar
-              languages={languages}
-              selectedContext={selectedContext}
-              totalChunks={totalChunks}
-            />
+      {dashboard.isErrorUserContexts &&
+      !dashboard.isLoadingUserContexts &&
+      !isReady ? (
+        <ErrorPage
+          onRetry={dashboard.refetchUserContexts}
+          text="Não foi possível carregar seu dashboard. Tente novamente em instantes."
+        />
+      ) : null}
+
+      {!dashboard.isLoadingUserContexts &&
+      isReady &&
+      !dashboard.isErrorUserContexts ? (
+        <>
+          <DashboardHeader
+            selectedContext={dashboard.selectedContext}
+            userName={userName}
+          />
+
+          {dashboard.selectedContext ? (
+            <section
+              aria-label="Resumo"
+              className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"
+            >
+              <StatCard
+                hint={`em ${dashboard.selectedContext.language.name}`}
+                icon={Layers}
+                label="Chunks no acervo"
+                value={dashboard.stats.totalChunks.toLocaleString('pt-BR')}
+              />
+              <StatCard
+                highlight={dashboard.stats.chunksToReview > 0}
+                hint={
+                  dashboard.stats.chunksToReview > 0
+                    ? 'prontos para revisão'
+                    : 'nada pendente agora'
+                }
+                icon={Flame}
+                label="Para revisar"
+                value={dashboard.stats.chunksToReview.toLocaleString('pt-BR')}
+              />
+              <StatCard
+                hint="produzidas por você"
+                icon={MessageSquareQuote}
+                label="Frases criadas"
+                value={dashboard.stats.totalSentences.toLocaleString('pt-BR')}
+              />
+              <StatCard
+                hint={
+                  dashboard.selectedContext.isActive
+                    ? 'meta diária do contexto'
+                    : 'ative para definir uma meta'
+                }
+                icon={Target}
+                label="Meta diária"
+                value={goalLabel}
+              />
+            </section>
+          ) : null}
+
+          <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(19rem,1fr)]">
+            <div className="min-w-0 space-y-6">
+              <StudyHub selectedContext={dashboard.selectedContext} />
+              {dashboard.selectedContext ? (
+                <CefrProgress
+                  currentLevel={dashboard.selectedContext.currentLevel}
+                  goalLevel={dashboard.selectedContext.goalLevel}
+                />
+              ) : null}
+            </div>
+            <DashboardSidebar selectedContext={dashboard.selectedContext} />
           </div>
-        )}
-      </div>
-    </main>
+        </>
+      ) : null}
+    </div>
   )
 }

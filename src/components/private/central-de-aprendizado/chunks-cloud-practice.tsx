@@ -1,12 +1,11 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useReducedMotion } from 'framer-motion'
 import { Sparkles } from 'lucide-react'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { type MouseEvent, useCallback } from 'react'
+import { useCallback } from 'react'
 import type { ChunkPracticeItem } from '@/hooks/chunks/use-word-cloud-practice'
-import { levelBadgeStyles } from '@/lib/level-badge-styles-cefr'
+import { QUEUE_KEY } from '@/utils/central-de-aprendizagem'
+import ChunkPill from './chunk-pill'
 
 interface ChunksCloudPracticeProps {
   completedIds: string[]
@@ -17,24 +16,22 @@ interface ChunksCloudPracticeProps {
 
 export default function ChunksCloudPractice({
   completedIds,
+  handleSelect,
   selectedChunk,
   shuffledChunks,
-  handleSelect,
 }: ChunksCloudPracticeProps) {
-  const router = useRouter()
+  const reduceMotion = Boolean(useReducedMotion())
 
-  const handleChunkClick = useCallback(
-    (event: MouseEvent<HTMLAnchorElement>) => {
-      const chunk = shuffledChunks.find(
-        (item) => item.id === event.currentTarget.dataset.chunkId
-      )
+  const handleSelectChunk = useCallback(
+    (chunk: ChunkPracticeItem) => {
+      const pendingSlugs = shuffledChunks
+        .filter((item) => !completedIds.includes(item.id))
+        .map((item) => item.slug)
 
-      if (!chunk) {
-        return
-      }
-      if (completedIds.includes(chunk.id)) {
-        event.preventDefault()
-        return
+      try {
+        sessionStorage.setItem(QUEUE_KEY, JSON.stringify(pendingSlugs))
+      } catch {
+        // sessionStorage indisponível (modo privado): segue sem fila
       }
 
       handleSelect?.(chunk)
@@ -42,89 +39,61 @@ export default function ChunksCloudPractice({
     [completedIds, handleSelect, shuffledChunks]
   )
 
-  const handleViewChunkDetail = useCallback(
-    (slug: string) => {
-      const cleanSlug = slug.trim().toLowerCase()
-      router.push(`/central-de-aprendizagem/${encodeURIComponent(cleanSlug)}`)
-    },
-    [router]
-  )
-
-  const handleChunkDetailClick = useCallback(
-    (event: MouseEvent<HTMLButtonElement>) => {
-      const slug = event.currentTarget.dataset.chunkSlug
-
-      if (!slug) {
-        return
-      }
-
-      handleViewChunkDetail(slug)
-    },
-    [handleViewChunkDetail]
-  )
+  const pending = shuffledChunks.length - completedIds.length
 
   return (
-    <div className="relative mx-auto flex min-h-[calc(100vh-30rem)] w-full max-w-6xl flex-col justify-between p-6 lg:min-h-[calc(100vh-20rem)]">
-      {/* Cabeçalho de Orientação */}
-      <div className="mb-8 space-y-2 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full bg-purple-100 px-3 py-1 font-semibold text-purple-700 text-xs uppercase tracking-wider dark:bg-purple-950/50 dark:text-purple-300">
-          <Sparkles className="h-3.5 w-3.5" />
-          <span>Ativação Neuro-Associativa</span>
+    <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-7 sm:gap-8">
+      <header className="to-background relative w-full overflow-hidden rounded-3xl border border-purple-500/20 bg-linear-to-br from-purple-500/12 via-violet-500/5 px-5 py-7 text-center shadow-sm sm:px-8 sm:py-8 dark:border-purple-400/20 dark:from-purple-950/50 dark:via-violet-950/25 dark:to-zinc-950">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 left-1/2 size-64 -translate-x-1/2 rounded-full bg-purple-500/20 blur-3xl dark:bg-violet-500/20"
+        />
+
+        <div className="relative flex flex-col items-center space-y-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/25 bg-white/80 px-3.5 py-1 text-xs font-semibold text-purple-800 shadow-2xs backdrop-blur-xs dark:border-violet-400/25 dark:bg-zinc-900/80 dark:text-violet-300">
+            <Sparkles aria-hidden="true" className="size-3.5 shrink-0" />
+            <span>Ativação neuro-associativa</span>
+          </span>
+
+          <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight text-balance sm:text-3xl lg:text-4xl">
+            Nuvem de{' '}
+            <span className="bg-linear-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-violet-300">
+              chunks diários
+            </span>
+          </h1>
+
+          <p className="text-muted-foreground mx-auto max-w-xl text-sm leading-relaxed text-pretty sm:text-base">
+            Escolha uma expressão para resgatá-la da memória e escrever a sua
+            própria frase de contexto.
+          </p>
+
+          <p
+            aria-live="polite"
+            className="text-muted-foreground pt-1 text-xs font-semibold tabular-nums"
+          >
+            {pending > 0
+              ? `${pending} ${pending === 1 ? 'pendente' : 'pendentes'} hoje`
+              : 'Tudo praticado por hoje'}
+          </p>
         </div>
-        <h1 className="font-extrabold text-3xl text-zinc-900 sm:text-4xl dark:text-white">
-          Nuvem de Chunks Diários
-        </h1>
-        <p className="mx-auto max-w-xl text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
-          Selecione uma expressão em destaque na nuvem para iniciar o resgate
-          ativo e construir sua frase de contexto.
-        </p>
-      </div>
+      </header>
 
-      {/* ÁREA DA NUVEM DE PALAVRAS */}
-      <div className="flex min-h-80 flex-1 flex-wrap items-center justify-center gap-3 p-8 backdrop-blur-sm sm:gap-4">
-        {shuffledChunks.map((chunk, index) => {
-          const isCompleted = completedIds.includes(chunk.id)
-          const isSelected = selectedChunk?.id === chunk.id
-          const styleClass =
-            levelBadgeStyles[chunk.cefrLevel] || levelBadgeStyles.A1
-
-          return (
-            <motion.button
-              animate={{
-                opacity: isCompleted ? 0.4 : 1,
-                scale: isSelected ? 1.1 : 1,
-                y: [0, index % 2 === 0 ? -4 : 4, 0],
-              }}
-              className={`group relative flex cursor-pointer select-none items-center gap-2 rounded-2xl border transition-all duration-300 ${styleClass} ${
-                isCompleted
-                  ? 'cursor-not-allowed border-zinc-300 line-through opacity-40 dark:border-zinc-800'
-                  : 'hover:shadow-lg hover:shadow-purple-500/10'
-              } ${isSelected ? 'shadow-xl ring-2 ring-purple-500' : ''}`}
-              disabled={isCompleted}
-              initial={{ opacity: 0, scale: 0.8 }}
-              key={chunk.id}
-              onClick={handleChunkDetailClick}
-              transition={{
-                scale: { duration: 0.2 },
-                y: {
-                  duration: 3 + (index % 3),
-                  ease: 'easeInOut',
-                  repeat: Number.POSITIVE_INFINITY,
-                },
-              }}
-              whileHover={isCompleted ? {} : { scale: 1.08, zIndex: 10 }}
-            >
-              <Link
-                data-chunk-id={chunk.id}
-                href={`/central-de-aprendizagem/${encodeURIComponent(chunk.slug)}`}
-                onClick={handleChunkClick}
-              >
-                <span>{chunk.expression}</span>
-              </Link>
-            </motion.button>
-          )
-        })}
-      </div>
+      <ul
+        aria-label="Expressões para praticar"
+        className="flex w-full flex-wrap items-center justify-center gap-2.5 py-1 sm:gap-3.5"
+      >
+        {shuffledChunks.map((chunk, index) => (
+          <ChunkPill
+            chunk={chunk}
+            index={index}
+            isCompleted={completedIds.includes(chunk.id)}
+            isSelected={selectedChunk?.id === chunk.id}
+            key={chunk.id}
+            onSelect={handleSelectChunk}
+            reduceMotion={reduceMotion}
+          />
+        ))}
+      </ul>
     </div>
   )
 }

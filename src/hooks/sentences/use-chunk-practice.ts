@@ -1,4 +1,5 @@
-import { type FormEvent, useState } from 'react'
+import type { FormEvent } from 'react'
+import { useState } from 'react'
 import type { Sentences } from '@/types/sentences'
 import useChunkDetail from '../chunks/use-chunk-detail'
 import useCreateSentence from '../chunks/use-create-sentence'

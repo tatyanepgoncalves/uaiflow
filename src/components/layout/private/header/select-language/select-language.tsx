@@ -2,7 +2,6 @@
 
 import { ChevronDown, Plus } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Popover,
@@ -10,149 +9,103 @@ import {
   PopoverTrigger,
 } from '@/components/ui/popover'
 import { Separator } from '@/components/ui/separator'
-import useContexts from '@/hooks/contexts/use-contexts'
-import useListContexts from '@/hooks/contexts/use-list-contexts'
-import useModalContext from '@/hooks/contexts/use-modal-context'
+import useSelectLanguage from '@/hooks/use-select-language'
 import { cn } from '@/lib/utils'
 import InputSearch from './input-search'
 import ListLanguage from './list-language'
 import LoadingUserContexts from './loading-user-contexts'
 
 interface SelectLanguageProps {
-  userId: string
+  userSlug: string
 }
 
-export default function SelectLanguage({ userId }: SelectLanguageProps) {
-  const { userContexts, isErrorUserContexts, isLoadingUserContexts } =
-    useContexts(userId)
-  const { listContexts } = useListContexts({ contexts: userContexts })
+export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
+  const selectLanguageFlow = useSelectLanguage({ userSlug })
 
-  const {
-    open,
-    setOpen,
-    selectedContextId,
-    setSelectedContextId,
-    searchTerm,
-    setSearchTerm,
-  } = useModalContext()
-
-  // Contexto selecionado (ou o primeiro como padrão)
-  const currentContext =
-    listContexts.find((item) => item.id === selectedContextId) ||
-    listContexts.find((item) => item.isActive) ||
-    listContexts[0]
-
-  useEffect(() => {
-    if (isLoadingUserContexts || isErrorUserContexts) {
-      return
-    }
-
-    const selectedContextExists = listContexts.some(
-      (context) => context.id === selectedContextId
-    )
-    if (selectedContextExists) {
-      return
-    }
-
-    const defaultContext =
-      listContexts.find((context) => context.isActive) || listContexts[0]
-    setSelectedContextId(defaultContext?.id ?? null)
-  }, [
-    isLoadingUserContexts,
-    isErrorUserContexts,
-    listContexts,
-    selectedContextId,
-    setSelectedContextId,
-  ])
-
-  // Filtro de idiomas dinâmico pelo termo de busca
-  const filteredContexts = listContexts.filter((item) =>
-    item.language.name.toLowerCase().includes(searchTerm.toLowerCase())
-  )
-
-  if (isLoadingUserContexts) {
+  if (selectLanguageFlow.isLoadingUserContexts) {
     return <LoadingUserContexts />
   }
 
   return (
-    <Popover onOpenChange={setOpen} open={open}>
+    <Popover
+      onOpenChange={selectLanguageFlow.setOpen}
+      open={selectLanguageFlow.open}
+    >
       <PopoverTrigger
         render={
           <Button
-            aria-expanded={open}
-            className="flex h-10 items-center gap-2"
+            aria-expanded={selectLanguageFlow.open}
+            className="h-10 shrink-0 gap-1.5 px-2.5 sm:px-3"
             role="combobox"
             type="button"
-            variant="popoverContext"
+            variant="popover"
           />
         }
       >
-        <span className="font-medium text-xs text-zinc-700 dark:text-zinc-400">
-          {currentContext?.language?.code || ''}
+        <span className="text-xs font-extrabold tracking-tight text-zinc-600 dark:text-zinc-100">
+          {selectLanguageFlow.currentContext?.language?.code || ''}
         </span>
-        <span className="font-semibold text-xs text-zinc-900 tracking-[0.24px] dark:text-white">
-          {currentContext?.language?.name || ''}
+        <span className="hidden max-w-28 truncate text-xs tracking-[0.24px] text-zinc-700 sm:inline dark:text-white">
+          {selectLanguageFlow.currentContext?.language?.name || ''}
         </span>
-        <div className="hidden items-center justify-center rounded-sm border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-1.5 py-0.5 font-bold text-[#7A52FF] text-[11px] tracking-[0.44px] md:flex dark:text-[#CBB1FB]">
-          {currentContext?.goalLevel || ''}
-        </div>
+
         <ChevronDown
           className={cn(
-            'h-3.5 w-3.5 text-zinc-400 transition-transform duration-200',
-            open ? 'rotate-180' : ''
+            'text-muted-foreground h-3.5 w-3.5 shrink-0 transition-transform duration-200',
+            selectLanguageFlow.open ? 'rotate-180' : ''
           )}
         />
       </PopoverTrigger>
 
       <PopoverContent
         align="end"
-        className="z-50 w-70 rounded-2xl border border-zinc-200 bg-white p-3 text-zinc-900 shadow-2xl backdrop-blur-2xl md:w-80 dark:border-[#ab55f7]/20 dark:bg-[#15102a] dark:text-white"
+        className="border-border/80 bg-popover text-popover-foreground dark:border-outline-variant/40 max-h-[min(28rem,var(--available-height))] w-[calc(100vw-2rem)] max-w-80 overflow-hidden rounded-2xl p-3 shadow-xl shadow-black/10 dark:shadow-black/40"
       >
-        {/* Cabeçalho */}
         <div className="px-1">
-          <div className="flex items-center justify-between">
-            <h3 className="font-sans font-semibold text-xs text-zinc-900 tracking-[0.24px] dark:text-white">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-foreground truncate font-sans text-xs font-semibold tracking-[0.24px]">
               Meus idiomas
             </h3>
-            <div className="flex items-center justify-center rounded-full border border-[#7A52FF]/40 bg-[#7A52FF]/25 px-2 py-0.5 font-bold text-[#7A52FF] text-[10px] tracking-[0.44px] dark:text-[#CBB1FB]">
-              {listContexts.filter((ctx) => ctx.isActive === true).length}{' '}
-              {listContexts.filter((ctx) => ctx.isActive === true).length === 1
+            <div className="flex shrink-0 items-center justify-center rounded-full bg-purple-100 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.44px] text-purple-800 dark:bg-violet-600/40 dark:text-violet-100">
+              {selectLanguageFlow.activeContextsCount}{' '}
+              {selectLanguageFlow.activeContextsCount === 1
                 ? 'ativo'
                 : 'ativos'}
             </div>
           </div>
-          <p className="font-semibold text-[11px] text-zinc-500 tracking-[0.44px] dark:text-[#CABEFF]">
+          <p className="text-muted-foreground text-[11px] font-medium tracking-[0.2px]">
             Progresso e trilhas isoladas
           </p>
         </div>
 
-        <Separator className="my-2 bg-zinc-200 dark:bg-white/10" />
+        <Separator className="bg-border dark:bg-outline-variant/30 my-2" />
 
-        {/* Input de Pesquisa integrado */}
-        <InputSearch searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+        <InputSearch
+          searchTerm={selectLanguageFlow.searchTerm}
+          setSearchTerm={selectLanguageFlow.setSearchTerm}
+        />
 
         <div className="py-2">
           <ListLanguage
-            currentContext={currentContext}
-            filteredContexts={filteredContexts}
-            selectedContextId={selectedContextId ?? ''}
-            setOpen={setOpen}
-            setSelectedContextId={setSelectedContextId}
+            currentContext={selectLanguageFlow.currentContext}
+            filteredContexts={selectLanguageFlow.filteredContexts}
+            selectedContextId={selectLanguageFlow.selectedContextId ?? ''}
+            setOpen={selectLanguageFlow.setOpen}
+            setSelectedContextId={selectLanguageFlow.setSelectedContextId}
           />
         </div>
 
-        <Separator className="my-1 bg-zinc-200 dark:bg-white/10" />
+        <Separator className="bg-border dark:bg-outline-variant/30 my-1" />
 
-        {/* Ação de Adicionar / Incubadora */}
         <Link
-          className="flex items-center gap-2.5 rounded-xl p-2 transition-colors hover:bg-zinc-100 dark:hover:bg-white/5"
+          className="focus-visible:ring-ring hover:bg-muted dark:hover:bg-surface-container-high flex items-center gap-2.5 rounded-xl p-2 transition-colors outline-none focus-visible:ring-2"
           href="/contexto"
         >
-          <div className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-500/20 text-[#7A52FF] dark:text-[#B892FF]">
+          <div className="bg-primary/10 text-primary-700 dark:bg-secondary-400/10 dark:text-secondary-300 flex size-7 shrink-0 items-center justify-center rounded-full">
             <Plus className="h-4 w-4 shrink-0" />
           </div>
-          <span className="font-semibold text-[#7A52FF] text-xs tracking-[0.24px] dark:text-[#B892FF]">
-            Adicionar ou Incubiar Novo Idioma
+          <span className="text-primary-700 dark:text-secondary-300 truncate text-xs font-semibold tracking-[0.24px]">
+            Adicionar ou Incubar Novo Idioma
           </span>
         </Link>
       </PopoverContent>

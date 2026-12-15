@@ -1,4 +1,3 @@
-// audio-trigger-controls.tsx
 'use client'
 
 import { Pause, Play } from 'lucide-react'
@@ -15,66 +14,59 @@ interface AudioTriggerControlsProps {
 }
 
 export default function AudioTriggerControls({
-  textToSpeak,
   audioUrl,
   className,
-  languageFocus,
   isEditing,
+  languageFocus,
+  textToSpeak,
 }: AudioTriggerControlsProps) {
-  const { isPlaying, handlePlayNormal, handlePlaySlow } = useChunkInfo({
+  const { handlePlayNormal, handlePlaySlow, isPlaying } = useChunkInfo({
     audioUrl,
     languageFocus,
     textToSpeak,
   })
 
+  if (isEditing) {
+    return null
+  }
+
+  const speeds = [
+    { label: '1.0x', onClick: handlePlayNormal, rate: 1.0 },
+    { label: '0.75x', onClick: handlePlaySlow, rate: 0.75 },
+  ]
+
   return (
     <div
+      aria-label="Ouvir pronúncia"
       className={cn(
-        isEditing
-          ? 'hidden'
-          : 'inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-100 p-1 shadow-sm dark:border-white/5 dark:bg-zinc-900',
+        'border-border/80 bg-muted/70 inline-flex items-center gap-1 rounded-full border p-1 dark:border-zinc-800/80 dark:bg-zinc-900/70',
         className
       )}
+      role="group"
     >
-      {/* Botão Velocidade Normal (1.0x) */}
-      <Button
-        className={cn(
-          'h-9 rounded-full px-4 font-semibold text-xs transition-all duration-200',
-          isPlaying === 1.0
-            ? 'bg-[#7A52FF] text-white shadow-[#7A52FF]/30 shadow-md hover:bg-[#6833FF]'
-            : 'text-zinc-700 hover:bg-zinc-200 dark:text-[#B892FF] dark:hover:bg-zinc-800'
-        )}
-        onClick={handlePlayNormal}
-        type="button"
-        variant="ghost"
-      >
-        {isPlaying === 1.0 ? (
-          <Pause className="mr-1.5 h-4 w-4 shrink-0" />
-        ) : (
-          <Play className="mr-1.5 h-4 w-4 shrink-0 text-zinc-400 dark:text-[#B892FF]/70" />
-        )}
-        <span>1.0x</span>
-      </Button>
+      {speeds.map(({ label, onClick, rate }) => {
+        const active = isPlaying === rate
+        const Icon = active ? Pause : Play
 
-      {/* Botão Velocidade Lenta (0.75x) */}
-      <Button
-        className={cn(
-          'h-9 rounded-full px-4 font-semibold text-xs transition-all duration-200',
-          isPlaying === 0.75
-            ? 'bg-[#7A52FF] text-white shadow-[#7A52FF]/30 shadow-md hover:bg-[#6833FF]'
-            : 'text-zinc-700 hover:bg-zinc-200 dark:text-[#B892FF]/70 dark:hover:bg-zinc-800'
-        )}
-        onClick={handlePlaySlow}
-        type="button"
-        variant="ghost"
-      >
-        {isPlaying === 0.75 ? (
-          <Pause className="mr-1.5 h-4 w-4 shrink-0" />
-        ) : (
-          <Play className="mr-1.5 h-4 w-4 shrink-0 text-zinc-400 dark:text-[#B892FF]/70" />
-        )}
-        <span>0.75x</span>
-      </Button>
+        return (
+          <Button
+            aria-pressed={active}
+            className={cn(
+              'h-8 cursor-pointer rounded-full px-3.5 text-xs font-semibold transition-all',
+              active
+                ? 'bg-linear-to-r from-purple-600 to-violet-600 text-white shadow-2xs hover:from-purple-700 hover:to-violet-700'
+                : 'text-muted-foreground hover:bg-purple-500/10 hover:text-purple-900 dark:hover:bg-violet-500/15 dark:hover:text-violet-200'
+            )}
+            key={label}
+            onClick={onClick}
+            type="button"
+            variant="ghost"
+          >
+            <Icon aria-hidden="true" className="mr-1.5 size-3.5 shrink-0" />
+            <span>{label}</span>
+          </Button>
+        )
+      })}
     </div>
   )
 }

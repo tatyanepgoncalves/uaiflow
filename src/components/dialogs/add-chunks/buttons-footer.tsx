@@ -11,9 +11,9 @@ export default function ButtonsFooter({ setIsOpen }: ButtonsFooterProps) {
   }
 
   return (
-    <div className="flex items-center justify-end gap-3 pt-2">
+    <div className="border-border/70 flex flex-col-reverse gap-2.5 border-t pt-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
       <Button
-        className="h-11 rounded-full border-zinc-300 px-6 text-xs sm:text-sm dark:border-zinc-700 dark:bg-transparent dark:text-zinc-300"
+        className="border-border/90 h-11 w-full rounded-xl px-5 text-xs font-semibold hover:bg-purple-500/10 sm:w-auto sm:text-sm"
         onClick={handleClose}
         type="button"
         variant="outline"
@@ -22,12 +22,12 @@ export default function ButtonsFooter({ setIsOpen }: ButtonsFooterProps) {
       </Button>
 
       <Button
-        className="h-11 rounded-full bg-linear-to-r from-[#8557FF] to-[#6E44FF] px-6 font-semibold text-white text-xs shadow-[#6E44FF]/30 shadow-md transition-all hover:opacity-90 active:scale-95 sm:text-sm"
+        className="h-11 w-full gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 text-xs font-semibold text-white shadow-md shadow-purple-600/20 transition hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] sm:w-auto sm:text-sm"
         form="add-chunk-form"
         type="submit"
       >
         <span>Salvar e Ancorar Chunk</span>
-        <Sparkles className="ml-1.5 h-3.5 w-3.5" />
+        <Sparkles aria-hidden="true" className="size-4 shrink-0" />
       </Button>
     </div>
   )

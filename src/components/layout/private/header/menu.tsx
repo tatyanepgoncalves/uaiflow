@@ -6,23 +6,28 @@ import { cn } from '@/lib/utils'
 import { menuLink } from '@/types/menu'
 
 export default function Menu() {
-  const pathaname = usePathname()
+  const pathname = usePathname()
 
   return (
-    <nav className="hidden flex-row items-center gap-1 min-[999px]:flex dark:border dark:border-white/6 dark:bg-white/3">
+    <nav
+      aria-label="Principal"
+      className="hidden items-center gap-1 min-[999px]:flex"
+    >
       {menuLink.map((link) => {
-        const isActive = pathaname === link.href
+        const isActive =
+          pathname === link.href || pathname.startsWith(`${link.href}/`)
 
         return (
           <Link
+            aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'w-fit truncate rounded-full px-2 py-1 text-center text-xs transition-all duration-300 hover:bg-muted hover:text-primary-hover md:text-sm',
+              'focus-visible:ring-ring shrink-0 rounded-lg px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 lg:px-5',
               isActive
-                ? 'bg-muted text-primary-hover dark:border dark:border-nav-link-active/40 dark:bg-nav-link-active/25 dark:text-white dark:shadow-md dark:shadow-nav-link-active/35'
-                : 'text-description dark:text-text-tertiary'
+                ? 'bg-purple-100 text-purple-800 dark:bg-violet-600/40 dark:text-violet-100'
+                : 'hover:bg-muted text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200'
             )}
             href={link.href}
-            key={link.name}
+            key={link.href}
           >
             {link.name}
           </Link>

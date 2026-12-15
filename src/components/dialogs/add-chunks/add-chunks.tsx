@@ -3,6 +3,8 @@
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import useAddChunk from '@/hooks/dialogs/use-add-chunk'
+import { cn } from '@/lib/utils'
 import BannerAutocomplete from './banner-autocomplete'
 import ButtonsFooter from './buttons-footer'
 import ChunkExpressionLevel from './chunk-expression-level'
@@ -10,39 +12,50 @@ import DialogHeaderChunk from './dialog-header-chunk'
 import AddChunksInputs from './inputs/add-chunks-inputs'
 import SelectTypeChunk from './select-type-chunk'
 import StatusAlgoritmo from './status-algoritmo'
-import useAddChunk from './use-add-chunk'
 
 interface AddChunksProps {
+  classname?: string
   languageId: string
-  userContextId: string
+  userContextSlug: string
 }
 
 export default function AddChunks({
   languageId,
-  userContextId,
+  userContextSlug,
+  classname,
 }: AddChunksProps) {
   const chunk = useAddChunk({
     languageId,
-
-    userContextId,
+    userContextSlug,
   })
 
   return (
     <Dialog onOpenChange={chunk.setIsOpen} open={chunk.isOpen}>
       <DialogTrigger
-        render={<Button className="py-5" variant="chunkSecondary" />}
+        render={
+          <Button
+            className={cn(
+              'h-11 gap-2 rounded-xl border border-purple-500/30 bg-purple-500/10 px-4 font-semibold text-purple-800 hover:border-purple-500/50 hover:bg-purple-500/15 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-200 dark:hover:bg-violet-500/25',
+              classname
+            )}
+            variant="outline"
+          />
+        }
       >
-        <Plus className="h-4 w-4 shrink-0 text-[#551ee7] dark:text-[#B892FF]" />
-        <p>Add Chunks</p>
+        <Plus aria-hidden="true" className="size-4 shrink-0" />
+        <span>Add Chunks</span>
       </DialogTrigger>
 
-      <DialogContent className="no-scrollbar z-50 max-h-[85vh] overflow-y-auto rounded-3xl border border-zinc-200 bg-white p-6 text-zinc-900 shadow-2xl sm:max-w-2xl dark:border-[#ab55f7]/20 dark:bg-[#15102a] dark:text-white">
+      <DialogContent className="border-border/90 bg-card text-card-foreground no-scrollbar z-50 max-h-[88dvh] overflow-y-auto rounded-3xl border p-5 shadow-2xl sm:w-[calc(100%-2rem)] sm:max-w-2xl sm:p-6 dark:border-zinc-800/90">
         <DialogHeaderChunk />
 
         <form
-          className="w-full space-y-4 pt-2"
+          className="w-full space-y-4 pt-3"
           id="add-chunk-form"
-          onSubmit={chunk.createChunkForm.handleSubmit(chunk.onSubmit)}
+          onSubmit={chunk.createChunkForm.handleSubmit(
+            chunk.onSubmit,
+            chunk.handleInvalidSubmit
+          )}
         >
           <SelectTypeChunk
             error={chunk.createChunkForm.formState.errors.type?.message}

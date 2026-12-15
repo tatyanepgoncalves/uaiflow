@@ -1,63 +1,89 @@
 'use client'
 
-import { GraduationCap, Mail } from 'lucide-react'
+import { GraduationCap, Mail, Sparkles } from 'lucide-react'
 import type { User } from '@/types/user'
-import useDashboard from '../../dashboard/hooks/use-dashboard'
+import type { UserContext } from '@/types/user-context'
 import UserProfileAvatar from './user-profile-avatar'
 
 interface UserSectionProps {
-  user: User | null
+  context: UserContext
+  user: User
 }
 
-export default function UserSection({ user }: UserSectionProps) {
-  const { selectedContext } = useDashboard(user?.id ?? '')
+export default function UserSection({ user, context }: UserSectionProps) {
+  const displayName = user.name || 'Aprendiz'
+  const displaySlug = user.slug || 'aprendiz'
+  const professionOrLevel = user.professionArea || 'Trilha personalizada'
+  const languageName = context.language.name || ''
+  const accentGoal = context.language.accent.name || ''
+  const goalLevel = context.goalLevel || ''
 
-  // Constrói a descrição do foco/nível dinamicamente a partir do contexto do usuário
-  const professionOrLevel = user?.professionArea || 'Estudante Avançada'
-  const languageName = selectedContext?.language.name || 'Inglês'
-  const accentGoal = selectedContext?.language.accent.name || 'Estadunidense'
-  const goalLevel = selectedContext?.goalLevel || 'B2'
+  const focusSummary = [
+    languageName,
+    accentGoal,
+    goalLevel ? `Meta ${goalLevel}` : null,
+  ]
+    .filter(Boolean)
+    .join(' • ')
 
   return (
-    <section className="w-full rounded-2xl border border-zinc-200/80 bg-white p-6 shadow-xs transition-colors sm:p-8 dark:border-white/10 dark:bg-[#18112E]">
-      <div className="flex w-full flex-col gap-6 md:flex-row md:items-center">
-        {/* AVATAR DO USUÁRIO */}
+    <section className="border-border/90 bg-card relative w-full overflow-hidden rounded-3xl border p-6 shadow-xs transition-colors sm:p-8 dark:border-zinc-800/90">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-purple-500/12 blur-3xl dark:bg-violet-500/15"
+      />
+
+      <div className="relative flex w-full flex-col items-center gap-6 text-center sm:flex-row sm:items-center sm:text-left">
         <UserProfileAvatar
-          avatarUrl={user?.avatarUrl ?? ''}
-          levelText="Pro Level"
-          name={user?.name ?? 'Sofia Alencar'}
+          avatarUrl={user.avatarUrl ?? ''}
+          levelText={goalLevel ? `Meta ${goalLevel}` : 'Ativo'}
+          name={displayName}
         />
 
-        {/* INFORMAÇÕES DO USUÁRIO */}
-        <div className="flex flex-col gap-[5.5px]">
-          {/* Nome e Handle (@slug) lado a lado */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="font-bold font-serif text-2xl text-zinc-900 tracking-tight sm:text-3xl dark:text-white">
-              {user?.name ?? 'Sofia Alencar'}
+        <div className="min-w-0 flex-1 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <h2 className="font-heading text-card-foreground text-2xl font-extrabold tracking-tight wrap-break-word sm:text-3xl">
+              {displayName}
             </h2>
 
-            <div className="rounded-full bg-[#EAE3FF] px-2.5 py-0.5 dark:bg-[#7A52FF]/25">
-              <span className="font-semibold text-[#551EE7] text-[11px] tracking-wide dark:text-[#B892FF]">
-                @{user?.slug ?? 'sofia.alencar'}
-              </span>
+            <span className="rounded-full border border-purple-500/25 bg-purple-500/10 px-3 py-0.5 text-xs font-semibold text-purple-800 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-200">
+              @{displaySlug}
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-2 pt-0.5">
+            <div className="text-muted-foreground flex items-center justify-center gap-2 text-xs sm:justify-start sm:text-sm">
+              <GraduationCap
+                aria-hidden="true"
+                className="size-4 shrink-0 text-purple-600 dark:text-violet-400"
+              />
+              <p className="truncate font-medium">
+                {professionOrLevel}
+                {focusSummary ? ` • Foco: ${focusSummary}` : ''}
+              </p>
             </div>
+
+            {user.email ? (
+              <div className="text-muted-foreground flex items-center justify-center gap-2 text-xs sm:justify-start sm:text-sm">
+                <Mail
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-purple-600/80 dark:text-violet-400/80"
+                />
+                <p className="truncate">{user.email}</p>
+              </div>
+            ) : null}
           </div>
 
-          {/* Nível / Profissão & Foco do Contexto */}
-          <div className="flex items-start gap-2.5 text-[#484456] dark:text-[#B3ABD2]">
-            <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[#7A52FF] dark:text-[#B892FF]" />
-            <p className="truncate text-xs leading-relaxed sm:text-sm">
-              {professionOrLevel} • Foco: {languageName} - {accentGoal} &{' '}
-              {goalLevel}
-            </p>
-          </div>
-
-          {/* Email do Usuário */}
-          <div className="flex items-center gap-2.5 text-[#797488]">
-            <Mail className="h-4 w-4 shrink-0 text-zinc-400 dark:text-zinc-500" />
-            <p className="truncate font-normal text-xs sm:text-sm">
-              {user?.email ?? 'sofia.alencar@neuroflow.io'}
-            </p>
+          <div className="pt-1">
+            <span className="border-border/80 bg-muted/60 text-muted-foreground inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium">
+              <Sparkles
+                aria-hidden="true"
+                className="size-3 shrink-0 text-purple-600 dark:text-violet-400"
+              />
+              <span className="truncate">
+                Identidade e progresso sincronizados por contexto
+              </span>
+            </span>
           </div>
         </div>
       </div>
