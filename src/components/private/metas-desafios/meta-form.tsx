@@ -1,43 +1,15 @@
-import {
-  AlertCircle,
-  BookOpen,
-  LayoutDashboard,
-  Plus,
-  Target,
-} from 'lucide-react'
+import { BookOpen, LayoutDashboard, Plus, Sparkles } from 'lucide-react'
 import Link from 'next/link'
-import type { ChangeEvent, FormEvent } from 'react'
-import { useId } from 'react'
+import type { ChangeEvent, FormEvent, MouseEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
+import type { ObjectiveType } from '@/hooks/objectives/use-meta-form'
+import useMetaForm, { TYPE_OPTIONS } from '@/hooks/objectives/use-meta-form'
 import { cn } from '@/lib/utils'
-
-type ObjectiveType = 'GOAL' | 'DIFFICULTY'
-
-const TYPE_OPTIONS = [
-  {
-    value: 'GOAL',
-    label: 'Meta',
-    icon: Target,
-    titlePlaceholder: 'Ex: Dominar phrasal verbs de reunião',
-    descriptionPlaceholder:
-      'Ex: Quero usar phrasal verbs com naturalidade em reuniões...',
-    checked:
-      'has-checked:border-purple-600/60 has-checked:bg-purple-500/15 has-checked:text-purple-950 dark:has-checked:border-violet-400/50 dark:has-checked:bg-violet-500/25 dark:has-checked:text-violet-100',
-  },
-  {
-    value: 'DIFFICULTY',
-    label: 'Dificuldade',
-    icon: AlertCircle,
-    titlePlaceholder: 'Ex: Preposições de tempo (in/on/at)',
-    descriptionPlaceholder:
-      'Ex: Tenho dificuldade em diferenciar in/on em contextos temporais...',
-    checked:
-      'has-checked:border-rose-500/50 has-checked:bg-rose-500/12 has-checked:text-rose-900 dark:has-checked:border-rose-400/40 dark:has-checked:bg-rose-500/15 dark:has-checked:text-rose-200',
-  },
-] as const
+import type { CEFRLevel } from '@/types/uaiFlow'
+import { CEFR_ORDER } from './objectives-presets'
 
 const navLinkClass = cn(
   'inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-transparent px-3',
@@ -50,6 +22,7 @@ const fieldClass =
   'bg-background/80 border-border/80 focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 rounded-xl text-xs sm:text-sm'
 
 export interface MetaFormProps {
+  defaultLevel?: CEFRLevel
   description: string
   embedded?: boolean
   handleSubmit: (e: FormEvent) => unknown
@@ -63,6 +36,7 @@ export interface MetaFormProps {
 }
 
 export default function MetaForm({
+  defaultLevel = 'A2',
   description,
   embedded,
   handleSubmit,
@@ -74,8 +48,8 @@ export default function MetaForm({
   type,
   onCancel,
 }: MetaFormProps) {
-  const id = useId()
-  const current = TYPE_OPTIONS.find((o) => o.value === type) ?? TYPE_OPTIONS[0]
+  const { current, filteredPresets, id, selectedLevel, setSelectedLevel } =
+    useMetaForm({ defaultLevel, type })
 
   function handleTypeChange(e: ChangeEvent<HTMLInputElement>) {
     setType(e.currentTarget.value as ObjectiveType)
@@ -87,6 +61,22 @@ export default function MetaForm({
 
   function handleDescriptionChange(e: ChangeEvent<HTMLTextAreaElement>) {
     setDescription(e.target.value)
+  }
+
+  function handleLevelClick(e: MouseEvent<HTMLButtonElement>) {
+    const level = e.currentTarget.dataset.level as CEFRLevel | undefined
+    if (level) {
+      setSelectedLevel(level)
+    }
+  }
+
+  function handlePresetClick(e: MouseEvent<HTMLButtonElement>) {
+    const { presetId } = e.currentTarget.dataset
+    const preset = filteredPresets.find((item) => item.id === presetId)
+    if (preset) {
+      setTitle(preset.title)
+      setDescription(preset.description)
+    }
   }
 
   const canSubmit =
@@ -106,7 +96,7 @@ export default function MetaForm({
   return (
     <form
       className={cn(
-        'w-full space-y-4',
+        'w-full space-y-3.5',
         embedded
           ? ''
           : 'border-border/80 bg-card rounded-3xl border p-4 sm:p-5 dark:border-zinc-800/90'
@@ -146,6 +136,71 @@ export default function MetaForm({
         ))}
       </div>
 
+      {/* Presets por nível CEFR */}
+      {embedded ? null : (
+        <div className="border-border/70 bg-muted/25 space-y-2 rounded-2xl border p-3 dark:border-zinc-800/80 dark:bg-zinc-900/40">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wide text-purple-700 uppercase dark:text-violet-300">
+              <Sparkles aria-hidden="true" className="size-3 shrink-0" />
+              <span>Sugestões CEFR</span>
+            </span>
+
+            <fieldset
+              aria-label="Filtrar sugestões por nível CEFR"
+              className="flex items-center gap-1"
+            >
+              {CEFR_ORDER.map((level) => {
+                const isSelected = selectedLevel === level
+
+                return (
+                  <button
+                    aria-pressed={isSelected}
+                    className={cn(
+                      'focus-visible:ring-ring cursor-pointer rounded-lg px-2 py-0.5 text-[11px] font-bold tabular-nums transition-all outline-none focus-visible:ring-2',
+                      isSelected
+                        ? 'bg-purple-600 text-white shadow-2xs dark:bg-violet-500'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-purple-500/10'
+                    )}
+                    data-level={level}
+                    key={level}
+                    onClick={handleLevelClick}
+                    type="button"
+                  >
+                    {level}
+                  </button>
+                )
+              })}
+            </fieldset>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
+            {filteredPresets.map((preset) => {
+              const isSelected =
+                title.trim() === preset.title &&
+                description.trim() === preset.description
+
+              return (
+                <button
+                  aria-pressed={isSelected}
+                  className={cn(
+                    'focus-visible:ring-ring cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold transition-all outline-none focus-visible:ring-2',
+                    isSelected
+                      ? 'border-purple-600/60 bg-purple-500/15 text-purple-950 shadow-2xs dark:border-violet-400/50 dark:bg-violet-500/25 dark:text-violet-100'
+                      : 'border-border/80 bg-card text-muted-foreground hover:text-foreground hover:border-purple-500/35 hover:bg-purple-500/8 dark:border-zinc-800/90 dark:hover:border-violet-400/35 dark:hover:bg-violet-500/12'
+                  )}
+                  data-preset-id={preset.id}
+                  key={preset.id}
+                  onClick={handlePresetClick}
+                  type="button"
+                >
+                  {preset.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="space-y-1.5">
         <Label
           className="text-card-foreground text-xs font-semibold"
@@ -171,7 +226,7 @@ export default function MetaForm({
           Descrição
         </Label>
         <Textarea
-          className={cn(fieldClass, 'min-h-20 resize-none leading-relaxed')}
+          className={cn(fieldClass, 'min-h-18 resize-none leading-relaxed')}
           id={`${id}-description`}
           onChange={handleDescriptionChange}
           placeholder={current.descriptionPlaceholder}
@@ -194,7 +249,7 @@ export default function MetaForm({
           {submitButton}
         </div>
       ) : (
-        <div className="border-border/70 flex flex-col-reverse gap-2.5 border-t pt-3.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-border/70 flex flex-col-reverse gap-2.5 border-t pt-3 sm:flex-row sm:items-center sm:justify-between">
           <nav aria-label="Atalhos" className="flex items-center gap-1">
             <Link className={navLinkClass} href="/dashboard">
               <LayoutDashboard
