@@ -1,4 +1,49 @@
-import type { CEFRLevel } from '@/types/uaiFlow'
+import type { CEFRLevel, ContextDefinitionPreset } from '@/types/uaiFlow'
+
+export const PRESET_CONTEXT_DEFINITIONS: ContextDefinitionPreset[] = [
+  {
+    id: 'tech-work',
+    label: 'Trabalho & Reuniões Tech',
+    title: 'Daily Standups & Alinhamento Técnico Internacional',
+    description:
+      'Participar ativamente de reuniões ágeis, explicar bloqueios técnicos, propor soluções e expressar discordância construtiva sem soar defensivo.',
+  },
+  {
+    id: 'entrevistas',
+    label: 'Entrevistas de Emprego',
+    title: 'Entrevistas Técnicas & Comportamentais',
+    description:
+      'Apresentar projetos, descrever decisões de arquitetura, responder perguntas situacionais (STAR) e negociar propostas com confiança.',
+  },
+  {
+    id: 'viagens',
+    label: 'Viagens & Imersão',
+    title: 'Viagens Internacionais & Situações Cotidianas',
+    description:
+      'Resolver imprevistos em aeroportos, hotéis e restaurantes, pedir informações e conversar espontaneamente com nativos.',
+  },
+  {
+    id: 'cultura-pop',
+    label: 'Séries, Filmes & Cultura Pop',
+    title: 'Compreensão Natural de Séries, Novelas & Podcasts',
+    description:
+      'Entender gírias, expressões idiomáticas, humor e diálogos rápidos do dia a dia sem depender de legendas traduzidas.',
+  },
+  {
+    id: 'estudos-academico',
+    label: 'Estudos & Pesquisa',
+    title: 'Leitura Técnica, Aulas & Debates Acadêmicos',
+    description:
+      'Compreender documentações, palestras e artigos especializados, além de formular perguntas e resumir ideias com clareza.',
+  },
+  {
+    id: 'social-casual',
+    label: 'Conversação Casual',
+    title: 'Bate-papo Espontâneo & Conexões Sociais',
+    description:
+      'Manter conversas informais sobre rotina, hobbies, opiniões e histórias pessoais com fluidez e naturalidade.',
+  },
+]
 
 export const PRESET_TOPICS = [
   'Tecnologia & Inteligência Artificial',
