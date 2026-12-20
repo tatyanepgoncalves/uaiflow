@@ -95,12 +95,7 @@ export default function MetaForm({
 
   return (
     <form
-      className={cn(
-        'w-full space-y-3.5',
-        embedded
-          ? ''
-          : 'border-border/80 bg-card rounded-3xl border p-4 sm:p-5 dark:border-zinc-800/90'
-      )}
+      className={cn('w-full space-y-3.5', embedded ? '' : '')}
       onSubmit={handleSubmit}
     >
       {embedded ? null : (
@@ -111,13 +106,13 @@ export default function MetaForm({
 
       <div
         aria-label="Tipo de registro"
-        className="border-border/80 bg-muted/60 grid grid-cols-2 gap-1.5 rounded-2xl border p-1 dark:border-zinc-800/80 dark:bg-zinc-900/70"
+        className="flex items-center gap-2"
         role="radiogroup"
       >
         {TYPE_OPTIONS.map(({ value, label, icon: Icon, checked }) => (
           <label
             className={cn(
-              'text-muted-foreground has-focus-visible:ring-ring flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-transparent text-xs font-semibold transition-all outline-none has-focus-visible:ring-2 sm:text-sm',
+              'text-muted-foreground has-focus-visible:ring-ring flex h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-transparent text-xs font-semibold transition-all outline-none has-focus-visible:ring-2 sm:text-sm',
               checked
             )}
             key={value}
@@ -226,7 +221,7 @@ export default function MetaForm({
           Descrição
         </Label>
         <Textarea
-          className={cn(fieldClass, 'min-h-18 resize-none leading-relaxed')}
+          className={cn(fieldClass, 'min-h-10 resize-none leading-relaxed')}
           id={`${id}-description`}
           onChange={handleDescriptionChange}
           placeholder={current.descriptionPlaceholder}

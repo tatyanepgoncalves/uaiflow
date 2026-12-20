@@ -7,11 +7,11 @@ interface MetaHeaderProps {
 
 export default function MetaHeader({ selectedContext }: MetaHeaderProps) {
   return (
-    <header className="border-border/80 bg-card flex flex-col gap-2 rounded-3xl border p-4 sm:p-5 dark:border-zinc-800/90">
+    <header className="flex flex-col items-center justify-center text-center">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/25 bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-purple-800 uppercase dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-200">
           <Sparkles aria-hidden="true" className="size-3 shrink-0" />
-          <span className="max-w-52 truncate">
+          <span className="max-w-full">
             {selectedContext?.title || 'Contexto ativo'}
           </span>
         </span>

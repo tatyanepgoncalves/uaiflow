@@ -89,7 +89,9 @@ export default function ListaFilter({
       className="flex h-full min-h-0 flex-col gap-4"
     >
       {isReady && objectives.length > 0 ? (
-        <div className="border-border/80 bg-muted/30 flex shrink-0 flex-wrap gap-3 rounded-2xl border p-3.5 dark:border-zinc-800/80 dark:bg-zinc-900/40">
+        <div
+        // className="border-border/80 bg-muted/30 flex shrink-0 flex-wrap gap-3 rounded-2xl border p-3.5 dark:border-zinc-800/80 dark:bg-zinc-900/40"
+        >
           <fieldset
             aria-label="Filtrar por tipo"
             className="flex flex-wrap gap-2"

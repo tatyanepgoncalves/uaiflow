@@ -6,6 +6,8 @@ export interface ObjectivePreset {
   description: string
   id: string
   label: string
+  /** Se omitido, o preset aparece para qualquer idioma. */
+  languages?: readonly string[]
   level: CEFRLevel
   title: string
   type: ObjectivePresetType
@@ -50,7 +52,7 @@ export const OBJECTIVE_PRESETS: ObjectivePreset[] = [
     label: 'Presente simples',
     title: 'Conjugação básica e ordem das frases',
     description:
-      'Confundo a estrutura de perguntas e negativas no presente simples na hora de montar frases.',
+      'Confundo a estrutura de perguntas e negativas no presente na hora de montar frases.',
   },
 
   // A2 — Metas
@@ -72,24 +74,35 @@ export const OBJECTIVE_PRESETS: ObjectivePreset[] = [
     description:
       'Pedir ajuda, remarcar horários e explicar problemas simples em aeroportos e hotéis.',
   },
-  // A2 — Dificuldades
+  // A2 — Dificuldades (universais)
   {
     id: 'a2-diff-prepositions',
     level: 'A2',
     type: 'DIFFICULTY',
-    label: 'Preposições (in/on/at)',
+    label: 'Preposições',
     title: 'Diferenciar preposições de tempo e lugar',
     description:
-      'Ainda hesito ao escolher entre in, on e at em frases espontâneas do dia a dia.',
+      'Ainda hesito ao escolher a preposição correta em frases espontâneas do dia a dia.',
   },
   {
     id: 'a2-diff-past-irregular',
     level: 'A2',
     type: 'DIFFICULTY',
-    label: 'Passado irregular',
+    label: 'Verbos no passado',
     title: 'Lembrar formas irregulares no passado',
     description:
       'Acabo usando o presente ou errando verbos irregulares comuns quando falo rápido.',
+  },
+  // A2 — Dificuldade específica (Inglês)
+  {
+    id: 'a2-diff-en-prepositions',
+    level: 'A2',
+    type: 'DIFFICULTY',
+    languages: ['ingles', 'en'],
+    label: 'Preposições (in/on/at)',
+    title: 'Diferenciar preposições de tempo e lugar (in/on/at)',
+    description:
+      'Ainda hesito ao escolher entre in, on e at em frases espontâneas do dia a dia.',
   },
 
   // B1 — Metas
@@ -106,12 +119,12 @@ export const OBJECTIVE_PRESETS: ObjectivePreset[] = [
     id: 'b1-goal-standup',
     level: 'B1',
     type: 'GOAL',
-    label: 'Dailies e reuniões',
-    title: 'Participar de reuniões ágeis sem roteiro',
+    label: 'Reuniões e dailies',
+    title: 'Participar de reuniões sem roteiro',
     description:
       'Relatar progresso de tarefas, mencionar bloqueios e responder perguntas diretas em reuniões de equipe.',
   },
-  // B1 — Dificuldades
+  // B1 — Dificuldades (universais)
   {
     id: 'b1-diff-connectors',
     level: 'B1',
@@ -122,9 +135,20 @@ export const OBJECTIVE_PRESETS: ObjectivePreset[] = [
       'Repito muito os mesmos conectivos simples e sinto dificuldade para ligar ideias mais longas.',
   },
   {
-    id: 'b1-diff-phrasal',
+    id: 'b1-diff-idiomatic-verbs',
     level: 'B1',
     type: 'DIFFICULTY',
+    label: 'Expressões verbais',
+    title: 'Compreender e aplicar expressões verbais do cotidiano',
+    description:
+      'Entendo o sentido literal das palavras, mas perco o significado idiomático em conversas informais.',
+  },
+  // B1 — Dificuldade específica (Inglês)
+  {
+    id: 'b1-diff-en-phrasal',
+    level: 'B1',
+    type: 'DIFFICULTY',
+    languages: ['ingles', 'en'],
     label: 'Phrasal verbs comuns',
     title: 'Compreender e aplicar phrasal verbs do cotidiano',
     description:
@@ -164,7 +188,7 @@ export const OBJECTIVE_PRESETS: ObjectivePreset[] = [
     id: 'b2-diff-collocations',
     level: 'B2',
     type: 'DIFFICULTY',
-    label: 'Collocations naturais',
+    label: 'Combinações naturais',
     title: 'Evitar tradução literal do português',
     description:
       'Uso estruturas gramaticalmente corretas, mas que não soam como um falante nativo diria.',

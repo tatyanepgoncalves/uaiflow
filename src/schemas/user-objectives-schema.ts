@@ -15,18 +15,21 @@ export const listUserObjectiveSchema = z.object({
 export type ListUserObjectivesFilters = z.infer<typeof listUserObjectiveSchema>
 
 export const createUserObjectiveSchema = z.object({
-  description: z.string().min(2),
-  title: z.string().min(2),
-  type: userObjectiveTypeEnum,
+  description: z
+    .string()
+    .trim()
+    .min(2, 'A descrição deve ter pelo menos 2 caracteres.'),
+  title: z.string().trim().min(2, 'O título deve ter pelo menos 2 caracteres.'),
+  type: userObjectiveTypeEnum.default('GOAL'),
 })
 
 export type CreateUserObjectivesBody = z.infer<typeof createUserObjectiveSchema>
 
 export const updateUserObjectiveSchema = z
   .object({
-    description: z.string().min(2).optional(),
-    status: userObjectiveStatusEnum,
-    title: z.string().min(2).optional(),
+    description: z.string().trim().min(2).optional(),
+    status: userObjectiveStatusEnum.optional(),
+    title: z.string().trim().min(2).optional(),
   })
   .partial()
 

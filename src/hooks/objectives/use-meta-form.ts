@@ -2,6 +2,7 @@ import { AlertCircle, Target } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { OBJECTIVE_PRESETS } from '@/components/private/metas-desafios/objectives-presets'
 import type { CEFRLevel } from '@/types/uaiFlow'
+import useUserContext from '../contexts/criar-contexto/use-user-context'
 
 export type ObjectiveType = 'GOAL' | 'DIFFICULTY'
 
@@ -36,6 +37,7 @@ interface UseMetaFormProps {
 export default function useMetaForm({ defaultLevel, type }: UseMetaFormProps) {
   const id = useId()
   const [selectedLevel, setSelectedLevel] = useState<CEFRLevel>(defaultLevel)
+  const { languageFlow } = useUserContext()
 
   useEffect(() => {
     setSelectedLevel(defaultLevel)
@@ -43,8 +45,16 @@ export default function useMetaForm({ defaultLevel, type }: UseMetaFormProps) {
 
   const current = TYPE_OPTIONS.find((o) => o.value === type) ?? TYPE_OPTIONS[0]
 
+  const normalizedLanguage = languageFlow.selectedLanguage?.slug?.toLowerCase()
+
   const filteredPresets = OBJECTIVE_PRESETS.filter(
-    (preset) => preset.level === selectedLevel && preset.type === type
+    (preset) =>
+      preset.level === selectedLevel &&
+      preset.type === type &&
+      (!preset.languages ||
+        (normalizedLanguage
+          ? preset.languages.includes(normalizedLanguage)
+          : false))
   )
 
   return {
