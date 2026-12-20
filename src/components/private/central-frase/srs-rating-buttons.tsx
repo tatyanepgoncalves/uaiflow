@@ -42,6 +42,13 @@ export function SrsRatingButtons({
     [onRate]
   )
 
+  const RATING_STYLES: Record<SrsRating, string> = {
+    AGAIN: 'hover:border-rose-500/50 hover:bg-rose-500/10 hover:text-rose-200',
+    HARD: 'hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-200',
+    GOOD: 'hover:border-emerald-500/50 hover:bg-emerald-500/10 hover:text-emerald-200',
+    EASY: 'hover:border-violet-400/50 hover:bg-violet-500/15 hover:text-violet-100',
+  }
+
   return (
     <div
       className={cn(
@@ -62,6 +69,7 @@ export function SrsRatingButtons({
               aria-pressed={isSelected}
               className={cn(
                 'h-11 w-full rounded-xl px-4 text-xs font-semibold transition-all sm:text-sm',
+                RATING_STYLES[rating],
                 isSelected
                   ? 'border-purple-600 bg-linear-to-r from-purple-600 to-violet-600 text-white shadow-sm shadow-purple-600/25 hover:from-purple-700 hover:to-violet-700'
                   : 'border-border/90 bg-muted/50 text-foreground hover:border-purple-500/45 hover:bg-purple-500/10 hover:text-purple-900 dark:border-zinc-800 dark:bg-zinc-900/70 dark:hover:border-violet-400/40 dark:hover:bg-violet-500/15 dark:hover:text-violet-100'
