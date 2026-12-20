@@ -19,7 +19,8 @@ export default function FilterChunksEmpty({
           Nenhum resultado encontrado
         </h2>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          Tente alterar os filtros ou limpe-os para ver todos os chunks.
+          Tente alterar os filtros ou limpe-os para ver todos os blocos de
+          frases.
         </p>
       </div>
 

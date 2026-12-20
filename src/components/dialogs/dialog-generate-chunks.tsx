@@ -36,7 +36,7 @@ export default function DialogGenerateChunks({
         }
       >
         <Sparkles aria-hidden="true" className="size-4 shrink-0" />
-        <span>Gerar chunks</span>
+        <span>Gerar blocos</span>
       </DialogTrigger>
 
       <DialogContent className="border-border/90 bg-card text-card-foreground no-scrollbar max-h-[88dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-3xl border p-5 shadow-2xl sm:max-w-lg sm:p-6 dark:border-zinc-800/90">
@@ -47,7 +47,7 @@ export default function DialogGenerateChunks({
 
           <div className="min-w-0 space-y-0.5">
             <DialogTitle className="font-heading text-card-foreground text-lg font-extrabold tracking-tight">
-              Gerar chunks com IA
+              Gerar blocos com IA
             </DialogTitle>
             <DialogDescription className="text-muted-foreground text-xs leading-relaxed">
               Adicione até 10 observações opcionais (máx. 500 caracteres cada)
@@ -135,7 +135,7 @@ export default function DialogGenerateChunks({
             >
               <Sparkles aria-hidden="true" className="size-4 shrink-0" />
               <span>
-                {dialog.mutation.isPending ? 'Gerando...' : 'Gerar chunks'}
+                {dialog.mutation.isPending ? 'Gerando...' : 'Gerar blocos'}
               </span>
             </Button>
           </DialogFooter>

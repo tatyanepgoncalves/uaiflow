@@ -21,8 +21,8 @@ export default function ListEmpty() {
           Seu acervo está vazio
         </h2>
         <p className="text-muted-foreground text-sm leading-relaxed">
-          Use a ação acima para gerar ou adicionar seus primeiros chunks e
-          começar a montar seu repertório.
+          Use a ação acima para gerar ou adicionar seus primeiros blocos de
+          frases e começar a montar seu repertório.
         </p>
       </div>
     </div>

@@ -194,11 +194,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   )
 
   const submitContextMutation = useMutation({
-    mutationFn: (body: CreateUserContextBodyData) =>
-      createUserContext(
-        languageFlow.selectedLanguage?.id || initialLanguageSlug,
-        body
-      ),
+    mutationFn: (body: CreateUserContextBodyData) => createUserContext(body),
     // biome-ignore lint/suspicious/noExplicitAny: it's necessary to display message
     onError: (error: any) => {
       toast.add({

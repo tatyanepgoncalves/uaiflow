@@ -49,7 +49,7 @@ export default function ExtractChunksDialog({
         }
       >
         <Film aria-hidden="true" className="size-4 shrink-0" />
-        <span>Extrair chunks</span>
+        <span>Extrair blocos</span>
       </DialogTrigger>
 
       <DialogContent className="border-border/90 bg-card text-card-foreground no-scrollbar max-h-[88dvh] w-[calc(100%-2rem)] overflow-y-auto rounded-3xl border p-5 shadow-2xl sm:max-w-xl sm:p-6 dark:border-zinc-800/90">
@@ -60,11 +60,11 @@ export default function ExtractChunksDialog({
 
           <div className="min-w-0 space-y-0.5">
             <DialogTitle className="font-heading text-card-foreground text-lg font-extrabold tracking-tight">
-              Extrair chunks de uma fonte
+              Extrair blocos de uma fonte
             </DialogTitle>
             <DialogDescription className="text-muted-foreground text-xs leading-relaxed">
               Informe uma transcrição, um link público ou os dados de um
-              capítulo para extrair chunks com IA.
+              capítulo para extrair blocos de frases com IA.
             </DialogDescription>
           </div>
         </DialogHeader>
@@ -112,7 +112,7 @@ export default function ExtractChunksDialog({
                 className="text-foreground text-xs font-semibold"
                 htmlFor="extract-quantity"
               >
-                Quantidade de chunks
+                Quantidade de blocos
               </Label>
               <Input
                 aria-invalid={Boolean(extractFlow.validationErrors.quantity)}
@@ -192,7 +192,7 @@ export default function ExtractChunksDialog({
               <span>
                 {extractFlow.mutation.isPending
                   ? 'Extraindo...'
-                  : 'Extrair chunks'}
+                  : 'Extrair blocos'}
               </span>
             </Button>
           </DialogFooter>

@@ -18,7 +18,7 @@ export default function Disclosure({
   return (
     <details
       className={cn(
-        'group border-border/80 bg-muted/40 rounded-2xl border transition-all open:border-purple-500/35 open:bg-purple-500/8 dark:border-zinc-800/90 dark:bg-zinc-900/50 dark:open:border-violet-400/35 dark:open:bg-violet-500/10',
+        'group border-border/80 bg-muted/40 w-full rounded-2xl border transition-all open:border-purple-500/35 open:bg-purple-500/8 dark:border-zinc-800/90 dark:bg-zinc-900/50 dark:open:border-violet-400/35 dark:open:bg-violet-500/10',
         className
       )}
       open={defaultOpen}

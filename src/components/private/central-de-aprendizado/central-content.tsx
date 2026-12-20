@@ -39,21 +39,21 @@ export default function CentralContent({ userSlug }: CentralContentProps) {
       return (
         <ParamsError
           description="Nenhum contexto selecionado"
-          heading="Por favor, selecione um contexto ativo para visualizar seus chunks."
+          heading="Por favor, selecione um contexto ativo para visualizar seus blocos de frases."
         />
       )
     }
 
     if (isLoadingChunksCloud) {
-      return <LoadingPage text="Carregando seus chunks de hoje..." />
+      return <LoadingPage text="Carregando seus blocos de frases de hoje..." />
     }
 
     if (isErrorChunksCloud) {
       return (
         <ErrorPage
-          heading="Não foi possível carregar seus chunks"
+          heading="Não foi possível carregar seus blocos de frases"
           onRetry={refetchChunksCloud}
-          text="Ocorreu um erro ao carregar seus chunks. Por favor, tente novamente."
+          text="Ocorreu um erro ao carregar seus blocos de frases. Por favor, tente novamente."
         />
       )
     }

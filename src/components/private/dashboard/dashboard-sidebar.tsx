@@ -56,7 +56,7 @@ export default function DashboardSidebar({
 
             <Detail icon={CalendarCheck} label="Meta diária">
               {selectedContext.isActive
-                ? `${goal} ${goal === 1 ? 'chunk' : 'chunks'} por dia`
+                ? `${goal} ${goal === 1 ? 'bloco de frase' : 'blocos de frases'} por dia`
                 : 'Em incubação'}
             </Detail>
 
@@ -86,7 +86,8 @@ export default function DashboardSidebar({
             </p>
             <p className="text-muted-foreground text-xs leading-relaxed">
               Pratique com frases ligadas à sua rotina real. Reutilizar o mesmo
-              chunk em situações diferentes acelera a memória de longo prazo.
+              bloco de frase em situações diferentes acelera a memória de longo
+              prazo.
             </p>
           </div>
         </div>

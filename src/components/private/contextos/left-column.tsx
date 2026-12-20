@@ -5,7 +5,7 @@ import type { UserContextFlow } from '../../../hooks/contexts/criar-contexto/use
 import CEFRSection from './cefr/cefr-section'
 import ContextShell from './context-shell'
 import DefinicaoContent from './definicao/definicao-content'
-import LanguageSection from './idioma/language-section'
+import LanguageContent from './idioma/language-content'
 import InteressesContent from './interesses/interesses-content'
 import RitmoSection from './ritmo/ritmo-section'
 
@@ -25,11 +25,11 @@ export default function LeftColumn({ flow }: LeftColumnProps) {
       <TabsContent value="idioma-nivel">
         <ContextShell
           flow={flow}
-          id={3}
-          step={3}
+          id={2}
+          step={2}
           title={'Idioma & Sotaque Alvo'}
         >
-          <LanguageSection flow={flow} />
+          <LanguageContent flow={flow} />
         </ContextShell>
       </TabsContent>
       {/* CENÁRIO */}
@@ -58,7 +58,7 @@ export default function LeftColumn({ flow }: LeftColumnProps) {
       {/* RITMO */}
       <TabsContent value="ritmo">
         <ContextShell
-          description="Defina como estes novos chunks influenciam o algoritmo de repetição espaçada SM-2."
+          description="Defina como estes novos blocos de frases influenciam o algoritmo de repetição espaçada SM-2."
           flow={flow}
           id={5}
           step={5}

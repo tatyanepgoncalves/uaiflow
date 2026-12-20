@@ -25,7 +25,7 @@ export default function DashboardContent({
     dashboard.isErrorUserContexts || dashboard.isLoadingUserContexts
   )
   const goalLabel = dashboard.selectedContext?.isActive
-    ? `${dashboard.stats.dailyGoal} ${dashboard.stats.dailyGoal === 1 ? 'chunk' : 'chunks'}/dia`
+    ? `${dashboard.stats.dailyGoal} ${dashboard.stats.dailyGoal === 1 ? 'bloco' : 'blocos'}/dia`
     : 'Incubação'
 
   return (
@@ -62,7 +62,7 @@ export default function DashboardContent({
               <StatCard
                 hint={`em ${dashboard.selectedContext.language.name}`}
                 icon={Layers}
-                label="Chunks no acervo"
+                label="Blocos de frases no acervo"
                 value={dashboard.stats.totalChunks.toLocaleString('pt-BR')}
               />
               <StatCard

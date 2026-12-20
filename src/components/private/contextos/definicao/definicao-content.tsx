@@ -22,8 +22,8 @@ export default function DefinicaoContent({ flow }: DefinicaoContentProps) {
   } = definicaoFlow
 
   return (
-    <div className="space-y-5">
-      <div className="border-border/80 bg-muted/30 space-y-2.5 rounded-2xl border p-3.5 sm:p-4 dark:border-zinc-800/80 dark:bg-zinc-900/40">
+    <div className="space-y-4">
+      <div className="border-border/80 bg-muted/30 space-y-2.5 rounded-md border p-3.5 sm:p-4 dark:border-zinc-800/80 dark:bg-zinc-900/40">
         <div className="flex items-center gap-1.5 text-purple-700 dark:text-violet-300">
           <Sparkles aria-hidden="true" className="size-3.5 shrink-0" />
           <span className="text-xs font-bold tracking-wide uppercase">
@@ -59,46 +59,48 @@ export default function DefinicaoContent({ flow }: DefinicaoContentProps) {
         </div>
       </div>
 
-      <div className="space-y-2">
-        <Label
-          className="text-card-foreground text-xs font-semibold sm:text-sm"
-          htmlFor="title"
-        >
-          Título de Contexto <span className="text-destructive">*</span>
-        </Label>
-        <Input
-          className="border-border/80 rounded-xl text-sm"
-          id="title"
-          onChange={handleTitleChange}
-          placeholder="Negociações Rápidas & Alinhamento com Time Australiano"
-          required
-          value={title}
-        />
-        <p className="text-muted-foreground text-xs leading-relaxed">
-          Dê um título representativo da situação interpessoal ou profissional
-          em que você aplicará os chunks.
-        </p>
-      </div>
+      <div className="grid gap-4 md:grid-cols-12">
+        <div className="space-y-2 md:col-span-6">
+          <Label
+            className="text-card-foreground text-xs font-semibold sm:text-sm"
+            htmlFor="title"
+          >
+            Título de Contexto <span className="text-destructive">*</span>
+          </Label>
+          <Input
+            className="border-border/80 rounded-xl text-sm"
+            id="title"
+            onChange={handleTitleChange}
+            placeholder="Negociações Rápidas & Alinhamento com Time Australiano"
+            required
+            value={title}
+          />
+          <p className="text-muted-foreground text-xs leading-relaxed">
+            Dê um título representativo da situação interpessoal ou profissional
+            em que você aplicará os chunks.
+          </p>
+        </div>
 
-      <div className="space-y-2">
-        <Label
-          className="text-card-foreground text-xs font-semibold sm:text-sm"
-          htmlFor="description"
-        >
-          Descrição do Contexto <span className="text-destructive">*</span>
-        </Label>
-        <Textarea
-          className="bg-background/80 border-border/80 min-h-10 resize-none rounded-xl text-sm leading-relaxed placeholder:text-xs focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:placeholder:text-sm"
-          id="description"
-          onChange={handleDescriptionChange}
-          placeholder="Expressar discordância construtiva sem soar defensivo, participar ativamente de standups matinais..."
-          required
-          value={description}
-        />
-        <p className="text-muted-foreground text-xs leading-relaxed">
-          Orienta a IA a calibrar termos idiomáticos com maior relevância
-          sináptica.
-        </p>
+        <div className="space-y-2 md:col-span-6">
+          <Label
+            className="text-card-foreground text-xs font-semibold sm:text-sm"
+            htmlFor="description"
+          >
+            Descrição do Contexto <span className="text-destructive">*</span>
+          </Label>
+          <Textarea
+            className="bg-background/80 border-border/80 min-h-10 resize-none rounded-xl text-sm leading-relaxed placeholder:text-xs focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:placeholder:text-sm"
+            id="description"
+            onChange={handleDescriptionChange}
+            placeholder="Expressar discordância construtiva sem soar defensivo, participar ativamente de standups matinais..."
+            required
+            value={description}
+          />
+          <p className="text-muted-foreground text-xs leading-relaxed">
+            Orienta a IA a calibrar termos idiomáticos com maior relevância
+            sináptica.
+          </p>
+        </div>
       </div>
     </div>
   )

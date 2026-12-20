@@ -58,7 +58,7 @@ export default function ChunksCloudPractice({
           <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight text-balance sm:text-3xl lg:text-4xl">
             Nuvem de{' '}
             <span className="bg-linear-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-violet-300">
-              chunks diários
+              blocos diários
             </span>
           </h1>
 

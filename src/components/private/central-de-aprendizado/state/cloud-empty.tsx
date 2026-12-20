@@ -36,11 +36,11 @@ export default function CloudEmpty({
           Fila SRS vazia
         </span>
         <h2 className="font-heading text-card-foreground text-xl font-extrabold tracking-tight text-balance sm:text-2xl">
-          Nenhum chunk para praticar hoje
+          Nenhum bloco de frase para praticar hoje
         </h2>
         <p className="text-muted-foreground text-sm leading-relaxed text-pretty">
-          Gere novos chunks agora, extraia expressões de um conteúdo ou aguarde
-          o próximo ciclo de revisão do seu algoritmo SRS.
+          Gere novos blocos de frases agora, extraia expressões de um conteúdo
+          ou aguarde o próximo ciclo de revisão do seu algoritmo SRS.
         </p>
       </div>
 

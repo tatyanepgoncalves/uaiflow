@@ -33,7 +33,7 @@ export default function DashboardHeader({
       />
 
       <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-        <div className="min-w-0 space-y-3">
+        <div className="min-w-0 space-y-3 sm:max-w-175">
           <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/25 bg-white/80 px-3.5 py-1 text-xs font-semibold text-purple-800 shadow-2xs backdrop-blur-xs dark:border-violet-400/25 dark:bg-zinc-900/80 dark:text-violet-300">
             <span className="relative flex size-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-purple-500 opacity-75" />
@@ -42,12 +42,12 @@ export default function DashboardHeader({
             <span>Aprendizagem no seu ritmo</span>
           </div>
 
-          <h1 className="font-heading text-foreground text-2xl leading-tight font-extrabold tracking-tight sm:text-3xl lg:text-4xl">
+          <h1 className="font-heading text-foreground text-2xl leading-tight font-extrabold tracking-tight text-wrap whitespace-pre-wrap sm:text-3xl lg:text-4xl">
             Olá,{' '}
             <span className="bg-linear-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent capitalize dark:from-purple-400 dark:to-violet-300">
               {firstName}
             </span>
-            . Pronto para destravar novos chunks?
+            . Pronto(a) para destravar novas estruturas de frases?
           </h1>
 
           <p className="text-muted-foreground flex items-center gap-2 text-sm sm:text-base">

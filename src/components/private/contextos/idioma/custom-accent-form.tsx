@@ -33,7 +33,7 @@ export default function CustomAccentForm({
   )
 
   return (
-    <div className="space-y-4">
+    <div className="w-full space-y-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
         <div className="space-y-1.5 sm:col-span-6">
           <Label

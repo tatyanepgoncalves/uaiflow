@@ -43,7 +43,7 @@ export default function AddChunks({
         }
       >
         <Plus aria-hidden="true" className="size-4 shrink-0" />
-        <span>Add Chunks</span>
+        <span>Add blocos</span>
       </DialogTrigger>
 
       <DialogContent className="border-border/90 bg-card text-card-foreground no-scrollbar z-50 max-h-[88dvh] overflow-y-auto rounded-3xl border p-5 shadow-2xl sm:w-[calc(100%-2rem)] sm:max-w-2xl sm:p-6 dark:border-zinc-800/90">

@@ -36,7 +36,7 @@ export default function MessageAlert({ userContext }: MessageAlertProps) {
             <strong className="text-foreground font-semibold tabular-nums">
               {totalChunks}
             </strong>{' '}
-            chunks consolidados e suas{' '}
+            blocos de frases consolidados e suas{' '}
             <strong className="text-foreground font-semibold tabular-nums">
               {totalSentences}
             </strong>{' '}

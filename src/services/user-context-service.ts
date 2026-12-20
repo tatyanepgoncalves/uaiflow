@@ -61,10 +61,7 @@ export async function getChunksCount(userId: string) {
   return result
 }
 
-export async function createUserContext(
-  languageSlug: string,
-  data: CreateUserContextBodyData
-) {
+export async function createUserContext(data: CreateUserContextBodyData) {
   const token = await getToken()
 
   if (!token) {
@@ -74,9 +71,6 @@ export async function createUserContext(
   const response = await api.post('/contexts', data, {
     headers: {
       Authorization: `Bearer ${token}`,
-    },
-    params: {
-      languageSlug: languageSlug || data.languageSlug,
     },
   })
 

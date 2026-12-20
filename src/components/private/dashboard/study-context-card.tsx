@@ -9,7 +9,7 @@ interface StudyContextCardProps {
 
 export default function StudyContextCard({ context }: StudyContextCardProps) {
   const { language } = context
-  const flag = language.flag ?? language.accent?.flag ?? language.code
+  const flag = language.flag ?? language.accent.flag ?? language.code
   const interests = context.interests ?? []
 
   return (

@@ -68,7 +68,7 @@ export default function FiltersContexts({
           >
             <SelectTrigger
               aria-label="Filtrar por status"
-              className="bg-background/80 border-border/80 h-11! w-full rounded-xl pl-10 text-sm"
+              className="h-11! w-full rounded-xl pl-10 text-sm"
             >
               <SelectValue>{STATUS_LABEL[contextsFilters.status]}</SelectValue>
             </SelectTrigger>

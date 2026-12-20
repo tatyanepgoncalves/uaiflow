@@ -18,8 +18,6 @@ export default function PerfilContent({ user }: PerfilContentProps) {
   const memberSince = user.createdAt || ''
   const context = perfilInfo.selectedContext
 
-  console.log('Perfil Content: ', perfilInfo.selectedContext)
-
   function renderContent() {
     if (!user.slug) {
       return (

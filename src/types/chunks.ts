@@ -65,5 +65,5 @@ export const typeChunks = [
   { label: 'Frase Fixa', value: 'FIXED PHRASE' },
   { label: 'Phrasal Verb', value: 'PHRASAL VERB' },
   { label: 'Expressão Idiomática', value: 'IDIOM' },
-  { label: 'Chunk', value: 'CHUNK' },
+  { label: 'Bloco de Frase', value: 'CHUNK' },
 ] as const
