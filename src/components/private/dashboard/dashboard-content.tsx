@@ -37,16 +37,6 @@ export default function DashboardContent({
       return <LoadingPage text="Carregando seu dashboard..." />
     }
 
-    if (isErrorUserContexts && !selectedContext) {
-      return (
-        <ErrorPage
-          heading="Error ao carregar dashboard"
-          onRetry={refetchUserContexts}
-          text="Não foi o dashboard. Tente novamente."
-        />
-      )
-    }
-
     if (userContexts.length === 0) {
       return (
         <>
@@ -62,6 +52,16 @@ export default function DashboardContent({
             <DashboardSidebar selectedContext={selectedContext} />
           </div>
         </>
+      )
+    }
+
+    if (isErrorUserContexts && !selectedContext) {
+      return (
+        <ErrorPage
+          heading="Error ao carregar dashboard"
+          onRetry={refetchUserContexts}
+          text="Não foi o dashboard. Tente novamente."
+        />
       )
     }
 
