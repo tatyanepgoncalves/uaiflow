@@ -69,9 +69,8 @@ export function SrsRatingButtons({
               aria-pressed={isSelected}
               className={cn(
                 'h-11 w-full rounded-xl px-4 text-xs font-semibold transition-all sm:text-sm',
-                RATING_STYLES[rating],
                 isSelected
-                  ? 'border-purple-600 bg-linear-to-r from-purple-600 to-violet-600 text-white shadow-sm shadow-purple-600/25 hover:from-purple-700 hover:to-violet-700'
+                  ? RATING_STYLES[rating]
                   : 'border-border/90 bg-muted/50 text-foreground hover:border-purple-500/45 hover:bg-purple-500/10 hover:text-purple-900 dark:border-zinc-800 dark:bg-zinc-900/70 dark:hover:border-violet-400/40 dark:hover:bg-violet-500/15 dark:hover:text-violet-100'
               )}
               data-rating={rating}
