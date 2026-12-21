@@ -1,24 +1,16 @@
-import { ArrowRight, Play, Sparkles } from 'lucide-react'
+import { ArrowRight, Play, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import type { UserContext } from '@/types/user-context'
 
-const whitespacePattern = /\s+/u
-
 interface DashboardHeaderProps {
   selectedContext?: UserContext
-  userName: string
 }
 
 export default function DashboardHeader({
   selectedContext,
-  userName,
 }: DashboardHeaderProps) {
-  const firstName = userName.trim().split(whitespacePattern)[0] || 'aprendiz'
-
-  const description = selectedContext
-    ? `Trilha ativa em ${selectedContext.language.name} · ${selectedContext.title}`
-    : 'Selecione um contexto no topo ou crie sua primeira trilha para começar.'
+  const hasActiveContext = Boolean(selectedContext?.isActive)
 
   return (
     <header className="to-background relative overflow-hidden rounded-3xl border border-purple-500/20 bg-linear-to-br from-purple-500/12 via-violet-500/5 p-6 shadow-sm sm:p-8 dark:border-purple-400/20 dark:from-purple-950/50 dark:via-violet-950/25 dark:to-zinc-950">
@@ -42,42 +34,57 @@ export default function DashboardHeader({
             <span>Aprendizagem no seu ritmo</span>
           </div>
 
-          <h1 className="font-heading text-foreground text-2xl leading-tight font-extrabold tracking-tight text-wrap whitespace-pre-wrap sm:text-3xl lg:text-4xl">
-            Olá,{' '}
-            <span className="bg-linear-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent capitalize dark:from-purple-400 dark:to-violet-300">
-              {firstName}
+          <h1 className="font-heading text-foreground text-2xl leading-tight font-extrabold tracking-tight text-wrap">
+            Aprenda{' '}
+            <span className="bg-linear-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-violet-300">
+              expressões reais para o seu dia a dia
             </span>
-            . Pronto(a) para destravar novas estruturas de frases?
+            : crie suas próprias frases, receba correção da IA e revise na hora
+            certa.
           </h1>
 
-          <p className="text-muted-foreground flex items-center gap-2 text-sm sm:text-base">
-            <Sparkles
-              aria-hidden="true"
-              className="size-4 shrink-0 text-purple-600 dark:text-violet-400"
-            />
-            <span className="truncate">{description}</span>
-          </p>
+          {hasActiveContext && selectedContext ? (
+            <p className="text-muted-foreground flex items-center gap-2 text-sm sm:text-base">
+              Praticando {selectedContext.language.name} ·{' '}
+              {selectedContext.title}
+            </p>
+          ) : (
+            <p className="text-muted-foreground text-sm sm:text-base">
+              Em 1 minuto você define seu objetivo e já recebe suas primeiras
+              expressões para praticar.
+            </p>
+          )}
         </div>
 
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
-          {selectedContext?.isActive ? (
+          {hasActiveContext ? (
+            <>
+              <Button
+                className="h-11 gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-5 font-semibold text-white shadow-md shadow-purple-600/25 transition hover:from-purple-700 hover:to-violet-700"
+                render={<Link href="/central-de-aprendizado" />}
+              >
+                <Play aria-hidden="true" className="size-4 fill-current" />
+                Praticar agora
+              </Button>
+
+              <Button
+                className="h-11 gap-2 rounded-xl border-purple-500/25 bg-white/80 px-5 font-semibold backdrop-blur-xs hover:bg-purple-500/10 dark:border-zinc-800 dark:bg-zinc-900/80 dark:hover:bg-violet-500/15"
+                render={<Link href="/contextos" />}
+                variant="outline"
+              >
+                Minhas trilhas
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </Button>
+            </>
+          ) : (
             <Button
               className="h-11 gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-5 font-semibold text-white shadow-md shadow-purple-600/25 transition hover:from-purple-700 hover:to-violet-700"
-              render={<Link href="/central-de-aprendizado" />}
+              render={<Link href="/contextos" />}
             >
-              <Play aria-hidden="true" className="size-4 fill-current" />
-              Praticar agora
+              <Plus aria-hidden="true" className="size-4 shrink-0" />
+              Criar minha primeira trilha
             </Button>
-          ) : null}
-
-          <Button
-            className="h-11 gap-2 rounded-xl border-purple-500/25 bg-white/80 px-5 font-semibold backdrop-blur-xs hover:bg-purple-500/10 dark:border-zinc-800 dark:bg-zinc-900/80 dark:hover:bg-violet-500/15"
-            render={<Link href="/contextos" />}
-            variant="outline"
-          >
-            Meus contextos
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Button>
+          )}
         </div>
       </div>
     </header>

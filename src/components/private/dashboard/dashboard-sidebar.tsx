@@ -20,11 +20,11 @@ export default function DashboardSidebar({
   const goal = selectedContext?.dailyGoalChunks ?? 0
 
   return (
-    <aside aria-label="Detalhes do contexto" className="w-full space-y-5">
+    <aside aria-label="Detalhes da trilha" className="w-full space-y-5">
       <section className="border-border/90 bg-card w-full space-y-5 rounded-3xl border p-5 shadow-xs sm:p-6 dark:border-zinc-800/90">
         <div className="flex items-center justify-between">
           <h2 className="font-heading text-card-foreground text-base font-bold">
-            Ficha do contexto
+            Resumo da trilha
           </h2>
           {selectedContext ? (
             <span className="rounded-full bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-purple-700 dark:bg-violet-500/15 dark:text-violet-300">
@@ -56,11 +56,11 @@ export default function DashboardSidebar({
 
             <Detail icon={CalendarCheck} label="Meta diária">
               {selectedContext.isActive
-                ? `${goal} ${goal === 1 ? 'bloco de frase' : 'blocos de frases'} por dia`
-                : 'Em incubação'}
+                ? `${goal} ${goal === 1 ? 'expressão' : 'expressões'} por dia`
+                : 'Em pausa'}
             </Detail>
 
-            <Detail icon={Clock} label="Criado em">
+            <Detail icon={Clock} label="Criada em">
               <time dateTime={selectedContext.createdAt}>
                 {selectedContext.createdAt
                   ? selectedContext.createdAt
@@ -70,7 +70,7 @@ export default function DashboardSidebar({
           </dl>
         ) : (
           <p className="text-muted-foreground text-sm">
-            Selecione um contexto no cabeçalho para ver a ficha completa.
+            Escolha ou crie uma trilha para ver os detalhes aqui.
           </p>
         )}
       </section>
@@ -81,13 +81,10 @@ export default function DashboardSidebar({
             <Lightbulb aria-hidden="true" className="size-4" />
           </span>
           <div className="space-y-1">
-            <p className="text-foreground text-xs font-bold">
-              Dica de retenção ativa
-            </p>
+            <p className="text-foreground text-xs font-bold">Dica rápida</p>
             <p className="text-muted-foreground text-xs leading-relaxed">
-              Pratique com frases ligadas à sua rotina real. Reutilizar o mesmo
-              bloco de frase em situações diferentes acelera a memória de longo
-              prazo.
+              Escreva frases curtas ligadas à sua rotina. Reutilizar a mesma
+              expressão em situações reais ajuda a fixar sem decorar.
             </p>
           </div>
         </div>

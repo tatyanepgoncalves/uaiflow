@@ -15,10 +15,7 @@ interface DashboardContentProps {
   userSlug: string
 }
 
-export default function DashboardContent({
-  userName,
-  userSlug,
-}: DashboardContentProps) {
+export default function DashboardContent({ userSlug }: DashboardContentProps) {
   const {
     isErrorUserContexts,
     isLoadingUserContexts,
@@ -29,21 +26,18 @@ export default function DashboardContent({
   } = useDashboard(userSlug)
 
   const goalLabel = selectedContext?.isActive
-    ? `${stats.dailyGoal} ${stats.dailyGoal === 1 ? 'bloco' : 'blocos'}/dia`
-    : 'Incubação'
+    ? `${stats.dailyGoal} ${stats.dailyGoal === 1 ? 'expressão' : 'expressões'}/dia`
+    : 'Em pausa'
 
   function renderContent() {
     if (!selectedContext && isLoadingUserContexts) {
-      return <LoadingPage text="Carregando seu dashboard..." />
+      return <LoadingPage text="A carregar o seu painel..." />
     }
 
     if (userContexts.length === 0) {
       return (
         <>
-          <DashboardHeader
-            selectedContext={selectedContext}
-            userName={userName}
-          />
+          <DashboardHeader selectedContext={selectedContext} />
 
           <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(19rem,1fr)]">
             <div className="min-w-0">
@@ -58,9 +52,9 @@ export default function DashboardContent({
     if (isErrorUserContexts && !selectedContext) {
       return (
         <ErrorPage
-          heading="Error ao carregar dashboard"
+          heading="Erro ao carregar o painel"
           onRetry={refetchUserContexts}
-          text="Não foi o dashboard. Tente novamente."
+          text="Não foi possível carregar o painel. Tente novamente."
         />
       )
     }
@@ -68,10 +62,7 @@ export default function DashboardContent({
     if (selectedContext) {
       return (
         <>
-          <DashboardHeader
-            selectedContext={selectedContext}
-            userName={userName}
-          />
+          <DashboardHeader selectedContext={selectedContext} />
 
           <section
             aria-label="Resumo"
@@ -80,22 +71,22 @@ export default function DashboardContent({
             <StatCard
               hint={`em ${selectedContext.language.name}`}
               icon={Layers}
-              label="Chunks no acervo"
+              label="Expressões salvas"
               value={stats.totalChunks.toLocaleString('pt-BR')}
             />
             <StatCard
               highlight={stats.chunksToReview > 0}
               hint={
                 stats.chunksToReview > 0
-                  ? 'prontos para revisão'
-                  : 'nada pendente agora'
+                  ? 'prontas para praticar'
+                  : 'tudo feito por hoje'
               }
               icon={Flame}
-              label="Para revisar"
+              label="Para hoje"
               value={stats.chunksToReview.toLocaleString('pt-BR')}
             />
             <StatCard
-              hint="produzidas por você"
+              hint="escritas por si"
               icon={MessageSquareQuote}
               label="Frases criadas"
               value={stats.totalSentences.toLocaleString('pt-BR')}
@@ -103,7 +94,7 @@ export default function DashboardContent({
             <StatCard
               hint={
                 selectedContext.isActive
-                  ? 'meta diária do contexto'
+                  ? 'meta diária da trilha'
                   : 'ative para definir uma meta'
               }
               icon={Target}
@@ -115,12 +106,10 @@ export default function DashboardContent({
           <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(19rem,1fr)]">
             <div className="min-w-0 space-y-6">
               <StudyHub selectedContext={selectedContext} />
-              {selectedContext ? (
-                <CefrProgress
-                  currentLevel={selectedContext.currentLevel}
-                  goalLevel={selectedContext.goalLevel}
-                />
-              ) : null}
+              <CefrProgress
+                currentLevel={selectedContext.currentLevel}
+                goalLevel={selectedContext.goalLevel}
+              />
             </div>
             <DashboardSidebar selectedContext={selectedContext} />
           </div>
@@ -134,88 +123,4 @@ export default function DashboardContent({
       {renderContent()}
     </main>
   )
-
-  // return (
-  //   <div>
-  //     {dashboard.isLoadingUserContexts &&
-  //     !dashboard.isErrorUserContexts &&
-  //     !isReady ? (
-  //       <LoadingPage text="Carregando sua aprendizagem..." />
-  //     ) : null}
-
-  //     {dashboard.isErrorUserContexts &&
-  //     !dashboard.isLoadingUserContexts &&
-  //     !isReady ? (
-  //       <ErrorPage
-  //         onRetry={dashboard.refetchUserContexts}
-  //         text="Não foi possível carregar seu dashboard. Tente novamente em instantes."
-  //       />
-  //     ) : null}
-
-  //     {!dashboard.isLoadingUserContexts &&
-  //     isReady &&
-  //     !dashboard.isErrorUserContexts ? (
-  //       <>
-  //         <DashboardHeader
-  //           selectedContext={dashboard.selectedContext}
-  //           userName={userName}
-  //         />
-
-  //         {dashboard.selectedContext ? (
-  //           <section
-  //             aria-label="Resumo"
-  //             className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4"
-  //           >
-  //             <StatCard
-  //               hint={`em ${dashboard.selectedContext.language.name}`}
-  //               icon={Layers}
-  //               label="Blocos de frases no acervo"
-  //               value={dashboard.stats.totalChunks.toLocaleString('pt-BR')}
-  //             />
-  //             <StatCard
-  //               highlight={dashboard.stats.chunksToReview > 0}
-  //               hint={
-  //                 dashboard.stats.chunksToReview > 0
-  //                   ? 'prontos para revisão'
-  //                   : 'nada pendente agora'
-  //               }
-  //               icon={Flame}
-  //               label="Para revisar"
-  //               value={dashboard.stats.chunksToReview.toLocaleString('pt-BR')}
-  //             />
-  //             <StatCard
-  //               hint="produzidas por você"
-  //               icon={MessageSquareQuote}
-  //               label="Frases criadas"
-  //               value={dashboard.stats.totalSentences.toLocaleString('pt-BR')}
-  //             />
-  //             <StatCard
-  //               hint={
-  //                 dashboard.selectedContext.isActive
-  //                   ? 'meta diária do contexto'
-  //                   : 'ative para definir uma meta'
-  //               }
-  //               icon={Target}
-  //               label="Meta diária"
-  //               value={goalLabel}
-  //             />
-  //           </section>
-  //         ) : null}
-
-  //         <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(19rem,1fr)]">
-  //           <div className="min-w-0 space-y-6">
-  //             <StudyHub selectedContext={dashboard.selectedContext} />
-  //             {dashboard.selectedContext ? (
-  //               <CefrProgress
-  //                 currentLevel={dashboard.selectedContext.currentLevel}
-  //                 goalLevel={dashboard.selectedContext.goalLevel}
-  //               />
-  //             ) : null}
-  //           </div>
-  //           <DashboardSidebar selectedContext={dashboard.selectedContext} />
-  //         </div>
-  //       </>
-  //     ) : null}
-  //   </div>
-  // )
 }

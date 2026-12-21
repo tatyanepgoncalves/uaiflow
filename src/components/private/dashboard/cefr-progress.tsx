@@ -37,7 +37,7 @@ export default function CefrProgress({
             className="font-heading text-card-foreground text-base font-bold tracking-tight sm:text-lg"
             id="cefr-title"
           >
-            Trilha de Evolução CEFR
+            O seu progresso de nível
           </h2>
           <p className="text-muted-foreground text-xs sm:text-sm">{summary}</p>
         </div>

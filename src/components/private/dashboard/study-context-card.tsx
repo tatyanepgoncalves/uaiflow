@@ -39,7 +39,7 @@ export default function StudyContextCard({ context }: StudyContextCardProps) {
 
           {context.isActive ? null : (
             <span className="rounded-full border border-amber-500/30 bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-700 dark:text-amber-300">
-              Em incubação
+              Em pausa
             </span>
           )}
         </div>
@@ -58,7 +58,7 @@ export default function StudyContextCard({ context }: StudyContextCardProps) {
         {interests.length > 0 ? (
           <div className="space-y-2">
             <p className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
-              Temas de imersão
+              Temas de prática
             </p>
             <ul aria-label="Interesses" className="flex flex-wrap gap-1.5">
               {interests.map((interest) => (
@@ -89,19 +89,19 @@ export default function StudyContextCard({ context }: StudyContextCardProps) {
                 className="text-xs font-semibold text-purple-700 transition hover:text-purple-800 hover:underline dark:text-violet-300 dark:hover:text-violet-200"
                 href="/central-de-chunks"
               >
-                Gerenciar chunks do contexto →
+                Ver as minhas expressões →
               </Link>
             </>
           ) : (
             <p className="text-muted-foreground text-sm">
-              Ative este contexto em{' '}
+              Ative esta trilha em{' '}
               <Link
                 className="font-semibold text-purple-700 underline-offset-4 hover:underline dark:text-violet-300"
                 href="/contextos"
               >
-                Meus contextos
+                Minhas trilhas
               </Link>{' '}
-              para liberar as sessões diárias.
+              para abrir as sessões diárias.
             </p>
           )}
         </div>
