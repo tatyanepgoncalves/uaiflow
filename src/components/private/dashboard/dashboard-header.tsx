@@ -61,7 +61,7 @@ export default function DashboardHeader({
             <>
               <Button
                 className="h-11 gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-5 font-semibold text-white shadow-md shadow-purple-600/25 transition hover:from-purple-700 hover:to-violet-700"
-                render={<Link href="/central-de-aprendizado" />}
+                render={<Link href="/central-de-aprendizado?autogenerate=1" />}
               >
                 <Play aria-hidden="true" className="size-4 fill-current" />
                 Praticar agora

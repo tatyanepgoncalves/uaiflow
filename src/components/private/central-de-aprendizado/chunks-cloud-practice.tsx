@@ -52,19 +52,19 @@ export default function ChunksCloudPractice({
         <div className="relative flex flex-col items-center space-y-3">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-500/25 bg-white/80 px-3.5 py-1 text-xs font-semibold text-purple-800 shadow-2xs backdrop-blur-xs dark:border-violet-400/25 dark:bg-zinc-900/80 dark:text-violet-300">
             <Sparkles aria-hidden="true" className="size-3.5 shrink-0" />
-            <span>Ativação neuro-associativa</span>
+            <span>Treino do dia</span>
           </span>
 
           <h1 className="font-heading text-foreground text-2xl font-extrabold tracking-tight text-balance sm:text-3xl lg:text-4xl">
-            Nuvem de{' '}
+            Suas{' '}
             <span className="bg-linear-to-r from-purple-600 to-violet-500 bg-clip-text text-transparent dark:from-purple-400 dark:to-violet-300">
-              blocos diários
+              expressões de hoje
             </span>
           </h1>
 
           <p className="text-muted-foreground mx-auto max-w-xl text-sm leading-relaxed text-pretty sm:text-base">
-            Escolha uma expressão para resgatá-la da memória e escrever a sua
-            própria frase de contexto.
+            Escolha uma expressão abaixo e escreva uma frase do seu dia a dia
+            para praticar.
           </p>
 
           <p
@@ -73,7 +73,7 @@ export default function ChunksCloudPractice({
           >
             {pending > 0
               ? `${pending} ${pending === 1 ? 'pendente' : 'pendentes'} hoje`
-              : 'Tudo praticado por hoje'}
+              : 'Tudo praticado por hoje.'}
           </p>
         </div>
       </header>

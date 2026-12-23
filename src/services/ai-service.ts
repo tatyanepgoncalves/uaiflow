@@ -23,7 +23,7 @@ function toApiError(error: unknown, fallback: string) {
 
 export async function generateAiChunks(
   userContextSlug: string,
-  data: GenerateChunkForm
+  data?: GenerateChunkForm
 ) {
   try {
     const token = await getToken()
@@ -33,8 +33,8 @@ export async function generateAiChunks(
     }
 
     const response = await api.post(
-      `/chunks/ai/generate/${userContextSlug}`,
-      data,
+      `/chunks/ai/generate/${encodeURIComponent(userContextSlug)}`,
+      data ?? {},
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -42,12 +42,9 @@ export async function generateAiChunks(
       }
     )
 
-    return response.data.chunks
+    return response.data
   } catch (error) {
-    console.log('Error ao gerar chunks via IA: ', (error as Error).message)
-    throw new Error('Error ao gerar chunks via IA.', {
-      cause: error,
-    })
+    throw toApiError(error, 'Erro ao gerar expressões via IA.')
   }
 }
 
@@ -76,7 +73,9 @@ export async function extractAiChunks(
 
     return { chunks, message }
   } catch (error) {
-    throw toApiError(error, 'Não foi possível extrair chunks com IA.')
+    throw new Error('Não foi possível extrair chunks com IA.', {
+      cause: error,
+    })
   }
 }
 
@@ -164,7 +163,7 @@ export async function getChunksPractice(userContextSlug: string) {
     }
 
     const response = await api.get(
-      `/chunks/daily/${userContextSlug}/practice`,
+      `/chunks/daily/${encodeURIComponent(userContextSlug)}/practice`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -180,8 +179,6 @@ export async function getChunksPractice(userContextSlug: string) {
       success: true,
     }
   } catch (error) {
-    throw new Error('Error ao buscar os chunks de prática.', {
-      cause: error,
-    })
+    throw toApiError(error, 'Erro ao buscar as expressões de prática.')
   }
 }

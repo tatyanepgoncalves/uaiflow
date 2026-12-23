@@ -11,7 +11,10 @@ export const menuLink = [
     href: '/dashboard',
     name: 'Início',
   },
-  { href: '/central-de-aprendizado', name: 'Central de Aprendizado' },
+  {
+    href: '/central-de-aprendizado',
+    name: 'Central de Aprendizado',
+  },
 ]
 
 export const dropdownMenuLink = [
