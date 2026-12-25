@@ -2,7 +2,6 @@
 
 import { Loader2, RotateCcw, Sparkles } from 'lucide-react'
 import AddChunks from '@/components/dialogs/add-chunks/add-chunks'
-import ExtractChunksDialog from '@/components/dialogs/extract-chunks/extract-chunks-dialog'
 import { Button } from '@/components/ui/button'
 
 interface CloudEmptyProps {
@@ -61,8 +60,8 @@ export default function CloudEmpty({
         </h2>
         <p className="text-muted-foreground text-sm leading-relaxed text-pretty">
           {canGenerateToday
-            ? 'Comece gerando suas expressões do dia. Se preferir, você também pode tirar expressões de um vídeo ou texto, ou adicionar manualmente.'
-            : 'Você já criou suas expressões do dia. Se quiser, pode tirar expressões de um vídeo ou texto ou adicionar manualmente.'}
+            ? 'Comece gerando suas expressões do dia. Se preferir, você também pode adicionar manualmente.'
+            : 'Você já criou suas expressões do dia. Se quiser, pode adicionar manualmente.'}
         </p>
       </div>
 
@@ -97,7 +96,6 @@ export default function CloudEmpty({
             Ou adicione do seu jeito
           </span>
           <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:justify-center">
-            <ExtractChunksDialog userContextSlug={userContextSlug} />
             <AddChunks
               languageId={languageId}
               userContextSlug={userContextSlug}
