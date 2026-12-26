@@ -1,11 +1,10 @@
 'use client'
+
 import { Mic } from 'lucide-react'
 import type { UserContextFlow } from '@/hooks/contexts/criar-contexto/use-user-context'
 import type { LanguageItem } from '@/services/languages-service'
 import type { AccentOption } from '@/types/languages'
-import CustomAccentForm from './custom-accent-form'
 import DialectList from './dialect-list'
-import Disclosure from './discloure'
 
 interface AccentSectionProps {
   accentOptions: AccentOption[]
@@ -39,7 +38,7 @@ export default function AccentSection({
 
       {selectedLanguage ? null : (
         <p className="text-muted-foreground border-border/80 rounded-2xl border border-dashed p-4 text-xs leading-relaxed sm:text-sm dark:border-zinc-800">
-          Escolha um idioma ao lado para ver os sotaques disponíveis.
+          Escolha um idioma acima para ver os sotaques disponíveis.
         </p>
       )}
 
@@ -65,8 +64,7 @@ export default function AccentSection({
         !accentFlow.isErrorAccents &&
         (accentOptions.length === 0 ? (
           <p className="text-muted-foreground text-xs leading-relaxed sm:text-sm">
-            Nenhum sotaque cadastrado para este idioma. Adicione um
-            personalizado acima.
+            Nenhum sotaque cadastrado para este idioma no momento.
           </p>
         ) : (
           <DialectList
@@ -76,14 +74,6 @@ export default function AccentSection({
             value={accentFlow.selectedAccent}
           />
         ))}
-
-      {selectedLanguage ? (
-        <Disclosure
-          title={`Adicionar novo sotaque em ${selectedLanguage.name}`}
-        >
-          <CustomAccentForm accentFlow={accentFlow} />
-        </Disclosure>
-      ) : null}
     </div>
   )
 }

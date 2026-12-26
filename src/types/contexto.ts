@@ -1,9 +1,19 @@
 export const TABS = [
-  { id: 1, label: 'Contexto', value: 'contexto' },
-  { id: 2, label: 'Idioma & Nível', value: 'idioma-nivel' },
-  { id: 3, label: 'Cenário', value: 'cenario' },
-  { id: 4, label: 'CEFR', value: 'cefr' },
-  { id: 5, label: 'Ritmo', value: 'ritmo' },
+  {
+    id: 1,
+    value: 'idioma-nivel',
+    label: 'Idioma e nível',
+  },
+  {
+    id: 2,
+    value: 'objetivo',
+    label: 'Objetivo',
+  },
+  {
+    id: 3,
+    value: 'interesses',
+    label: 'Interesses',
+  },
 ] as const
 
 export const STEP_LINK = [

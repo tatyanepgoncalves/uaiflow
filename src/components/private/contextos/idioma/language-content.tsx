@@ -41,7 +41,6 @@ export default function LanguageContent({ flow }: LanguageContentProps) {
   return (
     <div className="space-y-5">
       <LanguageSection
-        flow={flow}
         handleLanguageChange={handleLanguageChange}
         isErrorLanguage={isErrorLanguage}
         isLoadingLanguages={isLoadingLanguages}

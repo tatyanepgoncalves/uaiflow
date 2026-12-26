@@ -23,7 +23,7 @@ import useTemaConteudos from './use-tema-conteudos'
 
 export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState<string>('contexto')
+  const [activeTab, setActiveTab] = useState<string>('idioma-nivel')
 
   const [currentLevel, setCurrentLevel] = useState<CEFRLevel>('A1')
   const [activationMode, setActivationMode] = useState<'incubation' | 'active'>(
@@ -142,22 +142,22 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
 
   const stepCompletion = useMemo<Record<string, boolean>>(
     () => ({
-      contexto: Boolean(
-        definicaoFlow.title.trim() && definicaoFlow.description.trim()
+      'idioma-nivel': Boolean(
+        languageFlow.selectedLanguage && levelCefrFlow.currentLevel
       ),
-      cenario:
-        topicsFlow.favoriteTopics.length > 0 ||
-        hobbiesFlow.favoriteHobbies.length > 0,
-      'idioma-nivel': Boolean(languageFlow.selectedLanguage),
-      cefr: true,
-      ritmo:
+      objetivo: Boolean(
+        definicaoFlow.title.trim() &&
+          definicaoFlow.description.trim() &&
+          levelCefrFlow.targetLevel
+      ),
+      interesses:
         chunksFlow.dailyGoalChunks >= 1 && chunksFlow.dailyGoalChunks <= 100,
     }),
     [
       definicaoFlow.title,
       definicaoFlow.description,
-      topicsFlow.favoriteTopics.length,
-      hobbiesFlow.favoriteHobbies.length,
+      levelCefrFlow.currentLevel,
+      levelCefrFlow.targetLevel,
       languageFlow.selectedLanguage,
       chunksFlow.dailyGoalChunks,
     ]
@@ -236,8 +236,8 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   const isAllRequiredComplete = Boolean(
     stepCompletion.contexto &&
       stepCompletion['idioma-nivel'] &&
-      stepCompletion.cefr &&
-      stepCompletion.ritmo
+      stepCompletion.objetivo &&
+      stepCompletion.interesses
   )
 
   const { selectedLanguage } = languageFlow
