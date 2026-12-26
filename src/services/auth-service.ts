@@ -6,7 +6,6 @@ import { api, COOKIE_NAME } from '@/lib/axios'
 import type { LoginFormData } from '@/schemas/auth/login-schema'
 import type { RegisterFormData } from '@/schemas/auth/register-schema'
 import type { ResetPasswordPayload } from '@/schemas/auth/reset-schema'
-import type { User } from '@/types/user'
 
 export async function getToken(): Promise<string | undefined> {
   const cookieStore = await cookies()
@@ -25,7 +24,7 @@ export async function setToken(token: string) {
 }
 
 // Busca informações do usuário logado
-export async function getUser(): Promise<User | null> {
+export async function getUser() {
   try {
     const token = await getToken()
 

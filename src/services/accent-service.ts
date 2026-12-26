@@ -4,7 +4,7 @@ import { getToken } from './auth-service'
 
 export interface AccentItem {
   description: string[]
-  flag: string
+  flag: string | null
   id: string
   languageId: string
   name: string
@@ -29,6 +29,8 @@ export async function getAccentsByLanguage(id: string): Promise<AccentItem[]> {
   if (!Array.isArray(accents)) {
     throw new Error('Resposta inválida ao buscar sotaques.')
   }
+
+  console.log('Sotaques do servidor: ', accents)
 
   return accents
 }

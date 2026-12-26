@@ -28,7 +28,7 @@ export default function PerfilContent({ user }: PerfilContentProps) {
       )
     }
 
-    if (perfilInfo.isLoadingUserContexts || !context) {
+    if (perfilInfo.isLoadingUserContexts) {
       return <LoadingPage text="Carregando perfil do usuário..." />
     }
 
@@ -40,7 +40,7 @@ export default function PerfilContent({ user }: PerfilContentProps) {
       <>
         <HeaderProfile createdAt={memberSince} />
 
-        <UserSection context={context} user={user} />
+        {context ? <UserSection context={context} user={user} /> : null}
 
         <TabsOptions user={user} />
       </>

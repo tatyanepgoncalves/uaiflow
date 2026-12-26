@@ -12,7 +12,6 @@ import {
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
-import type { CEFRLevel } from '@/types/uaiFlow'
 import useChunks from '../use-chunks'
 import useDefinicao from './use-definicao'
 import useHobbiesInteresses from './use-hobbies-interests'
@@ -25,10 +24,9 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
   const [activeTab, setActiveTab] = useState<string>('idioma-nivel')
 
-  const [currentLevel, setCurrentLevel] = useState<CEFRLevel>('A1')
-  const [activationMode, setActivationMode] = useState<'incubation' | 'active'>(
-    'incubation'
-  )
+  const [activationMode, setActivationMode] = useState<
+    'incubation' | 'active' | ''
+  >('')
 
   const languageFlow = useLanguages()
   const topicsFlow = useTemaConteudos()
@@ -45,7 +43,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
       setActiveTab,
       setCefrCurrentLevel: levelCefrFlow.setCurrentLevel,
       setCefrTargetLevel: levelCefrFlow.setTargetLevel,
-      setCurrentLevel,
+      setCurrentLevel: levelCefrFlow.setCurrentLevel,
       setCustomHobbies: hobbiesFlow.setCustomHobbies,
       setCustomTopics: topicsFlow.setCustomTopics,
       setDailyGoalChunks: chunksFlow.setDailyGoalChunks,
@@ -102,7 +100,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     }
 
     writeDraft({
-      activationMode,
+      activationMode: activationMode || 'active',
       activeTab,
       currentCefr: levelCefrFlow.currentLevel,
       customHobbies: hobbiesFlow.customHobbies,
@@ -139,6 +137,43 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
       window.localStorage.removeItem(DRAFT_STORAGE_KEY)
     }
   }, [])
+
+  // Adicione a função para limpar tudo e apagar o rascunho:
+  const handleResetDraft = useCallback(() => {
+    skipNextWriteRef.current = true
+    clearDraft()
+
+    setActiveTab('idioma-nivel')
+    setActivationMode('')
+    languageFlow.setSelectedLanguageCode('')
+    accentFlow.setSelectedAccent('')
+    levelCefrFlow.setCurrentLevel('A2')
+    levelCefrFlow.setTargetLevel('B2')
+    definicaoFlow.setTitle('')
+    definicaoFlow.setDescription('')
+    topicsFlow.setFavoriteTopics([])
+    topicsFlow.setCustomTopics([])
+    topicsFlow.setCustomTopic('')
+    hobbiesFlow.setFavoriteHobbies([])
+    hobbiesFlow.setCustomHobbies([])
+    hobbiesFlow.setCustomHobby('')
+    chunksFlow.setDailyGoalChunks(0)
+
+    toast.add({
+      title: 'Formulário limpo',
+      description: 'Você pode começar um novo contexto do zero.',
+      type: 'success',
+    })
+  }, [
+    accentFlow,
+    chunksFlow,
+    clearDraft,
+    definicaoFlow,
+    hobbiesFlow,
+    languageFlow,
+    levelCefrFlow,
+    topicsFlow,
+  ])
 
   const stepCompletion = useMemo<Record<string, boolean>>(
     () => ({
@@ -234,8 +269,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   })
 
   const isAllRequiredComplete = Boolean(
-    stepCompletion.contexto &&
-      stepCompletion['idioma-nivel'] &&
+    stepCompletion['idioma-nivel'] &&
       stepCompletion.objetivo &&
       stepCompletion.interesses
   )
@@ -315,7 +349,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     activeTab,
     chunksFlow,
     clearDraft,
-    currentLevel,
+    currentLevel: levelCefrFlow.currentLevel,
     dailyGoalChunks: chunksFlow.dailyGoalChunks,
     description: definicaoFlow.description,
     handleBackTab,
@@ -328,6 +362,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     isCurrentStepComplete,
     isFirstTab,
     isLastTab,
+    handleResetDraft,
     isNextDisabled,
     isStepAccessible,
     isSubmitting: submitContextMutation.isPending,
@@ -335,7 +370,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     levelCefrFlow,
     setActivationMode,
     setActiveTab: handleSelectTab,
-    setCurrentLevel,
+    setCurrentLevel: levelCefrFlow.setCurrentLevel,
     setDailyGoalChunks: chunksFlow.setDailyGoalChunks,
     stepCompletion,
     title: definicaoFlow.title,

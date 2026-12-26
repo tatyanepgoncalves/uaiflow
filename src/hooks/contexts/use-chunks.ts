@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 
 export default function useChunks() {
   // Meta Diária de Chunks
-  const [dailyGoalChunks, setDailyGoalChunks] = useState<number>(10)
+  const [dailyGoalChunks, setDailyGoalChunks] = useState<number>(0)
 
   // Handlers para Meta de Chunks
   const handleIncreaseGoal = useCallback(() => {

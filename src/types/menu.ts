@@ -1,6 +1,7 @@
 import {
-  FileText,
+  CaseSensitive,
   FolderOpen,
+  Letters,
   RotateCwClock,
   TriangleAlert,
   User,
@@ -24,8 +25,13 @@ export const dropdownMenuLink = [
     name: 'Perfil',
   },
   {
+    href: '/idiomas',
+    icon: CaseSensitive,
+    name: 'Idiomas',
+  },
+  {
     href: '/acervo',
-    icon: FileText,
+    icon: Letters,
     name: 'Acervo',
   },
   {

@@ -27,6 +27,7 @@ export default function LanguageContent({ flow }: LanguageContentProps) {
       value: accent.name,
       label: accent.name,
       description: accent.description,
+      flag: accent.flag,
     })
   )
 
