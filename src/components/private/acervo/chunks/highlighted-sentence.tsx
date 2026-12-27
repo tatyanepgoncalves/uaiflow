@@ -25,12 +25,7 @@ export default function HighlightedSentence({
 
         if (index % 2 === 1) {
           return (
-            <strong
-              className={cn(
-                highlightClassName
-              )}
-              key={key}
-            >
+            <strong className={cn(highlightClassName)} key={key}>
               {part.slice(1, -1)}
             </strong>
           )

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import type { MicroCollocationDraft } from '@/components/dialogs/add-chunks/types'
 import { toast } from '@/components/ui/toast'
 import useAutocompleteChunk from '@/hooks/chunks/use-autocomplete-chunk'
 import useCreateChunk from '@/hooks/chunks/use-create-chunk'
@@ -24,12 +23,7 @@ export default function useAddChunk({
   const [associativePhoneticMethod, setAssociativePhoneticMethod] = useState('')
   const [grammarPattern, setGrammarPattern] = useState('')
   const [commonMistake, setCommonMistake] = useState('')
-  const [isSeparable, setIsSeparable] = useState(false)
-  const [usageContext, setUsageContext] = useState('')
-  const [visuospatialAnchor, setVisuospatialAnchor] = useState('')
-  const [microCollocations, setMicroCollocations] = useState<
-    MicroCollocationDraft[]
-  >([])
+
   const [resetVersion, setResetVersion] = useState(0)
   const [contextExamples, setContextExamples] = useState<string[]>([])
 
@@ -112,10 +106,6 @@ export default function useAddChunk({
     setAssociativePhoneticMethod('')
     setGrammarPattern('')
     setCommonMistake('')
-    setIsSeparable(false)
-    setUsageContext('')
-    setVisuospatialAnchor('')
-    setMicroCollocations([])
     setContextExamples([])
 
     resetCreateChunkForm({
@@ -262,14 +252,10 @@ export default function useAddChunk({
 
     isGenerating,
     isOpen,
-    isSeparable,
     meaning,
-    microCollocations,
     onGenerateAutocomplete,
     onSubmit,
     selectedType,
     setIsOpen,
-    usageContext,
-    visuospatialAnchor,
   }
 }

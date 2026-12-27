@@ -1,4 +1,3 @@
-import { cn } from 'cn'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import type { EditChunkFormState } from '@/helpers/edit-chunk'
@@ -23,21 +22,11 @@ export default function BlockMeaningExample({
     ? state.meaning.join('\n')
     : state.meaning
 
-  const exampleSentenceText = Array.isArray(state.exampleSentence)
-    ? state.exampleSentence.join('\n')
-    : state.exampleSentence
-
   const handleMeaningChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setField(
       'meaning',
       Array.isArray(chunk.meaning) ? e.target.value.split('\n') : e.target.value
     )
-  }
-
-  const handleExampleSentenceChange = (
-    e: React.ChangeEvent<HTMLTextAreaElement>
-  ) => {
-    setField('exampleSentence', e.target.value)
   }
 
   return (
@@ -53,16 +42,6 @@ export default function BlockMeaningExample({
           id={fieldId('meaning')}
           onChange={handleMeaningChange}
           value={meaningText}
-        />
-      </div>
-
-      <div className="space-y-1.5">
-        <Label htmlFor={fieldId('example')}>Frase de exemplo</Label>
-        <Textarea
-          className={cn(fieldControlClass, 'max-h-30 min-h-24 resize-none')}
-          id={fieldId('example')}
-          onChange={handleExampleSentenceChange}
-          value={exampleSentenceText}
         />
       </div>
     </section>

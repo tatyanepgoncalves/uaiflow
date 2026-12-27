@@ -7,9 +7,8 @@ import CustomAccentForm from './custom-accent-form'
 import ListAccent from './list-accent'
 
 interface AccentContentProps {
-  languageFlow: {
-    selectedLanguage: { name: string; code: string } | null
-  }
+  // biome-ignore lint/suspicious/noExplicitAny: it's necessary
+  languageFlow: any
   selectedLanguageId: string
 }
 

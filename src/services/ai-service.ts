@@ -1,6 +1,5 @@
 import { isAxiosError } from 'axios'
 import { api } from '@/lib/axios'
-import type { ExtractAiChunksBodyForm } from '@/schemas/ia/extract-chunks-schema'
 import type {
   AutocompleteChunksForm,
   CreateAIChunksForm,
@@ -45,37 +44,6 @@ export async function generateAiChunks(
     return response.data
   } catch (error) {
     throw toApiError(error, 'Erro ao gerar expressões via IA.')
-  }
-}
-
-export async function extractAiChunks(
-  userContextSlug: string,
-  data: ExtractAiChunksBodyForm
-) {
-  const token = await getToken()
-
-  if (!token) {
-    throw new Error('Token não encontrado ou inválido.')
-  }
-
-  try {
-    const response = await api.post(
-      `/chunks/ai/extract/${userContextSlug}`,
-      data,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    )
-
-    const { chunks, message } = response.data
-
-    return { chunks, message }
-  } catch (error) {
-    throw new Error('Não foi possível extrair chunks com IA.', {
-      cause: error,
-    })
   }
 }
 

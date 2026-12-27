@@ -1,23 +1,69 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g filter="url(#filter0_dd_37_170)">
-<path d="M18.9167 43.3333C18.1847 43.3333 17.5712 43.0858 17.076 42.5906C16.5809 42.0955 16.3333 41.4819 16.3333 40.75V35.5833H49.9167V35.5833V12.3333H55.0833C55.8153 12.3333 56.4288 12.5809 56.924 13.076C57.4191 13.5712 57.6667 14.1847 57.6667 14.9167V53.6667L47.3333 43.3333H18.9167V43.3333M6 40.75V4.58333C6 3.85139 6.24757 3.23785 6.74271 2.74271C7.23785 2.24757 7.85139 2 8.58333 2H42.1667C42.8986 2 43.5121 2.24757 44.0073 2.74271C44.5024 3.23785 44.75 3.85139 44.75 4.58333V27.8333C44.75 28.5653 44.5024 29.1788 44.0073 29.674C43.5121 30.1691 42.8986 30.4167 42.1667 30.4167H16.3333L6 40.75V40.75" fill="white"/>
-</g>
-<defs>
-<filter id="filter0_dd_37_170" x="0" y="0" width="63.6667" height="63.6667" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-<feFlood flood-opacity="0" result="BackgroundImageFix"/>
-<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset dy="4"/>
-<feGaussianBlur stdDeviation="3"/>
-<feComposite in2="hardAlpha" operator="out"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0"/>
-<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_37_170"/>
-<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
-<feOffset dy="2"/>
-<feGaussianBlur stdDeviation="2"/>
-<feComposite in2="hardAlpha" operator="out"/>
-<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0"/>
-<feBlend mode="normal" in2="effect1_dropShadow_37_170" result="effect2_dropShadow_37_170"/>
-<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_37_170" result="shape"/>
-</filter>
-</defs>
+<svg
+  fill="none"
+  height="64"
+  viewBox="0 0 64 64"
+  width="64"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g filter="url(#filter0_dd_37_170)">
+    <path
+      d="M18.9167 43.3333C18.1847 43.3333 17.5712 43.0858 17.076 42.5906C16.5809 42.0955 16.3333 41.4819 16.3333 40.75V35.5833H49.9167V35.5833V12.3333H55.0833C55.8153 12.3333 56.4288 12.5809 56.924 13.076C57.4191 13.5712 57.6667 14.1847 57.6667 14.9167V53.6667L47.3333 43.3333H18.9167V43.3333M6 40.75V4.58333C6 3.85139 6.24757 3.23785 6.74271 2.74271C7.23785 2.24757 7.85139 2 8.58333 2H42.1667C42.8986 2 43.5121 2.24757 44.0073 2.74271C44.5024 3.23785 44.75 3.85139 44.75 4.58333V27.8333C44.75 28.5653 44.5024 29.1788 44.0073 29.674C43.5121 30.1691 42.8986 30.4167 42.1667 30.4167H16.3333L6 40.75V40.75"
+      fill="white"
+    />
+  </g>
+  <defs>
+    <filter
+      color-interpolation-filters="sRGB"
+      filterUnits="userSpaceOnUse"
+      height="63.6667"
+      id="filter0_dd_37_170"
+      width="63.6667"
+      x="0"
+      y="0"
+    >
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feColorMatrix
+        in="SourceAlpha"
+        result="hardAlpha"
+        type="matrix"
+        values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+      />
+      <feOffset dy="4" />
+      <feGaussianBlur stdDeviation="3" />
+      <feComposite in2="hardAlpha" operator="out" />
+      <feColorMatrix
+        type="matrix"
+        values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.07 0"
+      />
+      <feBlend
+        in2="BackgroundImageFix"
+        mode="normal"
+        result="effect1_dropShadow_37_170"
+      />
+      <feColorMatrix
+        in="SourceAlpha"
+        result="hardAlpha"
+        type="matrix"
+        values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+      />
+      <feOffset dy="2" />
+      <feGaussianBlur stdDeviation="2" />
+      <feComposite in2="hardAlpha" operator="out" />
+      <feColorMatrix
+        type="matrix"
+        values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0"
+      />
+      <feBlend
+        in2="effect1_dropShadow_37_170"
+        mode="normal"
+        result="effect2_dropShadow_37_170"
+      />
+      <feBlend
+        in="SourceGraphic"
+        in2="effect2_dropShadow_37_170"
+        mode="normal"
+        result="shape"
+      />
+    </filter>
+  </defs>
 </svg>
