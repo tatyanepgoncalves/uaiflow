@@ -45,7 +45,7 @@ export default function ContextsList({
   const total = listContexts.length
   const active = activeContexts.length
 
-  function handleClear() {
+  const handleClear = () => {
     setNameLanguage('')
     setIsActive(null)
   }
