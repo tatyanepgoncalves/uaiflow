@@ -1,4 +1,10 @@
-import { BookOpen, LayoutDashboard, Plus, Sparkles } from 'lucide-react'
+import {
+  BookOpen,
+  LayoutDashboard,
+  Plus,
+  RefreshCw,
+  Sparkles,
+} from 'lucide-react'
 import Link from 'next/link'
 import type { ChangeEvent, FormEvent, MouseEvent } from 'react'
 import { Button } from '@/components/ui/button'
@@ -33,6 +39,7 @@ export interface MetaFormProps {
   setType: (type: ObjectiveType) => void
   title: string
   type: ObjectiveType
+  userContextSlug?: string
 }
 
 export default function MetaForm({
@@ -47,9 +54,17 @@ export default function MetaForm({
   title,
   type,
   onCancel,
+  userContextSlug,
 }: MetaFormProps) {
-  const { current, filteredPresets, id, selectedLevel, setSelectedLevel } =
-    useMetaForm({ defaultLevel, type })
+  const {
+    current,
+    filteredPresets,
+    id,
+    selectedLevel,
+    setSelectedLevel,
+    handleRefreshSuggestions,
+    isLoadingSuggestions,
+  } = useMetaForm({ defaultLevel, type, userContextSlug })
 
   function handleTypeChange(e: ChangeEvent<HTMLInputElement>) {
     setType(e.currentTarget.value as ObjectiveType)
@@ -132,13 +147,35 @@ export default function MetaForm({
       </div>
 
       {/* Presets por nível CEFR */}
+
       {embedded ? null : (
-        <div className="border-border/70 bg-muted/25 space-y-2 rounded-2xl border p-3 dark:border-zinc-800/80 dark:bg-zinc-900/40">
+        <div className="border-border/70 bg-muted/25 space-y-4 rounded-2xl border p-3 dark:border-zinc-800/80 dark:bg-zinc-900/40">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wide text-purple-700 uppercase dark:text-violet-300">
-              <Sparkles aria-hidden="true" className="size-3 shrink-0" />
-              <span>Sugestões CEFR</span>
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wide text-purple-700 uppercase dark:text-violet-300">
+                <Sparkles aria-hidden="true" className="size-3 shrink-0" />
+                <span>Sugestões CEFR</span>
+              </span>
+
+              {userContextSlug ? (
+                <button
+                  aria-label="Gerar novas sugestões com IA"
+                  className="text-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-0.5 text-[11px] font-medium transition-colors hover:bg-purple-500/10 disabled:cursor-not-allowed disabled:opacity-50"
+                  disabled={isLoadingSuggestions}
+                  onClick={handleRefreshSuggestions}
+                  type="button"
+                >
+                  <RefreshCw
+                    aria-hidden="true"
+                    className={cn(
+                      'size-3 shrink-0',
+                      isLoadingSuggestions && 'animate-spin'
+                    )}
+                  />
+                  <span>{isLoadingSuggestions ? 'Gerando...' : 'Outras'}</span>
+                </button>
+              ) : null}
+            </div>
 
             <fieldset
               aria-label="Filtrar sugestões por nível CEFR"

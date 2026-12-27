@@ -38,7 +38,7 @@ export default function DailySection({
           return (
             <label
               className={cn(
-                'focus-visible:ring-ring flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition-all has-focus-visible:ring-2 sm:p-4',
+                'focus-visible:ring-ring flex w-full cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition-all has-focus-visible:ring-2 sm:p-4',
                 isChecked
                   ? 'border-purple-600/60 bg-purple-500/12 shadow-2xs dark:border-violet-400/50 dark:bg-violet-500/20'
                   : 'border-border/80 bg-card hover:border-purple-500/35 hover:bg-purple-500/8 dark:border-zinc-800/90 dark:hover:border-violet-400/35 dark:hover:bg-violet-500/12'

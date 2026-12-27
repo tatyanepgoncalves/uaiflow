@@ -1,6 +1,8 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { AlertCircle, Target } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
+import { useCallback, useEffect, useId, useState } from 'react'
 import { OBJECTIVE_PRESETS } from '@/components/private/metas-desafios/objectives-presets'
+import { suggestUserObjectives } from '@/services/objectives-service'
 import type { CEFRLevel } from '@/types/uaiFlow'
 import useUserContext from '../contexts/criar-contexto/use-user-context'
 
@@ -32,11 +34,18 @@ export const TYPE_OPTIONS = [
 interface UseMetaFormProps {
   defaultLevel: CEFRLevel
   type: ObjectiveType
+  userContextSlug?: string
 }
 
-export default function useMetaForm({ defaultLevel, type }: UseMetaFormProps) {
+export default function useMetaForm({
+  defaultLevel,
+  type,
+  userContextSlug = '',
+}: UseMetaFormProps) {
   const id = useId()
+  const queryClient = useQueryClient()
   const [selectedLevel, setSelectedLevel] = useState<CEFRLevel>(defaultLevel)
+  const [isRefreshingSuggestions, setIsRefreshingSuggestions] = useState(false)
   const { languageFlow } = useUserContext()
 
   useEffect(() => {
@@ -44,10 +53,9 @@ export default function useMetaForm({ defaultLevel, type }: UseMetaFormProps) {
   }, [defaultLevel])
 
   const current = TYPE_OPTIONS.find((o) => o.value === type) ?? TYPE_OPTIONS[0]
-
   const normalizedLanguage = languageFlow.selectedLanguage?.slug?.toLowerCase()
 
-  const filteredPresets = OBJECTIVE_PRESETS.filter(
+  const fallbackPresets = OBJECTIVE_PRESETS.filter(
     (preset) =>
       preset.level === selectedLevel &&
       preset.type === type &&
@@ -57,10 +65,46 @@ export default function useMetaForm({ defaultLevel, type }: UseMetaFormProps) {
           : false))
   )
 
+  const {
+    data: suggestionsData,
+    isLoading: isLoadingSuggestions,
+    isFetching: isFetchingSuggestions,
+    refetch,
+  } = useQuery({
+    enabled: Boolean(userContextSlug),
+    queryFn: () => suggestUserObjectives(userContextSlug),
+    queryKey: ['objective-suggestions', userContextSlug],
+    staleTime: 1000 * 60 * 10, // 10 min em cache ao alternar A1-C2
+  })
+
+  const handleRefreshSuggestions = useCallback(async () => {
+    if (!userContextSlug) {
+      return
+    }
+    setIsRefreshingSuggestions(true)
+    try {
+      await refetch()
+    } finally {
+      setIsRefreshingSuggestions(false)
+    }
+  }, [userContextSlug, refetch])
+
+  const apiPresets = suggestionsData?.objectives ?? []
+  const filteredApiPresets = apiPresets.filter(
+    (item) => item.level === selectedLevel && item.type === type
+  )
+
+  const filteredPresets =
+    filteredApiPresets.length > 0 ? filteredApiPresets : fallbackPresets
+
   return {
     current,
     filteredPresets,
+    handleRefreshSuggestions,
     id,
+    suggestUserObjectives,
+    isLoadingSuggestions:
+      isLoadingSuggestions || isFetchingSuggestions || isRefreshingSuggestions,
     selectedLevel,
     setSelectedLevel,
   }

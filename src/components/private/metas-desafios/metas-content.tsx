@@ -38,8 +38,8 @@ export default function MetasContent() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-150 space-y-2 overflow-x-clip py-4">
-      <aside className="flex flex-col items-center justify-center space-y-4">
+    <main className="mx-auto w-full max-w-md space-y-2 overflow-x-clip p-4 sm:max-w-150">
+      <aside className="flex w-full flex-col items-center justify-center space-y-4">
         <MetaHeader selectedContext={userContext ?? null} />
 
         <MetaForm
@@ -52,14 +52,11 @@ export default function MetasContent() {
           setType={objectives.setType}
           title={objectives.title}
           type={objectives.type}
+          userContextSlug={userContextSlug}
         />
       </aside>
 
-      <Disclosure
-        title="Metas e desafios"
-
-        // className="border-border/80 bg-card/60 **:no-scrollbar order-2 flex min-w-0 flex-col rounded-3xl border p-4 sm:p-5 lg:order-1 lg:col-span-7 lg:h-[calc(100vh-8.5rem)] lg:overflow-hidden dark:border-zinc-800/80"
-      >
+      <Disclosure title="Metas e desafios">
         <ListaFilter
           editingDescription={objectives.editingDescription}
           editingId={objectives.editingId}

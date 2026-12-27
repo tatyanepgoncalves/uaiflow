@@ -1,10 +1,11 @@
-// services/user-objectives-service.ts
+import type { ObjectiveType } from '@/hooks/objectives/use-meta-form'
 import { api } from '@/lib/axios'
 import type {
   CreateUserObjectivesBody,
   ListUserObjectivesFilters,
   UpdateUserObjectiveBody,
 } from '@/schemas/user-objectives-schema'
+import type { CEFRLevel } from '@/types/uaiFlow'
 import { getToken } from './auth-service'
 
 export async function getUserObjectives(
@@ -53,6 +54,42 @@ export async function listUserObjectives(
     headers: { Authorization: `Bearer ${token}` },
     params: Object.keys(cleanedParams).length > 0 ? cleanedParams : undefined,
   })
+
+  const { message, objectives } = response.data
+
+  return { message, objectives }
+}
+
+export interface SuggestedObjective {
+  description: string
+  id: string
+  label: string
+  level: CEFRLevel
+  title: string
+  type: ObjectiveType
+}
+
+export interface SuggestUserObjectivesResponse {
+  message: string
+  objectives: SuggestedObjective[]
+}
+
+export async function suggestUserObjectives(
+  userContextSlug: string
+): Promise<SuggestUserObjectivesResponse> {
+  const token = await getToken()
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.get<SuggestUserObjectivesResponse>(
+    `/contexts/${userContextSlug}/objectives/suggest`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
 
   const { message, objectives } = response.data
 
