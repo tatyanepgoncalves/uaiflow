@@ -2,6 +2,7 @@
 
 import { Loader2, RotateCcw, Sparkles } from 'lucide-react'
 import AddChunks from '@/components/dialogs/add-chunks/add-chunks'
+import DialogGenerateChunks from '@/components/dialogs/dialog-generate-chunks'
 import { Button } from '@/components/ui/button'
 
 interface CloudEmptyProps {
@@ -96,6 +97,7 @@ export default function CloudEmpty({
             Ou adicione do seu jeito
           </span>
           <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center sm:justify-center">
+            <DialogGenerateChunks userContextSlug={userContextSlug} />
             <AddChunks
               languageId={languageId}
               userContextSlug={userContextSlug}
