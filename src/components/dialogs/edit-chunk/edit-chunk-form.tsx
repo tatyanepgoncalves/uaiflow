@@ -30,7 +30,7 @@ export default function EditChunkForm({
 
   return (
     <form
-      className="no-scrollbar max-h-[65dvh] space-y-6 overflow-y-auto px-1 py-1"
+      className="no-scrollbar max-h-[60dvh] space-y-4 overflow-y-auto px-1 py-1"
       id={formId}
       onSubmit={form.handleSubmit}
     >

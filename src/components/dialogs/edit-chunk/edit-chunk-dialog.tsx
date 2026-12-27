@@ -45,23 +45,15 @@ export default function EditChunkDialog({ chunk }: EditChunkDialogProps) {
 
   return (
     <Dialog onOpenChange={setIsOpen} open={isOpen}>
-      <DialogTrigger
-        render={
-          <Button
-            className="border-violet-500/30 hover:border-violet-500/60 hover:bg-violet-500/10"
-            size="sm"
-            variant="outline"
-          />
-        }
-      >
+      <DialogTrigger render={<Button size="sm" variant="ghost" />}>
         <Pencil
           aria-hidden="true"
           className="size-4 shrink-0 text-violet-500"
         />
-        Atualizar
+        <p className="max-sm:sr-only">Atualizar</p>
       </DialogTrigger>
 
-      <DialogContent className="border-zinc-200 bg-white sm:max-w-4xl dark:border-zinc-800 dark:bg-zinc-950">
+      <DialogContent className="no-scrollbar max-h-[90dvh] overflow-y-auto border-zinc-200 bg-white sm:max-w-4xl dark:border-zinc-800 dark:bg-zinc-950">
         <DialogHeader>
           <DialogTitle className="flex flex-wrap items-center gap-2 text-lg">
             <span>Atualizar expressão</span>

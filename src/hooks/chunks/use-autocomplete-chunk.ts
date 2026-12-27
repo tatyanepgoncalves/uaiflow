@@ -25,10 +25,7 @@ interface useAutocompleteChunkProps {
   setGrammarPattern: (val: string) => void
   setIsSeparable: (val: boolean) => void
   setMeaning: (val: string) => void
-  setMicroCollocations: (val: CreateChunkForm['microCollocations']) => void
   setSelectedType: (val: CreateChunkForm['type']) => void
-  setUsageContext: (val: CreateChunkForm['usageContext']) => void
-  setVisuospatialAnchor: (val: CreateChunkForm['visuospatialAnchor']) => void
 }
 
 function applyAutocompleteChunk(
@@ -46,9 +43,7 @@ function applyAutocompleteChunk(
         : chunkData.meaning
     )
   }
-  if (chunkData.exampleSentence) {
-    setters.setContextPhrase?.(chunkData.exampleSentence)
-  }
+
   if (chunkData.explanationContext) {
     setters.setCognitiveTip?.(chunkData.explanationContext)
   }
@@ -61,18 +56,7 @@ function applyAutocompleteChunk(
   if (chunkData.contextExamples !== undefined) {
     setters.setContextExamples?.(chunkData.contextExamples)
   }
-  if (chunkData.isSeparable !== undefined) {
-    setters.setIsSeparable?.(chunkData.isSeparable)
-  }
-  if (chunkData.microCollocations !== undefined) {
-    setters.setMicroCollocations?.(chunkData.microCollocations)
-  }
-  if (chunkData.usageContext !== undefined) {
-    setters.setUsageContext?.(chunkData.usageContext)
-  }
-  if (chunkData.visuospatialAnchor !== undefined) {
-    setters.setVisuospatialAnchor?.(chunkData.visuospatialAnchor)
-  }
+
   if (chunkData.type) {
     setters.setSelectedType?.(chunkData.type)
   }
@@ -98,13 +82,6 @@ function normalizeAutocompleteChunk(
   const data = chunkData as Record<string, unknown>
   const normalizedData = {
     ...data,
-    microCollocations:
-      data.microCollocations ?? data.micro_collocations ?? data.microllocations,
-    usageContext: data.usageContext ?? data.usage_context,
-    visuospatialAnchor:
-      data.visuospatialAnchor ??
-      data.visuospatial_anchor ??
-      data.visuospacial_anchor,
   }
   const result = createChunkSchema.partial().safeParse(normalizedData)
 

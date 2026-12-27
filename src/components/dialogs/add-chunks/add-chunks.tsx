@@ -86,7 +86,6 @@ export default function AddChunks({
             cognitiveTip={chunk.cognitiveTip}
             commonMistake={chunk.commonMistake}
             contextExamples={chunk.contextExamples}
-            contextPhrase={chunk.contextPhrase}
             errorAssociativePhoneticMethod={
               chunk.createChunkForm.formState.errors.associativePhoneticMethod
                 ?.message
@@ -100,9 +99,6 @@ export default function AddChunks({
             errorContextExamples={
               chunk.createChunkForm.formState.errors.contextExamples?.message
             }
-            errorContextPhrase={
-              chunk.createChunkForm.formState.errors.exampleSentence?.message
-            }
             errorGrammarPattern={
               chunk.createChunkForm.formState.errors.grammarPattern?.message
             }
@@ -110,24 +106,15 @@ export default function AddChunks({
               chunk.createChunkForm.formState.errors.meaning?.message
             }
             grammarPattern={chunk.grammarPattern}
-            isSeparable={chunk.isSeparable}
             meaning={chunk.meaning}
-            microCollocations={chunk.microCollocations}
             setAssociativePhoneticMethod={
               chunk.handleAssociativePhoneticMethodChange
             }
             setCognitiveTip={chunk.handleCognitiveTipChange}
             setCommonMistake={chunk.handleCommonMistakeChange}
             setContextExamples={chunk.handleContextExamplesChange}
-            setContextPhrase={chunk.handleContextPhraseChange}
             setGrammarPattern={chunk.handleGrammarPatternChange}
-            setIsSeparable={chunk.handleIsSeparableChange}
             setMeaning={chunk.handleMeaningChange}
-            setMicroCollocations={chunk.handleMicroCollocationsChange}
-            setUsageContext={chunk.handleUsageContextChange}
-            setVisuospatialAnchor={chunk.handleVisuospatialAnchorChange}
-            usageContext={chunk.usageContext}
-            visuospatialAnchor={chunk.visuospatialAnchor}
           />
 
           <StatusAlgoritmo />

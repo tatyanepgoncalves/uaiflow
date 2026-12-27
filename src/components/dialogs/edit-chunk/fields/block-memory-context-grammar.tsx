@@ -20,16 +20,6 @@ export default function BlockMemoryContextGrammar({
     ? state.explanationContext.join('\n')
     : (state.explanationContext ?? '')
 
-  const handleAssociativePhoneticMethodChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    setField('associativePhoneticMethod', e.target.value)
-  }
-
-  const handleUsageContextChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setField('usageContext', e.target.value)
-  }
-
   const handleExplanationContextChange = (
     e: React.ChangeEvent<HTMLTextAreaElement>
   ) => {
@@ -46,38 +36,8 @@ export default function BlockMemoryContextGrammar({
     setField('commonMistake', e.target.value)
   }
 
-  const handleVisualSpatialAnchorChange = (
-    e: React.ChangeEvent<HTMLTextAreaElement>
-  ) => {
-    setField('visuospatialAnchor', e.target.value)
-  }
-
   return (
-    <section className="space-y-4 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/40">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <Label htmlFor={fieldId('phonetic')}>
-            Método fonético associativo
-          </Label>
-          <Input
-            className={fieldControlClass}
-            id={fieldId('phonetic')}
-            onChange={handleAssociativePhoneticMethodChange}
-            value={state.associativePhoneticMethod}
-          />
-        </div>
-
-        <div className="space-y-1.5">
-          <Label htmlFor={fieldId('usage')}>Contexto de uso</Label>
-          <Input
-            className={fieldControlClass}
-            id={fieldId('usage')}
-            onChange={handleUsageContextChange}
-            value={state.usageContext ?? ''}
-          />
-        </div>
-      </div>
-
+    <section className="space-y-4">
       <div className="space-y-1.5">
         <Label htmlFor={fieldId('explanation')}>Contexto da explicação</Label>
         <Textarea
@@ -108,16 +68,6 @@ export default function BlockMemoryContextGrammar({
             value={state.commonMistake ?? ''}
           />
         </div>
-      </div>
-
-      <div className="space-y-1.5">
-        <Label htmlFor={fieldId('anchor')}>Âncora visuoespacial</Label>
-        <Textarea
-          className={fieldControlClass}
-          id={fieldId('anchor')}
-          onChange={handleVisualSpatialAnchorChange}
-          value={state.visuospatialAnchor ?? ''}
-        />
       </div>
     </section>
   )

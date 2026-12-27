@@ -6,15 +6,26 @@ import { FALLBACK_TONE, STATUS_LABEL, STATUS_TONE } from './types'
 
 interface ProductionSentenceCardProps {
   item: ProductionSentence
+  separator: boolean
+  separatorSimples: boolean
 }
 
 export default function ProductionSentenceCard({
   item,
+  separator,
+  separatorSimples,
 }: ProductionSentenceCardProps) {
   const hasScore = item.score !== undefined && item.score !== null
 
   return (
-    <li className="border-border/90 bg-card space-y-3.5 rounded-3xl border p-5 shadow-2xs transition-colors hover:border-purple-500/30 sm:p-6 dark:border-zinc-800/90">
+    <li
+      className={cn(
+        'border-border space-y-3.5 py-4',
+        separator && 'border-y',
+        separatorSimples && 'border-t'
+      )}
+      //  className="border-border/90 bg-card space-y-3.5 rounded-3xl border p-5 shadow-2xs transition-colors hover:border-purple-500/30 sm:p-6 dark:border-zinc-800/90"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
           {item.status ? (

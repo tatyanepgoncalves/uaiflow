@@ -25,15 +25,14 @@ export default function HighlightedSentence({
 
         if (index % 2 === 1) {
           return (
-            <mark
+            <strong
               className={cn(
-                'rounded-md border border-purple-500/25 bg-purple-500/12 px-1.5 py-0.5 font-semibold text-purple-800 dark:border-violet-400/25 dark:bg-violet-500/20 dark:text-violet-200',
                 highlightClassName
               )}
               key={key}
             >
               {part.slice(1, -1)}
-            </mark>
+            </strong>
           )
         }
 

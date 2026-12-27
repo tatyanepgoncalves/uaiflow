@@ -50,7 +50,9 @@ export default function SentenceCorrection({
   return (
     <section
       aria-live="polite"
-      className="border-border/90 bg-card w-full max-w-3xl rounded-3xl border p-5 shadow-xs sm:p-7 dark:border-zinc-800/90"
+      className="w-full max-w-3xl"
+
+      // className="border-border/90 bg-card  rounded-3xl border p-5 shadow-xs sm:p-7 dark:border-zinc-800/90"
     >
       {!isLoadingCorrection && correction ? (
         <div className="space-y-6">
@@ -99,7 +101,10 @@ export default function SentenceCorrection({
                     Como um nativo diria
                   </h4>
                 </div>
-                <p className="rounded-2xl border border-purple-500/25 bg-purple-500/10 p-4 text-sm font-medium text-purple-950 italic sm:text-base dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-100">
+                <p
+                  className="text-sm font-medium text-purple-950 italic sm:text-base dark:text-violet-100"
+                  // className="rounded-2xl border border-purple-500/25 bg-purple-500/10 p-4  dark:border-violet-400/25 dark:bg-violet-500/15"
+                >
                   “{correction.nativeSuggestion}”
                 </p>
               </div>

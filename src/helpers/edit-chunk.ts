@@ -6,32 +6,25 @@ export interface FormValues {
   cefrLevel: UpdateChunkBySlugInput['cefrLevel']
   commonMistake: string | null
   contextExamples: string[]
-  exampleSentence: string | string[]
   explanationContext: string | string[] | null
   expression: string
   grammarPattern: string | null
-  isSeparable: UpdateChunkBySlugInput['isSeparable']
   meaning: string | string[]
   newContextExample: string
   type: NonNullable<UpdateChunkBySlugInput['type']>
-  usageContext: string | null
-  visuospatialAnchor: string | null
 }
 
 export function toInitialValues(chunk: Chunks): FormValues {
   return {
-    expression: chunk.expression ?? '',
-    type: (chunk.type ?? 'CHUNK') as FormValues['type'],
-    cefrLevel: chunk.cefrLevel ?? null,
-    isSeparable: chunk.isSeparable ?? null,
-    meaning: chunk.meaning ?? '',
-    exampleSentence: chunk.exampleSentence ?? '',
+    expression: chunk.expression,
+    type: chunk.type as FormValues['type'],
+    cefrLevel: chunk.cefrLevel,
+
+    meaning: chunk.meaning,
     explanationContext: chunk.explanationContext ?? null,
-    usageContext: chunk.usageContext ?? null,
-    grammarPattern: chunk.grammarPattern ?? null,
-    commonMistake: chunk.commonMistake ?? null,
-    visuospatialAnchor: chunk.visuospatialAnchor ?? null,
-    associativePhoneticMethod: chunk.associativePhoneticMethod ?? '',
+    grammarPattern: chunk.grammarPattern,
+    commonMistake: chunk.commonMistake,
+    associativePhoneticMethod: chunk.associativePhoneticMethod,
     contextExamples: Array.isArray(chunk.contextExamples)
       ? chunk.contextExamples
       : [],
@@ -66,16 +59,12 @@ export interface EditChunkFormState {
   cefrLevel: UpdateChunkBySlugInput['cefrLevel']
   commonMistake: string | null
   contextExamples: string[]
-  exampleSentence: string | string[]
   explanationContext: TextOrArray
   expression: string
   grammarPattern: string | null
-  isSeparable: UpdateChunkBySlugInput['isSeparable']
   meaning: string | string[]
   newContextExample: string
   type: NonNullable<UpdateChunkBySlugInput['type']>
-  usageContext: string | null
-  visuospatialAnchor: string | null
 }
 
 export const trimOrNull = (value?: string | null) => {

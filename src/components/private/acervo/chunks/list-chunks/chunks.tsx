@@ -28,7 +28,10 @@ export default function Chunks({ userContextSlug, languageId }: ChunksProps) {
   } = useChunks(userContextSlug)
 
   const { currentChunks, currentPage, handlePageChange, totalPages } =
-    useListChunks({ chunks, chunksByPage: PAGE_SIZE })
+    useListChunks({
+      chunks: chunks as Parameters<typeof useListChunks>[0]['chunks'],
+      chunksByPage: PAGE_SIZE,
+    })
 
   const hasActiveFilters = Boolean(expression.trim() || type)
   const isReady = !(isLoadingChunks || isErrorChunks)

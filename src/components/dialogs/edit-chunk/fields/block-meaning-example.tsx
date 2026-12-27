@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import type { EditChunkFormState } from '@/helpers/edit-chunk'
@@ -40,7 +41,7 @@ export default function BlockMeaningExample({
   }
 
   return (
-    <section className="grid gap-4 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 sm:grid-cols-2 dark:border-zinc-800/80 dark:bg-zinc-900/40">
+    <section className="grid gap-4 sm:grid-cols-2">
       <div className="space-y-1.5">
         <Label htmlFor={fieldId('meaning')}>
           {Array.isArray(chunk.meaning)
@@ -48,7 +49,7 @@ export default function BlockMeaningExample({
             : 'Significado'}
         </Label>
         <Textarea
-          className={`${fieldControlClass} min-h-24`}
+          className={`${fieldControlClass} max-h-30 min-h-24 resize-none`}
           id={fieldId('meaning')}
           onChange={handleMeaningChange}
           value={meaningText}
@@ -58,7 +59,7 @@ export default function BlockMeaningExample({
       <div className="space-y-1.5">
         <Label htmlFor={fieldId('example')}>Frase de exemplo</Label>
         <Textarea
-          className={`${fieldControlClass} min-h-24`}
+          className={cn(fieldControlClass, 'max-h-30 min-h-24 resize-none')}
           id={fieldId('example')}
           onChange={handleExampleSentenceChange}
           value={exampleSentenceText}

@@ -9,9 +9,11 @@ interface ChunkProductionProps {
 export default function ChunkProduction({ sentences }: ChunkProductionProps) {
   const items = sentences ?? []
   const count = items.length
+  const separator = items.length >= 3
+  const separatorSimples = items.length > 0
 
   return (
-    <section aria-labelledby="production-title" className="space-y-5">
+    <section aria-labelledby="production-title" className="space-y-5 px-4">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-purple-500/25 bg-purple-500/10 text-purple-700 dark:border-violet-400/25 dark:bg-violet-500/15 dark:text-violet-300">
@@ -40,7 +42,12 @@ export default function ChunkProduction({ sentences }: ChunkProductionProps) {
       ) : (
         <ul className="space-y-3.5">
           {items.map((item) => (
-            <ProductionSentenceCard item={item} key={item.id} />
+            <ProductionSentenceCard
+              item={item}
+              key={item.id}
+              separator={separator}
+              separatorSimples={separatorSimples}
+            />
           ))}
         </ul>
       )}
