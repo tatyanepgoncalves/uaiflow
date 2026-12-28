@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import type { EditChunkFormState } from '@/helpers/edit-chunk'
@@ -29,6 +30,16 @@ export default function BlockMeaningExample({
     )
   }
 
+  const explanationText = Array.isArray(state.explanationContext)
+    ? state.explanationContext.join('\n')
+    : (state.explanationContext ?? '')
+
+  const handleExplanationContextChange = (
+    e: React.ChangeEvent<HTMLTextAreaElement>
+  ) => {
+    setField('explanationContext', e.target.value)
+  }
+
   return (
     <section className="grid gap-4 sm:grid-cols-2">
       <div className="space-y-1.5">
@@ -38,10 +49,23 @@ export default function BlockMeaningExample({
             : 'Significado'}
         </Label>
         <Textarea
-          className={`${fieldControlClass} max-h-30 min-h-24 resize-none`}
+          className={cn(fieldControlClass, 'max-h-30 min-h-24 resize-none')}
           id={fieldId('meaning')}
           onChange={handleMeaningChange}
           value={meaningText}
+        />
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor={fieldId('explanation')}>Contexto da explicação</Label>
+        <Textarea
+          className={cn(
+            fieldControlClass,
+            'min-h-24 resize-none mask-x-to-fuchsia-300'
+          )}
+          id={fieldId('explanation')}
+          onChange={handleExplanationContextChange}
+          value={explanationText}
         />
       </div>
     </section>

@@ -105,3 +105,21 @@ export async function updateChunkBySlug(
 
   return result
 }
+
+export async function deleteChunkBySlug(slug: string) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.delete(`/chunk/${encodeURIComponent(slug)}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const { chunk, message } = response.data
+
+  return { message, chunk }
+}

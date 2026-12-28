@@ -1,5 +1,4 @@
-'use client'
-
+import DeleteChunkAlert from '@/components/dialogs/delete-chunk-alert'
 import EditChunkDialog from '@/components/dialogs/edit-chunk/edit-chunk-dialog'
 import type { Chunks } from '@/types/chunks'
 import AudioTriggerControls from './audio-trigger-controls'
@@ -44,6 +43,7 @@ export default function ChunkHero({ chunk, isEditing }: ChunkHeroProps) {
             />
 
             <EditChunkDialog chunk={chunk} />
+            <DeleteChunkAlert chunk={chunk} />
           </div>
         </header>
 

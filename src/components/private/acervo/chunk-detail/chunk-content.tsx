@@ -15,11 +15,7 @@ export default function ChunkContent() {
 
   function renderContent() {
     if (isLoadingChunk || !chunkDetail) {
-      return (
-        <LoadingPage
-          text={`Carregando detalhes da expressão: ${chunkDetail?.expression}`}
-        />
-      )
+      return <LoadingPage text="Carregando detalhes da expressão..." />
     }
 
     if (isErrorChunk || !chunkDetail) {
