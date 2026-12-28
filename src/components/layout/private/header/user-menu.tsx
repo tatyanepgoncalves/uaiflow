@@ -21,7 +21,11 @@ import { ThemeConfig } from '../../theme/theme-config'
 const itemClass =
   'group flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm text-zinc-700 transition-all duration-150 hover:translate-x-0.5 hover:bg-violet-500/10 hover:text-zinc-950 focus:bg-violet-500/10 focus:text-zinc-950 dark:text-zinc-300 dark:hover:bg-violet-500/15 dark:hover:text-white dark:focus:bg-violet-500/15 dark:focus:text-white'
 
-export default function UserMenu() {
+interface UserMenuProps {
+  isAdmin: boolean
+}
+
+export default function UserMenu({ isAdmin }: UserMenuProps) {
   const pathname = usePathname()
   const { user } = useAuth()
   const name = user?.name || 'U'
@@ -135,35 +139,37 @@ export default function UserMenu() {
             Conta
           </p>
           <ul className="space-y-0.5">
-            {dropdownMenuLink.map((link) => {
-              const Icon = link.icon
-              const isActive =
-                pathname === link.href || pathname.startsWith(`${link.href}/`)
+            {dropdownMenuLink
+              .filter((link) => link.href !== '/idiomas' || isAdmin)
+              .map((link) => {
+                const Icon = link.icon
+                const isActive =
+                  pathname === link.href || pathname.startsWith(`${link.href}/`)
 
-              return (
-                <li key={link.href}>
-                  <DropdownMenuItem
-                    className={cn(
-                      itemClass,
-                      isActive &&
-                        'bg-violet-500/12 font-medium text-violet-700 dark:text-violet-200'
-                    )}
-                    render={
-                      <Link
-                        aria-current={isActive ? 'page' : undefined}
-                        href={link.href}
+                return (
+                  <li key={link.href}>
+                    <DropdownMenuItem
+                      className={cn(
+                        itemClass,
+                        isActive &&
+                          'bg-violet-500/12 font-medium text-violet-700 dark:text-violet-200'
+                      )}
+                      render={
+                        <Link
+                          aria-current={isActive ? 'page' : undefined}
+                          href={link.href}
+                        />
+                      }
+                    >
+                      <Icon
+                        aria-hidden="true"
+                        className="size-4 shrink-0 text-purple-600/80 transition group-hover:text-violet-600 dark:text-purple-400/80 dark:group-hover:text-violet-300"
                       />
-                    }
-                  >
-                    <Icon
-                      aria-hidden="true"
-                      className="size-4 shrink-0 text-purple-600/80 transition group-hover:text-violet-600 dark:text-purple-400/80 dark:group-hover:text-violet-300"
-                    />
-                    <span className="truncate">{link.name}</span>
-                  </DropdownMenuItem>
-                </li>
-              )
-            })}
+                      <span className="truncate">{link.name}</span>
+                    </DropdownMenuItem>
+                  </li>
+                )
+              })}
           </ul>
         </nav>
 

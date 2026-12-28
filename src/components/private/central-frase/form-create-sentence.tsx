@@ -32,37 +32,19 @@ export default function FormCreateSentence({
 
   return (
     <form
-      className="border-border/90 bg-card w-full space-y-4 rounded-3xl border p-5 shadow-xs sm:p-7 dark:border-zinc-800/90"
+      className="w-full space-y-4"
+      // className="border-border/90 bg-card  rounded-3xl border p-5 shadow-xs sm:p-7 dark:border-zinc-800/90"
       onSubmit={handleFormSubmit}
     >
-      <div className="space-y-1">
-        <h2
-          className="font-heading text-card-foreground text-base font-bold tracking-tight sm:text-lg"
-          id="sentence-label"
-        >
-          Crie uma frase
-        </h2>
-        <p
-          className="text-muted-foreground text-xs sm:text-sm"
-          id="sentence-hint"
-        >
-          Use{' '}
-          <strong className="font-semibold text-purple-700 dark:text-violet-300">
-            “{chunkDetail.expression}”
-          </strong>{' '}
-          em uma frase natural e autoral.
-        </p>
-      </div>
-
       <Textarea
         {...form.register('userInput')}
         aria-describedby={error ? 'sentence-error' : 'sentence-hint'}
         aria-invalid={error ? true : undefined}
         aria-labelledby="sentence-label"
-        className="bg-background/80 border-border/80 min-h-30 w-full resize-y rounded-2xl p-4 text-sm leading-relaxed focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-base"
+        className="bg-background/80 border-border/80 min-h-30 w-full resize-none p-4 text-sm leading-relaxed focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-base"
         disabled={isSubmitting}
         onKeyDown={handleKeyDown}
-        placeholder="Escreva aqui a sua frase usando a expressão..."
+        placeholder={`Use “${chunkDetail.expression}” em uma frase natural e autoral.`}
       />
 
       {error ? (

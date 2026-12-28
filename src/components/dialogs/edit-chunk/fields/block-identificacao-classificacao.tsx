@@ -1,5 +1,5 @@
+import { cn } from 'cn'
 import type { ChangeEvent } from 'react'
-
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import {
@@ -38,12 +38,14 @@ export default function BlockIdentificacaoClassificacao({
     setField('cefrLevel', value)
   }
 
-  const handleIsSeparableChange = (value: string | null) => {
-    setField('isSeparable', value === '' ? null : value === 'true')
+  const handleAssociativePhoneticMethodChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    setField('associativePhoneticMethod', e.target.value)
   }
 
   return (
-    <section className="space-y-4 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/40">
+    <section className="space-y-4">
       <div className="space-y-1.5">
         <Label htmlFor={fieldId('expression')}>Expressão</Label>
         <Input
@@ -54,7 +56,7 @@ export default function BlockIdentificacaoClassificacao({
         />
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-3">
         <div className="space-y-1.5">
           <Label htmlFor={fieldId('type')}>Tipo</Label>
           <Select onValueChange={handleTypeChange} value={state.type}>
@@ -63,7 +65,7 @@ export default function BlockIdentificacaoClassificacao({
             </SelectTrigger>
             <SelectContent>
               {CHUNK_TYPES.map((item) => (
-                <SelectItem key={item.value} value={item.value}>
+                <SelectItem key={item.value} value={item.label}>
                   {item.label}
                 </SelectItem>
               ))}
@@ -92,23 +94,15 @@ export default function BlockIdentificacaoClassificacao({
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor={fieldId('separable')}>Separável</Label>
-          <Select
-            onValueChange={handleIsSeparableChange}
-            value={state.isSeparable === null ? '' : String(state.isSeparable)}
-          >
-            <SelectTrigger
-              className={fieldControlClass}
-              id={fieldId('separable')}
-            >
-              <SelectValue placeholder="Não definido" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="">Não definido</SelectItem>
-              <SelectItem value="true">Sim</SelectItem>
-              <SelectItem value="false">Não</SelectItem>
-            </SelectContent>
-          </Select>
+          <Label htmlFor={fieldId('phonetic')}>
+            Método fonético associativo
+          </Label>
+          <Input
+            className={cn(fieldControlClass, 'h-9')}
+            id={fieldId('phonetic')}
+            onChange={handleAssociativePhoneticMethodChange}
+            value={state.associativePhoneticMethod}
+          />
         </div>
       </div>
     </section>

@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-const THEME_OPTIONS = [
+export const THEME_OPTIONS = [
   { value: 'light', label: 'Claro', icon: SunDim },
   { value: 'dark', label: 'Escuro', icon: Moon },
   { value: 'system', label: 'Sistema', icon: MonitorSmartphone },

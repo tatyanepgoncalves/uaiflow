@@ -229,7 +229,7 @@ export default function FormCadastrar() {
       <p className="pt-1 text-center text-xs text-zinc-500 dark:text-zinc-400">
         Já tem conta?{' '}
         <Link
-          className="font-semibold text-violet-600 transition hover:text-purple-500 hover:underline underline-offset-4 dark:text-violet-400 dark:hover:text-purple-300"
+          className="font-semibold text-violet-600 underline-offset-4 transition hover:text-purple-500 hover:underline dark:text-violet-400 dark:hover:text-purple-300"
           href="/"
         >
           Entrar

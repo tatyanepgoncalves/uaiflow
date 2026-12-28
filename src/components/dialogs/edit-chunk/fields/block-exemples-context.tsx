@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { Plus, X } from 'lucide-react'
 import type React from 'react'
 import { Button } from '@/components/ui/button'
@@ -41,7 +42,7 @@ export default function BlockExemplesContext({
   }
 
   return (
-    <section className="space-y-3 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 dark:border-zinc-800/80 dark:bg-zinc-900/40">
+    <section className="space-y-3">
       <div className="flex items-center justify-between">
         <Label htmlFor={fieldId('context-example')}>Exemplos de contexto</Label>
         <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
@@ -51,7 +52,7 @@ export default function BlockExemplesContext({
 
       <div className="flex gap-2">
         <Input
-          className={fieldControlClass}
+          className={cn(fieldControlClass, 'max-sm:h-9')}
           disabled={form.isContextExamplesFull}
           id={fieldId('context-example')}
           onChange={handleContextExampleChange}
@@ -63,7 +64,7 @@ export default function BlockExemplesContext({
           }
         />
         <Button
-          className="shrink-0 border-violet-500/40 text-violet-700 hover:bg-violet-500/10 dark:text-violet-300"
+          className="shrink-0 rounded-md border-violet-500/40 text-violet-700 hover:bg-violet-500/10 dark:text-violet-300"
           disabled={
             form.isContextExamplesFull || !state.newContextExample.trim()
           }
@@ -80,7 +81,7 @@ export default function BlockExemplesContext({
         <ul className="space-y-2 pt-1">
           {state.contextExamples.map((example, index) => (
             <li
-              className="flex items-start justify-between gap-3 rounded-lg border border-purple-500/20 bg-purple-500/5 px-3 py-2.5 text-sm text-zinc-800 dark:border-purple-500/25 dark:bg-purple-500/10 dark:text-zinc-100"
+              className="flex items-start justify-between gap-3 rounded-lg border border-purple-500/20 bg-purple-500/5 px-1.5 py-0.5 text-sm text-zinc-800 sm:px-3 sm:py-2.5 dark:border-purple-500/25 dark:bg-purple-500/10 dark:text-zinc-100"
               key={example}
             >
               <span className="leading-relaxed">{example}</span>

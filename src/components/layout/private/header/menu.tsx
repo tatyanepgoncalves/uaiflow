@@ -14,8 +14,9 @@ export default function Menu() {
       className="hidden items-center gap-1 min-[999px]:flex"
     >
       {menuLink.map((link) => {
+        const hrefPath = link.href.split('?')[0] ?? link.href
         const isActive =
-          pathname === link.href || pathname.startsWith(`${link.href}/`)
+          pathname === hrefPath || pathname.startsWith(`${hrefPath}/`)
 
         return (
           <Link

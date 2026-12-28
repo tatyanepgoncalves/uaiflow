@@ -3,28 +3,22 @@ import type { CEFRLevel } from './uaiFlow'
 
 export interface Chunks {
   associativePhoneticMethod: string
-  audioUrl: string | null
   cefrLevel: CEFRLevel
   commonMistake: string
   contextExamples: string[] | null
   createdAt: string
-  exampleSentence: string
   explanationContext: string | null
   expression: string
   grammarPattern: string
   id: string
-  isSeparable: boolean
   language: LanguageChunk
   meaning: string[]
-  microCollocations: MicroCollocations[] | null
   sentences: Sentences[] | null
   slug: string
   totalSentences: number
   type: string
   updatedAt: string | null
-  usageContext: string | null
   userProgress: UserProgress
-  visuospatialAnchor: string | null
 }
 
 export interface UserProgress {
@@ -44,13 +38,6 @@ export interface AccentChunk {
   name: string
 }
 
-interface MicroCollocations {
-  category: string
-  example: string
-  frequency: string
-  pattern: string
-}
-
 export const cefrLevel = [
   { label: 'A1 - Iniciante', value: 'A1' },
   { label: 'A2 - Iniciante Superior', value: 'A2' },
@@ -65,5 +52,4 @@ export const typeChunks = [
   { label: 'Frase Fixa', value: 'FIXED PHRASE' },
   { label: 'Phrasal Verb', value: 'PHRASAL VERB' },
   { label: 'Expressão Idiomática', value: 'IDIOM' },
-  { label: 'Chunk', value: 'CHUNK' },
 ] as const

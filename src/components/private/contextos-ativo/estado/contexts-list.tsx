@@ -45,7 +45,7 @@ export default function ContextsList({
   const total = listContexts.length
   const active = activeContexts.length
 
-  function handleClear() {
+  const handleClear = () => {
     setNameLanguage('')
     setIsActive(null)
   }
@@ -68,9 +68,9 @@ export default function ContextsList({
         <SummaryCard
           detail={`${linkedLanguageCount} ${linkedLanguageCount === 1 ? 'idioma vinculado' : 'idiomas vinculados'}`}
           icon={Layers3}
-          label="Chunks vinculados"
+          label="Blocos vinculados"
         >
-          {totalChunks.toLocaleString('pt-BR')} chunks
+          {totalChunks.toLocaleString('pt-BR')} blocos
         </SummaryCard>
         <SummaryCard
           detail={`${active} em aprendizagem ativa`}

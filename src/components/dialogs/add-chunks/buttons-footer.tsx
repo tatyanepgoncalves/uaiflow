@@ -26,7 +26,7 @@ export default function ButtonsFooter({ setIsOpen }: ButtonsFooterProps) {
         form="add-chunk-form"
         type="submit"
       >
-        <span>Salvar e Ancorar Chunk</span>
+        <span>Salvar e Ancorar Bloco</span>
         <Sparkles aria-hidden="true" className="size-4 shrink-0" />
       </Button>
     </div>

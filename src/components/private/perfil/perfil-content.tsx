@@ -18,8 +18,6 @@ export default function PerfilContent({ user }: PerfilContentProps) {
   const memberSince = user.createdAt || ''
   const context = perfilInfo.selectedContext
 
-  console.log('Perfil Content: ', perfilInfo.selectedContext)
-
   function renderContent() {
     if (!user.slug) {
       return (
@@ -30,7 +28,7 @@ export default function PerfilContent({ user }: PerfilContentProps) {
       )
     }
 
-    if (perfilInfo.isLoadingUserContexts || !context) {
+    if (perfilInfo.isLoadingUserContexts) {
       return <LoadingPage text="Carregando perfil do usuário..." />
     }
 
@@ -42,7 +40,7 @@ export default function PerfilContent({ user }: PerfilContentProps) {
       <>
         <HeaderProfile createdAt={memberSince} />
 
-        <UserSection context={context} user={user} />
+        {context ? <UserSection context={context} user={user} /> : null}
 
         <TabsOptions user={user} />
       </>

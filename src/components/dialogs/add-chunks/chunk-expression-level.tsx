@@ -64,7 +64,7 @@ export default function ChunkExpressionLevel({
           className="text-foreground text-xs font-semibold"
           htmlFor={expressionId}
         >
-          Expressão / Chunk Alvo *
+          Expressão / Bloco Alvo *
         </Label>
         <Input
           aria-invalid={Boolean(errorExpression)}

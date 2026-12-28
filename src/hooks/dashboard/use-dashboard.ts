@@ -43,6 +43,7 @@ export default function useDashboard(userSlug: string) {
     selectedContext,
     stats,
     refetchUserContexts,
+    userContexts,
   }
 }
 

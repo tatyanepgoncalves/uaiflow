@@ -4,31 +4,18 @@ import { useParams } from 'next/navigation'
 import ErrorPage from '@/components/estado/error-page'
 import LoadingPage from '@/components/estado/loading-page'
 import useChunkDetail from '@/hooks/chunks/use-chunk-detail'
-import useDashboard from '../../../../hooks/dashboard/use-dashboard'
-import ChunkHero from './chunk-hero/chunk-hero'
+import ChunkInformation from './chunk-hero/chunk-information'
 import ChunkProduction from './chunk-production/chunk-production'
 
-interface ChunkContentProps {
-  userId: string
-}
-
-export default function ChunkContent({ userId }: ChunkContentProps) {
+export default function ChunkContent() {
   const { slug } = useParams<{ slug: string }>()
-  const { selectedContext } = useDashboard(userId)
-
-  const contextSlug = selectedContext?.slug || ''
-  const contextLanguage = selectedContext?.language.id || ''
 
   const { chunkDetail, isErrorChunk, isLoadingChunk, refetchChunk } =
     useChunkDetail(slug)
 
   function renderContent() {
     if (isLoadingChunk || !chunkDetail) {
-      return (
-        <LoadingPage
-          text={`Carregando detalhes da expressão: ${chunkDetail?.expression}`}
-        />
-      )
+      return <LoadingPage text="Carregando detalhes da expressão..." />
     }
 
     if (isErrorChunk || !chunkDetail) {
@@ -41,15 +28,11 @@ export default function ChunkContent({ userId }: ChunkContentProps) {
     }
 
     return (
-      <>
-        <ChunkHero
-          chunkDetail={chunkDetail}
-          key={chunkDetail?.slug}
-          languageId={contextLanguage}
-          userContextSlug={contextSlug}
-        />
+      <div className="mb-5 space-y-6">
+        <ChunkInformation chunk={chunkDetail} />
+
         <ChunkProduction sentences={chunkDetail?.sentences} />
-      </>
+      </div>
     )
   }
 

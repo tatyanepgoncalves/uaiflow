@@ -9,6 +9,13 @@ export type RegisterType = 'formal' | 'neutral' | 'informal' | 'business'
 export type SRSStatus = 'new' | 'learning' | 'review' | 'mastered'
 export type TargetLanguage = 'en' | 'es' | 'fr' | 'de' | 'it'
 
+export interface ContextDefinitionPreset {
+  description: string
+  id: string
+  label: string
+  title: string
+}
+
 export interface UserLearningProfile {
   accentPreference: string
   completedOnboarding: boolean

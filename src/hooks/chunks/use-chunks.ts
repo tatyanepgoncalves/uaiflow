@@ -3,13 +3,7 @@ import { useState } from 'react'
 import { getChunks } from '@/services/chunks-service'
 import type { Chunks } from '@/types/chunks'
 
-type ChunkType =
-  | 'COLLOCATION'
-  | 'IDIOM'
-  | 'PHRASAL VERB'
-  | 'FIXED PHRASE'
-  | 'CHUNK'
-  | ''
+type ChunkType = 'COLLOCATION' | 'IDIOM' | 'PHRASAL VERB' | 'FIXED PHRASE' | ''
 
 // Referência estável: um `[]` novo a cada render dispararia o
 // useEffect([chunks]) do useListChunks sem necessidade.

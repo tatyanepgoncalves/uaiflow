@@ -1,6 +1,5 @@
 import type { ChangeEvent } from 'react'
 import { useCallback } from 'react'
-import type { MicroCollocationDraft } from '../types'
 import { FormField } from './form-field'
 
 interface AddChunksInputsProps {
@@ -8,7 +7,6 @@ interface AddChunksInputsProps {
   cognitiveTip: string
   commonMistake: string
   contextExamples: string[]
-  contextPhrase: string
   errorAssociativePhoneticMethod?: string
   errorCognitiveTip?: string
   errorCommonMistake?: string
@@ -17,22 +15,13 @@ interface AddChunksInputsProps {
   errorGrammarPattern?: string
   errorMeaning?: string
   grammarPattern: string
-  isSeparable: boolean
   meaning: string
-  microCollocations: MicroCollocationDraft[]
   setAssociativePhoneticMethod: (value: string) => void
   setCognitiveTip: (value: string) => void
   setCommonMistake: (value: string) => void
   setContextExamples: (value: string[]) => void
-  setContextPhrase: (value: string) => void
   setGrammarPattern: (value: string) => void
-  setIsSeparable: (value: boolean) => void
   setMeaning: (value: string) => void
-  setMicroCollocations: (value: MicroCollocationDraft[]) => void
-  setUsageContext: (value: string) => void
-  setVisuospatialAnchor: (value: string) => void
-  usageContext: string
-  visuospatialAnchor: string
 }
 
 export default function AddChunksInputs({
@@ -43,9 +32,6 @@ export default function AddChunksInputs({
   contextExamples,
   setContextExamples,
   errorContextExamples,
-  contextPhrase,
-  setContextPhrase,
-  errorContextPhrase,
   cognitiveTip,
   setCognitiveTip,
   errorCognitiveTip,
@@ -77,13 +63,6 @@ export default function AddChunksInputs({
       setCognitiveTip(event.target.value)
     },
     [setCognitiveTip]
-  )
-
-  const handleContextPhraseChange = useCallback(
-    (event: ChangeEvent<HTMLTextAreaElement>) => {
-      setContextPhrase(event.target.value)
-    },
-    [setContextPhrase]
   )
 
   const handleGrammarPatternChange = useCallback(
@@ -131,16 +110,6 @@ export default function AddChunksInputs({
         onChange={handleCognitiveTipChange}
         placeholder="Explicação contextual da expressão"
         value={cognitiveTip}
-      />
-
-      <FormField
-        as="textarea"
-        error={errorContextPhrase}
-        hint="Destaque com colchetes ou aspas"
-        label="Frase de Contexto / Exemplo Prático *"
-        onChange={handleContextPhraseChange}
-        placeholder="ex: I am really looking forward to hearing your feedback..."
-        value={contextPhrase}
       />
 
       <FormField

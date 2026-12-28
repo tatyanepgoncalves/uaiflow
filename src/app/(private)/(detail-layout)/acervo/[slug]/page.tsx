@@ -11,5 +11,5 @@ export default async function ChunkDetail() {
     redirect('/')
   }
 
-  return <ChunkContent userId={userId} />
+  return <ChunkContent />
 }

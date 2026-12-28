@@ -4,6 +4,10 @@ import { useForm } from 'react-hook-form'
 import type z from 'zod'
 import { toast } from '@/components/ui/toast'
 import { useAuth } from '@/context/auth-context'
+import {
+  getRegisterErrorMessage,
+  showRegisterError,
+} from '@/helpers/register-helpers'
 import type { RegisterFormData } from '@/schemas/auth/register-schema'
 import { registerSchema } from '@/schemas/auth/register-schema'
 import { registerUser } from '@/services/auth-service'
@@ -36,28 +40,29 @@ export default function useRegister() {
       // Se a resposta for de erro ou o cadastro falhar
       // biome-ignore lint/suspicious/noUnnecessaryConditions: it's necessary
       if (!response?.success || response.error) {
-        toast.add({
-          description:
-            // biome-ignore lint/suspicious/noUnnecessaryConditions: it's necessary
-            response?.error ||
-            // biome-ignore lint/suspicious/noUnnecessaryConditions: it's necessary
-            response?.message ||
-            'Não foi possível criar a conta.',
-          title: 'Erro ao realizar cadastro',
-          type: 'error',
-        })
+        const errorMessage =
+          // biome-ignore lint/suspicious/noUnnecessaryConditions: it's necessary
+          response?.error ||
+          // biome-ignore lint/suspicious/noUnnecessaryConditions: it's necessary
+          response?.message ||
+          'Não foi possível criar a conta.'
+
+        showRegisterError(errorMessage)
         return
       }
 
       const { user, token, message } = response
 
       // Atualiza o contexto de autenticação do cliente
-      if (token && user) {
-        login(user, token)
+      if (!(token && user)) {
+        showRegisterError(message || 'Resposta ou token inválido do servidor.')
       }
 
+      login(user, token)
+
       toast.add({
-        title: message || 'Conta criada com sucesso!',
+        description: message || 'Conta criada com sucesso!',
+        title: `Bem-vindo, ${user.name}!`,
         type: 'success',
       })
 
@@ -66,14 +71,7 @@ export default function useRegister() {
 
       // biome-ignore lint/suspicious/noExplicitAny: it's necessary
     } catch (error: any) {
-      const message =
-        error.data?.message || error.message || 'Tente novamente em instantes.'
-
-      toast.add({
-        description: message,
-        title: 'Erro inesperado',
-        type: 'error',
-      })
+      showRegisterError(getRegisterErrorMessage(error))
     }
   }
 

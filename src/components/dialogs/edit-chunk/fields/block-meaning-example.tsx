@@ -1,3 +1,4 @@
+import { cn } from 'cn'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import type { EditChunkFormState } from '@/helpers/edit-chunk'
@@ -22,10 +23,6 @@ export default function BlockMeaningExample({
     ? state.meaning.join('\n')
     : state.meaning
 
-  const exampleSentenceText = Array.isArray(state.exampleSentence)
-    ? state.exampleSentence.join('\n')
-    : state.exampleSentence
-
   const handleMeaningChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setField(
       'meaning',
@@ -33,14 +30,18 @@ export default function BlockMeaningExample({
     )
   }
 
-  const handleExampleSentenceChange = (
+  const explanationText = Array.isArray(state.explanationContext)
+    ? state.explanationContext.join('\n')
+    : (state.explanationContext ?? '')
+
+  const handleExplanationContextChange = (
     e: React.ChangeEvent<HTMLTextAreaElement>
   ) => {
-    setField('exampleSentence', e.target.value)
+    setField('explanationContext', e.target.value)
   }
 
   return (
-    <section className="grid gap-4 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-4 sm:grid-cols-2 dark:border-zinc-800/80 dark:bg-zinc-900/40">
+    <section className="grid gap-4 sm:grid-cols-2">
       <div className="space-y-1.5">
         <Label htmlFor={fieldId('meaning')}>
           {Array.isArray(chunk.meaning)
@@ -48,7 +49,7 @@ export default function BlockMeaningExample({
             : 'Significado'}
         </Label>
         <Textarea
-          className={`${fieldControlClass} min-h-24`}
+          className={cn(fieldControlClass, 'max-h-30 min-h-24 resize-none')}
           id={fieldId('meaning')}
           onChange={handleMeaningChange}
           value={meaningText}
@@ -56,12 +57,15 @@ export default function BlockMeaningExample({
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor={fieldId('example')}>Frase de exemplo</Label>
+        <Label htmlFor={fieldId('explanation')}>Contexto da explicação</Label>
         <Textarea
-          className={`${fieldControlClass} min-h-24`}
-          id={fieldId('example')}
-          onChange={handleExampleSentenceChange}
-          value={exampleSentenceText}
+          className={cn(
+            fieldControlClass,
+            'min-h-24 resize-none mask-x-to-fuchsia-300'
+          )}
+          id={fieldId('explanation')}
+          onChange={handleExplanationContextChange}
+          value={explanationText}
         />
       </div>
     </section>

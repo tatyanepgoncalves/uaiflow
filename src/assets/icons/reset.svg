@@ -6,13 +6,7 @@
   xmlns="http://www.w3.org/2000/svg"
 >
   <defs>
-    <linearGradient
-      id="uaiflow-password-box"
-      x1="8"
-      x2="40"
-      y1="8"
-      y2="40"
-    >
+    <linearGradient id="uaiflow-password-box" x1="8" x2="40" y1="8" y2="40">
       <stop offset="0%" stopColor="#9333ea" />
       <stop offset="100%" stopColor="#7c3aed" />
     </linearGradient>
@@ -27,7 +21,6 @@
     y="8"
   />
 
-  
   <path
     d="M16.5 18.5V23.5M14.3 19.8L18.7 22.2M18.7 19.8L14.3 22.2"
     stroke="#ffffff"
@@ -47,7 +40,6 @@
     strokeWidth="1.8"
   />
 
-  
   <line
     stroke="#e9d5ff"
     strokeLinecap="round"

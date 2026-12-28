@@ -76,6 +76,7 @@ export default function ContextShell({
         className="border-border/70 border-t pt-5"
         handleBackTab={flow.isFirstTab ? undefined : flow.handleBackTab}
         handleNextTab={flow.handleNextTab}
+        handleResetDraft={flow.handleResetDraft}
         isLastTab={flow.isLastTab}
         isNextDisabled={flow.isNextDisabled}
         isSubmitting={flow.isSubmitting}

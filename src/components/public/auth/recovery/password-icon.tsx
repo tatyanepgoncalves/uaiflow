@@ -1,6 +1,6 @@
 import { Sparkles } from 'lucide-react'
 import Image from 'next/image'
-import ResetPassword from '@/assets/icons/reset.svg'
+import ResetPassword from "@/assets/icons/reset.svg"
 
 export default function PasswordIcon() {
   return (

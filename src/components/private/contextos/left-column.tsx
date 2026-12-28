@@ -5,7 +5,7 @@ import type { UserContextFlow } from '../../../hooks/contexts/criar-contexto/use
 import CEFRSection from './cefr/cefr-section'
 import ContextShell from './context-shell'
 import DefinicaoContent from './definicao/definicao-content'
-import LanguageSection from './idioma/language-section'
+import LanguageContent from './idioma/language-content'
 import InteressesContent from './interesses/interesses-content'
 import RitmoSection from './ritmo/ritmo-section'
 
@@ -16,55 +16,51 @@ interface LeftColumnProps {
 export default function LeftColumn({ flow }: LeftColumnProps) {
   return (
     <section>
-      <TabsContent value="contexto">
-        <ContextShell flow={flow} id={1} step={1} title="Contexto">
-          <DefinicaoContent flow={flow} />
-        </ContextShell>
-      </TabsContent>
-      {/* IDIOMAS E NIVEL */}
+      {/* PASSO 1: Qual idioma você quer praticar e qual seu nível hoje? */}
       <TabsContent value="idioma-nivel">
         <ContextShell
+          description="Escolha o idioma, o sotaque de referência e onde você está hoje."
           flow={flow}
-          id={3}
-          step={3}
-          title={'Idioma & Sotaque Alvo'}
+          id={1}
+          step={1}
+          title="Qual idioma você quer praticar e qual seu nível hoje?"
         >
-          <LanguageSection flow={flow} />
+          <div className="space-y-8">
+            <LanguageContent flow={flow} />
+            <CEFRSection flow={flow} mode="current" />
+          </div>
         </ContextShell>
       </TabsContent>
-      {/* CENÁRIO */}
-      <TabsContent value="cenario">
+
+      {/* PASSO 2: O que você quer alcançar? */}
+      <TabsContent value="objetivo">
         <ContextShell
+          description="Use um modelo rápido ou descreva com suas palavras o que quer destravar."
           flow={flow}
           id={2}
           step={2}
-          title="Cenário & Objetivo Comunicativo"
+          title="O que você quer alcançar?"
         >
-          <InteressesContent flow={flow} />
+          <div className="space-y-8">
+            <DefinicaoContent flow={flow} />
+            <CEFRSection flow={flow} mode="target" />
+          </div>
         </ContextShell>
       </TabsContent>
-      {/* CEFR */}
-      <TabsContent value="cefr">
+
+      {/* PASSO 3: O que você gosta de consumir? */}
+      <TabsContent value="interesses">
         <ContextShell
-          description="Defina a distância sináptica entre o patamar de partida e o objetivo funcional pretendido."
+          description="Usaremos seus interesses para gerar seu 1º treino automaticamente."
           flow={flow}
-          id={4}
-          step={4}
-          title="Parâmetros Linguísticos & Matriz CEFR"
+          id={3}
+          step={3}
+          title="O que você gosta de consumir?"
         >
-          <CEFRSection flow={flow} />
-        </ContextShell>
-      </TabsContent>
-      {/* RITMO */}
-      <TabsContent value="ritmo">
-        <ContextShell
-          description="Defina como estes novos chunks influenciam o algoritmo de repetição espaçada SM-2."
-          flow={flow}
-          id={5}
-          step={5}
-          title="Ritmo Sináptico & Daily Flow"
-        >
-          <RitmoSection flow={flow} />
+          <div className="space-y-8">
+            <InteressesContent flow={flow} />
+            <RitmoSection flow={flow} />
+          </div>
         </ContextShell>
       </TabsContent>
     </section>

@@ -12,7 +12,7 @@ export default function AcervoStats({
   const items = [
     {
       icon: Layers,
-      label: 'Chunks ativos',
+      label: 'Blocos ativos',
       value: totalChunks,
     },
     {

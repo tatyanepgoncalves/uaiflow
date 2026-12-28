@@ -64,7 +64,7 @@ export default function FormEntrar() {
           </Label>
 
           <Link
-            className="text-xs font-medium text-purple-600 transition hover:text-violet-500 hover:underline underline-offset-4 dark:text-purple-400 dark:hover:text-violet-300"
+            className="text-xs font-medium text-purple-600 underline-offset-4 transition hover:text-violet-500 hover:underline dark:text-purple-400 dark:hover:text-violet-300"
             href="/esqueci-senha"
           >
             Esqueceu sua senha?
@@ -132,7 +132,7 @@ export default function FormEntrar() {
       <p className="pt-1 text-center text-xs text-zinc-500 dark:text-zinc-400">
         Não tem uma conta?{' '}
         <Link
-          className="font-semibold text-violet-600 transition hover:text-purple-500 hover:underline underline-offset-4 dark:text-violet-400 dark:hover:text-purple-300"
+          className="font-semibold text-violet-600 underline-offset-4 transition hover:text-purple-500 hover:underline dark:text-violet-400 dark:hover:text-purple-300"
           href="/cadastrar"
         >
           Cadastrar-se

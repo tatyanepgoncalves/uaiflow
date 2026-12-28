@@ -12,6 +12,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import useEditChunkForm from '@/hooks/dialogs/use-edit-chunk-form'
 import useUpdateChunk from '@/hooks/dialogs/use-update-chunk'
 import type { Chunks } from '@/types/chunks'
@@ -44,67 +49,69 @@ export default function EditChunkDialog({ chunk }: EditChunkDialogProps) {
   }
 
   return (
-    <Dialog onOpenChange={setIsOpen} open={isOpen}>
-      <DialogTrigger
-        render={
-          <Button
-            className="border-violet-500/30 hover:border-violet-500/60 hover:bg-violet-500/10"
-            size="sm"
-            variant="outline"
+    <Tooltip>
+      <Dialog onOpenChange={setIsOpen} open={isOpen}>
+        <TooltipTrigger
+          render={<DialogTrigger render={<Button variant="outline" />} />}
+        >
+          <Pencil
+            aria-hidden="true"
+            className="size-4 shrink-0 text-violet-500"
           />
-        }
-      >
-        <Pencil
-          aria-hidden="true"
-          className="size-4 shrink-0 text-violet-500"
-        />
-        Atualizar
-      </DialogTrigger>
+        </TooltipTrigger>
 
-      <DialogContent className="border-zinc-200 bg-white sm:max-w-4xl dark:border-zinc-800 dark:bg-zinc-950">
-        <DialogHeader>
-          <DialogTitle className="flex flex-wrap items-center gap-2 text-lg">
-            <span>Atualizar expressão</span>
-            <span className="rounded-md bg-purple-500/15 px-2 py-0.5 font-semibold text-purple-700 uppercase dark:text-purple-300">
-              {chunk.expression}
-            </span>
-          </DialogTitle>
-          <DialogDescription className="text-zinc-500 dark:text-zinc-400">
-            Ajuste os campos necessários. Apenas alterações válidas serão
-            enviadas.
-          </DialogDescription>
-        </DialogHeader>
+        <TooltipContent>
+          <p>
+            Atualizar expressão{' '}
+            <strong className="uppercase">{chunk.expression}</strong>
+          </p>
+        </TooltipContent>
 
-        {isOpen ? (
-          <>
-            <EditChunkForm chunk={chunk} form={form} formId={formId} />
-
-            <DialogFooter className="border-t border-zinc-200/80 pt-4 dark:border-zinc-800/80">
-              <span className="mr-auto text-xs text-zinc-400">
-                {statusMessage}
+        <DialogContent className="no-scrollbar max-h-[90dvh] overflow-y-auto border-zinc-200 bg-white sm:max-w-4xl dark:border-zinc-800 dark:bg-zinc-950">
+          <DialogHeader>
+            <DialogTitle className="flex flex-wrap items-center gap-2 text-lg">
+              <span>Atualizar expressão</span>
+              <span className="rounded-md bg-purple-500/15 px-2 py-0.5 font-semibold text-purple-700 uppercase dark:text-purple-300">
+                {chunk.expression}
               </span>
+            </DialogTitle>
+            <DialogDescription className="text-zinc-500 dark:text-zinc-400">
+              Ajuste os campos necessários. Apenas alterações válidas serão
+              enviadas.
+            </DialogDescription>
+          </DialogHeader>
 
-              <Button
-                disabled={isUpdating}
-                onClick={handleClose}
-                type="button"
-                variant="ghost"
-              >
-                Cancelar
-              </Button>
+          {isOpen ? (
+            <>
+              <EditChunkForm chunk={chunk} form={form} formId={formId} />
 
-              <Button
-                className="bg-violet-600 text-white hover:bg-violet-500 disabled:opacity-50"
-                disabled={!form.canSubmit || isUpdating}
-                form={formId}
-                type="submit"
-              >
-                {isUpdating ? 'Atualizando...' : 'Salvar alterações'}
-              </Button>
-            </DialogFooter>
-          </>
-        ) : null}
-      </DialogContent>
-    </Dialog>
+              <DialogFooter className="border-t border-zinc-200/80 pt-4 dark:border-zinc-800/80">
+                <span className="mr-auto text-xs text-zinc-400">
+                  {statusMessage}
+                </span>
+
+                <Button
+                  disabled={isUpdating}
+                  onClick={handleClose}
+                  type="button"
+                  variant="ghost"
+                >
+                  Cancelar
+                </Button>
+
+                <Button
+                  className="bg-violet-600 text-white hover:bg-violet-500 disabled:opacity-50"
+                  disabled={!form.canSubmit || isUpdating}
+                  form={formId}
+                  type="submit"
+                >
+                  {isUpdating ? 'Atualizando...' : 'Salvar alterações'}
+                </Button>
+              </DialogFooter>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
+    </Tooltip>
   )
 }

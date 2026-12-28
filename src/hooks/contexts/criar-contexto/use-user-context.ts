@@ -1,163 +1,32 @@
 import { useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
-import type { ChangeEvent } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from '@/components/ui/toast'
+import type { DraftSetters } from '@/helpers/create-context-helper'
+import {
+  applyDraft,
+  DRAFT_STORAGE_KEY,
+  readValidDraft,
+  writeDraft,
+} from '@/helpers/create-context-helper'
 import type { CreateUserContextBodyData } from '@/schemas/user-contexto/create-user-context'
 import { createUserContext } from '@/services/user-context-service'
 import { TABS } from '@/types/contexto'
-import type { CEFRLevel } from '@/types/uaiFlow'
 import useChunks from '../use-chunks'
+import useDefinicao from './use-definicao'
 import useHobbiesInteresses from './use-hobbies-interests'
 import useLanguageAccent from './use-language-accent'
 import useLanguages from './use-languages'
 import useNivelCefr from './use-nivel-cefr'
 import useTemaConteudos from './use-tema-conteudos'
 
-export type ContextStepValue =
-  | 'contexto'
-  | 'cenario'
-  | 'idioma-nivel'
-  | 'cefr'
-  | 'ritmo'
-
-const DRAFT_STORAGE_KEY = 'uaiflow:context-wizard-draft:v1'
-const DRAFT_TTL_MS = 24 * 60 * 60 * 1000 // 24 horas
-
-interface ContextWizardDraft {
-  activationMode: 'incubation' | 'active'
-  activeTab: string
-  currentCefr: CEFRLevel
-  customHobbies: string[]
-  customTopics: string[]
-  dailyGoalChunks: number
-  description: string
-  favoriteHobbies: string[]
-  favoriteTopics: string[]
-  savedAt: number
-  selectedAccent: string
-  selectedLanguageCode: string
-  targetCefr: CEFRLevel
-  title: string
-}
-
-interface DraftSetters {
-  setActivationMode: (mode: 'incubation' | 'active') => void
-  setActiveTab: (tab: string) => void
-  setCefrCurrentLevel: (level: CEFRLevel) => void
-  setCefrTargetLevel: (level: CEFRLevel) => void
-  setCurrentLevel: (level: CEFRLevel) => void
-  setCustomHobbies: (items: string[]) => void
-  setCustomTopics: (items: string[]) => void
-  setDailyGoalChunks: (goal: number) => void
-  setDescription: (value: string) => void
-  setFavoriteHobbies: (items: string[]) => void
-  setFavoriteTopics: (items: string[]) => void
-  setSelectedAccent: (accent: string) => void
-  setSelectedLanguageCode: (code: string) => void
-  setTitle: (value: string) => void
-}
-
-function readValidDraft(): ContextWizardDraft | null {
-  if (typeof window === 'undefined') {
-    return null
-  }
-
-  try {
-    const raw = window.localStorage.getItem(DRAFT_STORAGE_KEY)
-    if (!raw) {
-      return null
-    }
-
-    const draft = JSON.parse(raw) as ContextWizardDraft
-    const isExpired =
-      !draft.savedAt || Date.now() - draft.savedAt > DRAFT_TTL_MS
-
-    if (isExpired) {
-      window.localStorage.removeItem(DRAFT_STORAGE_KEY)
-      return null
-    }
-
-    return draft
-  } catch {
-    window.localStorage.removeItem(DRAFT_STORAGE_KEY)
-    return null
-  }
-}
-
-function writeDraft(snapshot: ContextWizardDraft): void {
-  if (typeof window === 'undefined') {
-    return
-  }
-
-  try {
-    window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(snapshot))
-  } catch {
-    // ignora falha de escrita no storage
-  }
-}
-
-function restoreDraftArrays(draft: ContextWizardDraft, setters: DraftSetters) {
-  if (Array.isArray(draft.customTopics)) {
-    setters.setCustomTopics(draft.customTopics)
-  }
-  if (Array.isArray(draft.favoriteTopics)) {
-    setters.setFavoriteTopics(draft.favoriteTopics)
-  }
-  if (Array.isArray(draft.customHobbies)) {
-    setters.setCustomHobbies(draft.customHobbies)
-  }
-  if (Array.isArray(draft.favoriteHobbies)) {
-    setters.setFavoriteHobbies(draft.favoriteHobbies)
-  }
-}
-
-function applyDraft(draft: ContextWizardDraft, setters: DraftSetters): void {
-  if (typeof draft.title === 'string') {
-    setters.setTitle(draft.title)
-  }
-  if (typeof draft.description === 'string') {
-    setters.setDescription(draft.description)
-  }
-  if (
-    draft.activationMode === 'incubation' ||
-    draft.activationMode === 'active'
-  ) {
-    setters.setActivationMode(draft.activationMode)
-  }
-  if (
-    typeof draft.dailyGoalChunks === 'number' &&
-    draft.dailyGoalChunks >= 1 &&
-    draft.dailyGoalChunks <= 100
-  ) {
-    setters.setDailyGoalChunks(draft.dailyGoalChunks)
-  }
-  setters.setCefrCurrentLevel(draft.currentCefr)
-  setters.setCurrentLevel(draft.currentCefr)
-  setters.setCefrTargetLevel(draft.targetCefr)
-  if (draft.selectedLanguageCode) {
-    setters.setSelectedLanguageCode(draft.selectedLanguageCode)
-  }
-  if (draft.selectedAccent) {
-    setters.setSelectedAccent(draft.selectedAccent)
-  }
-
-  restoreDraftArrays(draft, setters)
-
-  if (draft.activeTab && TABS.some((tab) => tab.value === draft.activeTab)) {
-    setters.setActiveTab(draft.activeTab)
-  }
-}
-
 export default function useUserContext(initialLanguageSlug = 'ingles') {
   const router = useRouter()
-  const [activeTab, setActiveTab] = useState<string>('contexto')
-  const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
-  const [currentLevel, setCurrentLevel] = useState<CEFRLevel>('A1')
-  const [activationMode, setActivationMode] = useState<'incubation' | 'active'>(
-    'incubation'
-  )
+  const [activeTab, setActiveTab] = useState<string>('idioma-nivel')
+
+  const [activationMode, setActivationMode] = useState<
+    'incubation' | 'active' | ''
+  >('')
 
   const languageFlow = useLanguages()
   const topicsFlow = useTemaConteudos()
@@ -166,22 +35,24 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   const levelCefrFlow = useNivelCefr()
   const chunksFlow = useChunks()
 
+  const definicaoFlow = useDefinicao()
+
   const draftSetters = useMemo<DraftSetters>(
     () => ({
       setActivationMode,
       setActiveTab,
       setCefrCurrentLevel: levelCefrFlow.setCurrentLevel,
       setCefrTargetLevel: levelCefrFlow.setTargetLevel,
-      setCurrentLevel,
+      setCurrentLevel: levelCefrFlow.setCurrentLevel,
       setCustomHobbies: hobbiesFlow.setCustomHobbies,
       setCustomTopics: topicsFlow.setCustomTopics,
       setDailyGoalChunks: chunksFlow.setDailyGoalChunks,
-      setDescription,
+      setDescription: definicaoFlow.setDescription,
       setFavoriteHobbies: hobbiesFlow.setFavoriteHobbies,
       setFavoriteTopics: topicsFlow.setFavoriteTopics,
       setSelectedAccent: accentFlow.setSelectedAccent,
       setSelectedLanguageCode: languageFlow.setSelectedLanguageCode,
-      setTitle,
+      setTitle: definicaoFlow.setTitle,
     }),
     [
       accentFlow.setSelectedAccent,
@@ -193,7 +64,17 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
       levelCefrFlow.setTargetLevel,
       topicsFlow.setCustomTopics,
       topicsFlow.setFavoriteTopics,
+      definicaoFlow.setTitle,
+      definicaoFlow.setDescription,
     ]
+  )
+
+  const applyContextPreset = useCallback(
+    (preset: { description: string; title: string }) => {
+      definicaoFlow.setTitle(preset.title)
+      definicaoFlow.setDescription(preset.description)
+    },
+    [definicaoFlow]
   )
 
   const [isDraftReady, setIsDraftReady] = useState(false)
@@ -219,20 +100,20 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     }
 
     writeDraft({
-      activationMode,
+      activationMode: activationMode || 'active',
       activeTab,
       currentCefr: levelCefrFlow.currentLevel,
       customHobbies: hobbiesFlow.customHobbies,
       customTopics: topicsFlow.customTopics,
       dailyGoalChunks: chunksFlow.dailyGoalChunks,
-      description,
+      description: definicaoFlow.description,
       favoriteHobbies: hobbiesFlow.favoriteHobbies,
       favoriteTopics: topicsFlow.favoriteTopics,
       savedAt: Date.now(),
       selectedAccent: accentFlow.selectedAccent,
       selectedLanguageCode: languageFlow.selectedLanguageCode,
       targetCefr: levelCefrFlow.targetLevel,
-      title,
+      title: definicaoFlow.title,
     })
   }, [
     isDraftReady,
@@ -240,13 +121,13 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     activationMode,
     activeTab,
     chunksFlow.dailyGoalChunks,
-    description,
+    definicaoFlow.description,
     hobbiesFlow.customHobbies,
     hobbiesFlow.favoriteHobbies,
     languageFlow.selectedLanguageCode,
     levelCefrFlow.currentLevel,
     levelCefrFlow.targetLevel,
-    title,
+    definicaoFlow.title,
     topicsFlow.customTopics,
     topicsFlow.favoriteTopics,
   ])
@@ -257,22 +138,61 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     }
   }, [])
 
+  // Adicione a função para limpar tudo e apagar o rascunho:
+  const handleResetDraft = useCallback(() => {
+    skipNextWriteRef.current = true
+    clearDraft()
+
+    setActiveTab('idioma-nivel')
+    setActivationMode('')
+    languageFlow.setSelectedLanguageCode('')
+    accentFlow.setSelectedAccent('')
+    levelCefrFlow.setCurrentLevel('A2')
+    levelCefrFlow.setTargetLevel('B2')
+    definicaoFlow.setTitle('')
+    definicaoFlow.setDescription('')
+    topicsFlow.setFavoriteTopics([])
+    topicsFlow.setCustomTopics([])
+    topicsFlow.setCustomTopic('')
+    hobbiesFlow.setFavoriteHobbies([])
+    hobbiesFlow.setCustomHobbies([])
+    hobbiesFlow.setCustomHobby('')
+    chunksFlow.setDailyGoalChunks(0)
+
+    toast.add({
+      title: 'Formulário limpo',
+      description: 'Você pode começar um novo contexto do zero.',
+      type: 'success',
+    })
+  }, [
+    accentFlow,
+    chunksFlow,
+    clearDraft,
+    definicaoFlow,
+    hobbiesFlow,
+    languageFlow,
+    levelCefrFlow,
+    topicsFlow,
+  ])
+
   const stepCompletion = useMemo<Record<string, boolean>>(
     () => ({
-      contexto: Boolean(title.trim() && description.trim()),
-      cenario:
-        topicsFlow.favoriteTopics.length > 0 ||
-        hobbiesFlow.favoriteHobbies.length > 0,
-      'idioma-nivel': Boolean(languageFlow.selectedLanguage),
-      cefr: true,
-      ritmo:
+      'idioma-nivel': Boolean(
+        languageFlow.selectedLanguage && levelCefrFlow.currentLevel
+      ),
+      objetivo: Boolean(
+        definicaoFlow.title.trim() &&
+          definicaoFlow.description.trim() &&
+          levelCefrFlow.targetLevel
+      ),
+      interesses:
         chunksFlow.dailyGoalChunks >= 1 && chunksFlow.dailyGoalChunks <= 100,
     }),
     [
-      title,
-      description,
-      topicsFlow.favoriteTopics.length,
-      hobbiesFlow.favoriteHobbies.length,
+      definicaoFlow.title,
+      definicaoFlow.description,
+      levelCefrFlow.currentLevel,
+      levelCefrFlow.targetLevel,
       languageFlow.selectedLanguage,
       chunksFlow.dailyGoalChunks,
     ]
@@ -309,11 +229,7 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   )
 
   const submitContextMutation = useMutation({
-    mutationFn: (body: CreateUserContextBodyData) =>
-      createUserContext(
-        languageFlow.selectedLanguage?.id || initialLanguageSlug,
-        body
-      ),
+    mutationFn: (body: CreateUserContextBodyData) => createUserContext(body),
     // biome-ignore lint/suspicious/noExplicitAny: it's necessary to display message
     onError: (error: any) => {
       toast.add({
@@ -353,17 +269,16 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
   })
 
   const isAllRequiredComplete = Boolean(
-    stepCompletion.contexto &&
-      stepCompletion['idioma-nivel'] &&
-      stepCompletion.cefr &&
-      stepCompletion.ritmo
+    stepCompletion['idioma-nivel'] &&
+      stepCompletion.objetivo &&
+      stepCompletion.interesses
   )
 
   const { selectedLanguage } = languageFlow
 
   const handleSubmitAll = useCallback(() => {
-    const contextTitle = title.trim()
-    const contextDescription = description.trim()
+    const contextTitle = definicaoFlow.title.trim()
+    const contextDescription = definicaoFlow.description.trim()
 
     if (!(contextTitle && contextDescription && selectedLanguage)) {
       return
@@ -386,23 +301,12 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     hobbiesFlow.favoriteHobbies,
     levelCefrFlow.currentLevel,
     levelCefrFlow.targetLevel,
-    description,
+    definicaoFlow.description,
     chunksFlow.dailyGoalChunks,
     initialLanguageSlug,
     submitContextMutation,
-    title,
+    definicaoFlow.title,
   ])
-
-  const handleTitleChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => setTitle(event.target.value),
-    []
-  )
-
-  const handleDescriptionChange = useCallback(
-    (event: ChangeEvent<HTMLTextAreaElement>) =>
-      setDescription(event.target.value),
-    []
-  )
 
   const isFirstTab = activeTab === TABS[0].value
   const isLastTab = activeTab === TABS.at(-1)?.value
@@ -440,23 +344,25 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
 
   return {
     accentFlow,
+    applyContextPreset,
     activationMode,
     activeTab,
     chunksFlow,
     clearDraft,
-    currentLevel,
+    currentLevel: levelCefrFlow.currentLevel,
     dailyGoalChunks: chunksFlow.dailyGoalChunks,
-    description,
+    description: definicaoFlow.description,
     handleBackTab,
-    handleDescriptionChange,
     handleNextTab,
     handleSelectTab,
     handleSubmitAll,
-    handleTitleChange,
+    handleTitleChange: definicaoFlow.handleTitleChange,
+    handleDescriptionChange: definicaoFlow.handleDescriptionChange,
     hobbiesFlow,
     isCurrentStepComplete,
     isFirstTab,
     isLastTab,
+    handleResetDraft,
     isNextDisabled,
     isStepAccessible,
     isSubmitting: submitContextMutation.isPending,
@@ -464,11 +370,12 @@ export default function useUserContext(initialLanguageSlug = 'ingles') {
     levelCefrFlow,
     setActivationMode,
     setActiveTab: handleSelectTab,
-    setCurrentLevel,
+    setCurrentLevel: levelCefrFlow.setCurrentLevel,
     setDailyGoalChunks: chunksFlow.setDailyGoalChunks,
     stepCompletion,
-    title,
+    title: definicaoFlow.title,
     topicsFlow,
+    definicaoFlow,
   }
 }
 

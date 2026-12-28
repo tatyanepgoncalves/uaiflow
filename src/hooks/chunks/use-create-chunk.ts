@@ -12,18 +12,13 @@ const DEFAULT_VALUES: CreateChunkForm = {
   cefrLevel: 'A2',
   commonMistake: null,
   contextExamples: [],
-  exampleSentence: '',
   explanationContext: '',
   expression: '',
   grammarPattern: null,
-  isSeparable: false,
   languageId: '',
   meaning: '',
-  microCollocations: [],
   slug: '',
   type: 'COLLOCATION',
-  usageContext: null,
-  visuospatialAnchor: null,
 }
 
 export default function useCreateChunk(
@@ -54,9 +49,6 @@ export default function useCreateChunk(
         (line) => line.trim() !== ''
       ),
       grammarPattern: toNull(data.grammarPattern),
-      microCollocations: data.microCollocations ?? [],
-      usageContext: toNull(data.usageContext),
-      visuospatialAnchor: toNull(data.visuospatialAnchor),
     }
 
     try {

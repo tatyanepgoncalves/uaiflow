@@ -28,7 +28,10 @@ export default function Chunks({ userContextSlug, languageId }: ChunksProps) {
   } = useChunks(userContextSlug)
 
   const { currentChunks, currentPage, handlePageChange, totalPages } =
-    useListChunks({ chunks, chunksByPage: PAGE_SIZE })
+    useListChunks({
+      chunks: chunks as Parameters<typeof useListChunks>[0]['chunks'],
+      chunksByPage: PAGE_SIZE,
+    })
 
   const hasActiveFilters = Boolean(expression.trim() || type)
   const isReady = !(isLoadingChunks || isErrorChunks)
@@ -58,7 +61,7 @@ export default function Chunks({ userContextSlug, languageId }: ChunksProps) {
           className="border-destructive/30 bg-destructive/5 text-destructive rounded-2xl border py-12 text-center text-sm font-medium"
           role="alert"
         >
-          Não foi possível carregar os chunks.
+          Não foi possível carregar os blocos de frases.
         </div>
       ) : null}
 

@@ -1,4 +1,3 @@
-import { BookOpen } from 'lucide-react'
 import { CEFR_TONE } from '@/lib/cefr-tone'
 import { cn } from '@/lib/utils'
 import type { Chunks } from '@/types/chunks'
@@ -16,7 +15,10 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
   const customTone = CEFR_TONE[level]
 
   return (
-    <section className="border-border/90 bg-card relative w-full space-y-6 overflow-hidden rounded-3xl border p-5 shadow-xs sm:p-7 dark:border-zinc-800/90">
+    <section
+      className="w-full space-y-6"
+      // className="border-border/90 bg-card relative w-fulloverflow-hidden rounded-3xl border p-5 shadow-xs sm:p-7 dark:border-zinc-800/90"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full bg-purple-500/12 blur-3xl dark:bg-violet-500/15"
@@ -52,42 +54,29 @@ export default function ChunkDetail({ chunkDetail }: ChunkDetailProps) {
         ) : null}
       </div>
 
-      {chunkDetail.exampleSentence ? (
-        <section
-          aria-label="Exemplos de uso"
-          className="border-border/80 bg-muted/45 relative space-y-3 rounded-2xl border p-4 sm:p-5 dark:bg-zinc-900/55"
-        >
-          <div className="flex items-center gap-2 text-purple-700 dark:text-violet-300">
-            <BookOpen aria-hidden="true" className="size-4 shrink-0" />
-            <span className="text-[11px] font-bold tracking-wider uppercase">
-              Exemplos em contexto
-            </span>
-          </div>
-
-          <p className="text-sm leading-relaxed sm:text-base">
-            <HighlightedSentence
-              className="text-foreground font-medium"
-              sentence={chunkDetail.exampleSentence}
-            />
-          </p>
-
-          {chunkDetail.contextExamples?.length ? (
-            <ul className="border-border/70 space-y-2 border-t pt-3">
-              {chunkDetail.contextExamples.map((example) => (
-                <li
-                  className="text-muted-foreground text-sm leading-relaxed"
-                  key={example}
-                >
-                  <HighlightedSentence
-                    className="text-muted-foreground"
-                    sentence={example}
-                  />
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </section>
-      ) : null}
+      <section
+        aria-label="Exemplos de uso"
+        className="space-y-3"
+        // className="border-border/80 bg-muted/45 relative space-y-3 rounded-2xl border p-4 sm:p-5 dark:bg-zinc-900/55"
+      >
+        {chunkDetail.contextExamples?.length ? (
+          <ul
+          // className="border-border/70 space-y-2 border-t pt-3"
+          >
+            {chunkDetail.contextExamples.map((example) => (
+              <li
+                className="text-muted-foreground text-xs leading-relaxed"
+                key={example}
+              >
+                <HighlightedSentence
+                  className="text-muted-foreground"
+                  sentence={example}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </section>
     </section>
   )
 }

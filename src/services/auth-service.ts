@@ -6,7 +6,6 @@ import { api, COOKIE_NAME } from '@/lib/axios'
 import type { LoginFormData } from '@/schemas/auth/login-schema'
 import type { RegisterFormData } from '@/schemas/auth/register-schema'
 import type { ResetPasswordPayload } from '@/schemas/auth/reset-schema'
-import type { User } from '@/types/user'
 
 export async function getToken(): Promise<string | undefined> {
   const cookieStore = await cookies()
@@ -25,7 +24,7 @@ export async function setToken(token: string) {
 }
 
 // Busca informações do usuário logado
-export async function getUser(): Promise<User | null> {
+export async function getUser() {
   try {
     const token = await getToken()
 
@@ -55,23 +54,84 @@ export async function removeToken() {
 }
 
 // Cadastra o usuário
+// Cadastra o usuário
 export async function registerUser(data: RegisterFormData) {
-  const { confirmPassword, ...payload } = data
-  const response = await api.post('/users', payload)
-  const { user, token, message } = response.data
+  try {
+    const { confirmPassword, ...payload } = data
+    const response = await api.post('/users', payload)
+    const { user, token, message } = response.data
 
-  if (!user) {
+    if (!user) {
+      return {
+        error: 'Servidor não retornou dados do usuário.',
+        message: undefined,
+        success: false,
+        token: null,
+        user: null,
+      }
+    }
+
+    if (token) {
+      await setToken(token)
+    }
+
     return {
-      error: 'Servidor não retornou dados do usuário.',
+      error: undefined,
+      message,
+      success: true,
+      token: token || null,
+      user,
+    }
+  } catch (error) {
+    if (isAxiosError(error)) {
+      const responseData = error.response?.data as
+        | { error?: string; message?: string }
+        | undefined
+
+      const apiMessage =
+        responseData?.message ||
+        responseData?.error ||
+        error.message ||
+        'Não foi possível concluir o cadastro.'
+
+      return {
+        error: apiMessage,
+        message: apiMessage,
+        success: false,
+        token: null,
+        user: null,
+      }
+    }
+
+    if (error && typeof error === 'object') {
+      const errObj = error as {
+        message?: string
+        response?: { data?: { error?: string; message?: string } }
+      }
+      const extracted =
+        errObj.response?.data?.message ||
+        errObj.response?.data?.error ||
+        errObj.message
+
+      if (extracted) {
+        return {
+          error: extracted,
+          message: extracted,
+          success: false,
+          token: null,
+          user: null,
+        }
+      }
+    }
+
+    return {
+      error: 'Ocorreu um erro inesperado ao realizar o cadastro.',
+      message: undefined,
       success: false,
+      token: null,
+      user: null,
     }
   }
-
-  if (token) {
-    await setToken(token)
-  }
-
-  return { message, success: true, token: token || null, user }
 }
 
 // Loga usuário
@@ -81,22 +141,42 @@ export async function loginUser(data: LoginFormData) {
     const { user, token, message, error } = response.data
 
     if (!(user && token)) {
-      throw new Error('Resposta ou token inválido do servidor.')
+      return {
+        error: error || 'Resposta ou token inválido do servidor.',
+        success: false,
+      }
     }
 
     await setToken(token)
 
-    return { error, message, success: true, token, user }
+    return { error: undefined, message, success: true, token, user }
   } catch (error) {
     if (isAxiosError(error)) {
+      const data = error.response?.data as
+        | { message?: string; error?: string }
+        | undefined
       const apiMessage =
-        error.response?.data?.message || 'Erro na comunicação com o servidor.'
-      // biome-ignore lint/style/useErrorCause: it's necessary
-      throw new Error(apiMessage)
+        data?.message ||
+        data?.error ||
+        (error.response?.status === 401
+          ? 'E-mail ou senha inválidos.'
+          : 'Erro na comunicação com o servidor.')
+
+      return {
+        error: apiMessage,
+        success: false,
+      }
     }
 
-    // biome-ignore lint/style/useErrorCause: it's necessary
-    throw new Error('Ocorreu um erro inesperado ao realizar o login.')
+    const fallbackMessage =
+      error instanceof Error && error.message
+        ? error.message
+        : 'Ocorreu um erro inesperado ao realizar o login.'
+
+    return {
+      error: fallbackMessage,
+      success: false,
+    }
   }
 }
 
@@ -109,7 +189,8 @@ export async function handleSignOut() {
   if (token) {
     await api.post('/logout', {
       headers: {
-        Authorization: `Bearer ${token}`,
+        Authorization: `
+Bearer ${token}`,
       },
     })
   }

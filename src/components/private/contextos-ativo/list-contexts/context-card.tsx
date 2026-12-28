@@ -21,8 +21,8 @@ export default function ContextCard({
   setSelectedContextId,
 }: ContextCardProps) {
   const { language, title } = context
-  const accentName = language.accent?.name
-  const flag = language.flag ?? language.accent?.flag ?? language.code
+  const accentName = language.accent.name
+  const flag = language.flag ?? language.accent.flag ?? language.code
   const interests = context.interests ?? []
 
   function handleSelect() {

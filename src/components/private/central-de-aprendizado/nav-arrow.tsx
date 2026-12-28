@@ -24,12 +24,12 @@ export default function NavArrow({
 
   return (
     <Button
-      aria-label={isPrev ? 'Chunk anterior' : 'Próximo chunk'}
+      aria-label={isPrev ? 'Expressão anterior' : 'Próximo expressão'}
       className="bg-card text-heading-primary hover:bg-surface-container hidden size-12 self-center rounded-full disabled:opacity-30 lg:flex"
       disabled={!target}
       onClick={handleClick}
       size="icon"
-      title={isPrev ? 'Chunk anterior (←)' : 'Próximo chunk (→)'}
+      title={isPrev ? 'Expressão anterior (←)' : 'Próximo expressãos (→)'}
       variant="ghost"
     >
       <Icon aria-hidden="true" className="size-6" />

@@ -8,6 +8,7 @@ export interface User {
   nativeLanguage: string | null
   password: string
   professionArea: string
+  role: 'ADMIN' | 'MEMBER'
   slug: string
   updatedAt: string | null
 }
