@@ -16,14 +16,19 @@ export default function ListAccent({
 }: ListAccentProps) {
   return (
     <Tooltip>
-      {dialects.map((dialect) => (
-        <fieldset aria-label={`${label} ${dialect.label}`} key={dialect.value}>
-          <TooltipTrigger>{dialect.label}</TooltipTrigger>
-          <TooltipContent>
-            <p>{dialect.description}</p>
-          </TooltipContent>
-        </fieldset>
-      ))}
+      <div className="flex flex-wrap gap-2">
+        {dialects.map((dialect) => (
+          <fieldset
+            aria-label={`${label} ${dialect.label}`}
+            key={dialect.value}
+          >
+            <TooltipTrigger>{dialect.label}</TooltipTrigger>
+            <TooltipContent>
+              <p>{dialect.description}</p>
+            </TooltipContent>
+          </fieldset>
+        ))}
+      </div>
     </Tooltip>
   )
 }
