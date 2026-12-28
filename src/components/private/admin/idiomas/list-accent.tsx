@@ -30,5 +30,19 @@ export default function ListAccent({
         ))}
       </div>
     </Tooltip>
+  label = 'Sotaques',
+}: ListAccentProps) {
+  return (
+    <fieldset aria-label={label} className="flex flex-wrap gap-3">
+      {dialects.map((dialect) => (
+        <div
+          className="border-border/80 bg-muted/40 text-muted-foreground animate-fade-up has-focus-visible:ring-ring flex cursor-pointer items-center gap-2 rounded-full px-2 py-0.5 text-xs dark:bg-zinc-900/55"
+          key={dialect.value}
+        >
+          <h3 className="font-bold tracking-tight">{dialect.flag}</h3>
+          <p>{dialect.label}</p>
+        </div>
+      ))}
+    </fieldset>
   )
 }

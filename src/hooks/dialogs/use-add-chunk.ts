@@ -116,6 +116,9 @@ export default function useAddChunk({
       expression: '',
       grammarPattern: '',
       meaning: '',
+      languageId,
+      meaning: '',
+      slug: '',
       type: 'COLLOCATION',
     })
     resetAutocompleteForm({

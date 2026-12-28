@@ -46,6 +46,27 @@ export async function generateAiChunks(
   }
 }
 
+export async function createChunksAI(
+  languageId: string,
+  data: CreateAIChunksForm
+) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.post(`/chunks/autocomplete/${languageId}`, data, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const { chunks, message } = response.data
+
+  return { chunks, message, success: true }
+}
+
 export async function createChunk(
   userContextSlug: string,
   data: CreateChunkForm
@@ -66,6 +87,11 @@ export async function createChunk(
         },
       }
     )
+    const response = await api.post(`/chunks/${userContextSlug}`, data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
 
     const { chunk, message } = response.data
 

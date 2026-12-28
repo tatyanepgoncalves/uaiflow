@@ -16,6 +16,9 @@ const DEFAULT_VALUES: CreateChunkForm = {
   expression: '',
   grammarPattern: null,
   meaning: '',
+  languageId: '',
+  meaning: '',
+  slug: '',
   type: 'COLLOCATION',
 }
 

@@ -30,6 +30,7 @@ export default function ButtonsFooter({
         form="add-chunk-form"
         type="submit"
       >
+        <span>Salvar e Ancorar Bloco</span>
         <Sparkles aria-hidden="true" className="size-4 shrink-0" />
         <span>{isSubmitting ? 'Salvando...' : 'Salvar'}</span>
       </Button>
