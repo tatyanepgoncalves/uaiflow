@@ -32,19 +32,16 @@ export const createChunkSchema = z.object({
     .min(1, 'O método fonético associativo é obrigatório.'),
   cefrLevel: z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']),
   commonMistake: z.string().nullable(),
-  contextExamples: z.array(z.string()).nullable(),
-  explanationContext: z
-    .string()
-    .trim()
-    .min(1, 'A explicação contextual é obrigatória.'),
+  contextExamples: z
+    .array(z.string().trim().min(1, 'Informe um exemplo de contexto.'))
+    .nullable(),
+  explanationContext: z.string().trim().nullable(),
   expression: z.string().trim().min(1, 'A expressão é obrigatória.'),
   grammarPattern: z.string().nullable(),
-  languageId: z.string().uuid('O ID do idioma é inválido.'),
   meaning: z.union([
     z.array(z.string().trim().min(1, 'Informe um significado.')).min(1),
     z.string().trim().min(1, 'O significado é obrigatório.'),
   ]),
-  slug: z.string().trim().min(1, 'O slug é obrigatório.'),
   type: z.enum(['COLLOCATION', 'IDIOM', 'PHRASAL VERB', 'FIXED PHRASE']),
 })
 

@@ -15,15 +15,12 @@ const DEFAULT_VALUES: CreateChunkForm = {
   explanationContext: '',
   expression: '',
   grammarPattern: null,
-  languageId: '',
   meaning: '',
-  slug: '',
   type: 'COLLOCATION',
 }
 
 export default function useCreateChunk(
   userContextSlug: string,
-  languageId: string,
   onCreated: () => void
 ) {
   const queryClient = useQueryClient()
@@ -33,7 +30,7 @@ export default function useCreateChunk(
     unknown,
     CreateChunkForm
   >({
-    defaultValues: { ...DEFAULT_VALUES, languageId },
+    defaultValues: { ...DEFAULT_VALUES },
     resolver: zodResolver(createChunkSchema),
   })
 
@@ -45,9 +42,8 @@ export default function useCreateChunk(
     const payload: CreateChunkForm = {
       ...data,
       commonMistake: toNull(data.commonMistake),
-      contextExamples: (data.contextExamples ?? []).filter(
-        (line) => line.trim() !== ''
-      ),
+      contextExamples: data.contextExamples,
+      explanationContext: toNull(data.explanationContext),
       grammarPattern: toNull(data.grammarPattern),
     }
 
@@ -64,7 +60,7 @@ export default function useCreateChunk(
         type: 'success',
       })
 
-      form.reset({ ...DEFAULT_VALUES, languageId })
+      form.reset({ ...DEFAULT_VALUES })
       onCreated()
     } catch (error: unknown) {
       const message =

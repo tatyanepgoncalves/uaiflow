@@ -2,7 +2,6 @@ import { isAxiosError } from 'axios'
 import { api } from '@/lib/axios'
 import type {
   AutocompleteChunksForm,
-  CreateAIChunksForm,
   CreateChunkForm,
   GenerateChunkForm,
 } from '@/schemas/ia-chunks-schema'
@@ -47,27 +46,6 @@ export async function generateAiChunks(
   }
 }
 
-export async function createChunksAI(
-  languageId: string,
-  data: CreateAIChunksForm
-) {
-  const token = await getToken()
-
-  if (!token) {
-    throw new Error('Token não encontrado ou inválido.')
-  }
-
-  const response = await api.post(`/chunks/autocomplete/${languageId}`, data, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  })
-
-  const { chunks, message } = response.data
-
-  return { chunks, message, success: true }
-}
-
 export async function createChunk(
   userContextSlug: string,
   data: CreateChunkForm
@@ -79,11 +57,15 @@ export async function createChunk(
   }
 
   try {
-    const response = await api.post(`/chunks/${userContextSlug}`, data, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    })
+    const response = await api.post(
+      `/chunks/${encodeURIComponent(userContextSlug)}`,
+      data,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
 
     const { chunk, message } = response.data
 
