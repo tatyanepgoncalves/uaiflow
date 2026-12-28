@@ -10,9 +10,6 @@ interface ChunkHeroProps {
 
 export default function ChunkHero({ chunk, isEditing }: ChunkHeroProps) {
   const accentName = chunk.language.accent.name
-  const meaningText = Array.isArray(chunk.meaning)
-    ? chunk.meaning.join('\n')
-    : chunk.meaning
 
   return (
     <div className="border-border/90 bg-card relative overflow-hidden rounded-xl border p-4 shadow-xs dark:border-zinc-800/90">
@@ -62,9 +59,18 @@ export default function ChunkHero({ chunk, isEditing }: ChunkHeroProps) {
             ) : null}
           </div>
 
-          <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-wrap italic sm:text-base">
-            {meaningText}
-          </p>
+          <div>
+            {Array.isArray(chunk.meaning)
+              ? chunk.meaning.map((meaning) => (
+                  <p
+                    className="text-muted-foreground block text-sm leading-relaxed whitespace-pre-wrap italic sm:text-base"
+                    key={meaning}
+                  >
+                    {meaning}
+                  </p>
+                ))
+              : chunk.meaning}
+          </div>
         </div>
       </div>
     </div>
