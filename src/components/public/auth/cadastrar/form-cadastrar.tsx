@@ -60,9 +60,9 @@ export default function FormCadastrar() {
             {...form.register('name')}
           />
         </div>
-        {form.formState.errors.name && (
+        {form.formState.errors.name ? (
           <p className={errorClass}>{form.formState.errors.name.message}</p>
-        )}
+        ) : null}
       </div>
 
       {/* E-mail */}
@@ -83,9 +83,9 @@ export default function FormCadastrar() {
             {...form.register('email')}
           />
         </div>
-        {form.formState.errors.email && (
+        {form.formState.errors.email ? (
           <p className={errorClass}>{form.formState.errors.email.message}</p>
-        )}
+        ) : null}
       </div>
 
       {/* Área de atuação e idioma nativo */}
@@ -101,11 +101,11 @@ export default function FormCadastrar() {
             type="text"
             {...form.register('professionArea')}
           />
-          {form.formState.errors.professionArea && (
+          {form.formState.errors.professionArea ? (
             <p className={errorClass}>
               {form.formState.errors.professionArea.message}
             </p>
-          )}
+          ) : null}
         </div>
 
         <div className="group/field space-y-1.5">
@@ -119,11 +119,11 @@ export default function FormCadastrar() {
             type="text"
             {...form.register('nativeLanguage')}
           />
-          {form.formState.errors.nativeLanguage && (
+          {form.formState.errors.nativeLanguage ? (
             <p className={errorClass}>
               {form.formState.errors.nativeLanguage.message}
             </p>
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -157,11 +157,11 @@ export default function FormCadastrar() {
               )}
             </button>
           </div>
-          {form.formState.errors.password && (
+          {form.formState.errors.password ? (
             <p className={errorClass}>
               {form.formState.errors.password.message}
             </p>
-          )}
+          ) : null}
         </div>
 
         <div className="group/field space-y-1.5">
@@ -194,11 +194,11 @@ export default function FormCadastrar() {
               )}
             </button>
           </div>
-          {form.formState.errors.confirmPassword && (
+          {form.formState.errors.confirmPassword ? (
             <p className={errorClass}>
               {form.formState.errors.confirmPassword.message}
             </p>
-          )}
+          ) : null}
         </div>
       </div>
 

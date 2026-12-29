@@ -140,7 +140,6 @@ export default function AddChunks({
               isSubmitting={chunk.createChunkForm.formState.isSubmitting}
               setIsOpen={chunk.setIsOpen}
             />
-            <ButtonsFooter setIsOpen={chunk.setIsOpen} />
           </form>
         </DialogContent>
       </Dialog>
