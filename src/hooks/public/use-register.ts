@@ -24,6 +24,7 @@ export default function useRegister() {
       nativeLanguage: 'Português',
       password: '',
       professionArea: '',
+      role: 'MEMBER',
     },
     resolver: zodResolver(registerSchema),
   })
@@ -56,6 +57,7 @@ export default function useRegister() {
       // Atualiza o contexto de autenticação do cliente
       if (!(token && user)) {
         showRegisterError(message || 'Resposta ou token inválido do servidor.')
+        return
       }
 
       login(user, token)

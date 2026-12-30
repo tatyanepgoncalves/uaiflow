@@ -2,9 +2,9 @@
 
 import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
-import { ThemeToggle } from '@/components/layout/theme/theme-toggle'
 import useCentralAprendizagem from '@/hooks/central-aprendizagem/use-central-aprendizagem'
 import { CLOUD_PATH } from '@/utils/central-de-aprendizagem'
+import DropdownUser from '../contexto/dropdown-user'
 
 interface HeaderProps {
   path: string
@@ -34,7 +34,7 @@ export default function Header({ path, pathText }: HeaderProps) {
       ) : null}
 
       <div className="flex shrink-0 items-center">
-        <ThemeToggle />
+        <DropdownUser />
       </div>
     </header>
   )

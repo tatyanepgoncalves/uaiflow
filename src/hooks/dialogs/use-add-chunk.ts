@@ -29,7 +29,6 @@ export default function useAddChunk({
 
   const { form: createChunkForm, onSubmit } = useCreateChunk(
     userContextSlug,
-    languageId,
     () => {
       setIsOpen(false)
       setResetVersion((version) => version + 1)
@@ -116,8 +115,8 @@ export default function useAddChunk({
       explanationContext: '',
       expression: '',
       grammarPattern: '',
-      languageId,
       meaning: '',
+      languageId,
       slug: '',
       type: 'COLLOCATION',
     })
@@ -142,16 +141,6 @@ export default function useAddChunk({
     setExpression(value)
     formAutocomplete.setValue('expression', value, { shouldValidate: true })
     createChunkForm.setValue('expression', value)
-    createChunkForm.setValue(
-      'slug',
-      value
-        .trim()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/gu, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/gu, '-')
-        .replace(/^-|-$/gu, '')
-    )
   }
 
   const handleTypeChange = (value: AutocompleteChunksForm['type']) => {

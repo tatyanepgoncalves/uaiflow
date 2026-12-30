@@ -136,7 +136,10 @@ export default function AddChunks({
 
             <StatusAlgoritmo />
 
-            <ButtonsFooter setIsOpen={chunk.setIsOpen} />
+            <ButtonsFooter
+              isSubmitting={chunk.createChunkForm.formState.isSubmitting}
+              setIsOpen={chunk.setIsOpen}
+            />
           </form>
         </DialogContent>
       </Dialog>

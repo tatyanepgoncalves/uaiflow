@@ -21,6 +21,7 @@ export const registerSchema = z
       z.string().min(1, 'Selecione ou informe a área de atuação'),
       z.array(z.string()).min(1, 'Selecione ao menos uma área de atuação'),
     ]),
+    role: z.string().optional().default('MEMBER'),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'As senhas não coincidem',

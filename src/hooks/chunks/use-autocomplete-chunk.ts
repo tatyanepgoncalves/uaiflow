@@ -115,8 +115,6 @@ export default function useAutocompleteChunk(
         title: 'Erro ao gerar com IA',
         type: 'error',
       })
-
-      console.log('Autocomplete Error: ', error)
     },
     onSuccess: (response) => {
       const chunkData = normalizeAutocompleteChunk(response?.chunk || response)

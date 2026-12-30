@@ -2,10 +2,14 @@ import { Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 interface ButtonsFooterProps {
+  isSubmitting: boolean
   setIsOpen: (isOpen: boolean) => void
 }
 
-export default function ButtonsFooter({ setIsOpen }: ButtonsFooterProps) {
+export default function ButtonsFooter({
+  isSubmitting,
+  setIsOpen,
+}: ButtonsFooterProps) {
   const handleClose = () => {
     setIsOpen(false)
   }
@@ -28,6 +32,7 @@ export default function ButtonsFooter({ setIsOpen }: ButtonsFooterProps) {
       >
         <span>Salvar e Ancorar Bloco</span>
         <Sparkles aria-hidden="true" className="size-4 shrink-0" />
+        <span>{isSubmitting ? 'Salvando...' : 'Salvar'}</span>
       </Button>
     </div>
   )

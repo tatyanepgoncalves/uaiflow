@@ -1,4 +1,4 @@
-import Header from '@/components/layout/contexto/header'
+import HeaderPrivate from '@/components/layout/private/header/header-private'
 import { UserContextFlowProvider } from '@/providers/user-context-flow-provider'
 
 interface ContextLayoutProps {
@@ -14,7 +14,7 @@ export default function ContextLayout({ children }: ContextLayoutProps) {
           className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-64 bg-linear-to-b from-purple-500/12 via-violet-500/5 to-transparent dark:from-purple-950/45 dark:via-violet-950/20"
         />
 
-        <Header />
+        <HeaderPrivate />
 
         <main className="flex flex-1 flex-col">{children}</main>
       </div>

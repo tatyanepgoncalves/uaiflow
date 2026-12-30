@@ -21,8 +21,9 @@ export default function ContextCard({
   setSelectedContextId,
 }: ContextCardProps) {
   const { language, title } = context
-  const accentName = language.accent.name
-  const flag = language.flag ?? language.accent.flag ?? language.code
+  const flag = language.flag || language.code
+  // biome-ignore lint/suspicious/noUnnecessaryConditions: it's necessary em caso de não ter selecionado sotaque
+  const accent = language.accent?.name ?? 'não definido'
   const interests = context.interests ?? []
 
   function handleSelect() {
@@ -61,7 +62,7 @@ export default function ContextCard({
             <div className="min-w-0 space-y-1">
               <p className="text-muted-foreground truncate text-xs font-semibold sm:text-sm">
                 {language.name}
-                {accentName ? ` (${accentName})` : ''}
+                {accent ? ` (${accent})` : ''}
               </p>
               <ContextStatus isActive={context.isActive} />
             </div>
