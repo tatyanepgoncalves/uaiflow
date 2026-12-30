@@ -53,7 +53,7 @@ export default function DialectList({
           <label className="cursor-pointer">
             <Badge
               className={cn(
-                'animate-fade-up has-focus-visible:ring-ring flex cursor-pointer text-xs',
+                'animate-fade-up has-focus-visible:ring-ring flex cursor-pointer gap-1 text-xs',
                 isChecked
                   ? 'text-foreground border-purple-600/60 bg-purple-500/12 shadow-2xs dark:border-violet-400/50 dark:bg-violet-500/20 dark:text-zinc-200'
                   : 'border-border/80 bg-muted/40 text-muted-foreground hover:border-purple-500/35 hover:bg-purple-500/8 dark:border-zinc-800/90 dark:bg-zinc-900/55 dark:hover:border-violet-400/35 dark:hover:bg-violet-500/12'
@@ -69,8 +69,9 @@ export default function DialectList({
                 value={dialect.value}
               />
 
-              <span className="font-bold tracking-tight">{dialect.flag}</span>
-
+              <h3 className="font-mono text-xs font-bold tracking-tight text-purple-700 dark:text-violet-300">
+                {dialect.flag}
+              </h3>
               {dialect.label}
 
               <BadgeCheck

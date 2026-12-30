@@ -63,8 +63,8 @@ export default function ListAccent({
                   className="max-w-xs flex-col items-start space-y-1.5 rounded-xl px-3.5 py-2.5 text-xs leading-relaxed wrap-break-word whitespace-normal"
                   side="top"
                 >
-                  {lines.map((line, index) => (
-                    <p key={`${dialect.value}-line-${index}`}>{line}</p>
+                  {lines.map((line) => (
+                    <p key={`${dialect.value}-line-${line}`}>{line}</p>
                   ))}
                 </TooltipContent>
               </Tooltip>

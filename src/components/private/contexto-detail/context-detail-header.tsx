@@ -14,7 +14,8 @@ export default function ContextDetailHeader({
   context,
 }: ContextDetailHeaderProps) {
   const { language } = context
-  const flag = language.flag ?? language.accent.flag ?? language.code
+  // biome-ignore lint/suspicious/noUnnecessaryConditions: em caso do accent ser null
+  const flag = language.code ?? language.accent?.flag
 
   return (
     <header className="border-border/90 bg-card relative overflow-hidden rounded-3xl border p-5 shadow-xs sm:p-7 dark:border-zinc-800/90">

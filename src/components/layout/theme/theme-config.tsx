@@ -2,7 +2,8 @@
 
 import { MonitorSmartphone, Moon, SunDim } from 'lucide-react'
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
+import type { MouseEvent } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -19,6 +20,10 @@ export function ThemeConfig() {
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  const handleThemeClick = useCallback((event: MouseEvent<HTMLButtonElement>) => {
+    setTheme(event.currentTarget.value)
+  }, [setTheme])
 
   if (!mounted) {
     return (
@@ -55,9 +60,10 @@ export function ThemeConfig() {
                   : 'text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100'
               )}
               key={value}
-              onClick={() => setTheme(value)}
+              onClick={handleThemeClick}
               role="radio"
               type="button"
+              value={value}
               variant="ghost"
             >
               <Icon aria-hidden="true" className="size-3.5 shrink-0" />

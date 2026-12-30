@@ -12,7 +12,7 @@ import { Separator } from '@/components/ui/separator'
 import { useAuth } from '@/context/auth-context'
 import { dropdownMenuLink } from '@/types/menu'
 import LogoutButton from '../buttons/logout-button'
-import { ThemeToggle } from '../theme/theme-toggle'
+import { ThemeConfig } from '../theme/theme-config'
 
 export default function DropdownUser() {
   const { user } = useAuth()
@@ -102,7 +102,7 @@ export default function DropdownUser() {
         <Separator className="bg-border/70" />
 
         <div className="px-1">
-          <ThemeToggle />
+          <ThemeConfig />
         </div>
 
         <Separator className="bg-border/70" />
