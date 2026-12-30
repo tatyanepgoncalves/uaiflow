@@ -17,7 +17,6 @@ const DEFAULT_VALUES: CreateChunkForm = {
   grammarPattern: null,
   meaning: '',
   languageId: '',
-  meaning: '',
   slug: '',
   type: 'COLLOCATION',
 }
@@ -46,7 +45,7 @@ export default function useCreateChunk(
       ...data,
       commonMistake: toNull(data.commonMistake),
       contextExamples: data.contextExamples,
-      explanationContext: toNull(data.explanationContext),
+      explanationContext: data.explanationContext,
       grammarPattern: toNull(data.grammarPattern),
     }
 

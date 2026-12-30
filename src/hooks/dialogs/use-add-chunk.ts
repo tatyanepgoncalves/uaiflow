@@ -117,7 +117,6 @@ export default function useAddChunk({
       grammarPattern: '',
       meaning: '',
       languageId,
-      meaning: '',
       slug: '',
       type: 'COLLOCATION',
     })
