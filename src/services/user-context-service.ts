@@ -35,30 +35,13 @@ export async function getUserContextBySlugDetails(slug: string) {
       },
     })
 
-    const result = response.data?.context || response.data
+    const { context, message } = response.data
 
-    return result
+    return { context, message }
   } catch (error) {
+    console.log(error)
     throw new Error('Erro ao carregar detalhes do contexto.', { cause: error })
   }
-}
-
-export async function getChunksCount(userId: string) {
-  const token = await getToken()
-
-  if (!token) {
-    throw new Error('Token não encontrado ou inválido.')
-  }
-
-  const response = await api.get(`/contexts/chunks-count/${userId}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  })
-
-  const result = response.data
-
-  return result
 }
 
 export async function createUserContext(data: CreateUserContextBodyData) {

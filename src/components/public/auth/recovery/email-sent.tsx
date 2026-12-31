@@ -32,6 +32,7 @@ export default function EmailSent({
 
       <Button
         className="h-10 w-full cursor-pointer gap-2 rounded-xl border border-zinc-200/80 text-zinc-700 hover:border-violet-500/40 hover:bg-violet-500/10 hover:text-violet-700 dark:border-zinc-800 dark:text-zinc-300 dark:hover:text-violet-300"
+        nativeButton={false}
         onClick={onTryAnotherEmail}
         type="button"
         variant="ghost"

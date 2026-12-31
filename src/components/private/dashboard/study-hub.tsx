@@ -55,6 +55,7 @@ export default function StudyHub({ selectedContext }: StudyHubProps) {
           </div>
           <Button
             className="h-11 rounded-xl bg-purple-600 px-5 text-white hover:bg-purple-700"
+            nativeButton={false}
             render={<Link href="/contextos" />}
           >
             <Plus aria-hidden="true" className="size-4 shrink-0" />

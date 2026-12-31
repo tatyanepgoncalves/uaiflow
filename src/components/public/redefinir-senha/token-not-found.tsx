@@ -24,6 +24,7 @@ export default function TokenNotFound() {
 
       <Button
         className="h-10 w-full cursor-pointer rounded-xl bg-linear-to-r from-purple-600 to-violet-600 font-semibold text-white shadow-md shadow-violet-600/20 transition-all duration-200 hover:from-purple-500 hover:to-violet-500 hover:shadow-lg hover:shadow-violet-600/30"
+        nativeButton={false}
         render={<Link href="/esqueci-senha" />}
       >
         Solicitar novo link

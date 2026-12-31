@@ -75,6 +75,7 @@ export function SrsRatingButtons({
               )}
               data-rating={rating}
               disabled={disabled}
+              nativeButton={false}
               onClick={handleClick}
               type="button"
               variant="outline"

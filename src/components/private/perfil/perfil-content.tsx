@@ -38,7 +38,7 @@ export default function PerfilContent({ user }: PerfilContentProps) {
 
     return (
       <>
-        <HeaderProfile createdAt={memberSince} />
+        <HeaderProfile createdAt={memberSince} user={user} />
 
         {context ? <UserSection context={context} user={user} /> : null}
 

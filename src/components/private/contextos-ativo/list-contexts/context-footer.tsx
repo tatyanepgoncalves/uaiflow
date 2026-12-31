@@ -28,6 +28,7 @@ export default function ContextFooter({ context }: { context: UserContext }) {
 
       <Button
         className="h-10 gap-1.5 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-4 text-xs font-semibold text-white shadow-xs transition hover:from-purple-700 hover:to-violet-700 hover:shadow-md hover:shadow-purple-600/20 sm:text-sm"
+        nativeButton={false}
         render={<Link href="/central-de-aprendizado" />}
       >
         <span>Praticar</span>

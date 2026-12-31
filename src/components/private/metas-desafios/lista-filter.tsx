@@ -152,6 +152,7 @@ export default function ListaFilter({
             {hasActiveFilters ? (
               <Button
                 className="text-muted-foreground hover:text-foreground h-8 shrink-0 cursor-pointer gap-1.5 rounded-full px-3 text-xs font-semibold hover:border-purple-500/35 hover:bg-purple-500/10"
+                nativeButton={false}
                 onClick={clearFilters}
                 type="button"
                 variant="ghost"

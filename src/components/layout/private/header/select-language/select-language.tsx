@@ -36,6 +36,7 @@ export default function SelectLanguage({ userSlug }: SelectLanguageProps) {
           <Button
             aria-expanded={selectLanguageFlow.open}
             className="h-10 shrink-0 gap-1.5 px-2.5 sm:px-3"
+            nativeButton={false}
             role="combobox"
             type="button"
             variant="popover"

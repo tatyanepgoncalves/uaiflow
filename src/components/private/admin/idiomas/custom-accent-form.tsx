@@ -73,6 +73,7 @@ export default function CustomAccentForm({
           <Button
             className="h-10 w-full cursor-pointer gap-1.5 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 text-xs font-semibold text-white shadow-2xs transition hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 sm:text-sm"
             disabled={!canSubmit || isCreatingAccent}
+            nativeButton={true}
             onClick={addCustomAccent}
             type="button"
           >

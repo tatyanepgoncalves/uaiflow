@@ -57,6 +57,7 @@ export default function AudioTriggerControls({
                 : 'text-muted-foreground hover:bg-purple-500/10 hover:text-purple-900 dark:hover:bg-violet-500/15 dark:hover:text-violet-200'
             )}
             key={label}
+            nativeButton={false}
             onClick={onClick}
             type="button"
             variant="ghost"

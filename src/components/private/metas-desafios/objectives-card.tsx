@@ -85,6 +85,7 @@ export default function ObjectiveCard({
               }
               className="cursor-pointer rounded-lg hover:bg-purple-500/10"
               disabled={isUpdating}
+              nativeButton={false}
               onClick={handleToggle}
               size="icon-sm"
               variant="ghost"
@@ -105,6 +106,7 @@ export default function ObjectiveCard({
             <Button
               aria-label="Editar descrição"
               className="text-muted-foreground hover:text-foreground cursor-pointer rounded-lg hover:bg-purple-500/10"
+              nativeButton={false}
               onClick={handleEdit}
               size="icon-sm"
               variant="ghost"
@@ -140,6 +142,7 @@ export default function ObjectiveCard({
           <div className="flex justify-end gap-2">
             <Button
               className="cursor-pointer rounded-xl text-xs font-semibold sm:text-sm"
+              nativeButton={false}
               onClick={handleCancel}
               size="sm"
               variant="ghost"
@@ -149,6 +152,7 @@ export default function ObjectiveCard({
             <Button
               className="cursor-pointer rounded-xl bg-linear-to-r from-purple-600 to-violet-600 text-xs font-semibold text-white shadow-2xs hover:from-purple-700 hover:to-violet-700 sm:text-sm"
               disabled={isUpdating || !editingDescription.trim()}
+              nativeButton={false}
               onClick={handleSave}
               size="sm"
             >

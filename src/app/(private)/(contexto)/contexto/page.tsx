@@ -5,6 +5,11 @@ import TitleSuperior from '@/components/private/contextos/title-superior'
 import { Tabs } from '@/components/ui/tabs'
 import { useUserContextFlow } from '@/providers/user-context-flow-provider'
 
+export const metadata: Metadata = {
+  title: 'Contextos | UAIFlow',
+  description: 'Cadastro de contextos no UAIFlow',
+}
+
 export default function Contexto() {
   const flow = useUserContextFlow()
 

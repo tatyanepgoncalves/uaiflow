@@ -55,6 +55,7 @@ export default function PasswordSection() {
           <Button
             className="h-10 w-full shrink-0 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-5 text-xs font-semibold text-white shadow-xs transition hover:from-purple-700 hover:to-violet-700 sm:w-auto sm:text-sm"
             disabled={isLoadingUserAuth || isErrorUserAuth || !userAuth?.id}
+            nativeButton={false}
             onClick={handleStartUpdate}
             type="button"
           >

@@ -80,6 +80,7 @@ export default function AddObjectiveDialog({
         render={
           <Button
             className="h-10 rounded-full bg-(image:--gradient-brand) px-5 text-white hover:bg-(image:--gradient-brand-hover)"
+            nativeButton={false}
             type="button"
           />
         }
@@ -113,6 +114,7 @@ export default function AddObjectiveDialog({
                   ? 'bg-primary text-primary-100'
                   : 'border-0 bg-transparent text-zinc-400 dark:text-zinc-600'
               )}
+              nativeButton={false}
               onClick={handleSelectGoal}
               type="button"
               variant={type === 'GOAL' ? 'default' : 'outline'}
@@ -126,6 +128,7 @@ export default function AddObjectiveDialog({
                   ? ''
                   : 'border-0 bg-transparent text-zinc-400 dark:text-zinc-600'
               )}
+              nativeButton={false}
               onClick={handleSelectDifficulty}
               type="button"
               variant={type === 'DIFFICULTY' ? 'destructive' : 'outline'}
@@ -177,6 +180,7 @@ export default function AddObjectiveDialog({
             <Button
               className="bg-primary dark:bg-primary-500 text-primary-foreground hover:bg-primary-hover h-11 w-full rounded-full px-6 font-semibold shadow-md transition-all disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none sm:w-auto"
               disabled={isCreating || isTitleEmpty || isDescriptionEmpty}
+              nativeButton={false}
               type="submit"
             >
               <Plus aria-hidden="true" className="mr-2 size-4" />

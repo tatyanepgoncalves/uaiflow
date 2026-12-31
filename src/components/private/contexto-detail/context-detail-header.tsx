@@ -73,6 +73,7 @@ export default function ContextDetailHeader({
           {context.isActive ? (
             <Button
               className="h-10 shrink-0 gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-5 text-xs font-semibold text-white shadow-sm shadow-purple-600/20 transition hover:from-purple-700 hover:to-violet-700 sm:h-11 sm:text-sm"
+              nativeButton={false}
               render={<Link href="/central-de-aprendizado" />}
             >
               <span>Praticar</span>

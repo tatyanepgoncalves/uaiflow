@@ -93,7 +93,7 @@ export function ResetPasswordForm() {
             aria-hidden="true"
             className="absolute inset-0 rounded-2xl bg-violet-500/25 blur-xl"
           />
-          <div className="relative flex size-12 items-center justify-center rounded-2xl border border-violet-500/30 bg-gradient-to-br from-purple-600/15 to-violet-600/20 text-violet-600 dark:text-violet-300">
+          <div className="relative flex size-12 items-center justify-center rounded-2xl border border-violet-500/30 bg-linear-to-br from-purple-600/15 to-violet-600/20 text-violet-600 dark:text-violet-300">
             <KeyRound aria-hidden="true" className="size-5" />
           </div>
         </div>
@@ -197,8 +197,9 @@ export function ResetPasswordForm() {
         </div>
 
         <Button
-          className="mt-2 h-11 w-full cursor-pointer rounded-xl bg-gradient-to-r from-purple-600 to-violet-600 font-semibold text-white shadow-md shadow-violet-600/25 transition-all duration-200 hover:from-purple-500 hover:to-violet-500 hover:shadow-lg hover:shadow-violet-600/35 disabled:opacity-55"
+          className="mt-2 h-11 w-full cursor-pointer rounded-xl bg-linear-to-r from-purple-600 to-violet-600 font-semibold text-white shadow-md shadow-violet-600/25 transition-all duration-200 hover:from-purple-500 hover:to-violet-500 hover:shadow-lg hover:shadow-violet-600/35 disabled:opacity-55"
           disabled={isPending || !newPassword || !confirmPassword}
+          nativeButton={false}
           type="submit"
         >
           {isPending ? (

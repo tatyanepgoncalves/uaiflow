@@ -26,6 +26,7 @@ export default function FilterChunksEmpty({
 
       <Button
         className="h-10 gap-2 rounded-xl border-purple-500/25 px-4 font-semibold hover:bg-purple-500/10 dark:border-violet-400/25 dark:hover:bg-violet-500/15"
+        nativeButton={false}
         onClick={clearFilters}
         type="button"
         variant="outline"

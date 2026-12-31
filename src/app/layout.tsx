@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     title: 'UAIFlow',
   },
 }
+
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>

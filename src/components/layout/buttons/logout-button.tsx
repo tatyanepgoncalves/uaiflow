@@ -20,6 +20,7 @@ export default function LogoutButton({ className }: LogoutButtonProps) {
         className
       )}
       disabled={isLoggingOut}
+      nativeButton={false}
       onClick={handleLogout}
       type="button"
       variant="ghost"

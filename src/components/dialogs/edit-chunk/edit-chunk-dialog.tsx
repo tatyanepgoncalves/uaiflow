@@ -52,7 +52,11 @@ export default function EditChunkDialog({ chunk }: EditChunkDialogProps) {
     <Tooltip>
       <Dialog onOpenChange={setIsOpen} open={isOpen}>
         <TooltipTrigger
-          render={<DialogTrigger render={<Button variant="outline" />} />}
+          render={
+            <DialogTrigger
+              render={<Button nativeButton={false} variant="outline" />}
+            />
+          }
         >
           <Pencil
             aria-hidden="true"
@@ -92,6 +96,7 @@ export default function EditChunkDialog({ chunk }: EditChunkDialogProps) {
 
                 <Button
                   disabled={isUpdating}
+                  nativeButton={false}
                   onClick={handleClose}
                   type="button"
                   variant="ghost"
@@ -103,6 +108,7 @@ export default function EditChunkDialog({ chunk }: EditChunkDialogProps) {
                   className="bg-violet-600 text-white hover:bg-violet-500 disabled:opacity-50"
                   disabled={!form.canSubmit || isUpdating}
                   form={formId}
+                  nativeButton={false}
                   type="submit"
                 >
                   {isUpdating ? 'Atualizando...' : 'Salvar alterações'}

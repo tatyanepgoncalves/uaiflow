@@ -31,6 +31,7 @@ export default function ButtonTabs({
         <Button
           className="border-border/90 text-muted-foreground hover:text-foreground h-11 cursor-pointer gap-1.5 rounded-xl px-5 text-xs font-semibold transition-all hover:border-purple-500/35 hover:bg-purple-500/10 sm:text-sm dark:border-zinc-800/90"
           disabled={isSubmitting}
+          nativeButton={false}
           onClick={handleBackTab}
           type="button"
           variant="outline"
@@ -46,6 +47,7 @@ export default function ButtonTabs({
         <Button
           className="text-muted-foreground hover:text-destructive cursor-pointer gap-1.5 rounded-xl text-xs font-semibold sm:text-sm"
           disabled={isSubmitting}
+          nativeButton={false}
           onClick={handleResetDraft}
           size="sm"
           type="button"
@@ -59,6 +61,7 @@ export default function ButtonTabs({
           aria-busy={isSubmitting}
           className="h-11 cursor-pointer gap-1.5 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 text-xs font-semibold text-white shadow-sm shadow-purple-600/20 transition-all hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
           disabled={isNextDisabled || isSubmitting}
+          nativeButton={false}
           onClick={handleNextTab}
           type="button"
         >

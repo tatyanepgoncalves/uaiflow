@@ -68,6 +68,7 @@ export default function ChunkItem({ chunk }: ChunkItemProps) {
       <div className="border-border/70 mt-auto flex items-center justify-between gap-2 border-t pt-3.5">
         <Button
           className="h-9 rounded-xl px-3 text-xs font-semibold text-purple-700 hover:bg-purple-500/10 dark:text-violet-300 dark:hover:bg-violet-500/15"
+          nativeButton={false}
           render={<Link href={`/acervo/${slug}`} />}
           size="sm"
           variant="ghost"
@@ -77,6 +78,7 @@ export default function ChunkItem({ chunk }: ChunkItemProps) {
 
         <Button
           className="h-9 gap-1.5 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-4 text-xs font-semibold text-white shadow-xs transition-all duration-200 hover:from-purple-700 hover:to-violet-700 hover:shadow-md hover:shadow-purple-600/20"
+          nativeButton={false}
           render={<Link href={`${CHUNK_PATH}/${slug}`} />}
           size="sm"
         >

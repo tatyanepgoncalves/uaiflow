@@ -64,6 +64,7 @@ export default function ForgotPasswordForm({
         aria-busy={isPending}
         className="group h-10 w-full"
         disabled={isPending}
+        nativeButton={false}
         type="submit"
       >
         <span className="relative z-10 flex items-center space-x-2 tracking-[0.14px]">

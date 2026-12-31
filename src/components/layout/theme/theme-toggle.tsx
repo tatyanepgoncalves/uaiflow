@@ -57,6 +57,7 @@ export function ThemeToggle() {
         render={
           <Button
             aria-label={`Tema atual: ${currentThemeLabel}. Clique para alternar`}
+            nativeButton={false}
             variant="ghost"
           />
         }
@@ -73,6 +74,7 @@ export function ThemeToggle() {
                 <Button
                   aria-label={`Tema atual: ${currentThemeLabel}. Clique para alternar`}
                   className="bg-transparent"
+                  nativeButton={false}
                   variant="outline"
                 />
               }
@@ -100,6 +102,7 @@ export function ThemeToggle() {
                           : 'text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100'
                       )}
                       key={value}
+                      nativeButton={false}
                       onClick={() => setTheme(value)}
                       role="radio"
                       type="button"

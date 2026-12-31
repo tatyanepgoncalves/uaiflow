@@ -32,6 +32,7 @@ export default function DropdownUser() {
         render={
           <Button
             className="border-border/80 bg-card/90 h-11 w-fit max-w-48 cursor-pointer gap-2.5 rounded-full border pr-3.5 pl-1.5 shadow-2xs transition-all hover:border-purple-500/35 hover:bg-purple-500/10 sm:max-w-60 dark:border-zinc-800/90 dark:hover:border-violet-400/35 dark:hover:bg-violet-500/15"
+            nativeButton={false}
             type="button"
             variant="outline"
           />

@@ -2,14 +2,12 @@ import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import type { UpdateUserFormData } from '@/schemas/users/update-user-schema'
-import type { User } from '@/types/user'
 
 interface FormContentProps {
   errors: FieldErrors<UpdateUserFormData>
   handleCancel: () => void
   handleSubmit: (e: React.FormEvent<HTMLFormElement>) => void
   register: UseFormRegister<UpdateUserFormData>
-  user: User | null
 }
 
 const inputClass =

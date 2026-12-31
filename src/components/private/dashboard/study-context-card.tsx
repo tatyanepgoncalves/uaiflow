@@ -78,6 +78,7 @@ export default function StudyContextCard({ context }: StudyContextCardProps) {
             <>
               <Button
                 className="h-11 w-full gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 font-semibold text-white shadow-sm shadow-purple-600/20 hover:from-purple-700 hover:to-violet-700 sm:w-auto"
+                nativeButton={false}
                 render={<Link href="/central-de-aprendizado" />}
               >
                 <Sparkles aria-hidden="true" className="size-4" />

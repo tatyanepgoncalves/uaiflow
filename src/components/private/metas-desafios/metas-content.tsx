@@ -16,7 +16,7 @@ export default function MetasContent() {
   const { isLoadingUserContext, userContext, refetchUserContext } =
     useUserContextDetails(slug)
 
-  const userContextSlug = userContext?.slug ?? ''
+  const userContextSlug = userContext?.context.slug ?? ''
   const objectives = useObjectives({ userContextSlug })
 
   if (isLoadingUserContext) {
@@ -40,10 +40,10 @@ export default function MetasContent() {
   return (
     <main className="mx-auto w-full max-w-md space-y-2 overflow-x-clip p-4 sm:max-w-150">
       <aside className="flex w-full flex-col items-center justify-center space-y-4">
-        <MetaHeader selectedContext={userContext ?? null} />
+        <MetaHeader selectedContext={userContext?.context ?? null} />
 
         <MetaForm
-          defaultLevel={userContext?.currentLevel ?? 'A2'}
+          defaultLevel={userContext?.context.currentLevel ?? 'A2'}
           description={objectives.description}
           handleSubmit={objectives.handleSubmit}
           isCreating={objectives.isCreating}
