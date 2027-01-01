@@ -30,8 +30,6 @@ export async function getAccentsByLanguage(id: string): Promise<AccentItem[]> {
     throw new Error('Resposta inválida ao buscar sotaques.')
   }
 
-  console.log('Sotaques do servidor: ', accents)
-
   return accents
 }
 

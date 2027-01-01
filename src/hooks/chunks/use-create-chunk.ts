@@ -7,24 +7,17 @@ import type { CreateChunkForm } from '@/schemas/ia-chunks-schema'
 import { createChunkSchema } from '@/schemas/ia-chunks-schema'
 import { createChunk } from '@/services/ai-service'
 
-const DEFAULT_VALUES: CreateChunkForm = {
-  associativePhoneticMethod: '',
-  cefrLevel: 'A2',
-  commonMistake: null,
-  contextExamples: [],
-  explanationContext: '',
-  expression: '',
-  grammarPattern: null,
-  meaning: '',
-  languageId: '',
-  slug: '',
-  type: 'COLLOCATION',
+interface UseCreateChunkProps {
+  languageId: string
+  onCreated: () => void
+  userContextSlug: string
 }
 
-export default function useCreateChunk(
-  userContextSlug: string,
-  onCreated: () => void
-) {
+export default function useCreateChunk({
+  userContextSlug,
+  onCreated,
+  languageId,
+}: UseCreateChunkProps) {
   const queryClient = useQueryClient()
 
   const form = useForm<
@@ -32,7 +25,19 @@ export default function useCreateChunk(
     unknown,
     CreateChunkForm
   >({
-    defaultValues: { ...DEFAULT_VALUES },
+    defaultValues: {
+      associativePhoneticMethod: '',
+      cefrLevel: 'A2',
+      commonMistake: null,
+      contextExamples: [],
+      explanationContext: '',
+      expression: '',
+      grammarPattern: null,
+      meaning: [],
+      languageId,
+      slug: userContextSlug,
+      type: 'COLLOCATION',
+    },
     resolver: zodResolver(createChunkSchema),
   })
 
@@ -41,8 +46,18 @@ export default function useCreateChunk(
     const toNull = (value: string | null | undefined) =>
       value?.trim() ? value.trim() : null
 
+    const normalizeMeaning = (value: string | string[]) => {
+      const list = Array.isArray(value) ? value : [value]
+
+      return list
+        .flatMap((item) => item.split(','))
+        .map((item) => item.trim())
+        .filter(Boolean)
+    }
+
     const payload: CreateChunkForm = {
       ...data,
+      meaning: normalizeMeaning(data.meaning),
       commonMistake: toNull(data.commonMistake),
       contextExamples: data.contextExamples,
       explanationContext: data.explanationContext,
@@ -62,7 +77,7 @@ export default function useCreateChunk(
         type: 'success',
       })
 
-      form.reset({ ...DEFAULT_VALUES })
+      form.reset()
       onCreated()
     } catch (error: unknown) {
       const message =

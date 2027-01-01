@@ -32,7 +32,7 @@ export default function ChunksPagination({
       <Button
         className="h-10 gap-1.5 rounded-full border-purple-500/20 px-4 hover:bg-purple-500/10 dark:border-violet-400/20 dark:hover:bg-violet-500/15"
         disabled={currentPage <= 1}
-        nativeButton={false}
+        nativeButton={true}
         onClick={handlePrevious}
         type="button"
         variant="outline"
@@ -52,7 +52,7 @@ export default function ChunksPagination({
       <Button
         className="h-10 gap-1.5 rounded-full border-purple-500/20 px-4 hover:bg-purple-500/10 dark:border-violet-400/20 dark:hover:bg-violet-500/15"
         disabled={currentPage >= totalPages}
-        nativeButton={false}
+        nativeButton={true}
         onClick={handleNext}
         type="button"
         variant="outline"

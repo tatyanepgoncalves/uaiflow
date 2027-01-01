@@ -27,8 +27,6 @@ export default function useDeleteUserContext(slug: string) {
         title: 'Erro ao excluir contexto de estudos.',
         type: 'error',
       })
-
-      console.log(error)
     },
   })
 

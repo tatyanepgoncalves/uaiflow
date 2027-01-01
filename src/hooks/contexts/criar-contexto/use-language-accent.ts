@@ -138,5 +138,8 @@ export default function useLanguageAccent(selectedLanguageId: string) {
     selectedAccent,
     setSelectedAccent,
     toggleAccent,
+    setCustomAccentDescription,
+    setCustomAccentFlag,
+    setCustomAccentName,
   }
 }

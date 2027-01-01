@@ -34,6 +34,11 @@ export default function AddChunks({
     userContextSlug,
   })
 
+  console.log(
+    'Formulário de adição de blocos:',
+    chunk.createChunkForm.getValues()
+  )
+
   return (
     <Tooltip>
       <Dialog onOpenChange={chunk.setIsOpen} open={chunk.isOpen}>

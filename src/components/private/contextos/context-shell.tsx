@@ -80,7 +80,6 @@ export default function ContextShell({
         isLastTab={flow.isLastTab}
         isNextDisabled={flow.isNextDisabled}
         isSubmitting={flow.isSubmitting}
-        submitLabel="Criar contexto"
       />
     </section>
   )

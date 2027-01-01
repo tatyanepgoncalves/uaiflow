@@ -39,7 +39,7 @@ export const createChunkSchema = z.object({
   expression: z.string().trim().min(1, 'A expressão é obrigatória.'),
   grammarPattern: z.string().nullable(),
 
-  languageId: z.string().uuid('O ID do idioma é inválido.'),
+  languageId: z.string().uuid(),
   meaning: z.union([
     z.array(z.string().trim().min(1, 'Informe um significado.')).min(1),
     z.string().trim().min(1, 'O significado é obrigatório.'),

@@ -27,13 +27,16 @@ export default function useAddChunk({
   const [resetVersion, setResetVersion] = useState(0)
   const [contextExamples, setContextExamples] = useState<string[]>([])
 
-  const { form: createChunkForm, onSubmit } = useCreateChunk(
+  const onCreated = () => {
+    setIsOpen(false)
+    setResetVersion((version) => version + 1)
+  }
+
+  const { form: createChunkForm, onSubmit } = useCreateChunk({
     userContextSlug,
-    () => {
-      setIsOpen(false)
-      setResetVersion((version) => version + 1)
-    }
-  )
+    languageId,
+    onCreated,
+  })
 
   const {
     form: formAutocomplete,
@@ -117,7 +120,7 @@ export default function useAddChunk({
       grammarPattern: '',
       meaning: '',
       languageId,
-      slug: '',
+      slug: userContextSlug,
       type: 'COLLOCATION',
     })
     resetAutocompleteForm({

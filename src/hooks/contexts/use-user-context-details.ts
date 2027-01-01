@@ -60,7 +60,7 @@ export default function useUserContextDetails(slug: string) {
     isErrorUserContext,
     isLoadingUserContext,
     refetchUserContext,
-    userContext,
+    userContext: userContext?.context,
     slug,
     handleDelete,
     deleteMutation,

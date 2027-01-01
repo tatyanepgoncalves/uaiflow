@@ -20,8 +20,6 @@ export default function useUpdateUserContext(slug: string) {
         title: 'Erro ao atualizar',
         type: 'error',
       })
-
-      console.log('Erro em atualizar contexto: ', error)
     },
     onSuccess: (res) => {
       toast.add({

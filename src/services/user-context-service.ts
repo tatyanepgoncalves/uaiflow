@@ -39,7 +39,6 @@ export async function getUserContextBySlugDetails(slug: string) {
 
     return { context, message }
   } catch (error) {
-    console.log(error)
     throw new Error('Erro ao carregar detalhes do contexto.', { cause: error })
   }
 }

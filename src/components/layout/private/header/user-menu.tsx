@@ -38,7 +38,7 @@ export default function UserMenu({ isAdmin }: UserMenuProps) {
           <Button
             aria-label="Abrir menu do usuário"
             className="relative size-10 shrink-0 rounded-full p-0 ring-2 ring-violet-500/35 ring-offset-2 ring-offset-white transition hover:ring-violet-500/75 dark:ring-offset-zinc-950"
-            nativeButton={false}
+            nativeButton={true}
             type="button"
             variant="ghost"
           />

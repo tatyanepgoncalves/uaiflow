@@ -62,18 +62,6 @@ export default function ChunkHero({ chunk, isEditing }: ChunkHeroProps) {
             ) : null}
           </div>
 
-          <div>
-            {Array.isArray(chunk.meaning)
-              ? chunk.meaning.map((meaning) => (
-                  <p
-                    className="text-muted-foreground block text-sm leading-relaxed whitespace-pre-wrap italic sm:text-base"
-                    key={meaning}
-                  >
-                    {meaning}
-                  </p>
-                ))
-              : chunk.meaning}
-          </div>
           <p className="text-muted-foreground text-sm leading-relaxed whitespace-pre-wrap italic sm:text-base">
             {meaningText}
           </p>

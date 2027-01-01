@@ -34,7 +34,7 @@ export default function DeleteChunkAlert({ chunk }: DeleteChunkAlertProps) {
         <TooltipTrigger
           render={
             <AlertDialogTrigger
-              render={<Button nativeButton={false} variant="destructive" />}
+              render={<Button nativeButton={true} variant="destructive" />}
             />
           }
         >
@@ -61,7 +61,7 @@ export default function DeleteChunkAlert({ chunk }: DeleteChunkAlertProps) {
               render={
                 <Button
                   disabled={mutation.isPending}
-                  nativeButton={false}
+                  nativeButton={true}
                   onClick={() => mutation.mutate()}
                 />
               }

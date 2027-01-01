@@ -11,7 +11,7 @@ import {
 } from 'lucide-react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -37,41 +37,56 @@ export function ResetPasswordForm() {
 
   const { mutateAsync, isPending } = useResetPassword()
 
-  if (!token) {
-    return <TokenNotFound />
-  }
-
   const passwordsMatch =
     confirmPassword.length > 0 && newPassword === confirmPassword
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    setFieldErrors({})
+  function handleNewPasswordChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setNewPassword(e.target.value)
+  }
 
-    const validation = resetPasswordFormSchema.safeParse({
-      confirmPassword,
-      newPassword,
-    })
+  function handleConfirmPasswordChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setConfirmPassword(e.target.value)
+  }
 
-    if (!validation.success) {
-      const formattedErrors: {
-        newPassword?: string
-        confirmPassword?: string
-      } = {}
+  function handleTogglePasswordVisibility() {
+    setShowPassword((prev) => !prev)
+  }
 
-      for (const issue of validation.error.issues) {
-        const field = issue.path[0] as 'newPassword' | 'confirmPassword'
-        formattedErrors[field] = issue.message
+  const handleSubmit = useCallback(
+    async (e: React.FormEvent) => {
+      e.preventDefault()
+      setFieldErrors({})
+
+      const validation = resetPasswordFormSchema.safeParse({
+        confirmPassword,
+        newPassword,
+      })
+
+      if (!validation.success) {
+        const formattedErrors: {
+          newPassword?: string
+          confirmPassword?: string
+        } = {}
+
+        for (const issue of validation.error.issues) {
+          const field = issue.path[0] as 'newPassword' | 'confirmPassword'
+          formattedErrors[field] = issue.message
+        }
+
+        setFieldErrors(formattedErrors)
+        return
       }
 
-      setFieldErrors(formattedErrors)
-      return
-    }
+      await mutateAsync({
+        newPassword: validation.data.newPassword,
+        token,
+      })
+    },
+    [confirmPassword, mutateAsync, newPassword, token]
+  )
 
-    await mutateAsync({
-      newPassword: validation.data.newPassword,
-      token,
-    })
+  if (!token) {
+    return <TokenNotFound />
   }
 
   return (
@@ -127,7 +142,7 @@ export function ResetPasswordForm() {
               className={cn(inputBaseClass, 'pr-11 pl-10')}
               disabled={isPending}
               id="newPassword"
-              onChange={(e) => setNewPassword(e.target.value)}
+              onChange={handleNewPasswordChange}
               placeholder="Mínimo 8 caracteres"
               required
               type={showPassword ? 'text' : 'password'}
@@ -136,7 +151,7 @@ export function ResetPasswordForm() {
             <button
               aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
               className="absolute right-2 inline-flex size-8 cursor-pointer items-center justify-center rounded-lg text-zinc-500 transition hover:bg-violet-500/10 hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-300"
-              onClick={() => setShowPassword((prev) => !prev)}
+              onClick={handleTogglePasswordVisibility}
               type="button"
             >
               {showPassword ? (
@@ -181,7 +196,7 @@ export function ResetPasswordForm() {
               className={cn(inputBaseClass, 'pr-4 pl-10')}
               disabled={isPending}
               id="confirmPassword"
-              onChange={(e) => setConfirmPassword(e.target.value)}
+              onChange={handleConfirmPasswordChange}
               placeholder="Repita a nova senha"
               required
               type={showPassword ? 'text' : 'password'}
