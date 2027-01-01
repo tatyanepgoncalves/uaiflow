@@ -2,7 +2,7 @@
 
 import { isAxiosError } from 'axios'
 import { cookies } from 'next/headers'
-import { api, COOKIE_NAME } from '@/lib/axios'
+import { api, COOKIE_NAME, COOKIE_STATUS } from '@/lib/axios'
 import type { LoginFormData } from '@/schemas/auth/login-schema'
 import type { RegisterFormData } from '@/schemas/auth/register-schema'
 import type { ResetPasswordPayload } from '@/schemas/auth/reset-schema'
@@ -47,10 +47,35 @@ export async function getUser() {
   }
 }
 
+// Logout usuário
+export async function handleSignOut() {
+  const cookieStore = await cookies()
+  const token = cookieStore.get(COOKIE_NAME)?.value
+
+  if (token) {
+    try {
+      await api.post(
+        '/logout',
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      )
+    } catch {
+      // Se o token já foi invalidado/expirado no servidor, segue para limpar o cookie local.
+    }
+  }
+
+  await removeToken()
+}
+
 // Remove o token
 export async function removeToken() {
   const cookieStore = await cookies()
   cookieStore.delete(COOKIE_NAME)
+  cookieStore.delete(COOKIE_STATUS)
 }
 
 // Cadastra o usuário
@@ -152,12 +177,12 @@ export async function loginUser(data: LoginFormData) {
     return { error: undefined, message, success: true, token, user }
   } catch (error) {
     if (isAxiosError(error)) {
-      const data = error.response?.data as
+      const messageData = error.response?.data as
         | { message?: string; error?: string }
         | undefined
       const apiMessage =
-        data?.message ||
-        data?.error ||
+        messageData?.message ||
+        messageData?.error ||
         (error.response?.status === 401
           ? 'E-mail ou senha inválidos.'
           : 'Erro na comunicação com o servidor.')
@@ -178,25 +203,6 @@ export async function loginUser(data: LoginFormData) {
       success: false,
     }
   }
-}
-
-// Logout usuário
-export async function handleSignOut() {
-  const cookieStore = await cookies()
-  const token = cookieStore.get(COOKIE_NAME)?.value
-
-  // Se token existir, faz a chamada HTTP para invalidar o token e sair do sistema
-  if (token) {
-    await api.post('/logout', {
-      headers: {
-        Authorization: `
-Bearer ${token}`,
-      },
-    })
-  }
-
-  // Agora que o servidor foi avisado, remove o cookie do navegador com segurança
-  await removeToken()
 }
 
 // Solicitação de redefinição de senha

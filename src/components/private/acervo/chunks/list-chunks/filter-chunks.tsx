@@ -108,6 +108,7 @@ export default function FilterChunks({
           {hasActiveFilters ? (
             <Button
               className="text-muted-foreground hover:text-foreground h-11 w-full max-w-35 shrink-0 gap-1.5 rounded-xl px-3 hover:bg-purple-500/10"
+              nativeButton={true}
               onClick={clearFilters}
               type="button"
               variant="ghost"

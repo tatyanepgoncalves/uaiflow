@@ -149,6 +149,7 @@ function AlertDialogAction({
     <Button
       className={cn(className)}
       data-slot="alert-dialog-action"
+      nativeButton={false}
       {...props}
     />
   )

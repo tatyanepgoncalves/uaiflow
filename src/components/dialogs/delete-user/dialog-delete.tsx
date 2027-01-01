@@ -1,4 +1,3 @@
-import { Trash2 } from 'lucide-react'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -31,13 +30,13 @@ export default function DialogDelete({
       <AlertDialogTrigger
         render={
           <Button
-            className="h-11 w-full gap-2 rounded-xl px-5 font-semibold whitespace-nowrap shadow-xs lg:w-auto"
+            className="h-11 w-full rounded-xl px-5 font-semibold whitespace-nowrap shadow-xs lg:w-auto"
+            nativeButton={false}
             type="button"
             variant="destructive"
           />
         }
       >
-        <Trash2 aria-hidden="true" className="size-4 shrink-0" />
         <span>Excluir Conta</span>
       </AlertDialogTrigger>
 

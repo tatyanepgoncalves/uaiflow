@@ -35,6 +35,7 @@ export default function DialogGenerateChunks({
               render={
                 <Button
                   className="h-11 gap-2 rounded-xl border border-purple-500/30 bg-purple-500/10 px-4 font-semibold text-purple-800 hover:border-purple-500/50 hover:bg-purple-500/15 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-200 dark:hover:bg-violet-500/25"
+                  nativeButton={false}
                   type="button"
                   variant="outline"
                 />
@@ -87,6 +88,7 @@ export default function DialogGenerateChunks({
                         className="text-muted-foreground hover:text-destructive size-7 rounded-lg"
                         data-observation-id={item.id}
                         disabled={dialog.mutation.isPending}
+                        nativeButton={false}
                         onClick={dialog.removeObservation}
                         size="icon-sm"
                         type="button"
@@ -118,6 +120,7 @@ export default function DialogGenerateChunks({
               disabled={
                 dialog.mutation.isPending || dialog.observations.length >= 10
               }
+              nativeButton={false}
               onClick={dialog.addObservation}
               type="button"
               variant="outline"
@@ -134,6 +137,7 @@ export default function DialogGenerateChunks({
                   <Button
                     className="h-10 w-full rounded-xl px-4 font-semibold sm:w-auto"
                     disabled={dialog.mutation.isPending}
+                    nativeButton={false}
                     type="button"
                     variant="outline"
                   />
@@ -144,6 +148,7 @@ export default function DialogGenerateChunks({
               <Button
                 className="h-10 w-full gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-5 font-semibold text-white shadow-sm shadow-purple-600/20 hover:from-purple-700 hover:to-violet-700 sm:w-auto"
                 disabled={dialog.mutation.isPending}
+                nativeButton={false}
                 type="submit"
               >
                 <Sparkles aria-hidden="true" className="size-4 shrink-0" />

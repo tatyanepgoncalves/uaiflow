@@ -21,9 +21,12 @@ export function ThemeConfig() {
     setMounted(true)
   }, [])
 
-  const handleThemeClick = useCallback((event: MouseEvent<HTMLButtonElement>) => {
-    setTheme(event.currentTarget.value)
-  }, [setTheme])
+  const handleThemeClick = useCallback(
+    (event: MouseEvent<HTMLButtonElement>) => {
+      setTheme(event.currentTarget.value)
+    },
+    [setTheme]
+  )
 
   if (!mounted) {
     return (
@@ -60,6 +63,7 @@ export function ThemeConfig() {
                   : 'text-zinc-600 hover:bg-zinc-200/60 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100'
               )}
               key={value}
+              nativeButton={true}
               onClick={handleThemeClick}
               role="radio"
               type="button"

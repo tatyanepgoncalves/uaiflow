@@ -40,6 +40,7 @@ export default function ParamsError({
           {onRetry ? (
             <Button
               className="mt-1 h-10 gap-2 rounded-xl border-purple-500/25 px-5 font-semibold hover:bg-purple-500/10 dark:hover:bg-violet-500/15"
+              nativeButton={true}
               onClick={onRetry}
               size="sm"
               variant="outline"

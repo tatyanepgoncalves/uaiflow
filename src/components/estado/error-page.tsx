@@ -42,6 +42,7 @@ export default function ErrorPage({ text, heading, onRetry }: ErrorPageProps) {
           {onRetry ? (
             <Button
               className="mt-1 h-10 gap-2 rounded-xl px-5 font-semibold"
+              nativeButton={true}
               onClick={onRetry}
               size="sm"
               variant="destructive"

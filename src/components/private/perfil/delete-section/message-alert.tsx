@@ -15,7 +15,7 @@ export default function MessageAlert({ userContext }: MessageAlertProps) {
 
   return (
     <div className="w-full max-w-3xl min-w-0">
-      <div className="flex items-start gap-3.5">
+      <div className="flex flex-col items-start gap-3.5 sm:flex-row">
         <div className="border-destructive/30 bg-destructive/12 text-destructive flex size-10 shrink-0 items-center justify-center rounded-xl border sm:size-11">
           <AlertTriangle aria-hidden="true" className="size-5 sm:size-6" />
         </div>

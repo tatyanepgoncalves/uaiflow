@@ -54,6 +54,7 @@ export default function DropdownTheme() {
             'w-full items-center justify-normal gap-2 rounded-md font-normal text-zinc-600 dark:text-zinc-200',
             theme === 'light' && 'bg-primary text-white'
           )}
+          nativeButton={false}
           onClick={setLightTheme}
           variant="ghost"
         >
@@ -66,6 +67,7 @@ export default function DropdownTheme() {
             'w-full items-center justify-normal gap-2 rounded-md font-normal text-zinc-600 dark:text-zinc-200',
             theme === 'dark' && 'bg-primary text-white'
           )}
+          nativeButton={false}
           onClick={setDarkTheme}
           variant="ghost"
         >
@@ -78,6 +80,7 @@ export default function DropdownTheme() {
             'w-full items-center justify-normal gap-2 rounded-md font-normal text-zinc-600 dark:text-zinc-200',
             theme === 'system' && 'bg-primary text-white'
           )}
+          nativeButton={false}
           onClick={setSystemTheme}
           variant="ghost"
         >

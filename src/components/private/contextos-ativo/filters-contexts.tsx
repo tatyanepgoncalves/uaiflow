@@ -85,6 +85,7 @@ export default function FiltersContexts({
         <Button
           className="text-muted-foreground hover:text-foreground h-11 w-full gap-1.5 rounded-xl hover:bg-purple-500/10 sm:col-span-2"
           disabled={!contextsFilters.hasFilters}
+          nativeButton={true}
           onClick={contextsFilters.handleClear}
           type="button"
           variant="ghost"

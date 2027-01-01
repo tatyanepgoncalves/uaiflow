@@ -27,6 +27,7 @@ export default function NewContextCard({
 
       <Button
         className="h-10 cursor-pointer gap-1.5 rounded-full bg-linear-to-r from-purple-600 to-violet-600 px-5 text-xs font-semibold text-white shadow-sm shadow-purple-600/20 transition-all hover:from-purple-700 hover:to-violet-700 sm:text-sm"
+        nativeButton={false}
         render={<Link href={href} />}
       >
         <Plus aria-hidden="true" className="size-4 shrink-0" />

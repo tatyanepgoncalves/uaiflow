@@ -114,6 +114,7 @@ export default function InteressesGrupo({
             <Button
               className="h-10 w-full cursor-pointer rounded-xl bg-linear-to-r from-purple-600 to-violet-600 text-xs font-semibold text-white shadow-2xs transition hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 sm:text-sm"
               disabled={!customValue.trim()}
+              nativeButton={false}
               onClick={onAdd}
               type="button"
             >

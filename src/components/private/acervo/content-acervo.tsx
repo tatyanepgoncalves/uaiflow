@@ -25,8 +25,8 @@ export default function ContentAcervo({ userSlug }: ContentAcervoProps) {
     if (!selectedContext) {
       return (
         <ParamsError
-          description="Entre novamente para ver seus contextos."
-          heading="Não foi possível identificar sua sessão."
+          description="Slug do contexto de aprendizagem não fornecido/encontrado."
+          heading="Slug ausente"
         />
       )
     }

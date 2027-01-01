@@ -31,6 +31,7 @@ export default function BannerAutocomplete({
       <Button
         className="h-10 w-full shrink-0 gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-4 text-xs font-semibold text-white shadow-sm shadow-purple-600/20 transition hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] sm:w-auto"
         disabled={isGenerating}
+        nativeButton={true}
         onClick={handleAiAutocomplete}
         type="button"
       >

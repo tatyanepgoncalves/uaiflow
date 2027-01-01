@@ -33,6 +33,7 @@ export default function EditContextDialog({ context }: EditContextDialogProps) {
         render={
           <Button
             className="bg-surface-container text-heading-primary hover:bg-surface-container-high h-11 rounded-full px-5"
+            nativeButton={false}
             type="button"
             variant="ghost"
           />

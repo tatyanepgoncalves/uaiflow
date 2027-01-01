@@ -60,7 +60,6 @@ export default function useCreateSentence() {
       router.refresh()
       return response
     } catch (error: unknown) {
-      console.log('Error', error)
       toast.add({
         description:
           error instanceof Error

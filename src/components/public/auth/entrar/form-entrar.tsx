@@ -46,11 +46,11 @@ export default function FormEntrar() {
           />
         </div>
 
-        {form.formState.errors.email && (
+        {form.formState.errors.email ? (
           <p className="text-xs font-medium text-red-500 dark:text-red-400">
             {form.formState.errors.email.message}
           </p>
-        )}
+        ) : null}
       </div>
 
       {/* Senha */}
@@ -98,17 +98,18 @@ export default function FormEntrar() {
           </button>
         </div>
 
-        {form.formState.errors.password && (
+        {form.formState.errors.password ? (
           <p className="text-xs font-medium text-red-500 dark:text-red-400">
             {form.formState.errors.password.message}
           </p>
-        )}
+        ) : null}
       </div>
 
       <Button
         aria-busy={form.formState.isSubmitting}
         className={submitButtonClass}
         disabled={form.formState.isSubmitting}
+        nativeButton={true}
         type="submit"
       >
         <span className="relative z-10 flex items-center justify-center gap-2">

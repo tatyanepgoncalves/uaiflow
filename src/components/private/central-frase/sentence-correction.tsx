@@ -132,6 +132,7 @@ export default function SentenceCorrection({
           <div className="border-border/70 flex border-t pt-4 sm:justify-end">
             <Button
               className="border-border/90 h-10 w-full gap-2 rounded-xl px-4 text-xs font-semibold hover:border-purple-500/35 hover:bg-purple-500/10 sm:w-auto sm:text-sm"
+              nativeButton={false}
               onClick={onRetry}
               type="button"
               variant="outline"

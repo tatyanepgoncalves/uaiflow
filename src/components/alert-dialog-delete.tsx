@@ -68,6 +68,7 @@ export default function AlertDialogDelete({
               aria-label={`Deletar ${text}`}
               className="w-full rounded-sm"
               disabled={isDeleting}
+              nativeButton={false}
               size="icon-sm"
               variant="destructive"
             />

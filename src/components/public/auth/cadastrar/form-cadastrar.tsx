@@ -206,6 +206,7 @@ export default function FormCadastrar() {
         aria-busy={form.formState.isSubmitting}
         className={submitButtonClass}
         disabled={form.formState.isSubmitting}
+        nativeButton={false}
         type="submit"
       >
         <span className="relative z-10 flex items-center justify-center gap-2">

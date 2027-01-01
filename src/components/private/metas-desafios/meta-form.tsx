@@ -101,6 +101,7 @@ export default function MetaForm({
     <Button
       className="h-10 w-full cursor-pointer gap-1.5 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-5 text-xs font-semibold text-white shadow-sm shadow-purple-600/20 transition-all hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:text-sm"
       disabled={!canSubmit}
+      nativeButton={false}
       type="submit"
     >
       <Plus aria-hidden="true" className="size-4 shrink-0" />

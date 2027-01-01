@@ -1,5 +1,5 @@
 // form-content.tsx
-import { CheckCircle2, Eye, EyeOff, Lock, X } from 'lucide-react'
+import { CheckCircle2, Eye, EyeOff } from 'lucide-react'
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -195,26 +195,26 @@ export default function FormContent({
         </ul>
       </div>
 
-      <div className="flex flex-col-reverse gap-2.5 pt-1 sm:flex-row sm:justify-end sm:gap-3">
+      <div className="flex flex-col gap-2.5 pt-1 sm:flex-row sm:justify-end sm:gap-3">
         <Button
-          className="border-border/90 h-11 w-full gap-2 rounded-xl px-5 text-xs font-semibold hover:bg-purple-500/10 sm:w-auto sm:text-sm"
+          className="h-11 w-full rounded-xl px-5 text-xs font-semibold sm:w-auto sm:text-sm"
+          nativeButton={false}
           onClick={handleCancel}
           type="button"
-          variant="outline"
+          variant="ghost"
         >
-          <X aria-hidden="true" className="size-4 shrink-0" />
           <span>Cancelar</span>
         </Button>
 
         <Button
-          className="h-11 w-full gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 text-xs font-semibold text-white shadow-md shadow-purple-600/20 transition hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:text-sm"
+          className="h-11 w-full rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 text-xs font-semibold text-white shadow-md shadow-purple-600/20 transition hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:text-sm"
           disabled={isSubmitting}
           form="password-form"
+          nativeButton={false}
           type="submit"
         >
-          <Lock aria-hidden="true" className="size-4 shrink-0" />
           <span>
-            {isSubmitting ? 'Atualizando...' : 'Atualizar Senha de Acesso'}
+            {isSubmitting ? 'Atualizando...' : 'Atualizar senha de acesso'}
           </span>
         </Button>
       </div>

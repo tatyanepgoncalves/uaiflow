@@ -1,6 +1,6 @@
 'use client'
 
-import { IdCard, Save, X } from 'lucide-react'
+import { IdCard } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import useDataUser from '@/hooks/perfil/use-data-user'
 import DataContent from './data-content'
@@ -29,26 +29,6 @@ export default function DataSection() {
                 </p>
               </div>
             </div>
-
-            <div className="flex w-full items-center gap-2 sm:w-auto">
-              <Button
-                className="h-10 flex-1 gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-4 font-semibold text-white hover:from-purple-700 hover:to-violet-700 sm:flex-initial"
-                onClick={form.handleSubmit(onUpdate)}
-                type="submit"
-              >
-                <Save aria-hidden="true" className="size-4 shrink-0" />
-                <span>Salvar</span>
-              </Button>
-              <Button
-                className="h-10 flex-1 gap-2 rounded-xl px-4 font-semibold sm:flex-initial"
-                onClick={handleUpdate}
-                type="button"
-                variant="destructive"
-              >
-                <X aria-hidden="true" className="size-4 shrink-0" />
-                <span>Cancelar</span>
-              </Button>
-            </div>
           </div>
 
           <FormContent
@@ -56,8 +36,28 @@ export default function DataSection() {
             handleCancel={handleCancel}
             handleSubmit={form.handleSubmit(onUpdate)}
             register={form.register}
-            user={userAuth || null}
           />
+
+          <div className="flex w-full flex-col items-center justify-end gap-2 sm:flex-row">
+            <Button
+              className="flex w-full gap-2 sm:w-auto sm:px-4"
+              nativeButton={true}
+              onClick={handleUpdate}
+              size="icon"
+              type="button"
+              variant="ghost"
+            >
+              <span>Cancelar</span>
+            </Button>
+
+            <Button
+              className="w-full gap-2 bg-linear-to-r from-purple-600 to-violet-600 text-white hover:from-purple-700 hover:to-violet-700 sm:flex sm:w-auto sm:flex-initial sm:px-4"
+              onClick={form.handleSubmit(onUpdate)}
+              type="submit"
+            >
+              <span>Salvar</span>
+            </Button>
+          </div>
         </div>
       ) : (
         <DataContent handleFormActive={handleUpdate} user={userAuth ?? null} />

@@ -159,6 +159,7 @@ export default function EditContextForm({
           <Button
             className="h-10 rounded-full"
             disabled={!editContextForm.newInterest.trim()}
+            nativeButton={false}
             onClick={editContextForm.addInterest}
             type="button"
             variant="ghost"

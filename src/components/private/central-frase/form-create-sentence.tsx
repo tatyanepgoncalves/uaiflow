@@ -72,6 +72,7 @@ export default function FormCreateSentence({
         <Button
           className="h-11 w-full gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 text-xs font-semibold text-white shadow-md shadow-purple-600/20 transition hover:from-purple-700 hover:to-violet-700 active:scale-[0.99] disabled:opacity-50 sm:w-auto sm:text-sm"
           disabled={isSubmitting || !userInput?.trim()}
+          nativeButton={false}
           type="submit"
         >
           <Sparkles aria-hidden="true" className="size-4 shrink-0" />

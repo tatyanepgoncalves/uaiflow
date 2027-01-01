@@ -32,7 +32,9 @@ export default function DeleteUserContext({
   return (
     <AlertDialog>
       <AlertDialogTrigger
-        render={<Button size="icon-sm" variant="destructive" />}
+        render={
+          <Button nativeButton={false} size="icon-sm" variant="destructive" />
+        }
       >
         <Trash2 />
       </AlertDialogTrigger>

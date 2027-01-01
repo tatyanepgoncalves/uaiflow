@@ -70,6 +70,7 @@ export default function ContextCard({
 
           <Button
             className="shrink-0 rounded-xl px-3 text-xs font-semibold text-purple-700 hover:bg-purple-500/10 dark:text-violet-300 dark:hover:bg-violet-500/15"
+            nativeButton={false}
             render={
               <Link href={`/contextos/${encodeURIComponent(context.slug)}`} />
             }
@@ -118,6 +119,7 @@ export default function ContextCard({
           ) : (
             <Button
               className="border-border/90 h-10 w-full rounded-xl text-xs font-semibold transition-colors hover:border-purple-500/40 hover:bg-purple-500/10 hover:text-purple-800 dark:hover:text-violet-200"
+              nativeButton={false}
               onClick={handleSelect}
               type="button"
               variant="outline"

@@ -117,5 +117,7 @@ export default function useLanguages() {
     setFavoriteLanguages,
     setSelectedLanguageCode,
     toggleLanguage,
+    setCustomLanguageCode,
+    setCustomLanguageName,
   }
 }

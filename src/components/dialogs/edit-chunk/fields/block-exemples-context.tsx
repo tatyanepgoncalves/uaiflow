@@ -68,6 +68,7 @@ export default function BlockExemplesContext({
           disabled={
             form.isContextExamplesFull || !state.newContextExample.trim()
           }
+          nativeButton={false}
           onClick={form.addContextExample}
           type="button"
           variant="outline"

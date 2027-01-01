@@ -33,6 +33,7 @@ export default function ContextosHeader() {
 
         <Button
           className="h-11 w-full shrink-0 gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-6 font-semibold text-white shadow-md shadow-purple-600/20 transition hover:from-purple-700 hover:to-violet-700 sm:w-auto"
+          nativeButton={false}
           render={<Link href="/contexto" />}
         >
           <Plus aria-hidden="true" className="size-4 shrink-0" />

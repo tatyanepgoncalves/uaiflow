@@ -142,8 +142,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       // Requisita o endpoint de revogação/signout no servidor
       await handleSignOut()
-    } catch {
-      throw new Error('Erro ao efetuar logout no servidor.')
     } finally {
       // Garante a remoção dos cookies locais em qualquer cenário
       clearSession()

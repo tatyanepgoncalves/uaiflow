@@ -34,6 +34,7 @@ export default function AlertDeleteObjectives({
             aria-label={`Excluir ${label}`}
             className="text-destructive/75 hover:bg-destructive/10 hover:text-destructive cursor-pointer rounded-lg"
             disabled={isDeleting}
+            nativeButton={false}
             size="icon-sm"
             variant="ghost"
           />

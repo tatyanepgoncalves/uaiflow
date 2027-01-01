@@ -13,7 +13,7 @@ export default function ErrorObjectives({ onRetry }: ErrorObjectivesProps) {
       <p className="text-destructive text-sm font-medium">
         Não foi possível carregar os registros.
       </p>
-      <Button onClick={onRetry} size="sm" variant="ghost">
+      <Button nativeButton={false} onClick={onRetry} size="sm" variant="ghost">
         Tentar novamente
       </Button>
     </div>

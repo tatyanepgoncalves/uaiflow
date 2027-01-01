@@ -34,6 +34,11 @@ export default function AddChunks({
     userContextSlug,
   })
 
+  console.log(
+    'Formulário de adição de blocos:',
+    chunk.createChunkForm.getValues()
+  )
+
   return (
     <Tooltip>
       <Dialog onOpenChange={chunk.setIsOpen} open={chunk.isOpen}>
@@ -46,6 +51,7 @@ export default function AddChunks({
                     'h-11 gap-2 rounded-xl border border-purple-500/30 bg-purple-500/10 px-4 font-semibold text-purple-800 hover:border-purple-500/50 hover:bg-purple-500/15 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-200 dark:hover:bg-violet-500/25',
                     classname
                   )}
+                  nativeButton={true}
                   variant="outline"
                 />
               }

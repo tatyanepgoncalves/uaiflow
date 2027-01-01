@@ -32,6 +32,7 @@ export default function ChunksPagination({
       <Button
         className="h-10 gap-1.5 rounded-full border-purple-500/20 px-4 hover:bg-purple-500/10 dark:border-violet-400/20 dark:hover:bg-violet-500/15"
         disabled={currentPage <= 1}
+        nativeButton={true}
         onClick={handlePrevious}
         type="button"
         variant="outline"
@@ -39,7 +40,6 @@ export default function ChunksPagination({
         <ChevronLeft aria-hidden="true" className="size-4" />
         <span>Anterior</span>
       </Button>
-
       <span
         aria-live="polite"
         className="border-border/80 bg-card text-muted-foreground rounded-full border px-4 py-2 text-xs font-semibold tabular-nums sm:text-sm"
@@ -52,6 +52,7 @@ export default function ChunksPagination({
       <Button
         className="h-10 gap-1.5 rounded-full border-purple-500/20 px-4 hover:bg-purple-500/10 dark:border-violet-400/20 dark:hover:bg-violet-500/15"
         disabled={currentPage >= totalPages}
+        nativeButton={true}
         onClick={handleNext}
         type="button"
         variant="outline"

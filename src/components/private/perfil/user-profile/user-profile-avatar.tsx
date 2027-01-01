@@ -37,7 +37,7 @@ export default function UserProfileAvatar({
       </div>
 
       {/* Crachá de nível */}
-      <span className="border-card bg-primary text-primary-foreground absolute -bottom-1.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full border-2 px-3 py-0.5 text-[11px] font-bold whitespace-nowrap shadow-md shadow-purple-950/20 sm:right-0 sm:left-auto sm:translate-x-1.5 dark:bg-violet-600 dark:text-white">
+      <span className="border-card bg-primary text-primary-foreground absolute -bottom-1.5 left-1/2 inline-flex max-w-[calc(100%+1rem)] -translate-x-1/2 items-center gap-1 truncate rounded-full border-2 px-3 py-0.5 text-[11px] font-bold whitespace-nowrap shadow-md shadow-purple-950/20 sm:right-0 sm:left-auto sm:translate-x-1.5 dark:bg-violet-600 dark:text-white">
         <Zap aria-hidden="true" className="size-3 fill-current" />
         <span>{levelText}</span>
       </span>

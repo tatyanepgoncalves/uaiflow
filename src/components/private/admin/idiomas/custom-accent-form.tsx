@@ -1,4 +1,3 @@
-import { Plus } from 'lucide-react'
 import { useId } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -24,6 +23,9 @@ export default function CustomAccentForm({
     handleCustomAccentFlagChange,
     handleKeyDownAccent,
     isCreatingAccent,
+    setCustomAccentDescription,
+    setCustomAccentName,
+    setCustomAccentFlag,
   } = accentFlow
 
   const canSubmit = Boolean(
@@ -32,15 +34,27 @@ export default function CustomAccentForm({
       customAccentDescription.trim()
   )
 
+  const handleClean = () => {
+    setCustomAccentName('')
+    setCustomAccentDescription('')
+    setCustomAccentFlag('')
+  }
+
+  const canClean = Boolean(
+    customAccentName.length > 0 ||
+      customAccentFlag.length > 0 ||
+      customAccentDescription.length > 0
+  )
+
   return (
     <div className="w-full space-y-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-        <div className="space-y-1.5 sm:col-span-6">
+        <div className="space-y-1.5 sm:col-span-9">
           <Label
             className="text-muted-foreground text-xs font-semibold"
             htmlFor={`${id}-custom-accent-name`}
           >
-            Nome do Sotaque
+            Nome do Sotaque <span className="text-destructive">*</span>
           </Label>
           <Input
             className="bg-background/80 border-border/80 h-10 rounded-xl text-xs focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-sm"
@@ -57,7 +71,7 @@ export default function CustomAccentForm({
             className="text-muted-foreground text-xs font-semibold"
             htmlFor={`${id}-custom-accent-flag`}
           >
-            Código
+            Código <span className="text-destructive">*</span>
           </Label>
           <Input
             className="bg-background/80 border-border/80 h-10 rounded-xl font-mono text-xs uppercase focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-sm"
@@ -68,24 +82,6 @@ export default function CustomAccentForm({
             value={customAccentFlag}
           />
         </div>
-
-        <div className="flex items-end sm:col-span-3">
-          <Button
-            className="h-10 w-full cursor-pointer gap-1.5 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 text-xs font-semibold text-white shadow-2xs transition hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 sm:text-sm"
-            disabled={!canSubmit || isCreatingAccent}
-            onClick={addCustomAccent}
-            type="button"
-          >
-            {isCreatingAccent ? (
-              <span>Adicionando...</span>
-            ) : (
-              <>
-                <Plus aria-hidden="true" className="size-4 shrink-0" />
-                <span>Sotaque</span>
-              </>
-            )}
-          </Button>
-        </div>
       </div>
 
       <div className="space-y-1.5">
@@ -93,15 +89,39 @@ export default function CustomAccentForm({
           className="text-muted-foreground text-xs font-semibold"
           htmlFor={`${id}-custom-accent-description`}
         >
-          Descrição
+          Descrição do Sotaque <span className="text-destructive">*</span>
         </Label>
         <Textarea
           className="bg-background/80 border-border/80 min-h-20 resize-none rounded-xl text-xs leading-relaxed focus-visible:border-purple-500/50 focus-visible:ring-purple-500/20 sm:text-sm"
           id={`${id}-custom-accent-description`}
           onChange={handleCustomAccentDescriptionChange}
-          placeholder="Entonação, ritmo e contexto de uso deste sotaque..."
+          placeholder="Descrição do sotaque..."
           value={customAccentDescription}
         />
+      </div>
+
+      <div className="max-sm:space-y-2 sm:flex sm:items-center sm:justify-end sm:gap-2">
+        {canClean && (
+          <Button
+            className="h-10 w-full cursor-pointer text-xs disabled:opacity-50 sm:w-auto sm:gap-2 sm:text-sm"
+            nativeButton={true}
+            onClick={handleClean}
+            type="button"
+            variant="ghost"
+          >
+            Limpar
+          </Button>
+        )}
+
+        <Button
+          className="h-10 w-full cursor-pointer rounded-xl bg-linear-to-r from-purple-600 to-violet-600 text-xs font-semibold text-white shadow-2xs transition hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 sm:w-auto sm:text-sm"
+          disabled={!canSubmit || isCreatingAccent}
+          nativeButton={true}
+          onClick={addCustomAccent}
+          type="button"
+        >
+          {isCreatingAccent ? 'Adicionando...' : 'Adicionar'}
+        </Button>
       </div>
     </div>
   )

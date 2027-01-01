@@ -34,6 +34,7 @@ export default function CloudEmpty({
         aria-label="Atualizar lista de expressões"
         className="text-muted-foreground hover:text-foreground absolute top-4 right-4 size-9 rounded-full"
         disabled={isGenerating}
+        nativeButton={false}
         onClick={onRetry}
         size="icon"
         title="Atualizar"

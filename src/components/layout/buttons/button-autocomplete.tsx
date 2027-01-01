@@ -21,6 +21,7 @@ export default function ButtonAutocomplete({
       <Button
         className="relative h-10 bg-linear-to-r from-purple-600 via-violet-600 to-indigo-600 font-medium"
         disabled={chunk.isGenerating}
+        nativeButton={false}
         onClick={chunk.handleAiAutocomplete}
         type="button"
       >

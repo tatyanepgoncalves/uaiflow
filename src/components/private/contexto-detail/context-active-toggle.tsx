@@ -58,6 +58,7 @@ export default function ContextActiveToggle({
         aria-busy={isUpdating}
         className="h-10 gap-2 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-5 text-xs font-semibold text-white shadow-sm shadow-purple-600/20 transition hover:from-purple-700 hover:to-violet-700 disabled:opacity-50 sm:h-11 sm:text-sm"
         disabled={isUpdating}
+        nativeButton={false}
         onClick={handleActivate}
         type="button"
       >
@@ -74,6 +75,7 @@ export default function ContextActiveToggle({
           <Button
             className="border-border/90 h-10 gap-2 rounded-xl px-4 text-xs font-semibold hover:border-purple-500/35 hover:bg-purple-500/10 sm:h-11 sm:text-sm"
             disabled={isUpdating}
+            nativeButton={false}
             type="button"
             variant="outline"
           />
@@ -104,6 +106,7 @@ export default function ContextActiveToggle({
           <Button
             className="h-10 rounded-xl bg-linear-to-r from-purple-600 to-violet-600 px-5 font-semibold text-white hover:from-purple-700 hover:to-violet-700"
             disabled={isUpdating}
+            nativeButton={false}
             onClick={handleIncubate}
             type="button"
           >

@@ -40,7 +40,5 @@ export async function createLanguage(data: CreateLanguageFormData) {
 
   const message = response.data?.language || response.data
 
-  console.log(message)
-
   return message
 }
