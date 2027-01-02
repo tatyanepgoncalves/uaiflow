@@ -6,3 +6,10 @@ export const createLanguageSchema = z.object({
 })
 
 export type CreateLanguageFormData = z.infer<typeof createLanguageSchema>
+
+export const deleteLanguageSchema = z.object({
+  code: z.string().min(2).optional(),
+  permanent: z.boolean().default(true),
+})
+
+export type DeleteLanguageFormData = z.infer<typeof deleteLanguageSchema>

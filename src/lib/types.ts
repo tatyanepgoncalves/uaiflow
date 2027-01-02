@@ -3,6 +3,7 @@ export interface Language {
   code: string
   id: string
   name: string
+  slug: string
   totalChunks: number
   totalSentences: number
 }

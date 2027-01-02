@@ -1,6 +1,7 @@
 import { Globe } from 'lucide-react'
 import type { ComponentProps } from 'react'
 import { Separator } from '@/components/ui/separator'
+import type { LanguageItem } from '@/services/languages-service'
 import Disclosure from '../../contextos/idioma/discloure'
 import LanguageList from '../../contextos/idioma/language-list'
 import CustomLanguageForm from './custom-language-form'
@@ -8,13 +9,29 @@ import CustomLanguageForm from './custom-language-form'
 interface LanguageContentProps {
   handleLanguageChange: (nextCode: string) => void
   languageFlow: ComponentProps<typeof CustomLanguageForm>['languageFlow']
+  languages: LanguageItem[]
+  selectedLanguageCode: string
+  setSelectedAccent: (accent: string) => void
+  setSelectedLanguageCode: (code: string) => void
 }
 
 export default function LanguageContent({
   handleLanguageChange,
   languageFlow,
+  languages,
+  setSelectedAccent,
+  selectedLanguageCode,
+  setSelectedLanguageCode,
 }: LanguageContentProps) {
   const count = languageFlow.languages?.length ?? 0
+
+  const handleLanguageDeleted = (deletedSlug: string) => {
+    const deletedLang = languages.find((lang) => lang.slug === deletedSlug)
+    if (deletedLang && deletedLang.code === selectedLanguageCode) {
+      setSelectedLanguageCode('')
+      setSelectedAccent('')
+    }
+  }
 
   return (
     <section className="space-y-6 py-2 sm:py-3">
@@ -71,6 +88,7 @@ export default function LanguageContent({
               languages={languageFlow.languages}
               name="admin-language"
               onChange={handleLanguageChange}
+              onDeleted={handleLanguageDeleted}
               value={languageFlow.selectedLanguageCode}
             />
           ))}

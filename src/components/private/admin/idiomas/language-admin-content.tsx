@@ -29,6 +29,10 @@ export default function AdminLanguagesContent() {
         <LanguageContent
           handleLanguageChange={handleLanguageChange}
           languageFlow={languageFlow}
+          languages={languageFlow.languages}
+          selectedLanguageCode={languageFlow.selectedLanguageCode}
+          setSelectedAccent={accentFlow.setSelectedAccent}
+          setSelectedLanguageCode={languageFlow.setSelectedLanguageCode}
         />
       </TabsContent>
       <TabsContent value="sotaques">

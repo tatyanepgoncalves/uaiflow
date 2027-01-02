@@ -42,3 +42,21 @@ export async function createLanguage(data: CreateLanguageFormData) {
 
   return message
 }
+
+export async function deleteLanguage(slug: string) {
+  const token = await getToken()
+
+  if (!token) {
+    throw new Error('Token não encontrado ou inválido.')
+  }
+
+  const response = await api.delete(`/delete-language/${slug}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  const { message, language } = response.data
+
+  return { message, language }
+}
